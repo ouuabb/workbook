@@ -20,6 +20,8 @@
   --blue-soft: #dde7f2;
   --amber: #b06d25;
   --rose: #a54848;
+  --violet: #6b4a8f;
+  --violet-soft: #ece4f3;
   --code-bg: #101813;
   --code-head: #1a251e;
   --code-text: #e8efe7;
@@ -68,6 +70,21 @@ a {
 
 a:hover {
   color: var(--green);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 92px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 button,
@@ -298,8 +315,26 @@ h3 {
 
 /* ---------- 首页 ---------- */
 .home-hero {
+  position: relative;
   padding-top: clamp(4rem, 9vw, 8rem);
   padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 -6vw;
+  background-image: linear-gradient(rgba(36, 91, 67, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 91, 67, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  pointer-events: none;
+}
+
+.home-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .home-hero h1 {
@@ -386,6 +421,26 @@ h3 {
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
+.course-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green), var(--lime));
+  content: "";
+}
+
+.course-card--blue::before {
+  background: linear-gradient(90deg, var(--blue), #a9c8ed);
+}
+
+.course-card--amber::before {
+  background: linear-gradient(90deg, var(--amber), #e2bd82);
+}
+
+.course-card--violet::before {
+  background: linear-gradient(90deg, var(--violet), #c5aade);
+}
+
 .course-card::after {
   position: absolute;
   right: -5rem;
@@ -401,6 +456,14 @@ h3 {
 
 .course-card--blue::after {
   background: var(--blue-soft);
+}
+
+.course-card--amber::after {
+  background: #f4e4ce;
+}
+
+.course-card--violet::after {
+  background: var(--violet-soft);
 }
 
 .course-card:hover {
@@ -464,6 +527,18 @@ h3 {
 .course-card--blue .course-card-subtitle,
 .course-card--blue .eyebrow {
   color: var(--blue);
+}
+
+.course-card--amber .course-card-link,
+.course-card--amber .course-card-subtitle,
+.course-card--amber .eyebrow {
+  color: var(--amber);
+}
+
+.course-card--violet .course-card-link,
+.course-card--violet .course-card-subtitle,
+.course-card--violet .eyebrow {
+  color: var(--violet);
 }
 
 /* ---------- 首页方法/本地准备 ---------- */
@@ -967,6 +1042,14 @@ h3 {
   font-weight: 700;
 }
 
+.lesson-position {
+  margin-left: auto;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
 .lesson-header h1 {
   max-width: 18ch;
   margin-bottom: 0.55rem;
@@ -1003,6 +1086,22 @@ h3 {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.05em;
+}
+
+.lesson-reference {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.lesson-reference a {
+  color: var(--green-deep);
+  text-underline-offset: 0.22em;
+}
+
+.lesson-reference a:hover {
+  color: var(--green);
 }
 
 .lesson-section {
@@ -1151,6 +1250,8 @@ h3 {
   color: var(--code-text);
   font-size: 0.8rem;
   line-height: 1.72;
+  scrollbar-color: #405646 var(--code-bg);
+  scrollbar-width: thin;
   tab-size: 2;
 }
 
@@ -1191,11 +1292,42 @@ h3 {
   background: rgba(223, 241, 138, 0.06);
 }
 
+.code-line.is-comment {
+  color: var(--code-muted);
+  font-style: italic;
+}
+
+.code-line.is-todo {
+  color: #f4f8cf;
+  background: linear-gradient(90deg, rgba(223, 241, 138, 0.16), transparent 88%);
+  box-shadow: inset 3px 0 0 var(--lime);
+}
+
+.code-line.is-todo::before {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.code-pre::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.code-pre::-webkit-scrollbar-thumb {
+  border: 3px solid var(--code-bg);
+  border-radius: 999px;
+  background: #405646;
+}
+
+.code-pre::-webkit-scrollbar-track {
+  background: var(--code-bg);
+}
+
 .practice-box {
-  padding: 1.3rem;
+  padding: clamp(1rem, 2.6vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface), #f8f4e9);
 }
 
 .practice-title {
@@ -1627,6 +1759,12 @@ h3 {
     font-size: clamp(2rem, 10vw, 3rem);
   }
 
+  .lesson-position {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
   .one-point {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
@@ -1662,6 +1800,16 @@ h3 {
     display: none;
   }
 
+  .practice-template {
+    margin-inline: -0.25rem;
+  }
+
+  .practice-template-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
   .lesson-row {
     grid-template-columns: 1.8rem minmax(0, 1fr) 1rem;
   }
@@ -1683,6 +1831,25 @@ h3 {
   }
 }
 
+@media (max-width: 380px) {
+  .header-inner {
+    gap: 0.6rem;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav-link {
+    padding-inline: 0.38rem;
+    font-size: 0.7rem;
+  }
+
+  .brand-text strong {
+    font-size: 0.86rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1692,10 +1859,24 @@ h3 {
   }
 }
 
+.read-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--lime));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 .route-note {
   margin: 22px 0 0;
   padding: 16px 20px;
   border: 1px dashed var(--line);
+  border-left: 3px solid var(--green);
   background: rgba(255, 255, 255, 0.55);
   color: var(--ink-soft);
   line-height: 1.75;
@@ -1711,7 +1892,8 @@ h3 {
   .course-rail,
   .copy-button,
   .pager,
-  .hero-actions {
+  .hero-actions,
+  .read-progress {
     display: none !important;
   }
 
@@ -1733,25 +1915,78 @@ h3 {
 /* 练习模板：只留骨架和 TODO，学习者直接复制。 */
 .practice-template {
   margin: 20px 0 24px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  background: var(--paper-soft);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid #b7cdb7;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(223, 241, 138, 0.5), transparent 16rem),
+    #f7f4e8;
+  box-shadow: 0 12px 30px rgba(23, 33, 27, 0.06);
+}
+
+.practice-template:first-child {
+  margin-top: 0;
 }
 
 .practice-template-head {
-  margin-bottom: 14px;
+  margin-bottom: 1rem;
+}
+
+.practice-template-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.practice-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--lime);
+  background: var(--green-deep);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.practice-hint {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.64rem;
 }
 
 .practice-template-head h3 {
-  margin: 4px 0 8px;
+  margin: 0 0 0.35rem;
   font-family: var(--sans);
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
 }
 
 .practice-template-head p:not(.eyebrow) {
+  max-width: 65ch;
   margin: 0;
   color: var(--ink-soft);
+  font-size: 0.86rem;
   line-height: 1.75;
+}
+
+.practice-template .code-box {
+  border-color: #1d3a29;
+  box-shadow: none;
+}
+
+.practice-template .code-head {
+  background: #183326;
+}
+
+.practice-template + .practice-steps {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--line-strong);
 }
 
 /* 原始源码附录。 */
@@ -1764,7 +1999,7 @@ h3 {
   margin: 8px 0 16px;
   font-family: var(--sans);
   font-size: clamp(2.4rem, 6vw, 4.4rem);
-  line-height: 0.98;
+  line-height: 1.04;
 }
 
 .source-nav {
@@ -1782,14 +2017,15 @@ h3 {
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink-soft);
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.76rem;
   text-decoration: none;
 }
 
 .source-nav a:hover {
-  border-color: var(--accent);
+  border-color: var(--green);
   color: var(--ink);
+  background: var(--surface);
 }
 
 .source-nav span {
@@ -1819,7 +2055,7 @@ h3 {
 
 .source-aside li {
   margin: 6px 0;
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.74rem;
   line-height: 1.45;
 }
@@ -1856,7 +2092,7 @@ h3 {
 
 .source-group-head > span {
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.75rem;
 }
 

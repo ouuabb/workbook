@@ -1,41 +1,42 @@
 /**
- * Vue 3 课程元数据。
+ * Vue 3 核心课程元数据。
  *
- * 与 Vue 2 课程保持同样的内容接口；构建器只认接口，不认具体框架，
- * 因此未来增加 React、TS 等课程时，不需要修改页面模板。
+ * Router 与 Pinia 已拆成两个独立课程，这里只保留 Vue 3 本身：
+ * 响应式、模板、组件通信、生命周期、composables 与基础类型。
  */
 export default {
   id: 'vue3',
   order: 2,
-  title: 'Vue 3 单点练习册',
+  title: 'Vue 3 核心练习册',
   shortTitle: 'Vue 3',
-  subtitle: 'Composition API · Pinia · Vue Router 4',
+  subtitle: 'Composition API · 响应式 · 组件通信',
   description:
-    '21 个最小知识点，从 setup、ref、reactive 到组件通信、composables、Pinia 与 Router。每节只练一个点，最后用一个三页练习把知识接起来。',
+    '19 个最小知识点，从 setup、ref、reactive 到组件通信、插槽、生命周期与 composables。只练 Vue 3 核心；Router 与 Pinia 各有独立路径。',
   level: '基础到进阶',
-  time: '约 11 小时',
+  time: '约 9 小时',
   accent: 'blue',
   start: 'setup-basics',
   starter: {
     name: 'Vue 3 starter',
     path: '../starters/vue3-starter.tgz',
+    dir: 'vue3',
     command: 'npm install && npm run dev'
   },
   finalProject: {
-    title: '三页学习清单',
+    title: '一页可筛选清单',
     brief:
-      '用 Vue 3 + Pinia + Router 4 做一个能运行的小练习，把 21 个单点串起来。不要做后台，不要登录，只做三页。',
+      '用 Vue 3 核心做一个小页面：数据、筛选、组件拆分、composable 和插槽都用上。不要引入 Router 或 Pinia，这次只验证 Vue 3 本身。',
     requirements: [
-      '三个路由：清单页、详情页、关于页；详情页使用动态参数，清单页用 query 保存筛选。',
-      '至少拆出三个子组件，用 defineProps / defineEmits 或 defineModel 通信。',
-      '用 Pinia 管理清单和筛选状态；至少一个 getter、一个异步 action、一个独立 store 文件。',
-      '至少一处 computed、一处 watch 或 watchEffect、一个插槽、一个 composable。',
-      '样式只要求可读；把关键代码注释写清楚。'
+      '一个列表 + 一个详情区域，不做多页路由。',
+      '至少拆出三个子组件，用 props 和自定义事件通信。',
+      '至少一处 computed、一处 watch 或 watchEffect、一个 composable。',
+      '用插槽做一个可替换的卡片外壳。',
+      '样式只要求可读；关键代码写注释。'
     ],
     checks: [
-      '刷新详情页仍是同一条数据，刷新清单页筛选条件仍保留。',
-      '能从清单进入详情再返回，不丢数据、不重复请求。',
-      '抽掉任意一个知识点（props、Pinia、Router）项目会明显缺一块，能说清原因。'
+      '筛选条件变化时，列表和统计同时更新。',
+      '子组件不直接修改父级数据，而是通过 emit 请求修改。',
+      '把 composable 抽掉后页面仍能运行，但复用逻辑消失，能说清原因。'
     ]
   }
 }

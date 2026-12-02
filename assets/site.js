@@ -27,6 +27,33 @@ document.addEventListener('click', async (event) => {
   }
 })
 
+// 知识点页顶部阅读进度条：只做视觉反馈，不参与内容逻辑。
+const lessonPage = document.querySelector('.lesson')
+if (lessonPage) {
+  const progress = document.createElement('div')
+  progress.className = 'read-progress'
+  progress.setAttribute('aria-hidden', 'true')
+  document.body.appendChild(progress)
+
+  let ticking = false
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0
+    progress.style.transform = `scaleX(${ratio})`
+    ticking = false
+  }
+
+  const requestProgress = () => {
+    if (ticking) return
+    ticking = true
+    window.requestAnimationFrame(updateProgress)
+  }
+
+  window.addEventListener('scroll', requestProgress, { passive: true })
+  window.addEventListener('resize', requestProgress)
+  updateProgress()
+}
+
 async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text)
