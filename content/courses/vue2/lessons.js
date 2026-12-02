@@ -86,7 +86,7 @@ export default {
     },
     pitfalls: [
       '在插值里写复杂表达式或副作用，模板会难以阅读。需要判断时抽成计算属性（computed）。',
-      '把用户输入交给 v-html：浏览器会执行字符串里的标签和事件，形成跨站脚本攻击（XSS）。'
+      '把用户输入交给 v-html：浏览器会执行其中的标签和事件，形成跨站脚本攻击（XSS）。'
     ],
     interviews: [
       {
@@ -116,7 +116,7 @@ export default {
       '用 v-on 简写绑定 click、submit 等事件，并正确取到 $event',
       '用 .prevent、.stop、.self、.once 表达事件边界'
     ],
-    project: '任务卡的“完成 / 编辑”按钮和新建任务表单，用事件修饰符避免误触与整页刷新。',
+    project: '任务卡的“完成、编辑”按钮和新建任务表单都使用事件修饰符。这样能避免误触与整页刷新。',
     concepts: [
       {
         title: '修饰符是事件的边界声明',
@@ -185,7 +185,7 @@ export default {
       steps: [
         '在 任务卡 的 data 里加 selected: false，给根 article 加 @click="selected = true" 与 :style 高亮。',
         '给“完成”和“编辑”两个按钮的 @click 追加 .stop，点按钮不再触发卡片选中。',
-        '在任务清单里连续点击卡片空白处和两个按钮，对照高亮边框判断事件停在哪一层。'
+        '在任务清单里连续点击卡片空白处和两个按钮。对照高亮边框，判断事件停在哪一层。'
       ],
       checks: [
         '点击卡片空白区域，卡片出现选中边框',
@@ -631,12 +631,12 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '计算属性：缓存、依赖与可写 getter',
-    point: '计算属性（computed）依赖响应式数据做缓存，依赖不变就不重新求值。需要写回时用 get / set。',
+    point: '计算属性（computed）依赖响应式数据做缓存，依赖不变就不重新求值。需要写回时用 get 与 set。',
     subtitle: '缓存不是优化项，而是 computed 的语义',
     duration: '35 分钟',
     level: '基础',
     summary:
-      '计算属性把“由状态推导出的值”写成一个带缓存的属性。依赖不变时直接复用上次结果。需要反向写回时，用 get / set 把一次赋值翻译成对源数据的修改。',
+      '计算属性把“由状态推导出的值”写成一个带缓存的属性。依赖不变时直接复用上次结果。需要反向写回时，用 get 与 set 把一次赋值翻译成对源数据的修改。',
     tags: ['computed', '缓存', 'getter/setter'],
     goals: [
       '说明计算属性的缓存何时失效',
@@ -703,7 +703,7 @@ export default {
     practice: {
       title: '把总时长抽成计算属性，并写一个可写状态',
       brief:
-        '在 src/components/demos/RouterBasicsLab.vue 与 详情区.vue 上验证缓存和 get / set 两个特性。',
+        '在 src/components/demos/RouterBasicsLab.vue 与 详情区.vue 上验证缓存和可读写两个特性。',
       steps: [
         '在 任务列表 的 computed 里加 totalFocus（filteredTasks 的 focusMinutes 求和）。函数第一行打印“重算 totalFocus”，显示在列表标题旁。',
         '打开再关闭“新建任务”弹窗，控制台不出现重算日志。切换状态筛选，日志才出现一次，说明缓存取决于依赖。',
@@ -949,7 +949,7 @@ export default {
       '用 $emit 派发带 payload 的事件，并在父组件接收',
       '实现自定义组件 v-model 与 .sync 的双向同步'
     ],
-    project: '任务卡编辑、商品规格数量回传都通过事件交给父组件，子组件不碰购物车。',
+    project: '任务卡编辑、商品规格数量回传都通过事件交给父组件。子组件不碰购物车。',
     concepts: [
       {
         title: 'v-model 是 value + input 的约定',
@@ -1050,7 +1050,7 @@ export default {
       {
         title: '插槽是内容的占位与回传',
         body:
-          '默认插槽接收整块内容，具名插槽用 name 区分多个区域。作用域插槽通过 :data 把子组件内部数据回传给父组件，由父组件决定怎么渲染。子组件只负责“什么时候显示、给什么数据”，父组件负责“长什么样”。Vue 2.6+ 统一用 v-slot 语法，旧写法只用于读旧代码。'
+          '默认插槽接收整块内容，具名插槽用 name 区分多个区域。作用域插槽通过 :data 回传内部数据，父组件决定怎么渲染。子组件只负责“什么时候显示、给什么数据”，父组件负责“长什么样”。Vue 2.6+ 统一用 v-slot 语法，旧写法只用于读旧代码。'
       }
     ],
     code: {
@@ -1143,7 +1143,7 @@ export default {
       '说出 created、mounted、updated、beforeDestroy 的关键差异',
       '用 ref 访问 DOM 或子组件，用 $nextTick 读取更新后的 DOM'
     ],
-    project: '任务详情页挂载后聚焦输入框、弹窗销毁时解绑键盘监听，都依赖生命周期。',
+    project: '任务详情页挂载后聚焦输入框，弹窗销毁时解绑键盘监听。两者都依赖生命周期。',
     concepts: [
       {
         title: 'DOM 与数据不在同一时刻就绪',
@@ -1326,7 +1326,7 @@ export default {
         '指令钩子写 inserted(el) { el.focus() }。混入导出 { data() { return { draftSavedAt: 0 } }, methods: { markDraftSaved() {...} } }，再用 mixins: [formDraft] 引入。祖先 provide() { return { theme: "star" } }，后代 inject: ["theme"]。'
     },
     pitfalls: [
-      '混入与组件同名 data / methods。组件自身覆盖混入，排查时容易误判来源。',
+      '混入与组件出现同名的 data、methods。组件自身覆盖混入，排查时容易误判来源。',
       '滥用 provide/inject 传业务数据。依赖关系隐式、不可追踪，跨层业务状态应放 Vuex。'
     ],
     interviews: [
@@ -1401,7 +1401,7 @@ export default {
       brief:
         '在 src/store/counter.js 里把异步流程写完整：pending 锁、失败回滚、finally 解锁。',
       steps: [
-        '打开 src/store/counter.js，给 incrementAsync 加 try / catch / finally，把 SET_PENDING(false) 放进 finally。',
+        '打开 src/store/counter.js，给 incrementAsync 加 try、catch、finally，把 SET_PENDING(false) 放进 finally。',
         '在 await delay 后临时 throw new Error("模拟失败")。点击按钮观察 pending 归位、count 不变，再删掉 throw 复测。',
         '在 VuexCoreLab 里连续快速点击两次，确认第二次在 pending 期间提前 return，计数只加一次。'
       ],
