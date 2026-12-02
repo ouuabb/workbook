@@ -1,6 +1,6 @@
 # Vue 3 单点练习 starter
 
-最小 Vue 3 + Pinia + Router 4 环境，只保留一个 `Playground.vue` 作为练习入口。
+最小 Vue 3 + Pinia + Router 4 环境，以 `Playground.vue` 为练习入口；另有路由页、hook、事件总线和 Pinia store 的配套文件，直接按课程里的路径使用。
 
 ```bash
 npm install

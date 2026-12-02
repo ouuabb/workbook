@@ -124,6 +124,7 @@ async function loadCourses() {
     const courseFile = path.join(dir, 'course.js')
     const lessonsFile = path.join(dir, 'lessons.js')
     const extrasFile = path.join(dir, 'extras.js')
+    const practiceFile = path.join(dir, 'practice.js')
     if (!existsSync(courseFile) || !existsSync(lessonsFile)) continue
 
     const { default: course } = await import(pathToFileURL(courseFile).href)
@@ -131,12 +132,22 @@ async function loadCourses() {
     const { default: extras = {} } = existsSync(extrasFile)
       ? await import(pathToFileURL(extrasFile).href)
       : { default: {} }
+    const { practices = {} } = existsSync(practiceFile)
+      ? await import(pathToFileURL(practiceFile).href)
+      : { practices: {} }
     const lessons = rawLessons.map((lesson) => {
       const merged = {
         ...cleanLesson(lesson),
         extras: extras[lesson.slug] || []
       }
-      merged.practice = makePractice(merged)
+      // 有逐节练习模板时优先使用它；旧课程没有 practice.js，退回通用三步。
+      merged.practice = practices[lesson.slug]
+        ? {
+            ...lesson.practice,
+            ...practices[lesson.slug],
+            title: cleanPracticeTitle(practices[lesson.slug].title)
+          }
+        : makePractice(merged)
       return merged
     })
 
@@ -185,9 +196,14 @@ function phaseLabel(course, lesson) {
   return lesson.phase || '课程'
 }
 
+function durationLabel(value) {
+  const text = String(value ?? '')
+  return text.includes('分钟') ? text : `${text} 分钟`
+}
+
 function header(courses, currentCourse = '', depth = 0, currentPage = '') {
   const home = depth ? '../index.html' : 'index.html'
-  const notes = depth ? '../notes/index.html' : 'notes/index.html'
+  const sources = depth ? '../sources.html' : 'sources.html'
   const courseLinks = courses
     .map((course) => {
       const href = depth ? `../${course.id}/index.html` : `${course.id}/index.html`
@@ -206,9 +222,9 @@ function header(courses, currentCourse = '', depth = 0, currentPage = '') {
     </a>
     <nav class="site-nav" aria-label="主导航">
       ${courseLinks}
-      <a class="site-nav-link${currentPage === 'notes' ? ' is-active' : ''}" href="${notes}"${
-        currentPage === 'notes' ? ' aria-current="page"' : ''
-      }>笔记</a>
+      <a class="site-nav-link${currentPage === 'sources' ? ' is-active' : ''}" href="${sources}"${
+        currentPage === 'sources' ? ' aria-current="page"' : ''
+      }>源码</a>
     </nav>
   </div>
 </header>`
@@ -216,11 +232,11 @@ function header(courses, currentCourse = '', depth = 0, currentPage = '') {
 
 function footer(depth = 0) {
   const home = depth ? '../index.html' : 'index.html'
-  const notes = depth ? '../notes/index.html' : 'notes/index.html'
+  const sources = depth ? '../sources.html' : 'sources.html'
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
     <p><a href="${home}">单点练习册</a> · 先理解概念，再亲手写一遍。</p>
-    <p><a href="${notes}">课程笔记</a> · <a href="${home}#start">本地练习</a></p>
+    <p><a href="${sources}">原始练习源码</a> · <a href="${home}#start">本地练习</a></p>
   </div>
 </footer>`
 }
@@ -291,7 +307,7 @@ function rootPage(courses) {
       <p class="section-note">课程会继续增加；每本练习册都按“概念 → 代码 → 练习”组织。</p>
     </div>
     <div class="course-grid">${cards}</div>
-    <p class="route-note"><strong>两日冲刺</strong>：Day 1 完成 Vue 2 的 17 个单点与一次综合练习；Day 2 完成 Vue 3 的 18 个单点和一次综合练习。每天按 12–15 小时安排，吃不消就按四天拆开。</p>
+    <p class="route-note"><strong>两日冲刺</strong>：Day 1 完成 Vue 2 的 ${courses.find((course) => course.id === 'vue2')?.lessons.length || 17} 个单点与一次综合练习；Day 2 完成 Vue 3 的 ${courses.find((course) => course.id === 'vue3')?.lessons.length || 21} 个单点和一次综合练习。每天按 12–15 小时安排，吃不消就按四天拆开。</p>
   </section>
 
   <section class="section wrap" id="start">
@@ -348,7 +364,7 @@ function coursePage(course, courses) {
               <strong>${escapeHtml(lesson.title)}</strong>
               <span>${escapeHtml(lesson.point)}</span>
             </span>
-            <span class="lesson-duration">${lesson.duration} 分钟</span>
+            <span class="lesson-duration">${durationLabel(lesson.duration)}</span>
             <span class="lesson-arrow" aria-hidden="true">→</span>
           </a>
         </li>`
@@ -480,6 +496,16 @@ function lessonPage(course, courses, lesson) {
   const practiceChecks = lesson.practice.checks
     .map((check) => `<li>${inline(check)}</li>`)
     .join('')
+  const practiceTemplate = lesson.practice.scaffold
+    ? `<div class="practice-template">
+          <div class="practice-template-head">
+            <p class="eyebrow">COPY THIS</p>
+            <h3>直接复制模板，只写 TODO</h3>
+            <p>${inline(lesson.practice.focus || '只补标了 TODO 的关键部分。')}</p>
+          </div>
+          ${codeBlock(lesson.practice.scaffold, `practice-${lesson.slug}`)}
+        </div>`
+    : ''
   const pitfalls = (lesson.pitfalls || [])
     .slice(0, 2)
     .map((item) => `<li>${inline(item)}</li>`)
@@ -518,7 +544,7 @@ function lessonPage(course, courses, lesson) {
         <div class="lesson-kicker">
           <span class="tag">第 ${escapeHtml(lesson.chapter)} 节</span>
           <span>${escapeHtml(phaseLabel(course, lesson))}</span>
-          <span>${lesson.duration} 分钟</span>
+          <span>${durationLabel(lesson.duration)}</span>
         </div>
         <h1>${escapeHtml(lesson.title)}</h1>
         <p class="lesson-subtitle">${escapeHtml(lesson.subtitle)}</p>
@@ -567,6 +593,7 @@ function lessonPage(course, courses, lesson) {
         <div class="section-label"><span>03</span><h2>动手练习</h2></div>
         <div class="practice-box">
           <p class="practice-title">${inline(practiceTitle)}</p>
+          ${practiceTemplate}
           <ol class="practice-steps">${practiceSteps}</ol>
         </div>
         <div class="self-check">
@@ -647,7 +674,7 @@ function practicePage(course, courses) {
       </div>
       <div class="aside-card aside-card--muted">
         <p class="eyebrow">REMEMBER</p>
-        <p>结课练习不是作品集。它的唯一目标是让你把 17/18 个单点连起来；做小、做通、能讲清楚。</p>
+        <p>结课练习不是作品集。它的唯一目标是让你把 ${course.lessons.length} 个单点连起来；做小、做通、能讲清楚。</p>
       </div>
     </aside>
   </div>
@@ -656,28 +683,74 @@ ${footer(1)}`
   })
 }
 
-function notesPage(courses) {
+function sourcePage(courses, sources) {
+  const indexedSources = sources.map((file, index) => ({
+    ...file,
+    anchor: `source-file-${index}`
+  }))
+  const groups = []
+  for (const file of indexedSources) {
+    let group = groups.find((item) => item.title === file.group)
+    if (!group) {
+      group = { title: file.group, files: [] }
+      groups.push(group)
+    }
+    group.files.push(file)
+  }
+
+  const nav = groups
+    .map(
+      (group) =>
+        `<a href="#source-${encodeURIComponent(group.title)}">${escapeHtml(group.title)} <span>${group.files.length}</span></a>`
+    )
+    .join('')
+
+  const sections = groups
+    .map(
+      (group) => `<section class="source-group" id="source-${encodeURIComponent(group.title)}">
+      <div class="source-group-head">
+        <p class="eyebrow">ORIGINAL SOURCE</p>
+        <h2>${escapeHtml(group.title)}</h2>
+        <span>${group.files.length} 个文件</span>
+      </div>
+      ${group.files
+        .map(
+          (file) =>
+            `<div class="source-file" id="${file.anchor}">${codeBlock(file, `${file.anchor}-code`)}</div>`
+        )
+        .join('')}
+    </section>`
+    )
+    .join('')
+
   return pageShell({
-    title: '课程笔记 · 单点练习册',
-    description: '课程笔记索引；后续会按课程和知识点补充。',
-    css: '../assets/site.css',
-    js: '../assets/site.js',
-    depth: 1,
-    body: `${header(courses, '', 1, 'notes')}
+    title: '原始练习源码 · 单点练习册',
+    description: 'Vue 3 原始练习的完整源码与注释，按目录分组展示。',
+    css: 'assets/site.css',
+    js: 'assets/site.js',
+    depth: 0,
+    body: `${header(courses, '', 0, 'sources')}
 <main id="main">
-  <section class="notes-hero wrap">
-    <p class="eyebrow">NOTES</p>
-    <h1>课程笔记</h1>
-    <p>这里放课堂之外的补充：易混概念、面试追问、项目复盘。笔记会按课程和知识点关联，不另起一套目录。</p>
+  <section class="source-hero wrap">
+    <p class="eyebrow">SOURCE APPENDIX</p>
+    <h1>原始练习源码</h1>
+    <p class="hero-lead">${sources.length} 个文件，来自 Vue 3 的原始练习。课程页只摘录与当前单点相关的文件；这里保留全部代码和注释，方便对照、搜索和复盘。</p>
+    <div class="source-nav">${nav}</div>
   </section>
-  <div class="wrap notes-empty">
-    <span class="empty-mark">N</span>
-    <h2>暂时还没有笔记。</h2>
-    <p>先把课程里的 35 个单点练完；需要补充时，笔记会出现在这里，并链回对应章节。</p>
-    <a class="button button--ghost" href="../index.html">回到练习册</a>
+  <div class="wrap source-layout">
+    <aside class="source-aside">
+      <p class="eyebrow">FILES</p>
+      <ol>${indexedSources
+        .map(
+          (file) =>
+            `<li><a href="#${file.anchor}">${escapeHtml(file.label)}</a></li>`
+        )
+        .join('')}</ol>
+    </aside>
+    <div class="source-main">${sections}</div>
   </div>
 </main>
-${footer(1)}`
+${footer(0)}`
   })
 }
 
@@ -700,6 +773,10 @@ ${footer(0)}`
 
 async function build() {
   const courses = await loadCourses()
+  const sourcesFile = path.join(contentRoot, 'vue3', 'sources.js')
+  const { sources = [] } = existsSync(sourcesFile)
+    ? await import(pathToFileURL(sourcesFile).href)
+    : { sources: [] }
   await fs.rm(siteRoot, { recursive: true, force: true })
   await fs.mkdir(siteRoot, { recursive: true })
 
@@ -730,6 +807,7 @@ async function build() {
   }
 
   await fs.writeFile(path.join(siteRoot, 'index.html'), rootPage(courses), 'utf8')
+  await fs.writeFile(path.join(siteRoot, 'sources.html'), sourcePage(courses, sources), 'utf8')
   await fs.writeFile(path.join(siteRoot, '404.html'), notFoundPage(courses), 'utf8')
   await fs.writeFile(path.join(siteRoot, '.nojekyll'), '', 'utf8')
 
@@ -747,9 +825,6 @@ async function build() {
       )
     }
   }
-
-  await fs.mkdir(path.join(siteRoot, 'notes'), { recursive: true })
-  await fs.writeFile(path.join(siteRoot, 'notes', 'index.html'), notesPage(courses), 'utf8')
 
   await verifyLinks(siteRoot)
 

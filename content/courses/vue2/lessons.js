@@ -7,23 +7,23 @@ export const lessons = [
     phase: '基础篇',
     day: 'Day 1',
     title: '模板插值：把数据安全地放进页面',
-    point: '用双大括号输出文本、用 v-bind 绑定属性，并知道为什么不能把用户输入交给 v-html。',
+    point: '双大括号输出文本，v-bind 绑定属性。v-html 把字符串当 HTML 解析，用户输入不能交给它。',
     subtitle: '从 {{ }} 到 v-bind：先分清“文本”和“属性”两条输出通道',
     duration: '30 分钟',
     level: '基础',
     summary:
-      '模板插值只负责把数据变成文本，属性绑定负责把数据交给 HTML 属性，两者职责不同。先把任务卡上的标题、说明和截止日安全地渲染出来，再谈指令与事件。',
+      '模板插值只把数据变成文本，属性绑定把数据写进 HTML 属性。两者职责不同。先渲染任务卡的标题、说明和截止日，再学指令与事件。',
     tags: ['模板插值', 'v-bind', 'v-html'],
     goals: [
-      '用 {{ }} 输出文本，并对 null / undefined 做兜底',
-      '用 v-bind 绑定 title、disabled 等属性，而不是手写 DOM'
+      '用 {{ }} 输出文本，并为 null、undefined 准备兜底文案',
+      '用 v-bind 绑定 title、disabled 等属性，不手写 DOM'
     ],
-    project: '最后的练习册里任务卡标题、说明与截止日文案，全部走插值和 v-bind 输出。',
+    project: '练习册里的任务卡标题、说明和截止日，全部用插值和 v-bind 输出。',
     concepts: [
       {
         title: '插值只输出文本',
         body:
-          '双大括号把表达式结果转成字符串写进文本节点，null 和 undefined 会渲染成空串，它不会解析 HTML。要输出标签只能用 v-html，而 v-html 会执行字符串里的 HTML，用户输入一律不能交给它。属性值则用 v-bind，简写为冒号。'
+          '双大括号把表达式结果转成字符串，写进文本节点。null 和 undefined 渲染成空串，它不解析 HTML。输出标签要用 v-html，它会执行字符串里的 HTML，用户输入不能交给它。属性值用 v-bind，简写为冒号。'
       }
     ],
     code: {
@@ -70,23 +70,23 @@ export default {
     practice: {
       title: '给任务卡补上文本兜底',
       brief:
-        '修改 src/components/demos/TemplateLab.vue，让空说明、无截止日都不会在页面上露出空白或 undefined。',
+        '修改 src/components/demos/TemplateLab.vue，让空说明和无截止日都显示兜底文案，不露出空白。',
       steps: [
         '在 任务卡 的说明段落上，用 {{ task.description || "还没有补充说明。" }} 替掉只输出 task.description 的写法。',
-        '给标题的 router-link 增加 :title="task.title"，让浏览器原生悬停提示也拿到同一份数据。',
-        '在 src/store/playground.js 里把任意一条种子的 description 改成空字符串，回到任务清单观察兜底文案。'
+        '给标题的 router-link 增加 :title="task.title"，浏览器悬停提示也能拿到同一份数据。',
+        '在 src/store/playground.js 里把任意一条种子的 description 改成空字符串，回到任务清单查看兜底效果。'
       ],
       checks: [
         '说明为空的任务卡显示“还没有补充说明。”，不再出现空白段落',
-        '鼠标悬停在任务标题上时，浏览器原生提示显示完整标题',
-        '任务清单页面上搜索不到 “undefined” 或 “null” 字样'
+        '鼠标悬停在任务标题上，浏览器显示完整标题',
+        '任务清单页面上搜索不到“undefined”或“null”字样'
       ],
       answer:
-        '模板只负责输出：<p>{{ task.description || "还没有补充说明。" }}</p>；属性用 :title="task.title"。不要在模板里写 if 语句，也不要为了兜底去改 store 的数据结构。'
+        '模板只负责输出：<p>{{ task.description || "还没有补充说明。" }}</p>；属性用 :title="task.title"。模板里不写 if 语句，也不要为兜底改 store 的数据结构。'
     },
     pitfalls: [
-      '在插值里写复杂表达式或副作用，模板会越来越难读；需要判断时抽成 computed。',
-      '把用户输入交给 v-html：字符串里的标签和事件会被浏览器执行，形成 XSS。'
+      '在插值里写复杂表达式或副作用，模板会难以阅读。需要判断时抽成计算属性（computed）。',
+      '把用户输入交给 v-html：浏览器会执行字符串里的标签和事件，形成跨站脚本攻击（XSS）。'
     ],
     interviews: [
       {
@@ -105,23 +105,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '指令与事件：让模板响应用户操作',
-    point: '用 v-on 绑定事件，并用 .prevent、.stop、.self、.once 控制事件传播与默认行为。',
+    point: '用 v-on 绑定事件。用 .prevent、.stop、.self、.once 控制事件传播与默认行为。',
     subtitle: '除了“听见事件”，还要决定它停在哪一层',
     duration: '35 分钟',
     level: '基础',
     summary:
-      'v-on 负责监听，事件修饰符负责在方法执行前处理传播与默认行为。把这层边界写清楚，按钮、表单和弹窗才不会被误触与整页刷新拖进难查的 bug。',
+      'v-on 负责监听，事件修饰符负责处理传播与默认行为。这层边界写清楚，按钮、表单和弹窗才能避免误触与整页刷新。',
     tags: ['v-on', '事件修饰符', '事件对象'],
     goals: [
-      '用 v-on 简写绑定 click、submit 等事件并正确取到 $event',
-      '用 .prevent / .stop / .self / .once 表达事件边界'
+      '用 v-on 简写绑定 click、submit 等事件，并正确取到 $event',
+      '用 .prevent、.stop、.self、.once 表达事件边界'
     ],
-    project: '任务卡的“完成 / 编辑”按钮和新建任务表单，靠事件修饰符避免误触与整页刷新。',
+    project: '任务卡的“完成 / 编辑”按钮和新建任务表单，用事件修饰符避免误触与整页刷新。',
     concepts: [
       {
         title: '修饰符是事件的边界声明',
         body:
-          'v-on 负责监听，修饰符负责在事件到达方法前处理传播：.prevent 阻止默认行为，.stop 阻止冒泡，.self 只在事件源是元素自身时触发，.once 只执行一次。修饰符可以串联，顺序会影响结果；能用修饰符表达清楚，就不要在方法里手写 event 操作。'
+          'v-on 负责监听，修饰符在事件到达方法前处理传播。.prevent 阻止默认行为，.stop 阻止冒泡。.self 只在事件源是元素自身时触发，.once 只执行一次。修饰符可以串联，顺序会影响结果；能用修饰符表达时，不要手写 event 操作。'
       }
     ],
     code: {
@@ -181,23 +181,23 @@ export default {
     practice: {
       title: '给任务卡加上“选中但不误触”',
       brief:
-        '在 src/components/demos/TemplateLab.vue 里加一个选中态，并用事件修饰符区分“点卡片”和“点按钮”。',
+        '在 src/components/demos/TemplateLab.vue 里加一个选中态，用事件修饰符区分点卡片与点按钮。',
       steps: [
         '在 任务卡 的 data 里加 selected: false，给根 article 加 @click="selected = true" 与 :style 高亮。',
-        '给“完成”和“编辑”两个按钮的 @click 追加 .stop，让点按钮不再触发卡片选中。',
+        '给“完成”和“编辑”两个按钮的 @click 追加 .stop，点按钮不再触发卡片选中。',
         '在任务清单里连续点击卡片空白处和两个按钮，对照高亮边框判断事件停在哪一层。'
       ],
       checks: [
         '点击卡片空白区域，卡片出现选中边框',
         '点击“完成”或“编辑”，卡片选中态不变，按钮原功能仍然执行',
-        '浏览器控制台没有 “Avoid mutating a prop” 或事件相关的报错'
+        '浏览器控制台不出现“Avoid mutating a prop”或事件报错'
       ],
       answer:
-        '根节点写 @click="selected = true" 和 :style="{ outline: selected ? \'2px solid #1f8a5b\' : \'none\' }"；两个按钮写 @click.stop="$emit(...)"。.stop 阻止冒泡到 article，不需要在方法里再判断 event.target。'
+        '根节点写 @click="selected = true" 和 :style="{ outline: selected ? \'2px solid #1f8a5b\' : \'none\' }"；两个按钮写 @click.stop="$emit(...)"。.stop 阻止冒泡到 article，方法里不用再判断 event.target。'
     },
     pitfalls: [
-      '在方法里同时调用 preventDefault 又加 .prevent，重复且难排查；选一种。',
-      '把 .self 当成 .stop 用：.self 只保证事件源，不阻止子元素事件继续冒泡到更外层。'
+      '在方法里同时调用 preventDefault 又加 .prevent，重复且难排查。选一种即可。',
+      '把 .self 当成 .stop 用。.self 只保证事件源，子元素事件仍会继续冒泡到更外层。'
     ],
     interviews: [
       {
@@ -216,23 +216,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '列表渲染与 key：稳定身份决定 diff 质量',
-    point: 'v-for 必须配稳定唯一的 key；key 是 diff 的身份，不是显示序号。',
+    point: 'v-for 必须配稳定唯一的 key。key 表示节点身份，不用显示序号。',
     subtitle: '列表复用的是节点，不是数据：key 决定 Vue 认哪一行',
     duration: '35 分钟',
     level: '基础',
     summary:
-      'v-for 把数组映射成一组节点，key 决定更新时复用哪一份 DOM 与组件实例。用 index 作 key，插入、删除或排序后状态就会串行，这是列表 bug 最常见的来源。',
+      'v-for 把数组映射成一组节点。key 决定更新时复用哪一份 DOM 与组件实例。用 index 作 key，插入、删除或排序后状态就会串行。这是列表 bug 最常见的来源。',
     tags: ['v-for', 'key', '列表 diff'],
     goals: [
-      '用 v-for 渲染数组并给出稳定 key',
-      '解释 index 作为 key 在插入、删除、排序时为什么会错位'
+      '用 v-for 渲染数组，并给出稳定 key',
+      '解释 index 作 key 时，插入、删除、排序为什么会错位'
     ],
-    project: '任务清单和状态列表的列表都用任务 id 作为 key，筛选和移动卡片时才不会串行。',
+    project: '任务清单和状态列表都用任务 id 作 key，筛选和移动卡片时才不会串行。',
     concepts: [
       {
         title: 'key 是节点的身份',
         body:
-          'Vue 更新列表时按 key 匹配新旧节点，key 相同就复用 DOM 与组件实例。用 index 作 key，插入或排序后同一行数据的 index 变了，Vue 会把旧节点的输入内容、组件状态接到另一条数据上。key 必须来自业务身份，如任务 id，并在同一列表内唯一且稳定。'
+          'Vue 更新列表时按 key 匹配新旧节点，key 相同就复用 DOM 与组件实例。用 index 作 key，插入或排序后同一行数据的 index 变了。Vue 会把旧节点的输入内容和组件状态接到另一条数据上。key 必须来自业务身份，如任务 id，并在同一列表内唯一、稳定。'
       }
     ],
     code: {
@@ -280,23 +280,23 @@ export default {
     practice: {
       title: '把 index 换成任务 id',
       brief:
-        '在任务清单里亲手制造一次 key 错位，再改回稳定 id，观察输入内容是否跟着任务走。',
+        '在任务清单里制造一次 key 错位，再改回稳定 id，观察输入内容是否跟着任务走。',
       steps: [
         '在 任务卡 里加 data quickNote 和一个 v-model="quickNote" 的输入框，让每张卡都有可观察的本地状态。',
-        '在 任务列表 把 v-for 改成 (task, index) 且 key 用 index，再加一个按优先级排序的开关。',
-        '给两张卡输入不同备注后打开排序，观察备注是否错位；再把 key 改回 task.id 重复一次。'
+        '在 任务列表 把 v-for 改成 (task, index)，key 用 index，再加一个按优先级排序的开关。',
+        '给两张卡输入不同备注后打开排序，观察备注是否错位。再把 key 改回 task.id 重复一次。'
       ],
       checks: [
-        '用 index 作 key 并排序后，输入框里的备注跟着行号走，而不是跟着任务标题走',
-        '改回 :key="task.id" 后，同一任务的备注在排序前后始终留在它自己的卡片里',
-        '控制台没有重复 key 的警告'
+        '用 index 作 key 并排序后，输入框里的备注跟着行号走，不跟着任务标题走',
+        '改回 :key="task.id" 后，同一任务的备注在排序前后始终留在自己的卡片里',
+        '控制台不出现重复 key 的警告'
       ],
       answer:
-        '问题不在 v-for，而在 key：index 描述的是位置，排序后位置换了，Vue 就把旧行复用到新位置。key 应写业务 id，如 :key="task.id"；删除也用 id 过滤，不要用 splice(index, 1) 猜位置。'
+        '问题不在 v-for，而在 key。index 描述位置，排序后位置换了，Vue 就把旧行复用到新位置。key 应写业务 id，如 :key="task.id"。删除也用 id 过滤，不用 splice(index, 1) 猜位置。'
     },
     pitfalls: [
-      '把 index 当 key，列表一排序或插入，输入框和组件内部状态就串到别的行。',
-      '在同一个列表里用可能重复的值（如标题）作 key，Vue 会报警并复用错节点。'
+      '把 index 当 key。列表一排序或插入，输入框和组件内部状态就串到别的行。',
+      '在同一列表里用可能重复的值（如标题）作 key，Vue 会报警并复用错节点。'
     ],
     interviews: [
       {
@@ -315,23 +315,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '表单 v-model：输入、选择与修饰符',
-    point: 'v-model 按控件类型绑定 value / checked，并用 .trim、.number、.lazy 控制写回时机与类型。',
+    point: 'v-model 按控件类型绑定 value 或 checked。用 .trim、.number、.lazy 控制写回时机与类型。',
     subtitle: '一个 v-model 背后，是不同控件各自的取值协议',
     duration: '35 分钟',
     level: '基础',
     summary:
-      '文本框、下拉框、复选框和单选按钮对“值”的定义并不一样，v-model 把这些协议封装成同一条指令。修饰符再补上清洗与同步时机，表单数据就能保持干净且可预测。',
+      '文本框、下拉框、复选框和单选按钮对“值”的定义并不一样。v-model 把这些协议封装成同一条指令。修饰符补上清洗与同步时机，表单数据就能保持干净、可预测。',
     tags: ['v-model', '表单控件', '修饰符'],
     goals: [
       '在 input、textarea、select、checkbox 上正确使用 v-model',
-      '用 .trim / .number / .lazy 控制值的清洗与同步时机'
+      '用 .trim、.number、.lazy 控制值的清洗与同步时机'
     ],
-    project: '新建 / 编辑任务表单的标题、状态、优先级、专注时长都靠 v-model 收进同一份 form。',
+    project: '新建与编辑任务表单的标题、状态、优先级、专注时长，都靠 v-model 收进同一份 form。',
     concepts: [
       {
         title: 'v-model 是控件协议的语法糖',
         body:
-          '文本输入监听 input 取 value，checkbox 监听 change 取 checked，select 取选中项 value。v-model 把“读值 + 写回”合成一条指令，修饰符再改细节：.trim 去首尾空格，.number 转数字，.lazy 把同步时机改到 change。'
+          '文本输入监听 input 事件，取 value；checkbox 监听 change 事件，取 checked；select 取选中项的 value。v-model 把“读值 + 写回”合成一条指令。修饰符再改细节：.trim 去首尾空格，.number 转数字，.lazy 把同步时机改到 change。'
       }
     ],
     code: {
@@ -394,21 +394,21 @@ export default {
       brief:
         '在 src/components/demos/TemplateLab.vue 上验证三个修饰符：标题去空格、数字转类型、勾选框写回布尔值。',
       steps: [
-        '把标题输入改为 v-model.trim.lazy="form.title"，先敲首尾空格再失焦，观察 form.title。',
-        '保持 v-model.number 的专注时长，把输入框清空后提交，在 handleSubmit 里打印 payload 确认是 20。',
-        '新增一个“今天必须完成”复选框 v-model="form.urgent"，并在提交 payload 里带上 urgent 布尔值。'
+        '把标题输入改为 v-model.trim.lazy="form.title"。先敲首尾空格再失焦，观察 form.title。',
+        '保持 v-model.number 的专注时长，把输入框清空后提交。在 handleSubmit 里打印 payload，确认是 20。',
+        '新增“今天必须完成”复选框 v-model="form.urgent"，并在提交 payload 里带上 urgent 布尔值。'
       ],
       checks: [
-        '标题输入 “  读书  ” 失焦后，form.title 变成 “读书”',
+        '标题输入“  读书  ”后失焦，form.title 变成“读书”',
         '清空专注时长后提交，payload.focusMinutes 为 20',
         '勾选复选框后提交，payload.urgent === true；取消勾选为 false'
       ],
       answer:
-        'v-model.trim.lazy 负责在 change 时清洗；.number 遇到空串不会变成 0，所以提交时写 Number(this.form.focusMinutes) || 20；checkbox 的 v-model 直接绑定布尔字段，不需要 :value。'
+        'v-model.trim.lazy 在 change 时清洗。.number 遇到空串不会变成 0，所以提交时写 Number(this.form.focusMinutes) || 20。checkbox 的 v-model 直接绑定布尔字段，不需要 :value。'
     },
     pitfalls: [
-      '给 checkbox 写 v-model 又写 :value，把布尔状态和选项值混在一起。',
-      '以为 .number 会把空串变成 0：空输入仍是空串，提交前必须自己兜底。'
+      '给 checkbox 写 v-model 又写 :value，布尔状态和选项值混在一起。',
+      '以为 .number 会把空串变成 0。空输入仍是空串，提交前必须自己兜底。'
     ],
     interviews: [
       {
@@ -427,23 +427,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: 'Class 与 Style 绑定：把状态映射成样式',
-    point: '用 :class 的对象 / 数组语法和 :style 的对象语法，把状态直接映射成类名与内联样式。',
+    point: '用 :class 的对象或数组语法、:style 的对象语法，把状态映射成类名与内联样式。',
     subtitle: '不要再拼 className：让状态自己决定样式',
     duration: '30 分钟',
     level: '基础',
     summary:
-      '静态样式写 class，随状态变化的样式写绑定。对象语法负责开关类名，:style 负责运行时数值，两者都把“现在长什么样”变成数据推导的结果。',
+      '静态样式写 class，随状态变化的样式写绑定。对象语法负责开关类名，:style 负责运行时数值。两者都把“现在长什么样”变成数据推导的结果。',
     tags: ['class 绑定', 'style 绑定', '状态样式'],
     goals: [
       '用对象语法按布尔状态切换类名',
       '用 :style 传递动态颜色、宽度等运行时值'
     ],
-    project: '任务卡的逾期、选中、优先级配色，全部由 :class / :style 从数据推导。',
+    project: '任务卡的逾期、选中、优先级配色，全部由 :class 与 :style 从数据推导。',
     concepts: [
       {
-        title: '样式是状态的投影',
+        title: '样式由状态推导',
         body:
-          '静态类名写 class，随状态变化的类名写 :class。对象语法用布尔值开关类名，数组语法组合多组类；需要运行时数值（颜色、宽度）时用 :style 对象。这样样式永远由数据推导，不需要 querySelector 手动加类，也不会和 Vue 的重新渲染打架。'
+          '静态类名写 class，随状态变化的类名写 :class。对象语法用布尔值开关类名，数组语法组合多组类。需要运行时数值（颜色、宽度）时用 :style 对象。这样样式始终由数据推导，不需要 querySelector 手动加类，也不会和重新渲染打架。'
       }
     ],
     code: {
@@ -497,23 +497,23 @@ export default {
     practice: {
       title: '把任务卡的状态样式改成绑定',
       brief:
-        '在 src/components/demos/TemplateLab.vue 上，用 :class 对象与 :style 对象表达优先级和逾期，不再手拼整串类名。',
+        '在 src/components/demos/TemplateLab.vue 上，用 :class 与 :style 对象表达优先级和逾期，不再手拼整串类名。',
       steps: [
         '给根节点保留 task- 状态类，再追加对象语法 :class="{ \'is-high\': task.priority === \'high\', \'is-overdue\': overdue }"。',
         '给优先级标签加 :style="{ color: priorityMeta.tone === \'rose\' ? \'#c0392b\' : \'#4f7cac\' }"。',
-        '在任务清单把一条高优先任务改为已完成，再改回进行中，用 DevTools 观察 is-high 与 is-overdue 的开合。'
+        '在任务清单把一条高优先任务改为已完成，再改回原状态。用 DevTools 观察 is-high 与 is-overdue 的开合。'
       ],
       checks: [
-        'DevTools 中任务卡同时存在 task-doing 这类状态类和 is-high 条件类，数组语法没有被字符串覆盖',
-        '高优先任务的优先级文字为红色，中 / 低优先为蓝色，改数据后即时变化',
+        'DevTools 中任务卡同时出现 task-doing 这类状态类和 is-high 条件类',
+        '高优先任务的优先级文字为红色，中、低优先为蓝色，改数据后即时变化',
         '逾期任务的根节点出现 is-overdue，改截止日后类名立即消失'
       ],
       answer:
-        'class 与 :class 会合并，不需要二选一；条件类写对象 { \'is-high\': 条件 }，动态颜色写 :style="{ color: ... }"。不要用模板字符串拼整段 class，条件一多就无法排查。'
+        'class 与 :class 会合并，不需要二选一。条件类写对象 { \'is-high\': 条件 }，动态颜色写 :style="{ color: ... }"。不要用模板字符串拼整段 class，条件一多就无法排查。'
     },
     pitfalls: [
-      '在 :class 里做字符串拼接，类名一多就难判断哪个状态生效。',
-      '把静态类名也写进 :class 对象，模板冗长；静态的留在 class 上即可。'
+      '在 :class 里拼字符串，类名一多就难判断哪个状态生效。',
+      '把静态类名也写进 :class 对象，模板冗长。静态类名留在 class 上即可。'
     ],
     interviews: [
       {
@@ -532,23 +532,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '响应式与 $set：Vue 2 的追踪边界',
-    point: 'Vue 2 只追踪初始化时就存在的属性；新增、删除属性和数组索引赋值要用 $set / $delete / 变更方法。',
+    point: 'Vue 2 只追踪初始化时就存在的属性。新增、删除属性和数组索引赋值要用 $set、$delete 或变更方法。',
     subtitle: 'Object.defineProperty 的边界，以及越过边界的正确姿势',
     duration: '40 分钟',
     level: '基础',
     summary:
-      'Vue 2 的响应式依赖初始化时的属性遍历，之后新增的键、删除的键和数组下标都不在追踪范围内。认识这条边界，才能解释“值变了页面没变”的经典现象并正确修复。',
+      'Vue 2 的响应式依赖初始化时的属性遍历。之后新增的键、删除的键和数组下标都不在追踪范围内。认识这条边界，才能解释“值变了页面没变”的经典现象。',
     tags: ['响应式', '$set', '$delete'],
     goals: [
       '解释 Vue 2 为什么监听不到新增属性与索引赋值',
-      '用 this.$set / this.$delete 修复对象，用 splice 修复数组'
+      '用 this.$set、this.$delete 修复对象，用 splice 修复数组'
     ],
     project: '任务对象新增字段（如提醒时间、临时标记）时，用 $set 保证列表和详情同步刷新。',
     concepts: [
       {
         title: 'defineProperty 只认识初始化时的键',
         body:
-          'Vue 2 实例化时递归遍历 data，用 Object.defineProperty 把已有属性转成 getter / setter。之后再给对象加新键，这个键没有 setter，依赖收集不到；数组索引赋值同理。新增用 this.$set，删除用 this.$delete，数组用 push、splice 等被重写的方法。'
+          'Vue 2 实例化时递归遍历 data，用 Object.defineProperty 把已有属性转成 getter、setter。之后再给对象加新键，这个键没有 setter，依赖就收集不到。数组索引赋值同理。新增用 this.$set，删除用 this.$delete，数组用 push、splice 等 Vue 重写的方法。'
       }
     ],
     code: {
@@ -596,23 +596,23 @@ export default {
     practice: {
       title: '给任务对象安全地加一个提醒字段',
       brief:
-        '在 src/components/demos/ReactivityLab.vue 里用本地对象复现“新增属性不响应”，再用 $set / $delete 修复。',
+        '在 src/components/demos/ReactivityLab.vue 里用本地对象复现“新增属性不响应”，再用 $set 与 $delete 修复。',
       steps: [
-        '在 详情区 的 data 里加 reminder: { note: "" }，模板加一行 {{ reminder.extra }}，先直接写 this.reminder.extra = "明天提醒"。',
+        '在 详情区 的 data 里加 reminder: { note: "" }，模板加一行 {{ reminder.extra }}。先直接写 this.reminder.extra = "明天提醒"。',
         '点击按钮发现页面不更新后，把赋值改成 this.$set(this.reminder, "extra", "明天提醒")，再点一次。',
-        '加一个“清除提醒”按钮，用 this.$delete(this.reminder, "extra")，并确认模板回到空值。'
+        '加一个“清除提醒”按钮，用 this.$delete(this.reminder, "extra")，确认模板回到空值。'
       ],
       checks: [
         '直接赋值的那一次点击，页面上的提醒文字不变（可在控制台确认 reminder.extra 已有值）',
         '改用 $set 后，同一位置立即显示“明天提醒”',
-        '点击清除后文字消失，且 Vue Devtools 里 reminder 不再有 extra 键'
+        '点击清除后文字消失，Vue Devtools 里 reminder 不再有 extra 键'
       ],
       answer:
-        '对象新增键用 this.$set(obj, key, value)，删除用 this.$delete(obj, key)；数组用 splice 或整体替换。不要用 $set 改 Vuex state（严格模式会报错），store 里应走 mutation。'
+        '对象新增键用 this.$set(obj, key, value)，删除用 this.$delete(obj, key)。数组用 splice 或整体替换。不要用 $set 改 Vuex state（严格模式会报错），store 里应走 mutation。'
     },
     pitfalls: [
-      '用 this.profile.age = 18 新增属性，控制台有值但页面不更新。',
-      '用数组下标赋值 this.list[0] = x，视图不动；应使用 splice 或 this.$set。'
+      '用 this.profile.age = 18 新增属性，控制台有值页面却不更新。',
+      '用数组下标赋值 this.list[0] = x，视图不动。应使用 splice 或 this.$set。'
     ],
     interviews: [
       {
@@ -631,23 +631,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '计算属性：缓存、依赖与可写 getter',
-    point: 'computed 依赖响应式数据做缓存，依赖不变就不重新求值；需要写回时用 get / set。',
+    point: '计算属性（computed）依赖响应式数据做缓存，依赖不变就不重新求值。需要写回时用 get / set。',
     subtitle: '缓存不是优化项，而是 computed 的语义',
     duration: '35 分钟',
     level: '基础',
     summary:
-      'computed 把“由状态推导出的值”写成一个带缓存的属性，依赖不变时直接复用上次结果。需要反向写回时，用 get / set 把一次赋值翻译成对源数据的修改。',
+      '计算属性把“由状态推导出的值”写成一个带缓存的属性。依赖不变时直接复用上次结果。需要反向写回时，用 get / set 把一次赋值翻译成对源数据的修改。',
     tags: ['computed', '缓存', 'getter/setter'],
     goals: [
-      '说明 computed 的缓存何时失效',
-      '用 get / set 写一个可读可写的计算属性'
+      '说明计算属性的缓存何时失效',
+      '用 get 与 set 写一个可读可写的计算属性'
     ],
-    project: '任务总时长、完成率、筛选后的列表都由 computed 派生，模板不重复算。',
+    project: '任务总时长、完成率、筛选后的列表都由计算属性派生，模板不重复算。',
     concepts: [
       {
         title: '缓存由依赖决定',
         body:
-          'computed 第一次求值时会收集依赖，之后只要依赖没变就直接返回缓存，不重新执行函数；依赖变化才标脏，并在下次读取时重算。它必须返回一个值，不能发请求或改 state。需要双向写回时，用对象形式提供 get 与 set，set 里再去改真正的源数据。'
+          '计算属性第一次求值时收集依赖。之后只要依赖没变，就直接返回缓存，不重新执行函数；依赖变化才标脏，并在下次读取时重算。它必须返回一个值，不能发请求或改 state。需要双向写回时，用对象形式提供 get 与 set，set 里再去改真正的源数据。'
       }
     ],
     code: {
@@ -701,25 +701,25 @@ export default {
     },
     demo: 'reactivity',
     practice: {
-      title: '把总时长抽成 computed，并写一个可写状态',
+      title: '把总时长抽成计算属性，并写一个可写状态',
       brief:
         '在 src/components/demos/RouterBasicsLab.vue 与 详情区.vue 上验证缓存和 get / set 两个特性。',
       steps: [
-        '在 任务列表 的 computed 里加 totalFocus（filteredTasks 的 focusMinutes 求和），函数第一行打印“重算 totalFocus”，显示在列表标题旁。',
-        '打开再关闭“新建任务”弹窗，控制台不出现重算日志；切换状态筛选，日志才出现一次——说明缓存取决于依赖。',
-        '在 详情区 加可写 computed statusIndex（get 把 status 映射为 0/1/2，set 调用 setStatus），模板加 v-model.number="statusIndex"，改数字验证状态切换。'
+        '在 任务列表 的 computed 里加 totalFocus（filteredTasks 的 focusMinutes 求和）。函数第一行打印“重算 totalFocus”，显示在列表标题旁。',
+        '打开再关闭“新建任务”弹窗，控制台不出现重算日志。切换状态筛选，日志才出现一次，说明缓存取决于依赖。',
+        '在 详情区 加可写计算属性 statusIndex（get 把 status 映射为 0/1/2，set 调用 setStatus）。模板加 v-model.number="statusIndex"，改数字验证状态切换。'
       ],
       checks: [
         'totalFocus 等于当前筛选结果里所有任务 focusMinutes 之和',
-        '开关新建任务弹窗时 totalFocus 没有重新计算，切换筛选时才重算',
+        '开关新建任务弹窗时 totalFocus 不重新计算，切换筛选时才重算',
         '把 statusIndex 从 0 改到 2，任务状态从“待开始”切到“已完成”，页面 pill 与 toast 同步变化'
       ],
       answer:
-        'totalFocus() { return this.filteredTasks.reduce((sum, task) => sum + task.focusMinutes, 0) }；statusIndex 用 get() 返回 ["todo", "doing", "done"].indexOf(task.status)，set(value) 里调用 setStatus(["todo", "doing", "done"][value])。缓存不是手动加的，依赖不变就不执行。'
+        'totalFocus() { return this.filteredTasks.reduce((sum, task) => sum + task.focusMinutes, 0) }；statusIndex 用 get() 返回 ["todo", "doing", "done"].indexOf(task.status)，set(value) 里调用 setStatus(["todo", "doing", "done"][value])。缓存不用手动加，依赖不变就不执行。'
     },
     pitfalls: [
-      '在 computed 里改 state 或发请求，造成无限更新与不可追踪的副作用。',
-      '把随机数、Date.now() 放进 computed，缓存会让它永远停在第一次的值。'
+      '在计算属性里改 state 或发请求，造成无限更新与不可追踪的副作用。',
+      '把随机数、Date.now() 放进计算属性，缓存会让它永远停在第一次的值。'
     ],
     interviews: [
       {
@@ -738,23 +738,23 @@ export default {
     phase: '基础篇',
     day: 'Day 1',
     title: '侦听器：副作用、deep 与 immediate',
-    point: 'watch 用来在某个值变化后执行副作用，deep 监听对象内部、immediate 立即跑一次，异步与清理要自己负责。',
+    point: '侦听器（watch）在某个值变化后执行副作用。deep 监听对象内部，immediate 立即跑一次。异步与清理要自己负责。',
     subtitle: '派生值用 computed，发生变化后要做的事用 watch',
     duration: '35 分钟',
     level: '基础',
     summary:
-      'watch 观察一个值的变化并执行动作，适合请求、存储、同步 URL 这类副作用。deep 与 immediate 分别控制监听深度和首次执行，防抖与销毁清理则决定它是否可靠。',
+      '侦听器观察一个值的变化并执行动作，适合请求、存储、同步 URL 这类副作用。deep 与 immediate 分别控制监听深度和首次执行。防抖与销毁清理决定它是否可靠。',
     tags: ['watch', 'deep', 'immediate'],
     goals: [
-      '区分 watch 与 computed 的职责边界',
-      '用 deep / immediate 与 handler 处理对象监听和初始化'
+      '区分侦听器与计算属性的职责边界',
+      '用 deep、immediate 与 handler 处理对象监听和初始化'
     ],
-    project: '任务筛选变化后写回 URL、表单被编辑时自动保存草稿，都是 watch 的落点。',
+    project: '任务筛选变化后写回 URL、用户编辑表单时自动保存草稿，都是侦听器的落点。',
     concepts: [
       {
-        title: 'watch 观察的是变化这件事',
+        title: '侦听器观察变化',
         body:
-          'computed 关心“当前值是什么”，watch 关心“值变了之后做什么”。它适合请求、写 localStorage、同步 URL 等副作用。监听对象内部要加 deep，但会递归遍历；需要初始化执行用 immediate；连续触发要防抖，销毁前清掉定时器与订阅。'
+          '计算属性关心“当前值是什么”，侦听器关心“值变了之后做什么”。它适合请求、写 localStorage、同步 URL 等副作用。监听对象内部要加 deep，但会递归遍历；需要初始化执行就用 immediate。连续触发要防抖，销毁前清掉定时器与订阅。'
       }
     ],
     code: {
@@ -807,23 +807,23 @@ export default {
     practice: {
       title: '给任务表单加自动草稿',
       brief:
-        '在 src/components/demos/TemplateLab.vue 里用 watch 监听整份 form，做 500ms 防抖后写入 localStorage，并在销毁前清理。',
+        '在 src/components/demos/TemplateLab.vue 里用侦听器监听整份 form，做 500ms 防抖后写入 localStorage，并在销毁前清理。',
       steps: [
         '给 form 加 watch: { form: { deep: true, handler() {...} } }，用 setTimeout 500ms 把 JSON.stringify(this.form) 写入 task-form-draft。',
-        '修改标题、切换状态，观察 Application → Local Storage 里只在停止操作约 500ms 后更新一次。',
+        '修改标题、切换状态，观察 Application → Local Storage 只在停止操作约 500ms 后更新一次。',
         '在 beforeDestroy 里 clearTimeout，并加一个“清空草稿”按钮删除这个 key。'
       ],
       checks: [
         '连续快速输入时 localStorage 不会每个按键都写，停止约 500ms 后才出现最新 JSON',
         '切换状态下拉框也能触发草稿更新（deep 生效）',
-        '关闭弹窗后修改不再写入，点击清空后 task-form-draft 被删除'
+        '关闭弹窗后修改不再写入，点击清空后删除 task-form-draft'
       ],
       answer:
         'form: { deep: true, handler() { clearTimeout(this.timer); this.timer = setTimeout(() => localStorage.setItem("task-form-draft", JSON.stringify(this.form)), 500) } }；对象内部字段变化只有 deep 才能触发。副作用涉及计时器时，beforeDestroy 必须清理。'
     },
     pitfalls: [
-      'watch 里改被监听的值，造成无限循环；需要中间变量或换 computed。',
-      '监听大对象开 deep，每次深层变化都遍历，列表大时明显卡顿。'
+      '在侦听器里修改自己监听的字段，造成无限循环。需要中间变量，或改用计算属性。',
+      '监听大对象时开 deep，每次深层变化都遍历，列表一大就明显卡顿。'
     ],
     interviews: [
       {
@@ -842,23 +842,23 @@ export default {
     phase: '组件与复用',
     day: 'Day 2',
     title: '组件与 props：单向数据流的起点',
-    point: '父组件用 props 传数据、子组件只读；用 type / required / default / validator 把输入契约写清楚。',
+    point: '父组件用 props 传数据，子组件只读。用 type、required、default、validator 把输入契约写清楚。',
     subtitle: 'props 是组件的公开 API，不是随便接的变量',
     duration: '40 分钟',
     level: '进阶',
     summary:
-      'props 把父组件的数据以只读方式交给子组件，子组件负责展示与交互，不负责改源数据。把类型、必填和校验写清楚，组件边界才会在开发阶段就暴露问题。',
+      'props 把父组件的数据以只读方式交给子组件。子组件负责展示与交互，不负责改源数据。把类型、必填和校验写清楚，组件边界才能在开发阶段暴露问题。',
     tags: ['props', '单向数据流', 'props 校验'],
     goals: [
       '为组件定义带类型、必填与默认值的 props',
       '解释为什么子组件不能直接修改 prop'
     ],
-    project: 'ProductCard、任务卡 都通过 props 接收数据，父组件才是数据的拥有者。',
+    project: 'ProductCard 和任务卡都通过 props 接收数据，父组件才是数据的拥有者。',
     concepts: [
       {
         title: 'props 是只读输入',
         body:
-          'props 是父组件传给子组件的数据，子组件只读。Vue 2 在开发环境校验 type、required、default 与 validator，提前暴露契约错误。需要修改时不要直接赋值 prop，而应 emit 事件让父组件改源数据；本地展示可派生 computed。'
+          'props 是父组件传给子组件的数据，子组件只读。Vue 2 在开发环境校验 type、required、default 与 validator，提前暴露契约错误。需要修改时不要直接赋值 prop，而应 emit 事件，让父组件改源数据。本地展示可以派生计算属性。'
       }
     ],
     code: {
@@ -905,12 +905,12 @@ export default {
       brief:
         '在 src/components/ProductCard.vue 上把商品输入写严，并新增一个控制角标显示的布尔开关。',
       steps: [
-        '给 product 增加 validator，要求 id、name 存在且 price 为不小于 0 的数字。',
+        '给 product 增加 validator，要求 id、name 存在，且 price 为不小于 0 的数字。',
         '新增 showBadge: { type: Boolean, default: true }，用它控制 badge 插槽外层的 v-if。',
-        '在 ComponentLab 里临时删掉第二个商品的 price，观察控制台警告；再补回并刷新。'
+        '在 ComponentLab 里临时删掉第二个商品的 price，观察控制台警告。再补回并刷新。'
       ],
       checks: [
-        '删掉 price 后控制台出现 “Invalid prop: custom validator check failed”，页面仍能渲染其余内容',
+        '删掉 price 后控制台出现“Invalid prop: custom validator check failed”，页面仍能渲染其余内容',
         '给 ProductCard 传 :show-badge="false" 时角标消失，价格与规格不变',
         'DevTools 的 props 面板里 showBadge 显示默认值 true'
       ],
@@ -918,8 +918,8 @@ export default {
         'validator 只返回布尔值，不修改数据：validator(value) { return Boolean(value && value.id && value.name) && typeof value.price === "number" && value.price >= 0 }。布尔开关用 default: true，模板里用 v-if 控制插槽。'
     },
     pitfalls: [
-      '子组件直接 this.product.price = 0，父组件数据被悄悄改掉，来源不可追踪。',
-      '给对象 prop 写 default: {}：对象默认值必须用函数返回，否则多个实例共享同一份。'
+      '子组件直接 this.product.price = 0，源数据悄悄变化，来源不可追踪。',
+      '给对象 prop 写 default: {}。对象默认值必须用函数返回，否则多个实例共享同一份。'
     ],
     interviews: [
       {
@@ -938,15 +938,15 @@ export default {
     phase: '组件与复用',
     day: 'Day 2',
     title: '自定义事件与 v-model：把数据流接回去',
-    point: '子组件用 $emit 派发事件，父组件用 v-on 接收；自定义组件的 v-model 与 .sync 都是“prop + 事件”的语法糖。',
+    point: '子组件用 $emit 派发事件，父组件用 v-on 接收。自定义组件的 v-model 与 .sync 都是“prop + 事件”的语法糖。',
     subtitle: '事件名、payload 与 v-model 约定，决定组件能否被复用',
     duration: '40 分钟',
     level: '进阶',
     summary:
-      '单向数据流不是只读到底：子组件收集用户意图，通过事件把新值交还给父组件。v-model 与 .sync 把这套 prop + 事件写成简洁语法，底层的方向始终没有变。',
+      '单向数据流不是只读到底。子组件收集用户意图，通过事件把新值交还给父组件。v-model 与 .sync 把这套 prop + 事件写成简洁语法，底层方向始终不变。',
     tags: ['$emit', 'v-model', '.sync'],
     goals: [
-      '用 $emit 派发带 payload 的事件并在父组件接收',
+      '用 $emit 派发带 payload 的事件，并在父组件接收',
       '实现自定义组件 v-model 与 .sync 的双向同步'
     ],
     project: '任务卡编辑、商品规格数量回传都通过事件交给父组件，子组件不碰购物车。',
@@ -954,7 +954,7 @@ export default {
       {
         title: 'v-model 是 value + input 的约定',
         body:
-          '自定义组件的 v-model 默认展开为 :value 与 @input，子组件 emit input 时父组件的绑定值更新；可用 model 选项改 prop 与 event 名。.sync 是 :prop 加 @update:prop 的语法糖，适合同步多个字段。DOM 模板里事件名会被转小写，始终用 kebab-case。'
+          '自定义组件的 v-model 默认展开为 :value 与 @input。子组件 emit input 时，父组件的绑定值更新；可以用 model 选项改 prop 与 event 名。.sync 是 :prop 加 @update:prop 的语法糖，适合同步多个字段。DOM 模板会把事件名转成小写，始终用 kebab-case。'
       }
     ],
     code: {
@@ -1001,21 +1001,21 @@ export default {
       brief:
         '把 ProductCard 内部私藏的 spec 提升为 prop，用 .sync 让父组件接收规格变化。',
       steps: [
-        '给 ProductCard 增加 spec: { type: String, default: "" }，删掉 data 里的 spec，select 改成 :value="spec" + @change="$emit(\'update:spec\', $event.target.value)"。',
+        '给 ProductCard 增加 spec: { type: String, default: "" }，删掉 data 里的 spec。select 改成 :value="spec" + @change="$emit(\'update:spec\', $event.target.value)"。',
         '在 ComponentLab 的两个商品数据里各补一个 spec 字段，模板写 :spec.sync="product.spec"。',
         '切换规格，用 DevTools 查看父组件 products 数组里的 spec 是否同步变化。'
       ],
       checks: [
         '切换规格后，ComponentLab 的 products 数据里对应商品的 spec 变为新值',
         'ProductCard 的 data 中不再有 spec，props 中出现 spec',
-        '控制台没有 “Avoid mutating a prop directly” 警告'
+        '控制台不出现“Avoid mutating a prop directly”警告'
       ],
       answer:
-        '子组件只派发 this.$emit("update:spec", value)；父组件用 :spec.sync="product.spec" 接收。v-model 适合一个主值，.sync 适合多个可同步字段，本质都是 prop + 事件的语法糖。'
+        '子组件只派发 this.$emit("update:spec", value)。父组件用 :spec.sync="product.spec" 接收。v-model 适合一个主值，.sync 适合多个可同步字段，本质都是 prop + 事件的语法糖。'
     },
     pitfalls: [
-      '事件名用 camelCase（如 updateSpec），DOM 模板里会被转小写，父组件监听不到。',
-      '在子组件里直接修改父组件传入的对象内部字段，虽然不报错，但绕过了事件契约。'
+      '事件名用 camelCase（如 updateSpec）。DOM 模板会把事件名转成小写，父组件监听不到。',
+      '在子组件里直接修改父组件传入的对象内部字段。虽然不报错，但绕过了事件契约。'
     ],
     interviews: [
       {
@@ -1034,23 +1034,23 @@ export default {
     phase: '组件与复用',
     day: 'Day 2',
     title: '插槽、动态组件与 keep-alive：把结构控制权交出去',
-    point: '默认插槽、具名插槽与作用域插槽分别解决整块内容、多个位置、子组件数据给父组件渲染的定制需求。',
+    point: '插槽（slot）分默认、具名与作用域三种。它们分别处理整块内容、多个位置和子组件数据回传。',
     subtitle: '组件保留行为，使用方决定长什么样',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      '插槽让组件把“内容长什么样”交回给使用方，自己只负责时机、布局与数据。默认、具名、作用域三种插槽覆盖从整块内容到数据回传的不同粒度。',
+      '插槽让组件把“内容长什么样”交回给使用方，自己只负责时机、布局与数据。默认、具名、作用域三种插槽覆盖不同粒度。',
     tags: ['slot', '具名插槽', '作用域插槽'],
     goals: [
       '用默认插槽与具名插槽拆出可定制区域',
       '用作用域插槽把子组件数据交给父组件渲染'
     ],
-    project: 'DemoShell 的正文 / footer、ProductCard 的角标与小计，都靠插槽把结构交给使用方。',
+    project: 'DemoShell 的正文与 footer、ProductCard 的角标与小计，都靠插槽把结构交给使用方。',
     concepts: [
       {
         title: '插槽是内容的占位与回传',
         body:
-          '默认插槽接收整块内容，具名插槽用 name 区分多个区域，作用域插槽通过 :data 把子组件内部数据回传给父组件，由父组件决定怎么渲染。子组件只负责“什么时候显示、给什么数据”，父组件负责“长什么样”。Vue 2.6+ 统一用 v-slot 语法，旧写法仅用于读旧代码。'
+          '默认插槽接收整块内容，具名插槽用 name 区分多个区域。作用域插槽通过 :data 把子组件内部数据回传给父组件，由父组件决定怎么渲染。子组件只负责“什么时候显示、给什么数据”，父组件负责“长什么样”。Vue 2.6+ 统一用 v-slot 语法，旧写法只用于读旧代码。'
       }
     ],
     code: {
@@ -1101,7 +1101,7 @@ export default {
       steps: [
         '在 DemoShell 的 footer 插槽上加 :width="width"，让使用方拿到当前弹窗宽度。',
         '在 任务列表 的 DemoShell 里加 <template #footer="{ width }">当前宽度：{{ width }}</template>。',
-        '把 DemoShell 的 width 改成 720px，确认 footer 文案跟着变，而不是父组件写死。'
+        '把 DemoShell 的 width 改成 720px，确认 footer 文案跟着变，不用父组件写死。'
       ],
       checks: [
         '弹窗底部显示“当前宽度：640px”，数值来自子组件插槽作用域',
@@ -1112,8 +1112,8 @@ export default {
         '子组件写 <slot name="footer" :width="width">，父组件写 <template #footer="{ width }">。作用域插槽的数据只能由子组件提供，父组件不能反向访问子组件 data。'
     },
     pitfalls: [
-      '具名插槽写成 <template slot="footer"> 又混用 v-slot，旧新语法混写会报错。',
-      '在父组件里想直接访问子组件 data 来渲染插槽，普通插槽做不到，必须用作用域插槽回传。'
+      '具名插槽写成 <template slot="footer"> 又混用 v-slot。新旧语法混写会报错。',
+      '在父组件里想直接访问子组件 data 来渲染插槽。普通插槽做不到，必须用作用域插槽回传。'
     ],
     interviews: [
       {
@@ -1132,23 +1132,23 @@ export default {
     phase: '组件与复用',
     day: 'Day 2',
     title: '生命周期、ref 与 nextTick：精确控制 DOM 时机',
-    point: '生命周期钩子标记实例与 DOM 的时间点；ref 与 $nextTick 用来精确拿到挂载后、更新后的 DOM。',
+    point: '生命周期钩子（lifecycle hook）标记实例与 DOM 的时间点。ref 与 $nextTick 用来精确拿到挂载后、更新后的 DOM。',
     subtitle: '在正确的时机做正确的事：created 取数、mounted 摸 DOM、beforeDestroy 清理',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      'created、mounted、updated、beforeDestroy 各自对应实例与 DOM 的不同阶段，父子组件的执行顺序也并不相同。ref 与 $nextTick 让我们在正确的时间点操作真实 DOM，而不是靠猜测。',
+      'created、mounted、updated、beforeDestroy 各自对应实例与 DOM 的不同阶段。父子组件的执行顺序也不相同。ref 与 $nextTick 让我们在正确时间点操作真实 DOM，不再靠猜测。',
     tags: ['生命周期', 'ref', '$nextTick'],
     goals: [
       '说出 created、mounted、updated、beforeDestroy 的关键差异',
-      '用 ref 访问 DOM / 子组件，用 $nextTick 读取更新后的 DOM'
+      '用 ref 访问 DOM 或子组件，用 $nextTick 读取更新后的 DOM'
     ],
     project: '任务详情页挂载后聚焦输入框、弹窗销毁时解绑键盘监听，都依赖生命周期。',
     concepts: [
       {
         title: 'DOM 与数据不在同一时刻就绪',
         body:
-          'beforeCreate 时 data 不可用，created 能访问 data 但 DOM 未挂载，mounted 才能通过 ref 拿到真实元素。DOM 更新是异步批量的，改完立刻读仍是旧值，要等 this.$nextTick。父先 created 再子 created，子先 mounted；销毁时父先 beforeDestroy。'
+          'beforeCreate 时 data 不可用；created 能访问 data，但 DOM 尚未挂载；mounted 才能通过 ref 拿到真实元素。DOM 更新是异步批量的，改完立刻读仍是旧值，要等 this.$nextTick。父组件先 created 再子组件 created，子组件先 mounted。销毁时父组件先 beforeDestroy。'
       }
     ],
     code: {
@@ -1200,10 +1200,10 @@ export default {
     practice: {
       title: '观察父子钩子顺序并控制 DOM 时机',
       brief:
-        '用 src/components/LifecycleChild.vue 和 表单.vue 验证 created / mounted / nextTick 的先后。',
+        '用 src/components/LifecycleChild.vue 和 表单.vue 验证 created、mounted、nextTick 的先后。',
       steps: [
         '给 LifecycleChild 的 beforeDestroy 补一条 console.log，在 LifecycleLab 里挂载再卸载，记录 created、mounted、beforeDestroy 的顺序。',
-        '给 表单 的标题输入加 ref="titleInput"，在 mounted 里 focus，打开新建任务弹窗确认光标已在标题框。',
+        '给 表单 的标题输入加 ref="titleInput"，在 mounted 里 focus。打开新建任务弹窗，确认光标已在标题框。',
         '在 handleSubmit 里先清空 form.title，立刻打印 input.value，再在 this.$nextTick 里打印一次，比较两次结果。'
       ],
       checks: [
@@ -1212,11 +1212,11 @@ export default {
         '卸载 LifecycleChild 时先看到 beforeDestroy 日志，再看到父级卸载日志'
       ],
       answer:
-        'mounted 里用 this.$refs.titleInput.focus()；改完数据立刻读 DOM 是旧值，因为更新在微任务里批量执行，this.$nextTick(() => ...) 才能读到新值。清理定时器放在 beforeDestroy。'
+        'mounted 里用 this.$refs.titleInput.focus()。改完数据立刻读 DOM 是旧值，因为更新在微任务里批量执行。this.$nextTick(() => ...) 才能读到新值。清理定时器放在 beforeDestroy。'
     },
     pitfalls: [
       '在 created 里通过 ref 操作 DOM，此时 $refs 还是空的。',
-      '在 beforeDestroy 忘记清理定时器 / 全局事件，组件卸载后回调继续执行。'
+      '在 beforeDestroy 忘记清理定时器或全局事件，组件卸载后回调继续执行。'
     ],
     interviews: [
       {
@@ -1235,23 +1235,23 @@ export default {
     phase: '组件与复用',
     day: 'Day 2',
     title: '复用四件套：指令、过滤器、Mixin 与 provide/inject',
-    point: '自定义指令操作 DOM、过滤器格式化文本、Mixin 复用选项、provide/inject 跨层传依赖，四者解决不同层级的复用。',
+    point: '自定义指令操作 DOM，过滤器格式化文本。混入（Mixin）复用组件选项，provide/inject 跨层传依赖。四者解决不同层级的复用。',
     subtitle: '复用的四种粒度：DOM 行为、文本格式、组件选项、跨层依赖',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      '复用不是把所有逻辑塞进一个 Mixin，而是先判断复用的对象是 DOM 行为、文本格式、组件选项还是跨层依赖。选对粒度，代码才会既少又清楚。',
+      '复用不是把所有逻辑塞进一个混入。先判断复用的对象是 DOM 行为、文本格式、组件选项还是跨层依赖。选对粒度，代码才会既少又清楚。',
     tags: ['自定义指令', '过滤器', 'Mixin'],
     goals: [
-      '写出一个带钩子的自定义指令并解释 bind / inserted 的差异',
-      '用过滤器格式化文本、用 provide/inject 跨层传值'
+      '写出一个带钩子的自定义指令，并解释 bind 与 inserted 的差异',
+      '用过滤器格式化文本，用 provide/inject 跨层传值'
     ],
-    project: '受保护页面的 v-focus 指令、日期过滤器、表单 Mixin 与主题 provide 都属于这一层复用。',
+    project: '受保护页面的 v-focus 指令、日期过滤器、表单混入与主题 provide，都属于这一层复用。',
     concepts: [
       {
         title: '复用要选对粒度',
         body:
-          '自定义指令直接操作 DOM，适合聚焦、权限、拖拽等行为；过滤器只做文本格式化，不改变数据；Mixin 把 data、methods、生命周期合并进组件，适合逻辑复用但要防命名冲突；provide/inject 让祖先向任意后代注入依赖，适合主题与配置。四者粒度不同，不要互相硬套。'
+          '自定义指令直接操作 DOM，适合聚焦、权限、拖拽等行为。过滤器只做文本格式化，不改变数据。混入把 data、methods、生命周期合并进组件，适合逻辑复用，但要防命名冲突。provide/inject 让祖先向任意后代注入依赖，适合主题与配置；四者粒度不同，不要互相硬套。'
       }
     ],
     code: {
@@ -1311,23 +1311,23 @@ export default {
     practice: {
       title: '把复用四件套各用一次',
       brief:
-        '在受保护页面的现有组件上分别落地局部指令、Mixin、provide/inject，并复用全局过滤器。',
+        '在受保护页面的现有组件上分别落地局部指令、混入、provide/inject，并复用全局过滤器。',
       steps: [
-        '在 表单 里注册局部指令 focus（bind 与 inserted 各打一条日志），用 v-focus 替换全局指令，确认 inserted 才聚焦成功。',
-        '新建 src/mixins/formDraft.js，提供 draftSavedAt 与 markDraftSaved()，在 表单 里 mixins 引入并在页脚显示保存时间。',
-        '在 App.vue 里 provide theme: "star"，在 任务卡 里 inject theme 并绑定根节点 :data-theme，复用 main.js 已有的 shortDate 过滤器显示截止日。'
+        '在 表单 里注册局部指令 focus（bind 与 inserted 各打一条日志），用 v-focus 替换全局指令。确认 inserted 后才聚焦成功。',
+        '新建 src/mixins/formDraft.js，提供 draftSavedAt 与 markDraftSaved()。在 表单 里用 mixins 引入，并在页脚显示保存时间。',
+        '在 App.vue 里 provide theme: "star"，在 任务卡 里 inject theme 并绑定根节点 :data-theme。复用 main.js 已有的 shortDate 过滤器显示截止日。'
       ],
       checks: [
-        '控制台先出现 bind 日志、后出现 inserted 日志，且输入框只在 inserted 后获得焦点',
-        '表单 页脚出现 mixin 提供的草稿保存时间，组件自身 data 没有被覆盖',
+        '控制台先出现 bind 日志、后出现 inserted 日志，输入框只在 inserted 后获得焦点',
+        '表单 页脚出现混入提供的草稿保存时间，组件自身 data 保持原值',
         '任务卡根节点出现 data-theme="star"，截止日通过 shortDate 过滤器显示为“12 月 5 日”格式'
       ],
       answer:
-        '指令钩子 inserted(el) { el.focus() }；Mixin 导出 { data() { return { draftSavedAt: 0 } }, methods: { markDraftSaved() {...} } } 后用 mixins: [formDraft] 引入；祖先 provide() { return { theme: "star" } }，后代 inject: ["theme"]。'
+        '指令钩子写 inserted(el) { el.focus() }。混入导出 { data() { return { draftSavedAt: 0 } }, methods: { markDraftSaved() {...} } }，再用 mixins: [formDraft] 引入。祖先 provide() { return { theme: "star" } }，后代 inject: ["theme"]。'
     },
     pitfalls: [
-      'Mixin 与组件同名 data / methods：组件自身覆盖 mixin，排查时容易误判来源。',
-      '滥用 provide/inject 传业务数据：依赖关系隐式、不可追踪，跨层业务状态应放 Vuex。'
+      '混入与组件同名 data / methods。组件自身覆盖混入，排查时容易误判来源。',
+      '滥用 provide/inject 传业务数据。依赖关系隐式、不可追踪，跨层业务状态应放 Vuex。'
     ],
     interviews: [
       {
@@ -1346,23 +1346,23 @@ export default {
     phase: '状态与路由',
     day: 'Day 2',
     title: 'Vuex 单向数据流：state/getters/mutations/actions',
-    point: 'Vuex 把共享状态收进单一 store：组件读 state/getters，只能通过 commit mutation 同步修改、通过 dispatch action 编排异步。',
+    point: 'Vuex 把共享状态收进单一 store。组件读 state 与 getters。修改只能走 commit mutation，异步编排走 dispatch action。',
     subtitle: '一条修改通道：state → 视图 → action → mutation → state',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      'Vuex 的价值不在 API 数量，而在把共享状态的修改收成一条可追踪的通道。组件只 dispatch，action 编排异步与条件，mutation 同步落库，devtools 才能完整回放。',
+      'Vuex 的价值不在 API 数量，而在把共享状态的修改收成一条可追踪的通道。组件只 dispatch，action 编排异步与条件，mutation 同步落库。这样 devtools 才能完整回放。',
     tags: ['Vuex', 'mutations', 'actions'],
     goals: [
-      '画出 Vuex 单向数据流并说明 mutation 为什么必须同步',
-      '用 mapState / mapGetters / mapActions 把 store 接进组件'
+      '画出 Vuex 单向数据流，并说明 mutation 为什么必须同步',
+      '用 mapState、mapGetters、mapActions 把 store 接进组件'
     ],
-    project: '任务、会话、进度全部进 store，受保护页面任何修改都走 action → mutation。',
+    project: '任务、会话、进度全部进 store。受保护页面的任何修改都走 action → mutation。',
     concepts: [
       {
         title: 'mutation 是唯一同步入口',
         body:
-          '组件不直接改 store.state，而是 dispatch action；action 可异步、组合多个 mutation，完成后 commit；mutation 必须同步，devtools 才能为每次修改拍下确定快照。getters 是派生缓存，mapState、mapGetters、mapActions 只是把 store 映射进组件的语法糖。'
+          '组件不直接改 store.state，而是 dispatch action。action 可以异步，也可以组合多个 mutation，完成后 commit。mutation 必须同步，devtools 才能为每次修改拍下确定快照；getters 是派生缓存。mapState、mapGetters、mapActions 只是把 store 映射进组件的语法糖。'
       }
     ],
     code: {
@@ -1402,8 +1402,8 @@ export default {
         '在 src/store/counter.js 里把异步流程写完整：pending 锁、失败回滚、finally 解锁。',
       steps: [
         '打开 src/store/counter.js，给 incrementAsync 加 try / catch / finally，把 SET_PENDING(false) 放进 finally。',
-        '在 await delay 后临时 throw new Error("模拟失败")，点击按钮观察 pending 归位、count 不变；再删掉 throw 复测。',
-        '在 VuexCoreLab 里连续快速点击两次，确认第二次在 pending 期间被提前 return，计数只加一次。'
+        '在 await delay 后临时 throw new Error("模拟失败")。点击按钮观察 pending 归位、count 不变，再删掉 throw 复测。',
+        '在 VuexCoreLab 里连续快速点击两次，确认第二次在 pending 期间提前 return，计数只加一次。'
       ],
       checks: [
         '等待期间按钮 disabled，第二次点击不会进入请求体',
@@ -1414,8 +1414,8 @@ export default {
         'async incrementAsync({ commit, state }) { if (state.pending) return; commit("SET_PENDING", true); try { await delay(500); commit("INCREMENT") } finally { commit("SET_PENDING", false) } }。mutation 里只做同步赋值，异步等待留在 action。'
     },
     pitfalls: [
-      '在 mutation 里写 setTimeout / 请求，devtools 记录的时间点与真实变化不一致。',
-      '组件里直接 this.$store.state.counter.count++，严格模式报错且绕过所有 action 逻辑。'
+      '在 mutation 里写 setTimeout 或请求，devtools 记录的时间点与真实变化不一致。',
+      '组件里直接 this.$store.state.counter.count++，严格模式报错，也绕过了所有 action 逻辑。'
     ],
     interviews: [
       {
@@ -1434,23 +1434,23 @@ export default {
     phase: '状态与路由',
     day: 'Day 2',
     title: 'Vuex modules 与插件：让 store 可扩展、可持久化',
-    point: '用 namespaced module 按业务拆分 store，用 rootState / rootGetters 跨模块读取，用插件订阅 mutation 做持久化。',
+    point: '用 namespaced module 按业务拆分 store。用 rootState 与 rootGetters 跨模块读取。用插件订阅 mutation 做持久化。',
     subtitle: '模块让 store 长得下，插件让状态活得久',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      '大型 store 按业务拆成 namespaced module，根 store 只负责组装与插件。插件订阅 mutation，把需要长期保留的白名单字段写进本地存储，并控制好恢复顺序。',
+      '大型 store 按业务拆成 namespaced module，根 store 只负责组装与插件。插件订阅 mutation，把需要长期保留的白名单字段写进本地存储。恢复顺序也要控制好。',
     tags: ['Vuex modules', 'namespaced', '插件持久化'],
     goals: [
-      '按业务边界拆分 namespaced module 并正确调用',
-      '写一个订阅 mutation 的持久化插件并控制恢复顺序'
+      '按业务边界拆分 namespaced module，并正确调用',
+      '写一个订阅 mutation 的持久化插件，并控制恢复顺序'
     ],
-    project: 'playground / progress / counter 各自成模块，根 store 只负责组装与持久化插件。',
+    project: 'playground、progress、counter 各自成模块，根 store 只负责组装与持久化插件。',
     concepts: [
       {
         title: '模块是命名空间，插件是订阅者',
         body:
-          'namespaced 后，getter、mutation、action 都要带模块前缀，模块内 state 仍是局部的；getter 第三、四个参数是 rootState 与 rootGetters。插件接收 store，用 store.subscribe 监听 mutation 并持久化白名单；恢复快照要在订阅之前，避免恢复动作又写盘。'
+          'namespaced 后，getter、mutation、action 都要带模块前缀，模块内 state 仍是局部的。getter 的第三、四个参数是 rootState 与 rootGetters。插件接收 store，用 store.subscribe 监听 mutation 并持久化白名单。恢复快照要放在订阅之前，避免恢复动作又写盘。'
       }
     ],
     code: {
@@ -1487,9 +1487,9 @@ export default {
       brief:
         '在 src/store/playground.js 里加一个模块内 getter，再在 VuexModulesLab 里用带前缀的方式调用。',
       steps: [
-        '在 playground 模块加 getter ideaCount，统计 mood === "idea" 的便签数；保持 namespaced: true。',
+        '在 playground 模块加 getter ideaCount，统计 mood === "idea" 的便签数，保持 namespaced: true。',
         '在 VuexModulesLab 里用 mapGetters("playground", ["filteredNotes", "counts", "ideaCount"]) 取到它，显示在筛选按钮旁。',
-        '故意把调用写成 this.$store.getters.ideaCount，确认拿到 undefined，再改回带前缀的正确写法。'
+        '故意把调用写成 this.$store.getters.ideaCount，确认拿到 undefined，再改回带前缀的写法。'
       ],
       checks: [
         '页面上显示的 idea 数量等于当前 idea 便签条数',
@@ -1497,11 +1497,11 @@ export default {
         '刷新页面后新增 idea 便签，计数与列表同时变化'
       ],
       answer:
-        'namespaced 模块的 getter 注册名是 playground/ideaCount；mapGetters 的第一个参数就是命名空间。模块内 getter 第一参数是局部 state，第三个才是 rootState。'
+        'namespaced 模块的 getter 注册名是 playground/ideaCount，mapGetters 的第一个参数就是命名空间。模块内 getter 的第一个参数是局部 state，第三个才是 rootState。'
     },
     pitfalls: [
-      '模块 namespaced: true 却仍用 commit("ADD_NOTE")，会提示 unknown mutation type。',
-      '持久化插件先 subscribe 再恢复快照，恢复动作被当成用户修改写回，形成回环。'
+      '模块设了 namespaced: true，却仍用 commit("ADD_NOTE")，会提示 unknown mutation type。',
+      '持久化插件先 subscribe 再恢复快照。恢复动作会当成用户修改写回，形成回环。'
     ],
     interviews: [
       {
@@ -1520,23 +1520,23 @@ export default {
     phase: '状态与路由',
     day: 'Day 2',
     title: 'Router 3 基础：动态参数、嵌套、query 与懒加载',
-    point: 'Router 3 用动态参数表达资源身份、用嵌套路由组织布局、用 query 保存可选筛选、用懒加载拆分首屏。',
+    point: 'Router 3 用动态参数表达资源身份，用嵌套路由组织布局。用 query 保存可选筛选，用懒加载拆分首屏。',
     subtitle: '把页面切换变成可分享、可刷新、可后退的 URL 状态',
     duration: '45 分钟',
     level: '进阶',
     summary:
-      '路由不是页面切换动画，而是可分享的状态描述。动态段说明“看哪一个”，query 说明“怎么筛”，嵌套路由与懒加载则决定页面如何组织与加载。',
+      '路由不是页面切换动画，而是可分享的状态描述。动态段说明“看哪一个”，query 说明“怎么筛”。嵌套路由与懒加载决定页面如何组织与加载。',
     tags: ['动态路由', 'query', '懒加载'],
     goals: [
-      '区分 params 与 query 的语义并正确读取',
+      '区分 params 与 query 的语义，并正确读取',
       '用 children 组织嵌套页面，用动态 import 做路由懒加载'
     ],
-    project: '最后的练习册里 /lesson/:slug、列表筛选 query 与按页拆包都来自这一节。',
+    project: '最后的练习册里，/lesson/:slug、列表筛选 query 与按页拆包都来自这一节。',
     concepts: [
       {
         title: 'URL 是页面状态的单一来源',
         body:
-          'params 是路径的一部分，表示资源身份，如 /tasks/T-2401；query 是问号后的可选条件，适合筛选与分页，刷新、分享、后退都要能还原。嵌套路由用 children 让父级只负责布局。路由组件用动态 import 懒加载，构建时拆成独立 chunk。'
+          'params 是路径的一部分，表示资源身份，如 /tasks/T-2401。query 是问号后的可选条件，适合筛选与分页；刷新、分享、后退都要能还原状态。嵌套路由用 children 让父级只负责布局。路由组件用动态 import 懒加载，构建时拆成独立 chunk。'
       }
     ],
     code: {
@@ -1584,8 +1584,8 @@ export default {
         '在 src/components/demos/RouterBasicsLab.vue 里新增 overdue query，并验证刷新、后退、分享三种场景。',
       steps: [
         'filters 加 overdue: false，hydrateFromQuery 里按 query.overdue === "1" 还原。',
-        '模板加复选框，applyFilters 里写 query.overdue = "1"；在 filteredTasks 之上派生 visibleTasks 过滤逾期。',
-        '用 $router.replace 写回，复制地址栏新开标签，确认筛选保持；再把 replace 改 push 对比后退历史。'
+        '模板加复选框，applyFilters 里写 query.overdue = "1"。在 filteredTasks 之上派生 visibleTasks，过滤逾期任务。',
+        '用 $router.replace 写回，复制地址栏新开标签，确认筛选保持。再把 replace 改 push，对比后退历史。'
       ],
       checks: [
         '勾选后 URL 出现 overdue=1，刷新后复选框仍勾选',
@@ -1593,11 +1593,11 @@ export default {
         '复制链接到新标签打开，筛选条件与结果一致'
       ],
       answer:
-        'params 是路径身份，query 是可选项：this.$route.query.overdue === "1" 还原，this.$router.replace({ query }) 写回。replace 不新增历史记录，适合筛选这种高频状态；需要可后退的步骤再用 push。'
+        'params 是路径身份，query 是可选项。用 this.$route.query.overdue === "1" 还原，用 this.$router.replace({ query }) 写回。replace 不新增历史记录，适合筛选这种高频状态。需要可后退的步骤再用 push。'
     },
     pitfalls: [
       '把筛选状态只放组件 data，刷新就丢，分享链接也还原不了。',
-      '在 history 模式下部署忘记服务端 fallback 到 index.html，直接访问子路由会 404。'
+      'history 模式部署时忘记让服务端回退到 index.html，直接访问子路由会 404。'
     ],
     interviews: [
       {
@@ -1616,12 +1616,12 @@ export default {
     phase: '状态与路由',
     day: 'Day 2',
     title: 'Router 3 守卫：全局、独享、组件内与鉴权链路',
-    point: '用全局 beforeEach、路由独享 beforeEnter、组件内 beforeRouteEnter / Update / Leave 在导航各阶段做判断，并用 meta + redirect 完成鉴权回跳。',
+    point: '导航守卫（navigation guard）分全局、路由独享与组件内三类，在导航各阶段做判断。用 meta 与 redirect 完成鉴权回跳。',
     subtitle: '在进入页面前做决定，并且每条分支只调用一次 next',
     duration: '50 分钟',
     level: '进阶',
     summary:
-      '守卫是导航流程上的检查点，三类守卫覆盖全局、单条路由与组件自身三个范围。鉴权链路的难点不在拦截，而在回跳参数的安全校验与 next 的调用纪律。',
+      '守卫是导航流程上的检查点。三类守卫覆盖全局、单条路由与组件自身三个范围。鉴权链路的难点不在拦截，而在回跳参数的安全校验与 next 的调用纪律。',
     tags: ['导航守卫', '鉴权', 'redirect'],
     goals: [
       '说清三类守卫的执行顺序与适用场景',
@@ -1632,7 +1632,7 @@ export default {
       {
         title: '守卫是导航的检查点',
         body:
-          '全局 beforeEach 对所有导航生效，路由独享 beforeEnter 只在该记录执行，组件内 beforeRouteEnter 在实例创建前触发，拿不到 this，可给 next 传回调。顺序是全局前置、独享、组件内、全局解析、afterEach；鉴权用 to.matched.some 读 meta，拦截后带站内 redirect。'
+          '全局 beforeEach 对所有导航生效；路由独享 beforeEnter 只在该条记录上执行。组件内 beforeRouteEnter 在实例创建前触发，拿不到 this，可以给 next 传回调。执行顺序是全局前置、独享、组件内、全局解析、afterEach。鉴权用 to.matched.some 读 meta，拦截后带上站内 redirect。'
       }
     ],
     code: {
@@ -1679,9 +1679,9 @@ export default router`
       brief:
         '在 RouterGuardLab.vue 的本地状态机上补全安全回跳，重点验证 redirect 的站内校验。',
       steps: [
-        '打开 RouterGuardLab.vue，先读 targets 与 visit：哪些目标被标记 protected，拦截逻辑在哪一行。',
-        '读 login()：确认它只接受以 / 开头且不以 // 开头的字符串，否则回 /practice；再故意删掉校验，观察外跳风险。',
-        '在未登录状态访问 /lesson/template，登录后确认回到该地址；再把 pendingRedirect 临时改成 https://example.com，确认被拒绝。'
+        '打开 RouterGuardLab.vue，先读 targets 与 visit：哪些目标标记为 protected，拦截逻辑在哪一行。',
+        '读 login()：确认它只接受以 / 开头且不以 // 开头的字符串，否则回 /practice。再故意删掉校验，观察外跳风险。',
+        '在未登录状态访问 /lesson/template，登录后确认回到该地址。再把 pendingRedirect 临时改成 https://example.com，确认页面拒绝这次跳转。'
       ],
       checks: [
         '未登录访问受保护地址，模拟浏览器停在登录页，redirect 带有完整路径',
@@ -1689,11 +1689,11 @@ export default router`
         'redirect 为外部地址时回落到 /practice，不发生外跳'
       ],
       answer:
-        '守卫里 to.matched.some((record) => record.meta.requiresAuth)；拦截 next({ name: "login", query: { redirect: to.fullPath } })；登录页只接受 startsWith("/") && !startsWith("//") 的站内路径，成功后用 replace 回跳。'
+        '守卫里用 to.matched.some((record) => record.meta.requiresAuth) 判断权限。拦截时调用 next({ name: "login", query: { redirect: to.fullPath } })。登录页只接受 startsWith("/") && !startsWith("//") 的站内路径，成功后用 replace 回跳。'
     },
     pitfalls: [
-      '一个分支里 next() 之后又继续执行并再次 next()，控制台报 “next() called multiple times”。',
-      '把 redirect 原样交给 router.replace，攻击者可构造 //evil.com 或 https://... 造成开放重定向。'
+      '一个分支里 next() 之后又继续执行并再次 next()，控制台报“next() called multiple times”。',
+      '把 redirect 原样交给 router.replace。攻击者可以构造 //evil.com 或 https://...，造成开放重定向。'
     ],
     interviews: [
       {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Vue 单点练习册：35 个知识点的静态教程站",
+  "description": "Vue 单点练习册：38 个知识点的静态教程站",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",

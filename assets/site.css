@@ -1729,3 +1729,170 @@ h3 {
     break-inside: avoid;
   }
 }
+
+/* 练习模板：只留骨架和 TODO，学习者直接复制。 */
+.practice-template {
+  margin: 20px 0 24px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+
+.practice-template-head {
+  margin-bottom: 14px;
+}
+
+.practice-template-head h3 {
+  margin: 4px 0 8px;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+}
+
+.practice-template-head p:not(.eyebrow) {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+/* 原始源码附录。 */
+.source-hero {
+  padding-top: 72px;
+  padding-bottom: 40px;
+}
+
+.source-hero h1 {
+  margin: 8px 0 16px;
+  font-family: var(--sans);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 0.98;
+}
+
+.source-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.source-nav a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.source-nav a:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.source-nav span {
+  color: var(--muted);
+}
+
+.source-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  padding-bottom: 80px;
+}
+
+.source-aside {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding-right: 12px;
+}
+
+.source-aside ol {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.source-aside li {
+  margin: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.source-aside a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.source-aside a:hover {
+  color: var(--green);
+}
+
+.source-group {
+  margin-bottom: 52px;
+  scroll-margin-top: 94px;
+}
+
+.source-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.source-group-head h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.7rem;
+}
+
+.source-group-head > span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.source-file {
+  margin: 18px 0;
+  scroll-margin-top: 94px;
+}
+
+@media (max-width: 860px) {
+  .source-layout {
+    display: block;
+  }
+
+  .source-aside {
+    position: static;
+    max-height: none;
+    margin-bottom: 28px;
+  }
+
+  .source-aside ol {
+    column-count: 2;
+    column-gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .source-aside ol {
+    column-count: 1;
+  }
+
+  .source-group-head {
+    display: block;
+  }
+
+  .source-group-head > span {
+    display: block;
+    margin-top: 4px;
+  }
+}

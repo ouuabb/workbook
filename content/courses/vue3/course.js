@@ -11,11 +11,11 @@ export default {
   shortTitle: 'Vue 3',
   subtitle: 'Composition API · Pinia · Vue Router 4',
   description:
-    '18 个最小知识点，从 ref、reactive 到组件通信、composables、Pinia 与 Router。每节只练一个点，最后用一个三页练习把知识接起来。',
+    '21 个最小知识点，从 setup、ref、reactive 到组件通信、composables、Pinia 与 Router。每节只练一个点，最后用一个三页练习把知识接起来。',
   level: '基础到进阶',
-  time: '约 9 小时',
+  time: '约 11 小时',
   accent: 'blue',
-  start: 'setup-ref',
+  start: 'setup-basics',
   starter: {
     name: 'Vue 3 starter',
     path: '../starters/vue3-starter.tgz',
@@ -24,7 +24,7 @@ export default {
   finalProject: {
     title: '三页学习清单',
     brief:
-      '用 Vue 3 + Pinia + Router 4 做一个能运行的小练习，把 18 个单点串起来。不要做后台，不要登录，只做三页。',
+      '用 Vue 3 + Pinia + Router 4 做一个能运行的小练习，把 21 个单点串起来。不要做后台，不要登录，只做三页。',
     requirements: [
       '三个路由：清单页、详情页、关于页；详情页使用动态参数，清单页用 query 保存筛选。',
       '至少拆出三个子组件，用 defineProps / defineEmits 或 defineModel 通信。',
