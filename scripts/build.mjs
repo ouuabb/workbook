@@ -1,0 +1,797 @@
+/**
+ * 单点练习册静态站生成器。
+ *
+ * 设计原则：
+ * 1. 课程是数据，页面是模板。以后新增课程，只添加 content/courses/<id>/。
+ * 2. 输出纯 HTML，不依赖前端框架，GitHub Pages 直接托管。
+ * 3. 页面只放三件核心内容：概念、完整示例、练习；其他信息尽量少。
+ */
+import { promises as fs } from 'node:fs'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { execFileSync } from 'node:child_process'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const contentRoot = path.join(root, 'content', 'courses')
+const assetsRoot = path.join(root, 'assets')
+const startersRoot = path.join(root, 'starters')
+const siteRoot = path.join(root, 'site')
+
+const escapeHtml = (value = '') =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+
+/** 只做行内代码与粗体的轻量标记，避免把示例文本当 HTML 注入。 */
+const inline = (value = '') =>
+  escapeHtml(value)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+
+/** 清掉旧业务示例遗留的组件名，让可见文案聚焦知识点。 */
+const clean = (value = '') => {
+  const replacements = [
+    ['星轨任务台', '练习项目'],
+    ['任务台账', '练习清单'],
+    ['看板', '列表'],
+    ['DemoShell', '示例外壳'],
+    ['TaskCard', '卡片组件'],
+    ['TaskForm', '表单组件'],
+    ['ProductCard', '卡片组件'],
+    ['ReactivityLab', '练习组件'],
+    ['TemplateLab', '练习组件'],
+    ['ComponentLab', '练习组件'],
+    ['LifecycleLab', '练习组件'],
+    ['PiniaCoreLab', '练习组件'],
+    ['PiniaModulesLab', '练习组件'],
+    ['RouterBasicsLab', '练习组件'],
+    ['RouterGuardsLab', '练习组件'],
+    ['VuexCoreLab', '练习组件'],
+    ['VuexModulesLab', '练习组件'],
+    ['RouterGuardLab', '练习组件']
+  ]
+  return replacements.reduce((text, [from, to]) => text.split(from).join(to), value)
+}
+
+const cleanLesson = (lesson) => ({
+  ...lesson,
+  title: clean(lesson.title),
+  point: clean(lesson.point),
+  summary: clean(lesson.summary),
+  concepts: lesson.concepts.map((item) => ({
+    title: clean(item.title),
+    body: clean(item.body)
+  })),
+  pitfalls: (lesson.pitfalls || []).map(clean),
+  practice: {
+    ...lesson.practice,
+    title: cleanPracticeTitle(lesson.practice?.title)
+  }
+})
+
+const cleanPracticeTitle = (title = '') => {
+  return clean(title)
+    .replace(/^练习[:：]\s*/, '')
+    .replace(/在模拟器里/g, '')
+    .replace(/模拟器/g, '示例')
+    .replace(/任务卡/g, '示例卡片')
+    .replace(/任务表单/g, '示例表单')
+    .replace(/任务对象/g, '示例对象')
+    .replace(/任务清单/g, '示例列表')
+    .replace(/商品卡/g, '示例卡片')
+    .replace(/受保护页面/g, '示例页面')
+    .replace(/真实列表页/g, '示例页面')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+// 只保留一个动作：跑通 → 复写 → 改坏再修。
+// 旧练习文案里引用了已删除的 Lab，这里统一改成基于当前示例的自包含步骤。
+const makePractice = (lesson) => {
+  const title = cleanPracticeTitle(lesson.practice?.title) || '完成一次最小改动'
+  const extraHint = lesson.extras?.length ? '；多文件示例先按页面标题补齐配套文件' : ''
+
+  return {
+    title,
+    brief: `用 starter 跑通「${lesson.code.label}」，再脱离页面复写一次。`,
+    steps: [
+      `把示例代码放进 starter 的 src/views/Playground.vue${extraHint}，先原样跑通，确认控制台没有报错。`,
+      '关掉本页，凭记忆重写本节最关键的一段；不要复制整页，只保留一个知识点。',
+      `按「${title}」做一个最小改动，再故意改坏一个边界，观察页面或控制台的变化并修回。`
+    ],
+    checks: [
+      `示例能跑通；改动后的行为与本节单点一致：${lesson.point}`,
+      '能脱稿解释代码里最关键的一行，而不是只背 API 名称。',
+      '能说出至少一个常见错误，并解释它为什么会发生。'
+    ],
+    answer: `标准答案就是上方的完整示例和注释。先自己写；卡住时只对照关键行找差异，不要整段复制。做完后要能复述：${lesson.point}`
+  }
+}
+
+
+async function loadCourses() {
+  const entries = await fs.readdir(contentRoot, { withFileTypes: true })
+  const courses = []
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+
+    const dir = path.join(contentRoot, entry.name)
+    const courseFile = path.join(dir, 'course.js')
+    const lessonsFile = path.join(dir, 'lessons.js')
+    const extrasFile = path.join(dir, 'extras.js')
+    if (!existsSync(courseFile) || !existsSync(lessonsFile)) continue
+
+    const { default: course } = await import(pathToFileURL(courseFile).href)
+    const { lessons: rawLessons } = await import(pathToFileURL(lessonsFile).href)
+    const { default: extras = {} } = existsSync(extrasFile)
+      ? await import(pathToFileURL(extrasFile).href)
+      : { default: {} }
+    const lessons = rawLessons.map((lesson) => {
+      const merged = {
+        ...cleanLesson(lesson),
+        extras: extras[lesson.slug] || []
+      }
+      merged.practice = makePractice(merged)
+      return merged
+    })
+
+    if (!course.id || !course.title) throw new Error(`${entry.name}: course.js 缺少 id/title`)
+    if (lessons.length === 0) throw new Error(`${entry.name}: lessons.js 为空`)
+
+    const slugs = new Set()
+    for (const lesson of lessons) {
+      if (!lesson.slug || !lesson.title || !lesson.code?.source) {
+        throw new Error(`${entry.name}: 课程缺少 slug/title/code.source`)
+      }
+      if (slugs.has(lesson.slug)) throw new Error(`${entry.name}: slug 重复: ${lesson.slug}`)
+      slugs.add(lesson.slug)
+      if (!lesson.code.source.includes('//') && !lesson.code.source.includes('<!--')) {
+        throw new Error(`${entry.name}/${lesson.slug}: 示例代码没有注释`)
+      }
+      for (const extra of lesson.extras) {
+        if (!extra.label || !extra.source?.includes('//') && !extra.source?.includes('<!--')) {
+          throw new Error(`${entry.name}/${lesson.slug}: 配套文件缺少标题或注释`)
+        }
+      }
+    }
+
+    courses.push({ ...course, lessons })
+  }
+
+  courses.sort((a, b) => (a.order || 99) - (b.order || 99))
+  return courses
+}
+
+function groupByPhase(lessons) {
+  const groups = []
+  for (const lesson of lessons) {
+    const title = lesson.phase || '课程'
+    let group = groups.find((item) => item.title === title)
+    if (!group) {
+      group = { title, lessons: [] }
+      groups.push(group)
+    }
+    group.lessons.push(lesson)
+  }
+  return groups
+}
+
+function phaseLabel(course, lesson) {
+  return lesson.phase || '课程'
+}
+
+function header(courses, currentCourse = '', depth = 0, currentPage = '') {
+  const home = depth ? '../index.html' : 'index.html'
+  const notes = depth ? '../notes/index.html' : 'notes/index.html'
+  const courseLinks = courses
+    .map((course) => {
+      const href = depth ? `../${course.id}/index.html` : `${course.id}/index.html`
+      const active = currentCourse === course.id
+      return `<a class="site-nav-link${active ? ' is-active' : ''}" href="${href}"${
+        active ? ' aria-current="page"' : ''
+      }>${escapeHtml(course.shortTitle || course.title)}</a>`
+    })
+    .join('')
+
+  return `<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="${home}" aria-label="返回练习册首页">
+      <span class="brand-mark">V</span>
+      <span class="brand-text"><strong>单点练习册</strong><small>一次只学一个点</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      ${courseLinks}
+      <a class="site-nav-link${currentPage === 'notes' ? ' is-active' : ''}" href="${notes}"${
+        currentPage === 'notes' ? ' aria-current="page"' : ''
+      }>笔记</a>
+    </nav>
+  </div>
+</header>`
+}
+
+function footer(depth = 0) {
+  const home = depth ? '../index.html' : 'index.html'
+  const notes = depth ? '../notes/index.html' : 'notes/index.html'
+  return `<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><a href="${home}">单点练习册</a> · 先理解概念，再亲手写一遍。</p>
+    <p><a href="${notes}">课程笔记</a> · <a href="${home}#start">本地练习</a></p>
+  </div>
+</footer>`
+}
+
+function pageShell({ title, description, css, js, body, courseClass = '', depth = 0 }) {
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="theme-color" content="#f3f0e7">
+  <title>${escapeHtml(title)}</title>
+  <link rel="stylesheet" href="${css}">
+</head>
+<body class="${courseClass}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  ${body}
+  <script src="${js}" defer></script>
+</body>
+</html>`
+}
+
+function rootPage(courses) {
+  const totalLessons = courses.reduce((sum, course) => sum + course.lessons.length, 0)
+  const cards = courses
+    .map(
+      (course) => `<a class="course-card course-card--${course.accent || 'green'}" href="${course.id}/index.html">
+      <div class="course-card-top"><span>课程 ${String(course.order || 1).padStart(2, '0')}</span><span>${course.lessons.length} 节</span></div>
+      <h2>${escapeHtml(course.title)}</h2>
+      <p class="course-card-subtitle">${escapeHtml(course.subtitle)}</p>
+      <p>${escapeHtml(course.description)}</p>
+      <div class="course-card-meta"><span>${escapeHtml(course.level || '')}</span><span>${escapeHtml(course.time || '')}</span></div>
+      <span class="course-card-link">进入课程 <span aria-hidden="true">→</span></span>
+    </a>`
+    )
+    .join('')
+
+  return pageShell({
+    title: '单点练习册 · Vue 2 / Vue 3 代码练习',
+    description:
+      'Vue 2 与 Vue 3 的单点代码练习册：每节只讲一个概念，配完整带注释示例和一套可以照做的练习。',
+    css: 'assets/site.css',
+    js: 'assets/site.js',
+    body: `${header(courses)}
+<main id="main">
+  <section class="home-hero wrap">
+    <p class="eyebrow">CODE PRACTICE · ONE POINT AT A TIME</p>
+    <h1>把 Vue 拆成<br><em>一个一个点</em>来练。</h1>
+    <p class="hero-lead">${totalLessons} 个知识点，两本练习册。每节只保留概念、完整示例代码和一套精简练习；看懂之后，关掉页面，自己写一遍。</p>
+    <div class="hero-actions">
+      <a class="button button--primary" href="${courses[0].id}/index.html">从 ${escapeHtml(courses[0].shortTitle || courses[0].title)} 开始</a>
+      <a class="button button--ghost" href="#courses">查看全部课程</a>
+    </div>
+    <div class="hero-notes">
+      <span><b>01</b> 一个概念</span>
+      <span><b>02</b> 一段完整代码</span>
+      <span><b>03</b> 一次亲手复写</span>
+    </div>
+  </section>
+
+  <section class="section wrap" id="courses">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">COURSES</p>
+        <h2>选择一本练习册</h2>
+      </div>
+      <p class="section-note">课程会继续增加；每本练习册都按“概念 → 代码 → 练习”组织。</p>
+    </div>
+    <div class="course-grid">${cards}</div>
+    <p class="route-note"><strong>两日冲刺</strong>：Day 1 完成 Vue 2 的 17 个单点与一次综合练习；Day 2 完成 Vue 3 的 18 个单点和一次综合练习。每天按 12–15 小时安排，吃不消就按四天拆开。</p>
+  </section>
+
+  <section class="section wrap" id="start">
+    <div class="method-panel">
+      <div>
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>不需要先看一整套视频。</h2>
+      </div>
+      <ol class="method-list">
+        <li><span>1</span><div><strong>读概念</strong><p>先看一句话和一段解释，知道这个点在解决什么。</p></div></li>
+        <li><span>2</span><div><strong>抄一遍示例</strong><p>把完整代码放进本地 starter，跑通，逐行读注释。</p></div></li>
+        <li><span>3</span><div><strong>关掉页面重写</strong><p>不看示例，凭记忆写核心代码；写不出来再回看，不直接复制。</p></div></li>
+      </ol>
+    </div>
+    <div class="starter-panel">
+      <div>
+        <p class="eyebrow">LOCAL STARTER</p>
+        <h2>本地只开一个空项目。</h2>
+        <p>两门课各有一个最小 starter，已经装好 Vue、Router、Vuex/Pinia 和 Vite。下载后安装依赖即可开始，不必再搭脚手架。</p>
+      </div>
+      <div class="starter-links">
+        ${courses
+          .map(
+            (course) => `<a class="starter-link" href="starters/${course.id}-starter.tgz">
+          <span>${escapeHtml(course.shortTitle || course.title)}</span>
+          <small>下载 .tgz · 约 10 KB</small>
+        </a>`
+          )
+          .join('')}
+      </div>
+    </div>
+  </section>
+</main>
+${footer(0)}`
+  })
+}
+
+function coursePage(course, courses) {
+  const groups = groupByPhase(course.lessons)
+  const lessons = groups
+    .map(
+      (group) => `<section class="phase-block" aria-labelledby="phase-${encodeURIComponent(group.title)}">
+      <div class="phase-heading">
+        <div><p class="eyebrow">${escapeHtml(group.title)}</p><h2 id="phase-${encodeURIComponent(group.title)}">${escapeHtml(group.title)}</h2></div>
+        <span>${group.lessons.length} 节</span>
+      </div>
+      <ol class="lesson-list">
+        ${group.lessons
+          .map(
+            (lesson) => `<li>
+          <a class="lesson-row" href="${lesson.slug}.html">
+            <span class="lesson-number">${escapeHtml(lesson.chapter)}</span>
+            <span class="lesson-main">
+              <strong>${escapeHtml(lesson.title)}</strong>
+              <span>${escapeHtml(lesson.point)}</span>
+            </span>
+            <span class="lesson-duration">${lesson.duration} 分钟</span>
+            <span class="lesson-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>`
+          )
+          .join('')}
+      </ol>
+    </section>`
+    )
+    .join('')
+
+  return pageShell({
+    title: `${course.title} · 单点练习册`,
+    description: course.description,
+    css: '../assets/site.css',
+    js: '../assets/site.js',
+    courseClass: `course-${course.id}`,
+    depth: 1,
+    body: `${header(courses, course.id, 1)}
+<main id="main">
+  <section class="course-hero wrap course-hero--${course.accent || 'green'}">
+    <div class="course-hero-copy">
+      <p class="eyebrow">${escapeHtml(course.subtitle)}</p>
+      <h1>${escapeHtml(course.title)}</h1>
+      <p>${escapeHtml(course.description)}</p>
+      <div class="hero-actions">
+        <a class="button button--primary" href="${course.start}.html">开始第 01 节</a>
+        <a class="button button--ghost" href="practice.html">结课练习</a>
+      </div>
+    </div>
+    <dl class="course-facts">
+      <div><dt>知识点</dt><dd>${course.lessons.length} 个</dd></div>
+      <div><dt>预计时间</dt><dd>${escapeHtml(course.time || '')}</dd></div>
+      <div><dt>难度</dt><dd>${escapeHtml(course.level || '')}</dd></div>
+      <div><dt>本地项目</dt><dd><a href="${course.starter.path}">下载 starter</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="wrap course-layout">
+    <section class="course-main" aria-label="课程目录">
+      <div class="course-intro">
+        <p class="eyebrow">ORDER</p>
+        <h2>按顺序练，不跳步。</h2>
+        <p>每个点只依赖前面已经出现的内容。每节 25–45 分钟，建议一次只做一节；做完再进入下一节。</p>
+      </div>
+      ${lessons}
+      <a class="final-card" href="practice.html">
+        <span class="eyebrow">FINAL PRACTICE</span>
+        <h2>${escapeHtml(course.finalProject.title)}</h2>
+        <p>${escapeHtml(course.finalProject.brief)}</p>
+        <span class="course-card-link">查看结课练习 <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+    <aside class="course-aside">
+      <div class="aside-card">
+        <p class="eyebrow">BEFORE YOU START</p>
+        <h3>本地准备</h3>
+        <p>下载 starter，安装依赖，把每节代码放进 <code>src/views/Playground.vue</code>。项目里的路由已经指到它。</p>
+        <a class="text-link" href="${course.starter.path}">下载 ${escapeHtml(course.starter.name)} <span aria-hidden="true">↓</span></a>
+        <pre class="mini-command"><code>tar -xzf ${course.id}-starter.tgz
+cd ${course.id}
+npm install
+npm run dev</code></pre>
+      </div>
+      <div class="aside-card aside-card--muted">
+        <p class="eyebrow">RULE</p>
+        <p>示例代码是参考答案。先读，再关掉页面自己写；不要从头到尾复制。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+${footer(1)}`
+  })
+}
+
+function lessonSidebar(course, currentSlug) {
+  const groups = groupByPhase(course.lessons)
+  return `<aside class="course-rail" aria-label="本课目录">
+  <div class="rail-inner">
+    <a class="rail-back" href="index.html">← ${escapeHtml(course.shortTitle || course.title)} 目录</a>
+    ${groups
+      .map(
+        (group) => `<div class="rail-group">
+      <p class="rail-title">${escapeHtml(group.title)}</p>
+      ${group.lessons
+        .map(
+          (lesson) => `<a class="rail-link${lesson.slug === currentSlug ? ' is-current' : ''}" href="${lesson.slug}.html"${
+            lesson.slug === currentSlug ? ' aria-current="page"' : ''
+          }><span>${escapeHtml(lesson.chapter)}</span>${escapeHtml(lesson.title)}</a>`
+        )
+        .join('')}
+    </div>`
+      )
+      .join('')}
+    <a class="rail-practice" href="practice.html">结课练习 <span aria-hidden="true">→</span></a>
+  </div>
+</aside>`
+}
+
+function codeBlock(file, id) {
+  const source = file.source.replace(/\s+$/, '')
+  const lines = source
+    .split('\n')
+    .map((line) => `<span class="code-line">${escapeHtml(line) || ' '}</span>`)
+    .join('\n')
+
+  return `<div class="code-box">
+  <div class="code-head">
+    <span class="code-file">${escapeHtml(file.label)}</span>
+    <span class="code-lang">${escapeHtml(file.lang || 'vue')}</span>
+    <button class="copy-button" type="button" data-copy="${id}" aria-label="复制示例代码">复制代码</button>
+  </div>
+  <pre class="code-pre" id="${id}" tabindex="0"><code>${lines}</code></pre>
+</div>`
+}
+
+function lessonPage(course, courses, lesson) {
+  const index = course.lessons.findIndex((item) => item.slug === lesson.slug)
+  const previous = course.lessons[index - 1]
+  const next = course.lessons[index + 1]
+  const practiceTitle = lesson.practice.title
+  const practiceSteps = lesson.practice.steps
+    .map(
+      (step, index) =>
+        `<li><span>${index + 1}</span><div><strong>${
+          ['先跑通', '复写核心', '改坏再修'][index] || '练习'
+        }</strong><p>${inline(step)}</p></div></li>`
+    )
+    .join('')
+  const practiceChecks = lesson.practice.checks
+    .map((check) => `<li>${inline(check)}</li>`)
+    .join('')
+  const pitfalls = (lesson.pitfalls || [])
+    .slice(0, 2)
+    .map((item) => `<li>${inline(item)}</li>`)
+    .join('')
+
+  const pager = `<nav class="pager" aria-label="课程翻页">
+    ${
+      previous
+        ? `<a class="pager-link pager-link--prev" href="${previous.slug}.html"><span>上一节</span><strong>${escapeHtml(previous.title)}</strong></a>`
+        : '<span class="pager-link is-disabled"></span>'
+    }
+    ${
+      next
+        ? `<a class="pager-link pager-link--next" href="${next.slug}.html"><span>下一节</span><strong>${escapeHtml(next.title)}</strong></a>`
+        : '<a class="pager-link pager-link--next" href="practice.html"><span>下一步</span><strong>做结课练习</strong></a>'
+    }
+  </nav>`
+
+  return pageShell({
+    title: `${lesson.title} · ${course.shortTitle || course.title}`,
+    description: `${lesson.point} ${lesson.summary}`,
+    css: '../assets/site.css',
+    js: '../assets/site.js',
+    courseClass: `course-${course.id}`,
+    depth: 1,
+    body: `${header(courses, course.id, 1)}
+<main id="main">
+  <div class="lesson-wrap wrap">
+    ${lessonSidebar(course, lesson.slug)}
+    <article class="lesson">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="../index.html">练习册</a><span>/</span><a href="index.html">${escapeHtml(course.shortTitle || course.title)}</a><span>/</span><span>${escapeHtml(lesson.chapter)}</span>
+      </nav>
+
+      <header class="lesson-header">
+        <div class="lesson-kicker">
+          <span class="tag">第 ${escapeHtml(lesson.chapter)} 节</span>
+          <span>${escapeHtml(phaseLabel(course, lesson))}</span>
+          <span>${lesson.duration} 分钟</span>
+        </div>
+        <h1>${escapeHtml(lesson.title)}</h1>
+        <p class="lesson-subtitle">${escapeHtml(lesson.subtitle)}</p>
+        <p class="one-point"><span>一句话</span>${inline(lesson.point)}</p>
+      </header>
+
+      <section class="lesson-section" id="concept">
+        <div class="section-label"><span>01</span><h2>概念</h2></div>
+        <p class="lesson-lead">${inline(lesson.summary)}</p>
+        ${lesson.concepts
+          .map(
+            (concept) => `<div class="concept-block">
+          <h3>${inline(concept.title)}</h3>
+          <p>${inline(concept.body)}</p>
+        </div>`
+          )
+          .join('')}
+      </section>
+
+      <section class="lesson-section" id="code">
+        <div class="section-label"><span>02</span><h2>完整示例</h2></div>
+        <p class="section-hint">${
+          lesson.extras.length
+            ? '这是多文件示例。先把主文件放进项目，再按下方标题补齐配套文件；所有路径都相对于项目 <code>src/</code>。'
+            : '先读注释，再抄进本地项目。单文件组件放进 <code>src/views/Playground.vue</code>；其他文件按代码标题放进对应目录。'
+        }</p>
+        ${codeBlock(lesson.code, `code-${lesson.slug}`)}
+        ${
+          lesson.extras.length
+            ? `<div class="extra-files">
+          <h3>配套文件</h3>
+          <p>这些文件不是可选项：主文件里的 import 指向它们。</p>
+          ${lesson.extras
+            .map(
+              (extra, index) => `<div class="extra-code">
+            ${codeBlock(extra, `code-${lesson.slug}-extra-${index}`)}
+          </div>`
+            )
+            .join('')}
+        </div>`
+            : ''
+        }
+      </section>
+
+      <section class="lesson-section" id="practice">
+        <div class="section-label"><span>03</span><h2>动手练习</h2></div>
+        <div class="practice-box">
+          <p class="practice-title">${inline(practiceTitle)}</p>
+          <ol class="practice-steps">${practiceSteps}</ol>
+        </div>
+        <div class="self-check">
+          <h3>做完自检</h3>
+          <ul class="check-list">${practiceChecks}</ul>
+        </div>
+        <details class="answer">
+          <summary>参考答案</summary>
+          <p>${inline(lesson.practice.answer)}</p>
+        </details>
+      </section>
+
+      ${
+        pitfalls
+          ? `<section class="lesson-section" id="pitfalls">
+        <div class="section-label"><span>04</span><h2>常见错误</h2></div>
+        <ul class="pitfall-list">${pitfalls}</ul>
+      </section>`
+          : ''
+      }
+
+      ${pager}
+    </article>
+  </div>
+</main>
+${footer(1)}`
+  })
+}
+
+function practicePage(course, courses) {
+  const requirements = course.finalProject.requirements.map((item) => `<li>${inline(item)}</li>`).join('')
+  const checks = course.finalProject.checks.map((item) => `<li>${inline(item)}</li>`).join('')
+
+  return pageShell({
+    title: `${course.finalProject.title} · ${course.title}`,
+    description: `${course.finalProject.brief} 这是 ${course.title} 的结课练习。`,
+    css: '../assets/site.css',
+    js: '../assets/site.js',
+    courseClass: `course-${course.id}`,
+    depth: 1,
+    body: `${header(courses, course.id, 1)}
+<main id="main">
+  <section class="practice-hero wrap">
+    <p class="eyebrow">FINAL PRACTICE · ${escapeHtml(course.shortTitle || course.title)}</p>
+    <h1>${escapeHtml(course.finalProject.title)}</h1>
+    <p>${inline(course.finalProject.brief)}</p>
+    <div class="hero-actions">
+      <a class="button button--primary" href="${course.starter.path}">下载 starter</a>
+      <a class="button button--ghost" href="index.html">回到课程目录</a>
+    </div>
+  </section>
+  <div class="wrap practice-layout">
+    <article class="practice-sheet">
+      <section>
+        <div class="section-label"><span>01</span><h2>做什么</h2></div>
+        <p>从空项目开始，用这一门课学到的知识做一个三页小应用。不要加登录、后台、权限、图表；只把知识点串起来。</p>
+        <ol class="requirements">${requirements}</ol>
+      </section>
+      <section>
+        <div class="section-label"><span>02</span><h2>怎么交</h2></div>
+        <ol class="practice-steps practice-steps--large">
+          <li><span>1</span><div><strong>先画三页</strong><p>在纸上写清三个路由和每页需要的数据，再开始写代码。</p></div></li>
+          <li><span>2</span><div><strong>逐页实现</strong><p>每完成一页，回看对应课程章节；遇到问题先查自己的代码，不要先搜答案。</p></div></li>
+          <li><span>3</span><div><strong>自己验收</strong><p>按下面的标准逐条走一遍，把不能解释的地方补回课程。</p></div></li>
+        </ol>
+      </section>
+      <section>
+        <div class="section-label"><span>03</span><h2>验收标准</h2></div>
+        <ul class="check-list check-list--roomy">${checks}</ul>
+      </section>
+    </article>
+    <aside class="course-aside">
+      <div class="aside-card">
+        <p class="eyebrow">STARTER</p>
+        <h3>${escapeHtml(course.starter.name)}</h3>
+        <p>已经配好依赖和路由入口。把代码放进 <code>src/views/Playground.vue</code>，或按需新增文件。</p>
+        <a class="text-link" href="${course.starter.path}">下载 starter <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="aside-card aside-card--muted">
+        <p class="eyebrow">REMEMBER</p>
+        <p>结课练习不是作品集。它的唯一目标是让你把 17/18 个单点连起来；做小、做通、能讲清楚。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+${footer(1)}`
+  })
+}
+
+function notesPage(courses) {
+  return pageShell({
+    title: '课程笔记 · 单点练习册',
+    description: '课程笔记索引；后续会按课程和知识点补充。',
+    css: '../assets/site.css',
+    js: '../assets/site.js',
+    depth: 1,
+    body: `${header(courses, '', 1, 'notes')}
+<main id="main">
+  <section class="notes-hero wrap">
+    <p class="eyebrow">NOTES</p>
+    <h1>课程笔记</h1>
+    <p>这里放课堂之外的补充：易混概念、面试追问、项目复盘。笔记会按课程和知识点关联，不另起一套目录。</p>
+  </section>
+  <div class="wrap notes-empty">
+    <span class="empty-mark">N</span>
+    <h2>暂时还没有笔记。</h2>
+    <p>先把课程里的 35 个单点练完；需要补充时，笔记会出现在这里，并链回对应章节。</p>
+    <a class="button button--ghost" href="../index.html">回到练习册</a>
+  </div>
+</main>
+${footer(1)}`
+  })
+}
+
+function notFoundPage(courses) {
+  return pageShell({
+    title: '页面不存在 · 单点练习册',
+    description: '这个页面不存在。',
+    css: 'assets/site.css',
+    js: 'assets/site.js',
+    body: `${header(courses)}
+<main id="main" class="wrap not-found">
+  <p class="eyebrow">404</p>
+  <h1>这一页没有知识点。</h1>
+  <p>链接可能写错了。回到练习册，从课程目录重新进入。</p>
+  <a class="button button--primary" href="index.html">回到首页</a>
+</main>
+${footer(0)}`
+  })
+}
+
+async function build() {
+  const courses = await loadCourses()
+  await fs.rm(siteRoot, { recursive: true, force: true })
+  await fs.mkdir(siteRoot, { recursive: true })
+
+  await fs.mkdir(path.join(siteRoot, 'assets'), { recursive: true })
+  for (const name of ['site.css', 'site.js']) {
+    await fs.copyFile(path.join(assetsRoot, name), path.join(siteRoot, 'assets', name))
+  }
+
+  if (existsSync(startersRoot)) {
+    await fs.cp(startersRoot, path.join(siteRoot, 'starters'), {
+      recursive: true,
+      filter: (source) => !source.includes('node_modules')
+    })
+
+    for (const course of courses) {
+      const starterDir = path.join(startersRoot, course.id)
+      if (!existsSync(starterDir)) continue
+      const archive = path.join(siteRoot, 'starters', `${course.id}-starter.tgz`)
+      try {
+        execFileSync('tar', ['-czf', archive, '-C', startersRoot, course.id], {
+          stdio: 'pipe',
+          windowsHide: true
+        })
+      } catch (error) {
+        throw new Error(`打包 ${course.id} starter 失败: ${error.message}`)
+      }
+    }
+  }
+
+  await fs.writeFile(path.join(siteRoot, 'index.html'), rootPage(courses), 'utf8')
+  await fs.writeFile(path.join(siteRoot, '404.html'), notFoundPage(courses), 'utf8')
+  await fs.writeFile(path.join(siteRoot, '.nojekyll'), '', 'utf8')
+
+  for (const course of courses) {
+    const courseDir = path.join(siteRoot, course.id)
+    await fs.mkdir(courseDir, { recursive: true })
+    await fs.writeFile(path.join(courseDir, 'index.html'), coursePage(course, courses), 'utf8')
+    await fs.writeFile(path.join(courseDir, 'practice.html'), practicePage(course, courses), 'utf8')
+
+    for (const lesson of course.lessons) {
+      await fs.writeFile(
+        path.join(courseDir, `${lesson.slug}.html`),
+        lessonPage(course, courses, lesson),
+        'utf8'
+      )
+    }
+  }
+
+  await fs.mkdir(path.join(siteRoot, 'notes'), { recursive: true })
+  await fs.writeFile(path.join(siteRoot, 'notes', 'index.html'), notesPage(courses), 'utf8')
+
+  await verifyLinks(siteRoot)
+
+  const lessonCount = courses.reduce((sum, course) => sum + course.lessons.length, 0)
+  console.log(`构建完成：${courses.length} 门课程，${lessonCount} 个知识点`)
+  console.log(`输出目录：${path.relative(root, siteRoot)}`)
+}
+
+async function verifyLinks(dir) {
+  const files = []
+  async function walk(current) {
+    const entries = await fs.readdir(current, { withFileTypes: true })
+    for (const entry of entries) {
+      const full = path.join(current, entry.name)
+      if (entry.isDirectory()) await walk(full)
+      else if (entry.name.endsWith('.html')) files.push(full)
+    }
+  }
+  await walk(dir)
+
+  const missing = []
+  for (const file of files) {
+    const html = await fs.readFile(file, 'utf8')
+    const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1])
+    for (const link of links) {
+      // starter 的 index.html 使用 Vite 的 /src/main.js；它不是站内页面，跳过。
+      if (/^(?:https?:|mailto:|#|data:|\/)/.test(link)) continue
+      const cleanLink = link.split('#')[0].split('?')[0]
+      if (!cleanLink) continue
+      const target = path.resolve(path.dirname(file), cleanLink)
+      if (!existsSync(target)) {
+        missing.push(`${path.relative(dir, file)} -> ${link}`)
+      }
+    }
+  }
+
+  if (missing.length) {
+    throw new Error(`有 ${missing.length} 个本地链接找不到目标：\n${missing.join('\n')}`)
+  }
+}
+
+build().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

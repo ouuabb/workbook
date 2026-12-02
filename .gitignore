@@ -1,0 +1,5 @@
+node_modules/
+site/
+.npm-cache/
+*.log
+.DS_Store
