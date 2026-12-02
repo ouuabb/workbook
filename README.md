@@ -87,4 +87,4 @@ site/                 生成产物（不提交，由构建生成）
 
 如果默认分支不是 `main`，把 workflow 里的分支名改掉即可。
 
-仓库地址：<https://github.com/ouuabb/workbook>。推送 `main` 后 workflow 会尝试自动启用 Pages；如果仓库策略不允许，再到 **Settings → Pages → Source** 选择 **GitHub Actions**。
+仓库地址：<https://github.com/ouuabb/workbook>。首次部署需在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，然后重新运行 `Deploy Pages`。
