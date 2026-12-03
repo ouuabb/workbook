@@ -9,9 +9,9 @@ export default {
   order: 4,
   title: 'Pinia 练习册',
   shortTitle: 'Pinia',
-  subtitle: 'Pinia 2 · 状态 · 插件 · 组合',
+  subtitle: 'Pinia 4 · 状态 · 插件 · 组合',
   description:
-    '8 个最小知识点：安装、state、getters、actions、storeToRefs、Setup Store、持久化插件、跨 store 组合。每个例子都从官方文档的推荐写法出发。',
+    '基于 Pinia 4.1 的 8 个最小知识点：安装、state、getters、actions、storeToRefs、Setup Store、持久化插件、跨 store 组合。每个例子都从官方文档的推荐写法出发。',
   level: 'Vue 3 之后',
   time: '约 3 小时',
   accent: 'violet',

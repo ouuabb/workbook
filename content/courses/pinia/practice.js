@@ -3,11 +3,12 @@
 export const practices = {
   'pinia-setup': {
     title: '让 useStore 不再报错',
-    focus: '只补应用安装 Pinia 的两步。',
+    focus: '只补 Pinia 4 的安装依赖和 .use(pinia)。',
     scaffold: {
       label: 'src/main.js',
       lang: 'js',
-      source: `import { createApp } from 'vue'
+      source: `// 依赖：npm install pinia @vue/devtools-api
+import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 
@@ -19,6 +20,7 @@ const pinia = createPinia()
 app.mount('#app')`
     },
     steps: [
+      '确认 package.json 同时包含 pinia 和 @vue/devtools-api。',
       '补 app.use(pinia)，保存。',
       '随便建一个 store，在组件里调用 useStore。',
       '删掉 app.use(pinia)，观察报错，再恢复。'

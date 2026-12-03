@@ -11,16 +11,16 @@ export const lessons = [
     phase: '基础',
     day: 1,
     title: '把 Pinia 装到应用上',
-    point: 'createPinia() 创建根 store 容器，app.use(pinia) 之后组件才能使用 defineStore。',
-    subtitle: 'createPinia、app.use、store 实例',
+    point: '从 Pinia 4 起要同时安装 pinia 与 @vue/devtools-api；createPinia() 创建根容器，app.use(pinia) 之后组件才能使用 defineStore。',
+    subtitle: 'pinia + @vue/devtools-api、createPinia、app.use',
     duration: 20,
     level: '基础',
-    summary: '先只做一件事：让应用拥有 Pinia。没有这一步，useStore() 会直接报错。',
-    tags: ['createPinia', 'app.use', '安装'],
+    summary: '先只做两件事：装好 Pinia 4 的两个包，再让应用拥有 Pinia。没有 app.use(pinia)，useStore() 会直接报错。',
+    tags: ['Pinia 4', '@vue/devtools-api', 'createPinia', 'app.use', '安装'],
     concepts: [
       {
         title: 'Pinia 是应用级插件',
-        body: 'createPinia 只创建容器，不创建具体状态。把容器交给 app.use，Vue 才会在组件里注入 store。一个应用只创建一次，测试时可以每个测试新建一个。'
+        body: 'Pinia 4 只支持 ESM，并要求同时安装 @vue/devtools-api，否则 devtools 集成缺依赖。createPinia 只创建容器，不创建具体状态。把容器交给 app.use，Vue 才会在组件里注入 store。一个应用只创建一次，测试时可以每个测试新建一个。'
       }
     ],
     reference: {
@@ -30,7 +30,8 @@ export const lessons = [
     code: {
       label: 'src/main.js · 安装 Pinia',
       lang: 'js',
-      source: `import { createApp } from 'vue'
+      source: `// 依赖：npm install pinia @vue/devtools-api
+import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 
@@ -45,6 +46,7 @@ app.mount('#app')`
     },
     practice: { title: '补上 .use(pinia)' },
     pitfalls: [
+      '只安装了 pinia，没有安装 @vue/devtools-api，Pinia 4 的 devtools 集成会缺依赖。',
       '在组件里调用 useStore 之前没有 app.use(pinia)，会得到 “getActivePinia” 错误。',
       '每次渲染都 createPinia。根容器只应创建一次。'
     ]
