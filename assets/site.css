@@ -1243,33 +1243,37 @@ h3 {
 }
 
 .code-pre {
-  max-height: 640px;
   margin: 0;
-  padding: 1rem 0.4rem 1.2rem 0;
-  overflow: auto;
+  padding: 1rem 1.1rem 1.2rem 0;
+  overflow: visible;
   color: var(--code-text);
   font-size: 0.8rem;
   line-height: 1.72;
-  scrollbar-color: #405646 var(--code-bg);
-  scrollbar-width: thin;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   tab-size: 2;
 }
 
 .code-pre code {
   display: block;
-  min-width: max-content;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font-size: inherit;
+  white-space: inherit;
 }
 
 .code-line {
   display: block;
   min-height: 1.72em;
-  padding-right: 1rem;
+  padding-right: 1.1rem;
   padding-left: 3.5rem;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
   counter-increment: line;
 }
 
@@ -1775,7 +1779,6 @@ h3 {
   }
 
   .code-pre {
-    max-height: 520px;
     font-size: 0.74rem;
   }
 

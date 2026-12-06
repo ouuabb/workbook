@@ -466,8 +466,30 @@ function lessonSidebar(course, currentSlug) {
 </aside>`
 }
 
+/**
+ * 展示代码时压掉多余空行：只保留段落之间的一行空白。
+ * 不改源文件，复制按钮拿到的也是压缩后的文本。
+ */
+function compactCode(source = '') {
+  const lines = String(source).replace(/\r\n/g, '\n').split('\n')
+  const result = []
+
+  for (const raw of lines) {
+    const line = raw.replace(/[ \t]+$/, '')
+    if (!line.trim()) {
+      if (result.length && result[result.length - 1].trim()) result.push('')
+      continue
+    }
+    result.push(line)
+  }
+
+  while (result[0] === '') result.shift()
+  while (result[result.length - 1] === '') result.pop()
+  return result.join('\n')
+}
+
 function codeBlock(file, id) {
-  const source = file.source.replace(/\s+$/, '')
+  const source = compactCode(file.source)
   const lines = source
     .split('\n')
     .map((line) => {
