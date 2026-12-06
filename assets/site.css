@@ -1248,8 +1248,8 @@ h3 {
   overflow: visible;
   color: var(--code-text);
   font-size: 0.8rem;
-  line-height: 1.72;
-  white-space: pre-wrap;
+  line-height: 1.55;
+  white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
   tab-size: 2;
@@ -1268,12 +1268,12 @@ h3 {
 
 .code-line {
   display: block;
-  min-height: 1.72em;
+  min-height: 1.55em;
   padding-right: 1.1rem;
   padding-left: 3.5rem;
-  white-space: inherit;
-  overflow-wrap: inherit;
-  word-break: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   counter-increment: line;
 }
 
@@ -1284,6 +1284,7 @@ h3 {
 .code-line::before {
   display: inline-block;
   width: 2.2rem;
+  margin-right: 0.55rem;
   margin-left: -2.8rem;
   color: #5f7464;
   content: counter(line);
@@ -1788,6 +1789,7 @@ h3 {
 
   .code-line::before {
     width: 1.8rem;
+    margin-right: 0.4rem;
     margin-left: -2.3rem;
   }
 
