@@ -18,6 +18,10 @@ const assetsRoot = path.join(root, 'assets')
 const startersRoot = path.join(root, 'starters')
 const siteRoot = path.join(root, 'site')
 
+// GitHub Actions 每次提交 SHA 不同；本地构建用时间戳，避免内置浏览器继续用旧 CSS/JS。
+const assetVersion = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 8)
+const assetTag = `?v=${assetVersion}`
+
 const escapeHtml = (value = '') =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -250,12 +254,12 @@ function pageShell({ title, description, css, js, body, courseClass = '', depth 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="theme-color" content="#f3f0e7">
   <title>${escapeHtml(title)}</title>
-  <link rel="stylesheet" href="${css}">
+  <link rel="stylesheet" href="${css}${assetTag}">
 </head>
 <body class="${courseClass}">
   <a class="skip-link" href="#main">跳到正文</a>
   ${body}
-  <script src="${js}" defer></script>
+  <script src="${js}${assetTag}" defer></script>
 </body>
 </html>`
 }
