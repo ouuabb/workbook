@@ -5,23 +5,11 @@
       <h2>今天，只推进一小步。</h2>
       <p>
         这是一个可以运行的 Vue 3 练习项目。列表、表单、统计、主题和通知都能用；
-        你的任务不是从零写页面，而是按阶段把每个知识点落到真实交互里。
+        你的任务不是从零写页面，而是按 <code>src/stages</code> 的 8 个文件夹逐段改造。
       </p>
     </div>
 
-    <div class="board-toolbar">
-      <input
-        ref="searchInput"
-        v-model="keyword"
-        class="search-input"
-        type="search"
-        placeholder="搜索标题或分类"
-        aria-label="搜索任务"
-      />
-      <button class="button button-ghost" type="button" @click="focusSearch">
-        聚焦搜索
-      </button>
-    </div>
+    <SearchBar ref="searchBar" v-model="keyword" />
   </section>
 
   <section class="stats" aria-label="学习统计">
@@ -93,13 +81,14 @@
         </template>
 
         <ol class="side-note">
-          <li>先让任务、筛选和统计跑起来。</li>
-          <li>再观察生命周期、模板 ref 与自定义事件。</li>
-          <li>最后把 mitt、v-model、provide/inject 和插槽连起来。</li>
+          <li>阶段 1–2：外壳、主题、任务状态。</li>
+          <li>阶段 3–4：派生状态、生命周期与清理。</li>
+          <li>阶段 5–7：ref、组件契约、插槽。</li>
+          <li>阶段 8：mitt、v-model、$attrs、$parent 与跨层通信。</li>
         </ol>
 
         <template #footer>
-          每个 TODO 都能在页面里找到对应效果。
+          每个阶段目录都有一份独立的任务清单。
         </template>
       </Panel>
     </div>
@@ -127,18 +116,20 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useTasks } from '../composables/useTasks'
-import { useToast } from '../composables/useToast'
-import Panel from './Panel.vue'
-import StatCard from './StatCard.vue'
-import TaskCard from './TaskCard.vue'
-import TaskComposer from './TaskComposer.vue'
+import { useTasks } from '../stages/02-state/useTasks'
+import { useTaskView } from '../stages/03-derived/useTaskView'
+import SearchBar from '../stages/05-refs/SearchBar.vue'
+import StatCard from '../stages/06-components/StatCard.vue'
+import TaskCard from '../stages/06-components/TaskCard.vue'
+import Panel from '../stages/07-reuse/Panel.vue'
+import TaskComposer from '../stages/08-communication/TaskComposer.vue'
+import { useToast } from '../stages/08-communication/useToast'
 
+// 阶段 2：状态与修改方法。
 const {
+  tasks,
   filter,
   keyword,
-  visibleTasks,
-  stats,
   setFilter,
   addTask,
   toggleTask,
@@ -146,9 +137,13 @@ const {
   clearDone
 } = useTasks()
 
+// 阶段 3：从状态派生出的列表、统计和副作用。
+const { visibleTasks, stats } = useTaskView(tasks, filter, keyword)
+
+// 阶段 8：通过 mitt 给 ToastStack 发通知。
 const { toast } = useToast()
 
-const searchInput = ref(null)
+const searchBar = ref(null)
 const composer = ref(null)
 
 const filters = [
@@ -163,7 +158,8 @@ function createTask(payload) {
 }
 
 function focusSearch() {
-  searchInput.value?.focus()
+  // SearchBar 通过 defineExpose 暴露 focus。
+  searchBar.value?.focus()
 }
 
 function resetComposer() {

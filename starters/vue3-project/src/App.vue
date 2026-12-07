@@ -24,12 +24,12 @@
 </template>
 
 <script setup>
-import ClockBadge from './components/ClockBadge.vue'
-import LegacyStatus from './components/LegacyStatus.vue'
-import StudyBoard from './components/StudyBoard.vue'
-import ThemeToggle from './components/ThemeToggle.vue'
-import ToastStack from './components/ToastStack.vue'
-import { provideTheme } from './composables/useTheme'
+import ClockBadge from './stages/04-lifecycle/ClockBadge.vue'
+import LegacyStatus from './stages/01-shell/LegacyStatus.vue'
+import StudyBoard from './app/StudyBoard.vue'
+import ThemeToggle from './stages/01-shell/ThemeToggle.vue'
+import ToastStack from './stages/08-communication/ToastStack.vue'
+import { provideTheme } from './stages/01-shell/useTheme'
 
 // 在根组件提供主题，所有后代都能 inject。
 // 这里也演示了 script setup 与 provide/inject 的配合。

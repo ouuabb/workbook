@@ -8,7 +8,7 @@
 
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import emitter from '../utils/emitter'
+import emitter from '../../shared/utils/emitter'
 
 const toasts = ref([])
 const timers = new Set()

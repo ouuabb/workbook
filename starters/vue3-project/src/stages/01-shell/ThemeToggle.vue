@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { useTheme } from '../composables/useTheme'
+import { useTheme } from './useTheme'
 
 const { theme, toggleTheme } = useTheme()
 </script>

@@ -31,12 +31,13 @@ export default {
   finalProject: {
     title: '学习工作台：18 个知识点的综合练习',
     brief:
-      '把 18 个 Vue 3 核心知识点放进同一个可运行的单页项目：任务列表、表单、统计、主题、通知和组件插槽都能操作。先运行，再按阶段改造。',
+      '把 18 个 Vue 3 核心知识点放进同一个可运行的单页项目：任务列表、表单、统计、主题、通知和组件插槽都能操作。源码按 src/stages/01-shell 到 08-communication 分阶段组织，先运行，再按阶段改造。',
     requirements: [
       '一个可直接运行的工作台，不接后端，不做登录。',
       '任务能新增、完成、删除、筛选，并持久化到 localStorage。',
       '至少五个子组件，覆盖 props、emits、v-model、插槽和 mitt。',
       '至少三个 composable，覆盖任务、时钟和通知。',
+      '每个阶段目录有独立 README，最终在 src/app/StudyBoard.vue 拼装。',
       '用 computed、watch、watchEffect、模板 ref 和 provide/inject 串起交互。'
     ],
     checks: [

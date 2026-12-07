@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import { useClock } from '../composables/useClock'
+import { useClock } from './useClock'
 
 const { time } = useClock()
 </script>
