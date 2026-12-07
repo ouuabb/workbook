@@ -55,30 +55,30 @@ npm run dev
 | Router 嵌套路由 | `/settings` 下的 general/data |
 | Router query | 集合搜索、历史方法筛选 |
 | 编程式导航 | 保存请求、历史重放、删除后跳转 |
-| 路由懒加载 | `router/index.js` 的动态 import |
+| 路由懒加载 | `src/stages/09-router/index.js` 的动态 import |
 | 全局守卫 | 校验请求是否存在、设置页面标题 |
 | 路由独享守卫 | 集合详情前的 `beforeEnter` |
 | 组件内守卫 | `RequestDetailView.vue` 的 `onBeforeRouteLeave` |
-| meta / scrollBehavior / 404 | `router/index.js` |
+| meta / scrollBehavior / 404 | `src/stages/09-router/index.js` |
 | Pinia Options Store | `settings`、`environments` |
 | Pinia Setup Store | `collections`、`history` |
 | getters / actions | 各 store |
 | storeToRefs | 各页面 |
 | $patch | 设置页恢复默认、重置数据 |
-| $subscribe | `stores/index.js` 的持久化插件 |
-| Pinia 插件 | `stores/index.js` |
+| $subscribe | `src/stages/08-settings/pinia.js` 的持久化插件 |
+| Pinia 插件 | `src/stages/08-settings/pinia.js` |
 | 跨 store | 删除集合时清理历史 |
-| localStorage | `stores/index.js` |
+| localStorage | `src/stages/08-settings/pinia.js` |
 
 ## 代码阅读顺序
 
-1. `src/stores/`：先看数据形状，再看动作。
-2. `src/router/index.js`：页面和守卫。
-3. `src/App.vue`：导航、provide、ToastHost。
-4. `src/pages/HomeView.vue`：请求从编辑到响应的主流程。
-5. `src/pages/RequestDetailView.vue`：编辑草稿与离开守卫。
-6. `src/pages/SettingsGeneralView.vue`：Options API 对照和 provide/inject。
-7. `src/components/`：输入、面板、列表、响应、通知。
+1. `src/stages/01-shell/`：入口、应用外壳、全局样式。
+2. `src/stages/02-workbench/`：请求草稿、发送、响应。
+3. `src/stages/03-collections/` 和 `04-detail/`：集合、请求详情。
+4. `src/stages/05-history/` 和 `06-environments/`：历史、环境变量。
+5. `src/stages/07-feedback/` 和 `08-settings/`：通知、设置、持久化。
+6. `src/stages/09-router/index.js`：页面和守卫。
+7. 每个阶段先读同目录的 `README.md`。
 
 ## 知识点解释
 

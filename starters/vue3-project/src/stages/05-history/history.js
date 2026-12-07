@@ -1,0 +1,45 @@
+/**
+ * 阶段 05-history · 请求历史
+ *
+ * 本文件职责：历史 Store：最近 50 条请求记录，按集合清理。
+ * 本阶段目标：记录最近请求，支持按方法筛选、重放和清空。
+ * 关键知识点：Setup Store、数组上限、query 同步、编程式导航
+ * 阅读顺序：history.js → HistoryView.vue
+ *
+ * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。
+ */
+
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import { uid } from '../02-workbench/format.js'
+
+/**
+ * Setup Store：历史记录是一个有上限的数组。
+ * 这里不做网络，只负责保存“已经发生过的请求”，供历史页重放。
+ */
+export const useHistoryStore = defineStore('history', () => {
+  const entries = ref([])
+  const count = computed(() => entries.value.length)
+
+  function record(entry) {
+    entries.value.unshift({
+      id: uid('run'),
+      at: new Date().toISOString(),
+      status: 0,
+      elapsed: 0,
+      ...entry,
+    })
+    // 历史只保留最近 50 条，避免 localStorage 无限增长。
+    entries.value = entries.value.slice(0, 50)
+  }
+
+  function removeForCollection(collectionId) {
+    entries.value = entries.value.filter((entry) => entry.collectionId !== collectionId)
+  }
+
+  function clear() {
+    entries.value = []
+  }
+
+  return { entries, count, record, removeForCollection, clear }
+})

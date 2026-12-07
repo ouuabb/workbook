@@ -1,0 +1,49 @@
+<script setup>
+/**
+ * 阶段 08-settings · 设置与状态持久化
+ *
+ * 本文件职责：数据设置：清空集合、历史、设置，理解 $patch 与跨 store。
+ * 本阶段目标：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
+ * 关键知识点：Options Store、$patch、$subscribe、插件、provide / inject、$refs / $parent
+ * 阅读顺序：pinia.js → settings.js → SettingsView.vue → SettingsGeneralView.vue → OptionsApiLab.vue
+ *
+ * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。
+ */
+
+import { useCollectionsStore } from '../03-collections/collections.js'
+import { useHistoryStore } from '../05-history/history.js'
+import { useSettingsStore } from './settings.js'
+import { useToast } from '../07-feedback/useToast.js'
+
+const collections = useCollectionsStore()
+const history = useHistoryStore()
+const settings = useSettingsStore()
+const toast = useToast()
+
+function resetAll() {
+  if (!window.confirm('清空集合、历史和设置？此操作不可撤销。')) return
+  collections.reset()
+  history.clear()
+  // $patch 一次改多个设置字段；插件会通过 $subscribe 写回 localStorage。
+  settings.$patch({ compact: false, timeout: 10000 })
+  toast.show('本地数据已重置')
+}
+</script>
+
+<template>
+  <div class="section">
+    <div class="section-head">
+      <h2>本地数据</h2>
+      <span class="hint">{{ collections.count }} 个集合 · {{ history.count }} 条历史</span>
+    </div>
+
+    <p class="hint">
+      所有数据保存在 localStorage 键 <code>vue3-api-console-v1</code> 中。
+      清空后，集合会恢复为一条 JSONPlaceholder 示例。
+    </p>
+
+    <div class="actions">
+      <button class="btn danger" type="button" @click="resetAll">重置本地数据</button>
+    </div>
+  </div>
+</template>

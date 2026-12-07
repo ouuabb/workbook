@@ -6,11 +6,11 @@
 
 **目标**：理解项目结构，确认空壳可以运行。
 
-**文件**：`README.md`、`router/index.js`
+**文件**：`README.md`、`src/stages/09-router/index.js`
 
 **步骤**
 
-1. 读 `src/main.js` 和 `src/App.vue`，说出 pinia、router、App 的启动顺序。
+1. 读 `src/main.js` 和 `src/stages/01-shell/App.vue`，说出 pinia、router、App 的启动顺序。
 2. 打开 `/`、`/collections`、`/history`、`/settings/general`、一个不存在的地址。
 3. 观察 404 和设置页的嵌套路由。
 
@@ -24,7 +24,7 @@
 
 **目标**：完成“编辑请求 → 发送 → 看响应”的主流程。
 
-**文件**：`src/pages/HomeView.vue`
+**文件**：`src/stages/02-workbench/HomeView.vue`
 
 **步骤**
 
@@ -129,7 +129,7 @@
 
 **目标**：v-model、$attrs、props/emits、插槽。
 
-**文件**：`components/AppInput.vue`、`KeyValueEditor.vue`、`RequestList.vue`、`ResponsePanel.vue`
+**文件**：`src/stages/02-workbench/AppInput.vue`、`KeyValueEditor.vue`、`RequestList.vue`、`ResponsePanel.vue`
 
 **步骤**
 
@@ -148,7 +148,7 @@
 
 **目标**：跨组件通知，卸载时清理。
 
-**文件**：`components/ToastHost.vue`、`composables/useToast.js`
+**文件**：`src/stages/07-feedback/ToastHost.vue`、`composables/useToast.js`
 
 **步骤**
 
@@ -166,7 +166,7 @@
 
 **目标**：用 Pinia 插件统一恢复和持久化。
 
-**文件**：`src/stores/index.js`
+**文件**：`src/stages/08-settings/pinia.js`
 
 **步骤**
 
@@ -186,7 +186,7 @@
 
 **目标**：全局/路由独享/组件内三类守卫，以及最终联调。
 
-**文件**：`router/index.js`、`RequestDetailView.vue`、全部页面
+**文件**：`src/stages/09-router/index.js`、`RequestDetailView.vue`、全部页面
 
 **步骤**
 

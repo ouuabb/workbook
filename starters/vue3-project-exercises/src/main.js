@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
-import { pinia } from './stores'
-import router from './router'
-import App from './App.vue'
+import { pinia } from './stages/08-settings/pinia.js'
+import router from './stages/09-router/index.js'
+import App from './stages/01-shell/App.vue'
 import './styles.css'
 
 // 注意顺序：先安装 Pinia，再安装 Router。

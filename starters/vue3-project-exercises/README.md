@@ -20,32 +20,36 @@ npm run dev
 
 ```text
 src/
-  App.vue                 导航、provide、ToastHost
-  main.js                 createApp / pinia / router
-  router/index.js         路由与守卫（已保留路由表，守卫留 TODO）
-  stores/                 数据契约（已给数据结构，部分动作留 TODO）
-  components/             输入、参数编辑、请求列表、响应面板、通知
-  pages/                  主要页面，全部留 TODO
-  composables/            useRequestRunner、useToast
-  utils/                  URL、格式化、事件总线
-  styles.css              极简样式
-docs/stages.md            分阶段任务
+  main.js                         createApp / pinia / router
+  styles.css                      极简样式
+  stages/
+    01-shell/                    App.vue + 阶段说明
+    02-workbench/                HomeView + 输入/响应组件
+    03-collections/              集合页、集合 store、请求列表
+    04-detail/                   请求详情 + 离开守卫
+    05-history/                  历史页 + 历史 store
+    06-environments/             环境页 + 环境 store
+    07-feedback/                 ToastHost + mitt
+    08-settings/                 设置、持久化插件、Options API 对照
+    09-router/                   路由表 + 404
+    10-integration/              验收说明
+docs/stages.md                   分阶段任务
 ```
 
 ## 阶段
 
 | 阶段 | 主题 | 主要文件 |
 | --- | --- | --- |
-| 01 | 能跑起来 | `README.md`、`router/index.js` |
-| 02 | 请求工作台 | `pages/HomeView.vue` |
-| 03 | 集合与请求 | `pages/CollectionsView.vue`、`CollectionDetailView.vue` |
-| 04 | 编辑与离开守卫 | `pages/RequestDetailView.vue` |
-| 05 | 历史与 query | `pages/HistoryView.vue` |
-| 06 | 环境变量 | `pages/EnvironmentsView.vue` |
-| 07 | 组件契约 | `components/AppInput.vue`、`KeyValueEditor.vue` |
-| 08 | 通知与 mitt | `components/ToastHost.vue`、`composables/useToast.js` |
-| 09 | Pinia 持久化与插件 | `stores/index.js` |
-| 10 | 路由守卫与集成 | `router/index.js`、全部页面 |
+| 01 | 能跑起来 | `README.md`、`src/stages/09-router/index.js` |
+| 02 | 请求工作台 | `src/stages/02-workbench/HomeView.vue` |
+| 03 | 集合与请求 | `src/stages/03-collections/CollectionsView.vue`、`src/stages/03-collections/CollectionDetailView.vue` |
+| 04 | 编辑与离开守卫 | `src/stages/04-detail/RequestDetailView.vue` |
+| 05 | 历史与 query | `src/stages/05-history/HistoryView.vue` |
+| 06 | 环境变量 | `src/stages/06-environments/EnvironmentsView.vue` |
+| 07 | 组件契约 | `src/stages/02-workbench/AppInput.vue`、`src/stages/02-workbench/KeyValueEditor.vue` |
+| 08 | 通知与 mitt | `src/stages/07-feedback/ToastHost.vue`、`src/stages/07-feedback/useToast.js` |
+| 09 | Pinia 持久化与插件 | `src/stages/08-settings/pinia.js` |
+| 10 | 路由守卫与集成 | `src/stages/09-router/index.js`、全部页面 |
 
 每个阶段的目标、步骤和验收标准都在 `docs/stages.md`。
 
