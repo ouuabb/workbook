@@ -15,6 +15,15 @@ import { deflateRawSync } from 'node:zlib'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const contentRoot = path.join(root, 'content', 'courses')
 const assetsRoot = path.join(root, 'assets')
+const styleRoot = path.join(assetsRoot, 'css')
+const styleParts = [
+  '00-base.css',
+  '10-home.css',
+  '20-lesson.css',
+  '30-extras.css',
+  '40-practice.css',
+  '50-source.css'
+]
 const startersRoot = path.join(root, 'starters')
 const siteRoot = path.join(root, 'site')
 
@@ -1010,9 +1019,11 @@ async function build() {
   await fs.mkdir(siteRoot, { recursive: true })
 
   await fs.mkdir(path.join(siteRoot, 'assets'), { recursive: true })
-  for (const name of ['site.css', 'site.js']) {
-    await fs.copyFile(path.join(assetsRoot, name), path.join(siteRoot, 'assets', name))
-  }
+  const styles = await Promise.all(
+    styleParts.map((name) => fs.readFile(path.join(styleRoot, name), 'utf8'))
+  )
+  await fs.writeFile(path.join(siteRoot, 'assets', 'site.css'), styles.join('\n'), 'utf8')
+  await fs.copyFile(path.join(assetsRoot, 'site.js'), path.join(siteRoot, 'assets', 'site.js'))
 
   if (existsSync(startersRoot)) {
     await fs.cp(startersRoot, path.join(siteRoot, 'starters'), {

@@ -1,0 +1,500 @@
+/* 首页、课程首页、方法与本地准备。由 scripts/build.mjs 按文件名顺序合并。 */
+
+/* ---------- 首页 ---------- */
+.home-hero {
+  padding-top: 3.2rem;
+  padding-bottom: 2.2rem;
+}
+
+.home-hero h1 {
+  max-width: 900px;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.home-hero h1 em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.hero-lead {
+  max-width: 72ch;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.section {
+  padding-block: 2.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.section-note {
+  max-width: 320px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.course-card {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.course-card:hover {
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.course-card-top,
+.course-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.course-card h2 {
+  max-width: 16ch;
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.65rem;
+}
+
+.course-card-subtitle {
+  margin-bottom: 0.8rem;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.course-card > p:not(.course-card-subtitle) {
+  max-width: 46ch;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.course-card-meta {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.course-card-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 1rem;
+  color: var(--green-deep);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.course-card--blue .course-card-link,
+.course-card--blue .course-card-subtitle,
+.course-card--blue .eyebrow {
+  color: var(--blue);
+}
+
+.course-card--amber .course-card-link,
+.course-card--amber .course-card-subtitle,
+.course-card--amber .eyebrow {
+  color: var(--amber);
+}
+
+.course-card--violet .course-card-link,
+.course-card--violet .course-card-subtitle,
+.course-card--violet .eyebrow {
+  color: var(--violet);
+}
+
+/* ---------- 首页方法/本地准备 ---------- */
+.method-panel,
+.starter-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.method-panel h2,
+.starter-panel h2 {
+  max-width: 13ch;
+  margin-bottom: 0;
+}
+
+.method-list {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method-list li,
+.practice-steps li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.method-list li > span,
+.practice-steps li > span {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.method-list strong,
+.practice-steps strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.method-list p,
+.practice-steps p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.starter-panel {
+  margin-top: 1rem;
+}
+
+.starter-panel p {
+  max-width: 46ch;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.starter-links {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.starter-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+}
+
+.starter-link:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--paper-soft);
+}
+
+.starter-link span {
+  font-weight: 700;
+}
+
+.starter-link small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+
+/* ---------- 课程首页 ---------- */
+.course-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  padding-top: 2.8rem;
+  padding-bottom: 2rem;
+}
+
+.course-hero h1 {
+  max-width: 12ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.course-hero-copy > p:not(.eyebrow) {
+  max-width: 60ch;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.course-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.course-facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-facts dt {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.course-facts dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.course-facts a {
+  color: var(--green);
+}
+
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-bottom: 5rem;
+}
+
+.course-main {
+  min-width: 0;
+}
+
+.course-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.course-intro h2 {
+  margin-bottom: 0;
+}
+
+.course-intro > p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.phase-block {
+  padding-top: 2.2rem;
+}
+
+.phase-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.phase-heading h2 {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+.phase-heading > span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.lesson-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.lesson-row {
+  display: grid;
+  grid-template-columns: 2.3rem minmax(0, 1fr) auto 1.2rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding 160ms ease, background 160ms ease;
+}
+
+.lesson-row:hover {
+  padding-inline: 0.6rem;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.65);
+}
+
+.lesson-number,
+.lesson-duration {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.lesson-main {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.lesson-main strong {
+  font-size: 0.98rem;
+}
+
+.lesson-main > span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-arrow {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+
+.final-card {
+  display: block;
+  margin-top: 2.5rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--green-deep);
+  border-radius: var(--radius);
+  color: var(--green-deep);
+  background: var(--lime);
+  text-decoration: none;
+}
+
+.final-card:hover {
+  color: var(--green-deep);
+  background: #e8f6a6;
+}
+
+.final-card h2 {
+  margin: 0.4rem 0 0.5rem;
+  font-size: 1.65rem;
+}
+
+.final-card p {
+  max-width: 58ch;
+  margin-bottom: 0.8rem;
+  color: var(--green-deep);
+  font-size: 0.9rem;
+}
+
+.final-card .eyebrow {
+  color: var(--green-deep);
+}
+
+.course-aside {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: 96px;
+}
+
+.aside-card {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.aside-card h3 {
+  margin-bottom: 0.45rem;
+}
+
+.aside-card p {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.aside-card--muted {
+  border-style: dashed;
+  background: transparent;
+}
+
+.mini-command {
+  margin: 0.9rem 0 0;
+  padding: 0.8rem;
+  overflow: auto;
+  border-radius: 8px;
+  color: var(--code-text);
+  background: var(--code-bg);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.mini-command code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}

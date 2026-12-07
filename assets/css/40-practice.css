@@ -1,0 +1,75 @@
+/* 练习模板。由 scripts/build.mjs 按文件名顺序合并。 */
+
+/* 练习模板：只留骨架和 TODO，学习者直接复制。 */
+.practice-template {
+  margin: 20px 0 24px;
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+}
+
+.practice-template:first-child {
+  margin-top: 0;
+}
+
+.practice-template-head {
+  margin-bottom: 1rem;
+}
+
+.practice-template-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.practice-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--lime);
+  background: var(--green-deep);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.practice-hint {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+}
+
+.practice-template-head h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.practice-template-head p:not(.eyebrow) {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.practice-template .code-box {
+  border-color: #1d3a29;
+  box-shadow: none;
+}
+
+.practice-template .code-head {
+  background: #183326;
+}
+
+.practice-template + .practice-steps {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--line-strong);
+}
