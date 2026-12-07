@@ -18,7 +18,7 @@ npm run dev     # 构建并启动预览，http://127.0.0.1:4174/
 | 课程 | 单点 | 结课练习 |
 | --- | --- | --- |
 | Vue 2 + Vuex 3 + Router 3 | 17 节 | 三页学习清单 |
-| Vue 3 核心（Composition API） | 19 节 | 一页可筛选清单 |
+| Vue 3 核心（Composition API） | 19 节 | 学习工作台（18 个知识点综合项目） |
 | Vue Router 4 | 8 节 | 一条五页路由链 |
 | Pinia 4 | 8 节 | 一个能持久化的购物车 |
 
@@ -33,6 +33,15 @@ npm run dev     # 构建并启动预览，http://127.0.0.1:4174/
 5. **自检 / 常见错误 / 参考答案**：做完再看答案。
 
 Vue 3 的 57 个原始练习文件另见站点「源码」页，所有注释按原样展示。它们包含拆分前的 Router/Pinia 示例，作为历史参考保留；当前主线以三门独立课程为准。
+
+### Vue 3 综合项目
+
+Vue 3 的结课练习不是单页清单，而是一个可直接运行的学习工作台：
+
+- 下载：`starters/vue3-project-starter.tgz`，或课程结课页的「下载综合项目」。
+- 源码：`starters/vue3-project/`，端口 `5175`。
+- 覆盖 18 个核心知识点，分 8 个阶段，README 内含逐阶段改造任务。
+- 先运行，再按阶段合上参考实现复写；不要从零搭环境。
 
 ## 两日冲刺
 
@@ -55,6 +64,7 @@ npm run dev
 
 - Vue 2：`http://127.0.0.1:5172/`
 - Vue 3：`http://127.0.0.1:5173/`
+- Vue 3 综合项目：`http://127.0.0.1:5175/`
 - Vue Router / Pinia：直接复用 Vue 3 starter，不再重复安装一套 Vite 项目。
 
 单文件示例放进 `src/views/Playground.vue`；多文件示例按页面标题补到 `src/` 对应目录。练习模板只要求补 TODO，不要整页照抄。
@@ -69,7 +79,7 @@ content/courses/       课程数据和 Vue 3 原始源码
   pinia/              8 个单点 + practice.js
 scripts/               静态站生成器与预览服务
 assets/                样式与复制脚本
-starters/              两套本地 starter
+starters/              本地 starter + vue3-project 综合项目
 site/                  生成产物
 .github/workflows/     Pages 自动发布
 ```

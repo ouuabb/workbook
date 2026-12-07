@@ -353,6 +353,7 @@ ${footer(0)}`
 }
 
 function coursePage(course, courses) {
+  const project = course.projectStarter
   const groups = groupByPhase(course.lessons)
   const lessons = groups
     .map(
@@ -399,6 +400,7 @@ function coursePage(course, courses) {
       <div class="hero-actions">
         <a class="button button--primary" href="${course.start}.html">开始第 01 节</a>
         <a class="button button--ghost" href="practice.html">结课练习</a>
+        ${project ? `<a class="button button--ghost" href="${project.path}">下载综合项目</a>` : ''}
       </div>
     </div>
     <dl class="course-facts">
@@ -406,6 +408,7 @@ function coursePage(course, courses) {
       <div><dt>预计时间</dt><dd>${escapeHtml(course.time || '')}</dd></div>
       <div><dt>难度</dt><dd>${escapeHtml(course.level || '')}</dd></div>
       <div><dt>本地项目</dt><dd><a href="${course.starter.path}">下载 starter</a></dd></div>
+      ${project ? `<div><dt>综合项目</dt><dd><a href="${project.path}">下载完整项目</a></dd></div>` : ''}
     </dl>
   </section>
 
@@ -671,8 +674,34 @@ ${footer(1)}`
 }
 
 function practicePage(course, courses) {
+  const project = course.projectStarter
   const requirements = course.finalProject.requirements.map((item) => `<li>${inline(item)}</li>`).join('')
   const checks = course.finalProject.checks.map((item) => `<li>${inline(item)}</li>`).join('')
+  const stages = (course.finalProject.stages || [])
+    .map(
+      (stage, index) => `<li>
+        <span>${String(index + 1).padStart(2, '0')}</span>
+        <div>
+          <strong>${escapeHtml(stage.title)}</strong>
+          <p>${inline(stage.scenario)}</p>
+          <ul class="stage-tasks">${stage.tasks.map((task) => `<li>${inline(task)}</li>`).join('')}</ul>
+          <p class="stage-cover">覆盖：${stage.covers.map((item) => escapeHtml(item)).join(' · ')}</p>
+        </div>
+      </li>`
+    )
+    .join('')
+  const projectButton = project
+    ? `<a class="button button--primary" href="${project.path}">下载综合项目</a>`
+    : ''
+  const starterButton = `<a class="button ${project ? 'button--ghost' : 'button--primary'}" href="${course.starter.path}">下载 starter</a>`
+  const projectAside = project
+    ? `<div class="aside-card">
+        <p class="eyebrow">PROJECT STARTER</p>
+        <h3>${escapeHtml(project.name)}</h3>
+        <p>完整练习项目已经配好依赖和示例数据。解压后运行 <code>${escapeHtml(project.command)}</code>，按阶段改造。</p>
+        <a class="text-link" href="${project.path}">下载综合项目 <span aria-hidden="true">↓</span></a>
+      </div>`
+    : ''
 
   return pageShell({
     title: `${course.finalProject.title} · ${course.title}`,
@@ -688,7 +717,8 @@ function practicePage(course, courses) {
     <h1>${escapeHtml(course.finalProject.title)}</h1>
     <p>${inline(course.finalProject.brief)}</p>
     <div class="hero-actions">
-      <a class="button button--primary" href="${course.starter.path}">下载 starter</a>
+      ${projectButton}
+      ${starterButton}
       <a class="button button--ghost" href="index.html">回到课程目录</a>
     </div>
   </section>
@@ -696,27 +726,32 @@ function practicePage(course, courses) {
     <article class="practice-sheet">
       <section>
         <div class="section-label"><span>01</span><h2>做什么</h2></div>
-        <p>从空项目开始，用这一门课学到的知识做一个三页小应用。不要加登录、后台、权限、图表；只把知识点串起来。</p>
+        <p>${project ? '先运行综合项目，再按阶段改造。它已经包含可操作的页面和数据流，不需要从空文件开始。' : '从空项目开始，用这一门课学到的知识做一个三页小应用。'}不要加登录、后台、权限、图表；只把知识点串起来。</p>
         <ol class="requirements">${requirements}</ol>
       </section>
       <section>
-        <div class="section-label"><span>02</span><h2>怎么交</h2></div>
+        <div class="section-label"><span>02</span><h2>怎么练</h2></div>
         <ol class="practice-steps practice-steps--large">
-          <li><span>1</span><div><strong>先画三页</strong><p>在纸上写清三个路由和每页需要的数据，再开始写代码。</p></div></li>
-          <li><span>2</span><div><strong>逐页实现</strong><p>每完成一页，回看对应课程章节；遇到问题先查自己的代码，不要先搜答案。</p></div></li>
+          <li><span>1</span><div><strong>先运行</strong><p>${project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
+          <li><span>2</span><div><strong>按阶段复写</strong><p>每进入一个阶段，先合上参考实现，按任务独立写一遍，再对照差异。</p></div></li>
           <li><span>3</span><div><strong>自己验收</strong><p>按下面的标准逐条走一遍，把不能解释的地方补回课程。</p></div></li>
         </ol>
       </section>
+      ${stages ? `<section>
+        <div class="section-label"><span>03</span><h2>项目分阶段</h2></div>
+        <ol class="practice-steps practice-steps--large practice-stages">${stages}</ol>
+      </section>` : ''}
       <section>
-        <div class="section-label"><span>03</span><h2>验收标准</h2></div>
+        <div class="section-label"><span>${stages ? '04' : '03'}</span><h2>验收标准</h2></div>
         <ul class="check-list check-list--roomy">${checks}</ul>
       </section>
     </article>
     <aside class="course-aside">
+      ${projectAside}
       <div class="aside-card">
         <p class="eyebrow">STARTER</p>
         <h3>${escapeHtml(course.starter.name)}</h3>
-        <p>已经配好依赖和路由入口。把代码放进 <code>src/views/Playground.vue</code>，或按需新增文件。</p>
+        <p>已经配好依赖和入口。把单点练习代码放进 <code>src/views/Playground.vue</code>，或按需新增文件。</p>
         <a class="text-link" href="${course.starter.path}">下载 starter <span aria-hidden="true">↓</span></a>
       </div>
       <div class="aside-card aside-card--muted">
@@ -849,6 +884,25 @@ async function build() {
         })
       } catch (error) {
         throw new Error(`打包 ${course.id} starter 失败: ${error.message}`)
+      }
+    }
+
+    // 综合项目 starter 独立于单点 starter，按目录去重后一起打包。
+    const projectDirs = new Set(
+      courses.map((course) => course.projectStarter?.dir).filter(Boolean)
+    )
+
+    for (const dir of projectDirs) {
+      const starterDir = path.join(startersRoot, dir)
+      if (!existsSync(starterDir)) continue
+      const archive = path.join(siteRoot, 'starters', `${dir}-starter.tgz`)
+      try {
+        execFileSync('tar', ['-czf', archive, '-C', startersRoot, dir], {
+          stdio: 'pipe',
+          windowsHide: true
+        })
+      } catch (error) {
+        throw new Error(`打包 ${dir} starter 失败: ${error.message}`)
       }
     }
   }
