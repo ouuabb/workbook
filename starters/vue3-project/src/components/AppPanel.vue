@@ -1,31 +1,18 @@
 <script setup>
 /**
- * 带插槽的容器。
- *
- * 默认插槽放正文；header 和 footer 是具名插槽。
- * 父组件可以决定内容，容器只负责布局。
+ * 一个最小的面板插槽组件。
+ * header / actions / footer 是具名插槽，默认插槽放正文。
  */
-defineProps({
-  title: { type: String, default: '' },
-  note: { type: String, default: '' },
-})
 </script>
 
 <template>
   <section class="panel">
-    <header class="panel__head">
-      <div>
-        <h2 v-if="title">{{ title }}</h2>
-        <p v-if="note" class="muted">{{ note }}</p>
-      </div>
-      <slot name="header" />
+    <header v-if="$slots.header || $slots.actions" class="panel-head">
+      <div><slot name="header" /></div>
+      <div><slot name="actions" /></div>
     </header>
-
-    <div class="panel__body">
-      <slot />
-    </div>
-
-    <footer v-if="$slots.footer" class="panel__foot">
+    <slot />
+    <footer v-if="$slots.footer" class="panel-foot">
       <slot name="footer" />
     </footer>
   </section>

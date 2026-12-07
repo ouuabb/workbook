@@ -1,21 +1,39 @@
 <script setup>
-/**
- * TODO 阶段 06：用 mitt 接收 toast。
- *
- * 需要：
- * - onMounted 订阅 toast。
- * - onUnmounted 取消订阅。
- * - 消息自动消失。
- */
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { emitter } from '../utils/emitter'
 
-const messages = ref([])
+const items = ref([])
+const timers = new Map()
+
+function push(payload) {
+  const id = `${Date.now()}-${Math.random()}`
+  items.value.push({ id, ...payload })
+  timers.set(
+    id,
+    setTimeout(() => remove(id), 2600),
+  )
+}
+
+function remove(id) {
+  items.value = items.value.filter((item) => item.id !== id)
+  const timer = timers.get(id)
+  if (timer) clearTimeout(timer)
+  timers.delete(id)
+}
+
+// 订阅 mitt；卸载时把监听和定时器一起清掉。
+onMounted(() => emitter.on('toast', push))
+onUnmounted(() => {
+  emitter.off('toast', push)
+  timers.forEach((timer) => clearTimeout(timer))
+  timers.clear()
+})
 </script>
 
 <template>
-  <div class="toasts" aria-live="polite">
-    <p v-for="item in messages" :key="item.id" class="toast">
-      {{ item.text }}
-    </p>
+  <div class="toast-host" aria-live="polite">
+    <div v-for="item in items" :key="item.id" class="toast" :class="item.type">
+      {{ item.message }}
+    </div>
   </div>
 </template>

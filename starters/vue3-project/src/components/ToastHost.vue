@@ -1,38 +1,39 @@
 <script setup>
-/**
- * 全局提示。
- *
- * 订阅 mitt 的 toast 事件。
- * 组件卸载时取消订阅，避免旧的计时器继续改已销毁组件。
- */
 import { onMounted, onUnmounted, ref } from 'vue'
-import { emitter } from '../utils/emitter.js'
+import { emitter } from '../utils/emitter'
 
-const messages = ref([])
-let nextId = 1
+const items = ref([])
+const timers = new Map()
 
-function onToast(text) {
-  const id = nextId++
-  messages.value.push({ id, text })
-
-  window.setTimeout(() => {
-    messages.value = messages.value.filter((item) => item.id !== id)
-  }, 2400)
+function push(payload) {
+  const id = `${Date.now()}-${Math.random()}`
+  items.value.push({ id, ...payload })
+  timers.set(
+    id,
+    setTimeout(() => remove(id), 2600),
+  )
 }
 
-onMounted(() => {
-  emitter.on('toast', onToast)
-})
+function remove(id) {
+  items.value = items.value.filter((item) => item.id !== id)
+  const timer = timers.get(id)
+  if (timer) clearTimeout(timer)
+  timers.delete(id)
+}
 
+// 订阅 mitt；卸载时把监听和定时器一起清掉。
+onMounted(() => emitter.on('toast', push))
 onUnmounted(() => {
-  emitter.off('toast', onToast)
+  emitter.off('toast', push)
+  timers.forEach((timer) => clearTimeout(timer))
+  timers.clear()
 })
 </script>
 
 <template>
-  <div class="toasts" aria-live="polite">
-    <p v-for="item in messages" :key="item.id" class="toast">
-      {{ item.text }}
-    </p>
+  <div class="toast-host" aria-live="polite">
+    <div v-for="item in items" :key="item.id" class="toast" :class="item.type">
+      {{ item.message }}
+    </div>
   </div>
 </template>

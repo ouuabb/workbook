@@ -1,43 +1,43 @@
+import { createPinia } from 'pinia'
+
+const STORAGE_KEY = 'vue3-api-console-v1'
+
+function readAll() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}
+  } catch {
+    return {}
+  }
+}
+
+function writeAll(value) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+  } catch {
+    // 隐私模式或容量已满时不打断练习。
+  }
+}
+
+export const pinia = createPinia()
+
 /**
- * Pinia 持久化插件。
+ * 持久化插件：
+ * 1. store 创建时，先从 localStorage 恢复同 id 的快照；
+ * 2. 之后用 $subscribe 监听变化，节流前只做最简单的同步写入。
  *
- * 插件在 store 创建后执行，因此可以在这里恢复旧状态。
- * $subscribe 监听后续修改，把状态写回 localStorage。
- * detached: true 表示订阅不跟随组件卸载。
+ * 这是教学项目，所以持久化逻辑故意写得很直白；
+ * 真实项目还要考虑版本号、迁移和防抖。
  */
-const PREFIX = 'reading-list:'
-
-function read(key) {
-  try {
-    const raw = localStorage.getItem(key)
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
-}
-
-function write(key, state) {
-  try {
-    localStorage.setItem(key, JSON.stringify(state))
-  } catch {
-    // 隐私模式或空间不足时忽略，页面仍可正常使用。
-  }
-}
-
-export function persistedState({ store }) {
-  const key = `${PREFIX}${store.$id}`
-  const saved = read(key)
-
-  if (saved) {
-    // $patch 可以一次合并多个字段，不必逐个赋值。
-    // 注意：这里只恢复可序列化的普通状态。
-    store.$patch(saved)
-  }
+pinia.use(({ store }) => {
+  const saved = readAll()[store.$id]
+  if (saved) store.$patch(saved)
 
   store.$subscribe(
     (_mutation, state) => {
-      write(key, state)
+      const next = readAll()
+      next[store.$id] = JSON.parse(JSON.stringify(state))
+      writeAll(next)
     },
     { detached: true },
   )
-}
+})

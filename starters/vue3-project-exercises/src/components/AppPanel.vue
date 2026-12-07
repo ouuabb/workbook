@@ -1,27 +1,19 @@
 <script setup>
 /**
- * TODO 阶段 05：补齐具名插槽。
- *
- * 现在只有默认插槽。
- * 需要增加 header 和 footer，并只在有内容时渲染 footer。
+ * 一个最小的面板插槽组件。
+ * header / actions / footer 是具名插槽，默认插槽放正文。
  */
-defineProps({
-  title: { type: String, default: '' },
-  note: { type: String, default: '' },
-})
 </script>
 
 <template>
   <section class="panel">
-    <header class="panel__head">
-      <div>
-        <h2 v-if="title">{{ title }}</h2>
-        <p v-if="note" class="muted">{{ note }}</p>
-      </div>
+    <header v-if="$slots.header || $slots.actions" class="panel-head">
+      <div><slot name="header" /></div>
+      <div><slot name="actions" /></div>
     </header>
-
-    <div class="panel__body">
-      <slot />
-    </div>
+    <slot />
+    <footer v-if="$slots.footer" class="panel-foot">
+      <slot name="footer" />
+    </footer>
   </section>
 </template>

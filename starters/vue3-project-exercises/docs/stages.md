@@ -1,226 +1,204 @@
-# 练习阶段
+# 分阶段 TODO
 
-每个阶段只改与该阶段相关的文件。完成后运行项目，逐条验收。
+每个阶段都按“目标 → 要改的文件 → 步骤 → 验收”写。不要跳阶段；每完成一个阶段，先跑一次 `npm run build`。
 
-## 01 根组件与守卫
+## 01 能跑起来
 
-目标：理解根组件、组合式 API 入口和全局守卫。
+**目标**：理解项目结构，确认空壳可以运行。
 
-文件：
+**文件**：`README.md`、`router/index.js`
 
-- `src/router/index.js`
-- `src/pages/WelcomePage.vue`
-- `src/stores/session.js`
+**步骤**
 
-任务：
+1. 读 `src/main.js` 和 `src/App.vue`，说出 pinia、router、App 的启动顺序。
+2. 打开 `/`、`/collections`、`/history`、`/settings/general`、一个不存在的地址。
+3. 观察 404 和设置页的嵌套路由。
 
-- [ ] 在 `router/index.js` 的 `beforeEach` 中实现：没有名字时跳到欢迎页，并保留 `redirect`。
-- [ ] 已登录时访问欢迎页，改为回首页。
-- [ ] 确认 `WelcomePage.vue` 保存名字后能跳到原地址。
+**验收**
 
-验收：
+- 根路径能看到“请求工作台”的练习版空页。
+- 设置页能切换“通用 / 数据”。
+- 不存在的地址显示 404。
 
-- 清空 localStorage 后打开 `/books`，地址变成 `/welcome?redirect=/books`。
-- 输入名字后回到 `/books`。
-- 刷新后仍保持登录状态。
+## 02 请求工作台
 
-## 02 Pinia 状态
+**目标**：完成“编辑请求 → 发送 → 看响应”的主流程。
 
-目标：区分 ref、reactive、toRef 和 toRefs。
+**文件**：`src/pages/HomeView.vue`
 
-文件：
+**步骤**
 
-- `src/stores/books.js`
-- `src/pages/BookDetailPage.vue`
+1. 建 `draft`：method、url、params、headers、body。
+2. 用 `toRefs(draft)` 或直接访问字段，把 method、URL、body 接到页面。
+3. 用 `useRequestRunner` 发送；显示 loading、错误、状态码、耗时和 JSON。
+4. 用 `computed` 得到替换 `{{baseUrl}}` 后的实际 URL。
+5. 用 `watch` 读取 `route.query.replay`，从历史载入请求。
+6. 用 `watchEffect` 修改 `document.title`。
+7. 发送成功后调用 `history.record()`。
+8. 保存到集合：新建请求，跳到请求详情。
 
-任务：
+**验收**
 
-- [ ] 完成 `filteredBooks` 的筛选和排序。
-- [ ] 完成 `stats` 的统计。
-- [ ] 完成 `addBook`、`updateBook`、`removeBook`、`toggleStatus`。
-- [ ] 在详情页用 `toRef` 监听 `props.id`。
-- [ ] 页面用 `storeToRefs` 读取 store，而不是直接解构。
+- 默认 GET 请求能返回数据（需要网络；失败时显示错误）。
+- 停止按钮能取消。
+- 刷新页面后默认请求还在。
+- 历史页出现一条记录。
 
-验收：
+## 03 集合与请求
 
-- 新增书目后列表出现。
-- 切换状态后统计变化。
-- 刷新后数据仍在。
+**目标**：集合 CRUD、请求列表、详情跳转。
 
-## 03 computed、watch 与 watchEffect
+**文件**：`CollectionsView.vue`、`CollectionDetailView.vue`
 
-目标：区分派生值和副作用。
+**步骤**
 
-文件：
+1. 集合页用 `storeToRefs` 取 `collections`。
+2. 搜索词写进 `route.query.q`；`watch` 双向同步。
+3. 用 `computed` 过滤，展示空状态。
+4. 新建集合；删除前 `confirm`。
+5. 集合详情用 `toRef(props, 'collectionId')` 取 id。
+6. 新建请求后跳 `/collections/:collectionId/requests/:requestId`。
+7. 用 `RequestList` 的作用域插槽放“编辑/删除”。
 
-- `src/pages/BooksPage.vue`
-- `src/pages/StatsPage.vue`
-- `src/stores/books.js`
+**验收**
 
-任务：
+- 刷新后搜索词还在。
+- 新建的集合能看到，能删。
+- 集合详情能看到请求并能跳到编辑页。
 
-- [ ] 搜索和状态筛选都使用 `computed`，不要在模板里写复杂逻辑。
-- [ ] 用 `watch` 把关键词和状态同步到 URL query。
-- [ ] 用 `watch` 监听 query 变化，浏览器后退时恢复筛选。
-- [ ] 用 `watchEffect` 更新统计页标题。
+## 04 编辑与离开守卫
 
-验收：
+**目标**：编辑草稿、保存、删除、未保存离开确认。
 
-- 刷新 `/books?q=设计&status=reading` 时条件仍在。
-- 点浏览器后退，输入框和筛选跟着恢复。
-- 切到统计页，标签标题变化。
+**文件**：`RequestDetailView.vue`
 
-## 04 生命周期与模板 ref
+**步骤**
 
-目标：在正确时机读写 DOM。
+1. `toRef` 取两个路由参数。
+2. 用 `reactive` 建草稿；`watch` 参数变化时重新载入。
+3. 在输入事件里标记 `dirty`。
+4. 保存调用 `updateRequest`，删除调用 `removeRequest`。
+5. 用 `onBeforeRouteLeave` 在 dirty 时 confirm。
 
-文件：
+**验收**
 
-- `src/components/ClockBadge.vue`
-- `src/pages/WelcomePage.vue`
-- `src/pages/BooksPage.vue`
-- `src/components/BaseInput.vue`
+- 修改后再返回会弹确认；不改不弹。
+- 保存后刷新还是新值。
+- 删除后回集合详情。
 
-任务：
+## 05 历史与 query
 
-- [ ] 在欢迎页挂载后聚焦输入框。
-- [ ] 书单页的“聚焦搜索”按钮调用子组件暴露的方法。
-- [ ] 时钟组件在卸载时清理定时器。
-- [ ] 解释为什么不能在 `setup` 顶层直接操作 DOM。
+**目标**：筛选条件与 URL 同步，重放请求。
 
-验收：
+**文件**：`HistoryView.vue`
 
-- 打开欢迎页，输入框自动获得焦点。
-- 点“聚焦搜索”，光标进入搜索框。
-- 反复切换页面，控制台没有定时器相关警告。
+**步骤**
 
-## 05 组件通信
+1. `storeToRefs(history)` 取 entries。
+2. 方法筛选写进 `route.query.method`。
+3. `watch` query 和本地筛选值，双向同步。
+4. 重放跳到 `/?replay=:id`。
+5. 清空前 confirm。
 
-目标：props、emits 和插槽。
+**验收**
 
-文件：
+- 刷新后方法筛选还保留。
+- 点重放后首页出现对应请求。
+- 清空后列表为空。
 
-- `src/components/BookCard.vue`
-- `src/components/AppPanel.vue`
-- `src/pages/BooksPage.vue`
+## 06 环境变量
 
-任务：
+**目标**：可选环境、可写 computed、`{{baseUrl}}` 替换。
 
-- [ ] 子组件只通过 props 接收 book。
-- [ ] 子组件通过 emits 发出 `edit/remove/toggle`，不直接改数组。
-- [ ] 给 `BookCard` 补 `meta` 作用域插槽。
-- [ ] 给 `AppPanel` 补 `header`、`footer` 具名插槽。
+**文件**：`EnvironmentsView.vue`
 
-验收：
+**步骤**
 
-- 删除、切换、进入详情都由父页面处理。
-- 插槽内容能显示，且作用域中的 `book` 可用。
+1. `storeToRefs` 取 items 和 activeId。
+2. 用 `computed` 找当前环境。
+3. 用可写 computed 把 baseUrl 输入接到 `setVariable`。
+4. 添加环境后自动切换。
 
-## 06 v-model、$attrs 与实例 ref
+**验收**
 
-目标：写一个可复用输入框。
+- 切换环境后请求实际 URL 变化。
+- 刷新后当前环境还在。
+- 请求 URL 里能看到 `{{baseUrl}}` 被替换。
 
-文件：
+## 07 组件契约
 
-- `src/components/BaseInput.vue`
-- `src/components/ToastHost.vue`
-- `src/utils/emitter.js`
+**目标**：v-model、$attrs、props/emits、插槽。
 
-任务：
+**文件**：`components/AppInput.vue`、`KeyValueEditor.vue`、`RequestList.vue`、`ResponsePanel.vue`
 
-- [ ] 用 `modelValue` 和 `update:modelValue` 实现 v-model。
-- [ ] 用 `inheritAttrs: false` 和 `useAttrs` 把外部属性透传给 input。
-- [ ] 用 `defineExpose` 暴露 `focus()`。
-- [ ] 用 mitt 发送和接收 toast，组件卸载时取消订阅。
+**步骤**
 
-验收：
+1. 读 `AppInput`：`modelValue`、`update:modelValue`、`inheritAttrs:false`、`$attrs`、`defineExpose`。
+2. 读 `KeyValueEditor`：props.rows 不可直接改，必须 emit 新数组。
+3. 读 `RequestList`：作用域插槽如何把 request 交给父级。
+4. 读 `ResponsePanel`：AppPanel 的具名插槽和 inject。
 
-- 父页面的 v-model 能同步输入。
-- `placeholder`、`aria-label` 能落到 input 上。
-- toast 出现后自动消失。
+**验收**
 
-## 07 详情页与路由参数
+- 在父组件用 `ref` 调 `AppInput.focus()`。
+- 修改一行参数不会直接改 props。
+- 列表插槽能拿到当前请求。
 
-目标：把动态路由、表单和离开守卫串起来。
+## 08 通知与 mitt
 
-文件：
+**目标**：跨组件通知，卸载时清理。
 
-- `src/pages/BookDetailPage.vue`
-- `src/components/ParentProbe.vue`
+**文件**：`components/ToastHost.vue`、`composables/useToast.js`
 
-任务：
+**步骤**
 
-- [ ] 用动态参数 `id` 找到 book。
-- [ ] 用 `reactive` 保存表单草稿。
-- [ ] 修改后标记 dirty。
-- [ ] 用 `onBeforeRouteLeave` 阻止未保存离开。
-- [ ] 用 `defineExpose` 暴露标题，让 `ParentProbe` 读取。
+1. 读 `utils/emitter.js` 的事件总线。
+2. `ToastHost` 用 `emitter.on('toast', ...)` 订阅。
+3. 定时移除通知；卸载时清理所有 timer 和监听。
+4. 用 `useToast().show()` 在保存、删除、错误时发通知。
 
-验收：
+**验收**
 
-- 直接打开 `/books/b-1` 能显示。
-- 修改后返回会弹确认。
-- 保存后 dirty 清除。
+- 保存后右下角出现通知，2.6 秒后消失。
+- 连续点击不会留下无法清除的 timer。
 
-## 08 路由进阶
+## 09 Pinia 持久化与插件
 
-目标：嵌套路由、懒加载、meta、滚动和 404。
+**目标**：用 Pinia 插件统一恢复和持久化。
 
-文件：
+**文件**：`src/stores/index.js`
 
-- `src/router/index.js`
-- `src/pages/SettingsPage.vue`
+**步骤**
 
-任务：
+1. 读存储键 `vue3-api-console-v1`。
+2. 在 `pinia.use` 里按 `store.$id` 恢复快照。
+3. 用 `$subscribe` 把状态写回；注意 `detached: true`。
+4. 设置页用 `$patch` 恢复默认。
+5. 数据页重置集合、历史、设置。
 
-- [ ] 确认所有页面使用 `import()` 懒加载。
-- [ ] 给 `/settings` 加嵌套子路由。
-- [ ] 给每个页面加 `meta.title`，在 `afterEach` 更新标题。
-- [ ] 404 路由使用 `/:pathMatch(.*)*`。
-- [ ] 实现 `scrollBehavior`：浏览器返回恢复位置，其余回顶部。
+**验收**
 
-验收：
+- 刷新后集合、历史、超时设置都还在。
+- 修改设置后 localStorage 里有 `settings` 快照。
+- 重置后恢复默认集合。
 
-- `/settings/profile` 和 `/settings/appearance` 都能显示。
-- 随便访问不存在的地址会显示 404。
-- 浏览器后退时页面位置合理。
+## 10 路由守卫与集成
 
-## 09 Pinia 插件与组合
+**目标**：全局/路由独享/组件内三类守卫，以及最终联调。
 
-目标：持久化和跨 store 读取。
+**文件**：`router/index.js`、`RequestDetailView.vue`、全部页面
 
-文件：
+**步骤**
 
-- `src/stores/index.js`
-- `src/stores/books.js`
-- `src/stores/session.js`
+1. 全局 `beforeEach`：请求 id 不存在时回集合；设置 `document.title`。
+2. 路由独享 `beforeEnter`：集合不存在时回集合列表。
+3. 组件内 `onBeforeRouteLeave`：未保存确认。
+4. `scrollBehavior` 回到顶部或恢复位置。
+5. 从首页到集合、详情、历史、环境、设置完整走一遍。
 
-任务：
+**验收**
 
-- [ ] 在插件中读取 localStorage，并用 `$patch` 恢复。
-- [ ] 用 `$subscribe` 写回状态。
-- [ ] 让 `books` 在新增时读取 session 的名字。
-- [ ] 用 `storeToRefs` 解构页面需要的数据。
-
-验收：
-
-- 刷新后数据仍在。
-- 清空 localStorage 后回到初始状态。
-- 新增书目的 owner 是当前读者。
-
-## 10 集成与验收
-
-目标：把前面的功能串起来。
-
-任务：
-
-- [ ] 首页统计和最近书目正确。
-- [ ] 书单搜索、筛选、新增、删除、切换正常。
-- [ ] 详情保存后列表同步。
-- [ ] 设置页的显示密度能改变页面。
-- [ ] 所有页面在 760px 和手机宽度下可读。
-
-最终验收：
-
-- 从欢迎页开始，完成“新增 → 筛选 → 详情 → 修改 → 统计 → 刷新”整条链路。
-- 不引入后端，不引入 UI 库。
+- 手改一个不存在的请求 id，会回到集合或 404。
+- 页面标题随路由变化。
+- 后退时滚动位置合理。
+- `npm run build` 通过。

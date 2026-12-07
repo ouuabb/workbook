@@ -1,111 +1,107 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useSessionStore } from '../stores/session.js'
+import { useCollectionsStore } from '../stores/collections'
 
-/**
- * 路由表。
- *
- * 页面全部懒加载，首屏只下载当前页面。
- * /settings 使用嵌套路由，父页面只负责 tabs 和 RouterView。
- */
 const routes = [
-  {
-    path: '/welcome',
-    name: 'welcome',
-    component: () => import('../pages/WelcomePage.vue'),
-    meta: { public: true, title: '开始' },
-  },
   {
     path: '/',
     name: 'home',
-    component: () => import('../pages/HomePage.vue'),
-    meta: { title: '首页' },
+    component: () => import('../pages/HomeView.vue'),
+    meta: { title: '请求工作台' },
   },
   {
-    path: '/books',
-    name: 'books',
-    component: () => import('../pages/BooksPage.vue'),
-    meta: { title: '书单' },
+    path: '/collections',
+    name: 'collections',
+    component: () => import('../pages/CollectionsView.vue'),
+    meta: { title: '集合' },
   },
   {
-    path: '/books/:id',
-    name: 'book-detail',
-    component: () => import('../pages/BookDetailPage.vue'),
+    path: '/collections/:collectionId',
+    name: 'collection-detail',
+    component: () => import('../pages/CollectionDetailView.vue'),
     props: true,
-    meta: { title: '书目详情' },
+    meta: { title: '集合详情' },
+    // 路由级守卫：集合不存在时直接回列表，不把空页面渲染出来。
+    beforeEnter: (to) => {
+      const collections = useCollectionsStore()
+      if (!collections.byId(String(to.params.collectionId))) {
+        return { name: 'collections' }
+      }
+    },
   },
   {
-    path: '/stats',
-    name: 'stats',
-    component: () => import('../pages/StatsPage.vue'),
-    meta: { title: '统计' },
+    path: '/collections/:collectionId/requests/:requestId',
+    name: 'request-detail',
+    component: () => import('../pages/RequestDetailView.vue'),
+    props: true,
+    meta: { title: '请求详情' },
+  },
+  {
+    path: '/history',
+    name: 'history',
+    component: () => import('../pages/HistoryView.vue'),
+    meta: { title: '历史' },
+  },
+  {
+    path: '/environments',
+    name: 'environments',
+    component: () => import('../pages/EnvironmentsView.vue'),
+    meta: { title: '环境变量' },
   },
   {
     path: '/settings',
-    component: () => import('../pages/SettingsPage.vue'),
-    meta: { title: '设置' },
+    component: () => import('../pages/SettingsView.vue'),
     children: [
+      { path: '', redirect: { name: 'settings-general' } },
       {
-        path: '',
-        redirect: { name: 'settings-profile' },
+        path: 'general',
+        name: 'settings-general',
+        component: () => import('../pages/SettingsGeneralView.vue'),
+        meta: { title: '通用设置' },
       },
       {
-        path: 'profile',
-        name: 'settings-profile',
-        component: () => import('../pages/settings/ProfilePane.vue'),
-        meta: { title: '读者资料' },
-      },
-      {
-        path: 'appearance',
-        name: 'settings-appearance',
-        component: () => import('../pages/settings/AppearancePane.vue'),
-        meta: { title: '显示设置' },
+        path: 'data',
+        name: 'settings-data',
+        component: () => import('../pages/SettingsDataView.vue'),
+        meta: { title: '数据设置' },
       },
     ],
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
-    component: () => import('../pages/NotFoundPage.vue'),
-    meta: { public: true, title: '页面不存在' },
+    component: () => import('../pages/NotFoundView.vue'),
+    meta: { title: '页面不存在' },
   },
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior(to, from, savedPosition) {
+  // 前进/后退时回到顶部；hash 导航保留定位能力。
+  scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
     if (to.hash) return { el: to.hash, behavior: 'smooth' }
     return { top: 0 }
   },
 })
 
-/**
- * 全局前置守卫。
- *
- * 没有名字时，除公开页外都重定向到 /welcome，并保存原地址。
- * 已登录访问欢迎页时回首页，避免重复填写。
- */
 router.beforeEach((to) => {
-  const session = useSessionStore()
-
-  if (!to.meta.public && !session.hasName) {
-    return {
-      name: 'welcome',
-      query: { redirect: to.fullPath },
+  // 全局守卫处理“跨页面数据校验”。
+  // 这不是登录鉴权，而是确认集合和请求仍然存在。
+  if (to.name === 'request-detail') {
+    const collections = useCollectionsStore()
+    const collection = collections.byId(String(to.params.collectionId))
+    if (!collection) return { name: 'collections' }
+    if (!collection.requests.some((item) => item.id === to.params.requestId)) {
+      return { name: 'collection-detail', params: { collectionId: to.params.collectionId } }
     }
   }
-
-  if (to.name === 'welcome' && session.hasName) {
-    return { name: 'home' }
-  }
-
   return true
 })
 
-// afterEach 在导航完成后执行，适合改标题、上报等收尾工作。
 router.afterEach((to) => {
-  document.title = `${to.meta.title || '阅读清单'} · 阅读清单`
+  // meta 是路由的静态信息，适合放标题、是否需要登录等标记。
+  document.title = `${to.meta.title || 'API 调试台'} · API 调试台`
 })
 
 export default router

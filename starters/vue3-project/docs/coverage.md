@@ -1,62 +1,58 @@
 # 知识点覆盖清单
 
-这份清单对应练习册的 18 篇 Vue 3 笔记，以及 Router、Pinia 的核心内容。每一条都能在项目里找到实际代码，而不是只写在注释里。
+本文件只列位置，不重复教程。配合 `README.md` 的代码阅读顺序使用。
 
-## Vue 3 核心
+## 基础与响应式
 
-- setup：`src/App.vue` 的顶层变量直接在模板使用。
-- script setup：所有单文件组件都使用 `<script setup>`。
-- ref：`src/stores/books.js` 的 `books`、`filter`、`keyword`。
-- reactive：`src/pages/BookDetailPage.vue` 的表单草稿。
-- ref 与 reactive 对比：store 整体替换数组；表单只改字段。
-- toRef：详情页把 `props.id` 变成可监听的 ref。
-- toRefs：页面通过 `storeToRefs` 解构 store。
-- computed：筛选结果、统计、问候语和标题。
-- watch：书单页同步 URL query。
-- watchEffect：统计页更新 `document.title`。
-- 生命周期：`ClockBadge.vue`、`ToastHost.vue`。
-- 模板 ref：欢迎页输入框、书单搜索框。
-- 组件实例 ref：`BaseInput.vue` 通过 `defineExpose` 暴露 `focus()`。
-- props：`BookCard.vue`、`AppPanel.vue`。
-- composables：`useToast.js`。
-- props 与 emits：`BookCard.vue` 发出 `edit/remove/toggle`。
-- mitt：`utils/emitter.js` 和 `ToastHost.vue`。
-- v-model：`BaseInput.vue` 的 `modelValue` 与 `update:modelValue`。
-- $attrs：`BaseInput.vue` 把未声明属性透传给 input。
-- $refs：父页面通过模板 ref 调用子组件方法。
-- $parent：`ParentProbe.vue` 演示读取父组件暴露值。
-- provide/inject：`App.vue` 提供 `appName`。
-- 具名插槽：`AppPanel.vue` 的 `header`、`footer`。
-- 作用域插槽：`BookCard.vue` 的 `meta`、`actions` 插槽。
+- **setup / script setup**：`src/App.vue`、所有页面和组件。
+- **ref**：`src/pages/HomeView.vue` 的 `urlInput`、`response`、`loading`；`src/composables/useRequestRunner.js` 的 `elapsed`。
+- **reactive**：`src/pages/HomeView.vue` 的 `draft`；`src/pages/RequestDetailView.vue` 的 `draft`。
+- **ref / reactive 对比**：`HomeView.vue` 的注释；草稿是 reactive，响应是 ref。
+- **toRef**：`CollectionDetailView.vue` 用 `toRef(props, 'collectionId')`；`RequestDetailView.vue` 用 `toRef` 取两个路由参数。
+- **toRefs**：`HomeView.vue` 把 `draft` 的字段拆成 ref。
+- **computed**：`HomeView.vue` 的 `actualUrl` / `responseText`；`CollectionsView.vue` 的 `filtered`。
+- **computed setter**：`EnvironmentsView.vue` 的 `baseUrl` 计算属性。
+- **watch**：`HomeView.vue` 监听 replay 查询参数；`CollectionsView.vue` 监听搜索词并同步 query。
+- **watchEffect**：`HomeView.vue` 根据当前请求修改 document.title。
+- **生命周期**：`useRequestRunner.js` 在 `onUnmounted` 里停止请求和计时器；`ToastHost.vue` 清理 mitt 订阅。
+- **模板 ref / defineExpose**：`AppInput.vue` 暴露 `focus()`；`HomeView.vue` 用 `urlInput.value.focus()`。
 
-## Vue Router
+## 组件
 
-- 路由表与命名路由：`src/router/index.js`。
-- 动态参数：`/books/:id`，通过 `props: true` 传入。
-- 嵌套路由：`/settings` 下的 `profile`、`appearance`。
-- 编程式导航：保存、删除、欢迎页跳转。
-- 懒加载：所有页面使用 `import()`。
-- 全局前置守卫：没有名字时跳欢迎页。
-- 组件内守卫：详情页未保存时阻止离开。
-- 路由元信息：`meta.title`。
-- 滚动行为：`scrollBehavior`。
-- 404：`/:pathMatch(.*)*`。
+- **props**：`AppPanel.vue`、`KeyValueEditor.vue`、`RequestList.vue`、`ResponsePanel.vue`。
+- **props / emits**：`KeyValueEditor.vue` 用 `modelValue` 接收行，`update:rows` 回传；`RequestList.vue` 用作用域插槽暴露 `request`。
+- **v-model / $attrs**：`AppInput.vue` 的 `modelValue`、`update:modelValue`，以及禁用 `inheritAttrs` 后手动绑定 `$attrs`。
+- **slots**：`AppPanel.vue` 的具名插槽；`RequestList.vue` 的作用域插槽。
+- **provide / inject**：`App.vue` 提供 `appSettings`；`ResponsePanel.vue` 注入。
+- **Options API 对照**：`OptionsApiLab.vue` 和 `OptionsApiChild.vue` 演示 `$refs`、`$parent`。
+
+## 逻辑复用
+
+- **composable**：`useRequestRunner.js` 负责发送、取消、超时、耗时；`useToast.js` 负责通知。
+- **mitt**：`utils/emitter.js` 创建事件总线；`ToastHost.vue` 订阅，`useToast.js` 发布。
+
+## 路由
+
+- **动态路由**：`/collections/:collectionId/requests/:requestId`。
+- **嵌套路由**：`/settings` 的 general/data 子路由。
+- **query 同步**：`CollectionsView.vue` 的搜索；`HistoryView.vue` 的方法筛选。
+- **编程式导航**：保存后跳转、重放历史、删除后返回。
+- **懒加载**：`router/index.js` 的所有页面 import。
+- **全局前置守卫**：`router.beforeEach` 检查请求是否存在并设置标题。
+- **路由独享守卫**：`/collections/:collectionId` 的 `beforeEnter`。
+- **组件内守卫**：`RequestDetailView.vue` 的 `onBeforeRouteLeave`。
+- **meta**：`router/index.js` 的标题字段。
+- **scrollBehavior**：`router/index.js`。
+- **404**：通配路由和 `NotFoundView.vue`。
 
 ## Pinia
 
-- Options Store：`session.js`。
-- Setup Store：`books.js`、`ui.js`。
-- state：读者、书单、界面偏好。
-- getter：`hasName`、`stats`、`filteredBooks`。
-- action：新增、更新、删除、切换状态、保存名字。
-- storeToRefs：首页、书单、统计。
-- $patch：持久化插件恢复状态。
-- $subscribe：持久化插件监听变化。
-- 插件：`stores/index.js`。
-- 组合 store：`books.js` 读取 `session.js` 的读者名。
-
-## 刻意不做
-
-- TypeScript：本次只练 JavaScript 和 Vue 核心。
-- 登录、后端、权限：路由守卫只用本地名字演示。
-- 组件库、动画、主题系统：样式只保留可读性。
+- **Options Store**：`stores/settings.js`、`stores/environments.js`。
+- **Setup Store**：`stores/collections.js`、`stores/history.js`。
+- **state / getters / actions**：每个 store。
+- **storeToRefs**：`CollectionsView.vue`、`HistoryView.vue`、`SettingsGeneralView.vue`、`EnvironmentsView.vue`。
+- **$patch**：设置页恢复默认；数据页重置。
+- **$subscribe**：`stores/index.js` 的持久化插件。
+- **Pinia 插件**：`stores/index.js` 创建时恢复状态，订阅时写回。
+- **跨 store**：`collections.removeCollection` 调用 `history.removeForCollection`。
+- **persist key**：`vue3-api-console-v1`。

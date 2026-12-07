@@ -1,17 +1,14 @@
-/**
- * TODO 阶段 09：Pinia 持久化插件。
- *
- * 目标：
- * 1. 创建 store 后读取 localStorage。
- * 2. 用 $patch 恢复状态。
- * 3. 用 $subscribe 写回状态。
- * 4. 处理 JSON 解析失败。
- */
-const PREFIX = 'reading-list-exercise:'
+import { createPinia } from 'pinia'
 
-export function persistedState({ store }) {
-  // 现在什么也不做，所以刷新后数据会丢失。
-  // 在这里补完插件，键名使用 PREFIX + store.$id。
-  void store
-  void PREFIX
-}
+// TODO 阶段 09：补持久化插件。
+//
+// 目标：
+// 1. 存储键使用 vue3-api-console-v1。
+// 2. store 创建时按 store.$id 从 localStorage 恢复快照。
+// 3. 用 store.$subscribe 把变化写回；使用 { detached: true }。
+// 4. localStorage 读写失败时不要让应用崩溃。
+//
+// 参考版：starters/vue3-project/src/stores/index.js
+// 注意：先自己写；不要直接复制。
+
+export const pinia = createPinia()

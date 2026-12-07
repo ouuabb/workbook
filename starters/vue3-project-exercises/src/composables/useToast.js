@@ -1,15 +1,13 @@
-import { emitter } from '../utils/emitter.js'
+import { emitter } from '../utils/emitter'
 
 /**
- * 发送一条短提示。
- *
- * composable 不是组件，它只复用逻辑，不产生 DOM。
- * 任何页面或 store 都可以调用。
+ * 一个极薄的 toast composable。
+ * 只负责发事件；真正的列表、定时器和清理在 ToastHost 里。
  */
 export function useToast() {
-  function notify(text) {
-    emitter.emit('toast', String(text))
+  function show(message, type = 'info') {
+    emitter.emit('toast', { message: String(message), type })
   }
 
-  return { notify }
+  return { show }
 }

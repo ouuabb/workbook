@@ -1,54 +1,37 @@
 <script setup>
-/**
- * 根组件。
- *
- * 知识点：
- * - provide 向所有后代提供只读信息。
- * - computed 汇总当前页面标题。
- * - RouterLink 负责声明式导航。
- */
-import { computed, provide } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { provide } from 'vue'
+import { RouterLink, RouterView } from 'vue-router'
 import ToastHost from './components/ToastHost.vue'
-import { useSessionStore } from './stores/session.js'
-import { useUiStore } from './stores/ui.js'
+import { useSettingsStore } from './stores/settings'
 
-const route = useRoute()
-const session = useSessionStore()
-const ui = useUiStore()
+const settings = useSettingsStore()
 
-// 后代组件可以用 inject('appName') 读取。
-provide('appName', '阅读清单')
-
-const pageTitle = computed(() => route.meta.title || '阅读清单')
+// provide / inject：App 把设置对象提供给整棵组件树。
+// 子组件不需要逐层 props，就能读到全局设置。
+provide('appSettings', settings)
 </script>
 
 <template>
-  <div class="app" :class="{ 'app--compact': ui.compact }">
-    <header class="topbar">
-      <div class="topbar__inner">
-        <RouterLink class="brand" to="/">阅读清单</RouterLink>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <RouterLink class="brand" to="/">API 调试台</RouterLink>
+      <nav class="nav" aria-label="主导航">
+        <RouterLink to="/">工作台</RouterLink>
+        <RouterLink to="/collections">集合</RouterLink>
+        <RouterLink to="/history">历史</RouterLink>
+        <RouterLink to="/environments">环境</RouterLink>
+        <RouterLink to="/settings/general">设置</RouterLink>
+      </nav>
+    </div>
+  </header>
 
-        <nav v-if="session.hasName" class="nav" aria-label="主导航">
-          <RouterLink to="/">首页</RouterLink>
-          <RouterLink to="/books">书单</RouterLink>
-          <RouterLink to="/stats">统计</RouterLink>
-          <RouterLink to="/settings">设置</RouterLink>
-        </nav>
+  <main class="container">
+    <RouterView />
+  </main>
 
-        <span v-if="session.hasName" class="reader">{{ session.displayName }}</span>
-      </div>
-    </header>
+  <footer class="site-footer">
+    纯前端练习项目。请求直接发往公开 API；数据只保存在当前浏览器的 localStorage。
+  </footer>
 
-    <main class="main">
-      <p class="eyebrow">{{ pageTitle }}</p>
-      <RouterView />
-    </main>
-
-    <footer class="footer">
-      <span>Vue 3 综合练习 · 极简版</span>
-    </footer>
-
-    <ToastHost />
-  </div>
+  <ToastHost />
 </template>

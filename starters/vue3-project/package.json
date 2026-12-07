@@ -1,12 +1,12 @@
 {
-  "name": "reading-list-reference",
-  "version": "1.0.0",
+  "name": "vue3-api-console",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5175",
+    "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --port 5175"
+    "preview": "vite preview --port 4175 --strictPort"
   },
   "dependencies": {
     "mitt": "^3.0.1",
