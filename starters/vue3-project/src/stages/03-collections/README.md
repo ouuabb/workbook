@@ -2,12 +2,21 @@
 
 > 参考版：用 Pinia 管理集合，完成列表、搜索、创建、删除与集合详情。
 
-## 先读
+## 逐文件导读
 
-- `collections.js`
-- `CollectionsView.vue`
-- `CollectionDetailView.vue`
-- `RequestList.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `collections.js` | Setup Store、state / getter / action 边界、跨 store 调用 | `seedCollections` 与 `removeCollection` | 能说出为什么 `byId` 是 getter、`addRequest` 是 action |
+| `CollectionsView.vue` | `storeToRefs`、`computed` 过滤、query 同步、编程式导航 | 两个 `watch` 各自的方向 | 搜索后地址栏出现 `?q=`，刷新/后退都还能还原 |
+| `CollectionDetailView.vue` | 路由 props、`toRef`、可选值兜底 | `props: true` 与 `toRef(props, 'collectionId')` | 同一集合下切换请求时页面不重建，但数据跟随参数变化 |
+| `RequestList.vue` | 展示组件、作用域插槽、命名路由跳转 | `<slot name="actions" :request="request">` | 能解释“插槽内容由父组件提供”的含义 |
+
+## 本阶段读法
+
+1. 先读 `collections.js`：所有页面都只是这份 state 的不同视图。
+2. 再读 `CollectionsView.vue`：理解“URL 是筛选状态的一部分”。
+3. 然后读 `CollectionDetailView.vue`：看路由参数怎么变成组件 props。
+4. 最后读 `RequestList.vue`：纯展示组件，适合练 props 和作用域插槽。
 
 ## 关键知识点
 

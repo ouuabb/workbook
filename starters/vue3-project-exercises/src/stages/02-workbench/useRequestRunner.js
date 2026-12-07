@@ -121,3 +121,36 @@ export function useRequestRunner() {
 
   return { loading, response, error, elapsed, send, stop }
 }
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是“组合式函数”的样板）
+ *
+ * 本文件练什么：把 fetch、取消、超时、计时从页面里抽出来，页面只拿状态和动作。
+ *
+ * 你调用时要知道的契约：
+ *   send({ method, url, headers, body, timeout }) → Promise<void>
+ *     - headers 是 KeyValueEditor 的数组（不是普通对象），内部用 toHeaderObject 转；
+ *     - GET/HEAD 不发送 body；timeout 到点会 abort；
+ *     - 不 throw：失败写进 error.value，页面照常渲染；
+ *     - 每次 send 内部先 stop()，所以并发点击不会留下旧请求。
+ *   stop() → void：取消进行中的请求并清计时器。
+ *   返回的 loading / response / error / elapsed 都是 ref：
+ *     response.value = { status, statusText, headers, body, raw }。
+ *
+ * 在 HomeView 里怎么用：
+ *   const { loading, response, error, elapsed, send, stop } = useRequestRunner()
+ *   按钮 loading 时显示“停止”，点击调用 stop()；否则 submit() 里 await send(...)。
+ *   只有 response.value 存在才写历史（取消/超时不算成功）。
+ *
+ * 验收：
+ *   - 断网或填错域名：error 显示 fetch 的错误文本，页面不白屏；
+ *   - timeout 设 1000，请求慢接口：约 1 秒后 error 显示“请求已取消，或超过设定时间。”；
+ *   - 发送中切走页面：请求被 onUnmounted 取消，控制台无 “state update on unmounted”。
+ *
+ * 常见错误：
+ *   - 在页面里再包一层 try/catch 并以为能拿到错误（这里不 throw）；
+ *   - 把 loading 当普通布尔值写 loading = true（它是 ref，要 .value）；
+ *   - 自己另起 AbortController，和 stop() 的取消逻辑打架。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/useRequestRunner.js
+ */

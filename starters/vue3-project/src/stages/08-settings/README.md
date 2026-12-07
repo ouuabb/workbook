@@ -2,13 +2,25 @@
 
 > 参考版：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
 
-## 先读
+## 逐文件导读
 
-- `pinia.js`
-- `settings.js`
-- `SettingsView.vue`
-- `SettingsGeneralView.vue`
-- `OptionsApiLab.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `pinia.js` | Pinia 插件、`$subscribe`、`$patch`、持久化 | `readAll` / `writeAll` 的 try / catch，以及 `detached: true` | 改设置后刷新页面仍然生效；手动写坏 localStorage 不白屏 |
+| `settings.js` | Options Store、action 里的范围校验 | `setTimeout()` 的两道夹取 | 输入 999 保存后变成 1000；输入 0 不变成 0 |
+| `SettingsView.vue` | 嵌套路由外壳、`RouterLink` 生成地址 | 只读，看两个 `<RouterLink>` 和唯一的 `<RouterView>` | 打开 `/settings` 自动变成 `/settings/general` |
+| `SettingsGeneralView.vue` | `storeToRefs`、`inject` 兜底、`v-model.number`、`$patch` | `inject('appSettings', null)` 与 `settings` 的关系 | 切换紧凑模式，响应区立刻变样式；点“恢复默认”两个值回初始 |
+| `SettingsDataView.vue` | 跨 store 编排、`$patch` 批量修改 | `resetAll()` 里三个 store 的分工 | 重置后集合恢复为 JSONPlaceholder 示例，历史清空 |
+| `OptionsApiLab.vue` | Options API `data` / `methods`、`$refs` | 模板在前、`export default` 在后的结构 | 点“聚焦”按钮，子组件按钮获得焦点 |
+| `OptionsApiChild.vue` | `$parent`、Options API 模板 ref | `parentCount` 与 `notifyParent()` | 子组件能读到父计数，也能反向触发父组件方法 |
+
+## 本阶段读法
+
+1. 先读 `pinia.js`：持久化是“插件 + `$subscribe`”，不是 store 自己写 localStorage。
+2. 再读 `settings.js`：理解“store 负责校验，组件负责展示”。
+3. 然后读三个视图：`SettingsView`（外壳）→ `SettingsGeneralView`（单值编辑）→ `SettingsDataView`（跨 store 编排）。
+4. 最后读 `OptionsApiLab` / `OptionsApiChild`：这是对照用的旧写法，新代码请用模板 ref + emit。
+5. 验收时故意把 localStorage 里的 JSON 改坏，刷新应回落到默认值而不是白屏。
 
 ## 关键知识点
 

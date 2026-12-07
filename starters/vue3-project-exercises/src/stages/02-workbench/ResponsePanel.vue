@@ -49,6 +49,38 @@ const appSettings = inject('appSettings', { compact: false })
 
 const body = computed(() => prettyBody(props.response?.body))
 const status = computed(() => props.response?.status)
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是“props + provide/inject + 插槽”的汇合点）
+ *
+ * 本文件练什么：展示组件如何只依赖 props 和注入，不碰网络、不改父级状态。
+ *   输入 props：loading（Boolean）、error（String）、response（Object|null）、elapsed（Number）。
+ *     response 的形状由 useRequestRunner 决定：
+ *     { status, statusText, headers, body, raw }。
+ *   注入：App.vue provide('appSettings', settings)，这里 inject 拿紧凑模式；
+ *     第二个参数 { compact: false } 是单独使用本组件时的兜底。
+ *   输出：状态码/耗时、Content-Type、格式化后的 body、响应头折叠块。
+ *
+ * 四种渲染分支（改状态就能看到）：
+ *   loading → “请求中……”
+ *   error   → .error-box 显示错误文本
+ *   response→ 状态码 + <pre class="code"> 格式化 JSON
+ *   都没有  → “还没有发送请求。”
+ *
+ * 验收：
+ *   - 200 显示绿色、404/500 显示红色（statusClass）；
+ *   - JSON 缩进正确，纯文本原样显示，空响应体显示“（空响应体）”；
+ *   - 阶段 08 打开紧凑模式后，外层 .panel 多一个 compact 类；
+ *   - 展开“查看响应头”能看到 content-type 等键值。
+ *
+ * 常见错误：
+ *   - 在子组件里直接 fetch，变成第二个请求入口；
+ *   - 把 appSettings.compact 解构出来（const { compact } = inject(...)），丢失响应性；
+ *   - inject 键名和 App.vue 的 provide 不一致，静默拿到默认值。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/ResponsePanel.vue
+ * 本阶段不要改这个文件；它展示的正是 HomeView 要传对的数据形状。
+ */
 </script>
 
 <template>

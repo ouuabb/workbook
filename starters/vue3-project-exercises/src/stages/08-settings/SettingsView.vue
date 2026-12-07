@@ -16,6 +16,31 @@
  */
 
 import { RouterLink, RouterView } from 'vue-router'
+
+/*
+ * 练习指导 · 阶段 08（设置外壳，已完成）
+ *
+ * 本文件练什么：嵌套路由的“父级只做布局 + 第二个 RouterView 出口”。
+ *   输入：无 props；子路由由 ../09-router/index.js 的 children 决定。
+ *   输出：页头 + .settings-nav 二级导航 + <RouterView />（子页面渲染在这里）。
+ *
+ * 路由对应关系：
+ *   /settings          → 空子路由 redirect 到 settings-general，本文件不单独渲染内容
+ *   /settings/general  → SettingsGeneralView
+ *   /settings/data     → SettingsDataView
+ *
+ * 验收：
+ *   - 访问 /settings，地址自动变 /settings/general，只渲染一次页头；
+ *   - 点“通用/数据”，只有 <RouterView /> 区域变化，导航不闪；
+ *   - 刷新 /settings/data 仍是数据页（History 模式由 Vite 回退）。
+ *
+ * 常见错误：
+ *   - 把子页面内容直接写进本文件，嵌套路由失去意义；
+ *   - 忘记 <RouterView />，地址变了但下面空白；
+ *   - 二级导航用 to="/settings"（会又触发 redirect）。
+ *
+ * 参考版：starters/vue3-project/src/stages/08-settings/SettingsView.vue
+ */
 </script>
 
 <template>

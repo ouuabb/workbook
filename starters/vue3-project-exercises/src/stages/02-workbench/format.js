@@ -90,3 +90,39 @@ export function statusClass(status) {
   if (!status) return ''
   return status >= 200 && status < 400 ? 'status-ok' : 'status-bad'
 }
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是纯函数层）
+ *
+ * 本文件练什么：把“不依赖 Vue 的数据处理”单独放一层，页面、store 都能复用。
+ *
+ * 函数契约（输入 → 输出）：
+ *   uid(prefix = 'id') → string
+ *     生成 `prefix-xxxx` 的短 id；集合/请求/历史都用它。
+ *   interpolate(text, variables = {}) → string
+ *     只替换 {{name}} 形式的占位符；变量缺失时保留原样（不静默变成 undefined）。
+ *   appendQuery(url, params = []) → string
+ *     过滤空 key，编码 key/value，按 url 里有没有 ? 选 & 或 ?。
+ *   toHeaderObject(rows = []) → object
+ *     请求头数组转 fetch 需要的普通对象，过滤空行。
+ *   prettyBody(body) → string
+ *     字符串原样返回；对象 JSON.stringify(_, null, 2)；null/undefined 返回 ''。
+ *   formatTime(value) → string
+ *     无效日期返回 '—'，否则 zh-CN 的“月日 时分秒”。
+ *   statusClass(status) → '' | 'status-ok' | 'status-bad'
+ *     ResponsePanel 和 HistoryView 用它给状态码上色。
+ *
+ * 验收（在 HomeView / HistoryView 里观察）：
+ *   - 参数填 key=a value=1 → 实际请求出现 ?key=a；key 为空的行不出现；
+ *   - URL 写 {{baseUrl}} 且环境变量存在 → “实际请求”里被替换；
+ *   - 响应是 JSON 时右侧格式化缩进；纯文本时原样显示；
+ *   - 历史里的时间可读，200 显示绿色、500 显示红色。
+ *
+ * 常见错误：
+ *   - 在组件里重复写一遍格式化逻辑，导致两处行为不一致；
+ *   - 把 variables 传成 ref（这里要普通对象，传 variables.value）；
+ *   - 以为 interpolate 会处理缺失变量：它故意保留 {{x}}，让你发现配置问题。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/format.js
+ * 这是唯一允许直接阅读完整实现的工具文件：它没有 Vue 状态，抄思路不算抄答案。
+ */

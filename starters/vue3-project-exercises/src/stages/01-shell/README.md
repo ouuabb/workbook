@@ -5,8 +5,17 @@
 ## 先读
 
 - `src/main.js`
-- `src/App.vue`
+- `src/stages/01-shell/App.vue`
 - `src/styles.css`
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `src/main.js` | 创建应用，`use(pinia)` → `use(router)` → `mount` | 读懂启动顺序，不改 |
+| `src/stages/01-shell/App.vue` | 页头导航、`<RouterView />`、`provide('appSettings')`、`<ToastHost />` | 读 + 改导航文案练习 |
+| `src/styles.css` | 全站类名与布局 | 只读，不改类名 |
+| `src/stages/09-router/index.js` | 路由表 | 只读；阶段 09 才补守卫 |
 
 ## 关键知识点
 
@@ -23,13 +32,26 @@
 
 ## 本阶段必须完成
 
-- [ ] 跑通项目并找到入口文件
-- [ ] 改导航标题，观察页面变化
-- [ ] 把 provide 的键名改一次，再改回
+- [ ] 跑通项目，指出 `main.js` 里四步启动顺序，并解释为什么 Pinia 先于 Router
+- [ ] 找到 `App.vue` 里 5 个导航链接和 `<RouterView />` 的位置
+- [ ] 把导航里的“集合”改成“我的集合”，观察热更新；再改回原文案
+- [ ] 把 `provide` 的键名改一次，刷新观察 `ResponsePanel` 的 inject 是否失效；再改回
+- [ ] 打开一个不存在的地址，确认落到 404
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] 能画出 `main.js → App.vue → RouterView → 阶段页面` 的渲染链。
+- [ ] 5 个导航都能到达；`/settings` 自动变成 `/settings/general`。
+- [ ] 不存在的地址显示 404，不是白屏。
+- [ ] `provide` / `inject` 的键名一致；改键名后能解释失效原因。
+- [ ] 除导航文案外，没有改动功能、样式类名或路由。
+
+## 如何自测
+
+1. 运行 `npm run dev`，打开 `http://127.0.0.1:5176/`。
+2. 依次点 5 个导航，地址栏与页面标题都应变化。
+3. 手动访问 `/settings`（应跳到 `/settings/general`）和 `/no-such-page`（应显示 404）。
+4. 打开控制台，确认没有 “injection not found” 之类的警告。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

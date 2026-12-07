@@ -2,26 +2,49 @@
 /**
  * 阶段 02-workbench · 请求工作台
  *
- * 本文件职责：通用面板：header/actions/footer 三个具名插槽。
- * 本阶段目标：完成“填写请求 → 发送 → 展示响应 → 保存到集合”的主流程。
- * 关键知识点：ref / reactive、toRefs、computed、watch / watchEffect、生命周期、模板 ref、v-model / $attrs、props / emits、具名插槽
- * 阅读顺序：HomeView.vue → useRequestRunner.js → ResponsePanel.vue → AppInput.vue → KeyValueEditor.vue
+ * 【本文件在教什么】
+ * 插槽（slot）的最小可用形态：一个“带壳子的面板”，把标题、操作按钮、页脚这些位置留给使用者填，
+ * 自己只决定“放在哪里、什么时候显示”。本文件没有 props、没有 emits、没有状态——这正是插槽组件的常态：
+ * 它不拥有数据，只拥有布局。
  *
- * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。 *
- * 对应 zx 笔记（知识点说明优先引用这些笔记）：
- * - [Vue 3 的 ref 是什么](https://cordis.234.wiki/notes/9b581499-812c-413f-84e2-635201f7f6b1)
- * - [Vue 3 的 reactive 是什么](https://cordis.234.wiki/notes/cb772820-6e13-45c1-8717-e16ee464194c)
- * - [Vue 3 的 ref 与 reactive 对比](https://cordis.234.wiki/notes/db6a35d7-0c01-443e-ad68-97c82e3d2a40)
- * - [Vue 3 的 toRef 与 toRefs 是什么](https://cordis.234.wiki/notes/a94b9655-fe7d-4737-be14-504a49bb70ef)
- * - [Vue 3 的 computed 是什么](https://cordis.234.wiki/notes/f8789082-9c03-4e60-a5cc-1e33f30816d1)
- * - [Vue 3 的 watch 是什么](https://cordis.234.wiki/notes/332e6f29-a0d9-4ec8-95c2-9da024c088a6)
- * - [Vue 3 的 watchEffect 是什么](https://cordis.234.wiki/notes/7ae8aace-3f74-4e00-a06b-932ad694204d)
- * - [Vue 3 的生命周期钩子是什么](https://cordis.234.wiki/notes/86c236a4-790e-4090-97ec-557ff4115e35)
- * - [Vue 3 的 ref 如何获取 DOM 与组件实例](https://cordis.234.wiki/notes/ac92f87e-ef37-4a94-a8e5-fa564970bec6)
- * - [Vue 3 组件通信：props 与自定义事件](https://cordis.234.wiki/notes/c38a3444-1abd-46bb-87ec-62d874d605ef)
- * - [Vue 3 的 v-model 与 $attrs](https://cordis.234.wiki/notes/cc0df465-6f37-4bad-be4d-27530994060b)
- * - [Vue 3 的 slots 是什么](https://cordis.234.wiki/notes/b5297117-c826-4d75-87b0-548932c6d14b)
+ * 【API 最小用法】
+ *   子组件：
+ *     <slot />                     默认插槽：父组件写在标签中间的内容放这里
+ *     <slot name="header" />       具名插槽：父组件用 <template #header> 填充
+ *   父组件：
+ *     <AppPanel>
+ *       <template #header><h2>标题</h2></template>
+ *       <template #actions><button>保存</button></template>
+ *       正文（自动进默认插槽）
+ *       <template #footer>脚注</template>
+ *     </AppPanel>
+ *   `#header` 是 `v-slot:header` 的简写。
  *
+ * 【在本项目的数据流】
+ *   ResponsePanel.vue（响应面板）把加载中、状态码、耗时塞进 #header，把“复制”按钮塞进 #actions，
+ *   把“显示响应头”的 <details> 塞进 #footer，正文放 <pre>。数据全部由 ResponsePanel 持有，
+ *   AppPanel 只负责排版——所以响应区的外观能统一，而内容逻辑留在各自页面里。
+ *   当前 Search：`grep -rn "AppPanel" src` 能看到它只被 ResponsePanel 使用。
+ *
+ * 【常见错误】
+ *   1. 在父组件里用 `#header="data"` 却对应一个没有传参的 `<slot name="header" />`：
+ *      拿到的是 undefined，模板里访问 data.xxx 直接报错（作用域插槽必须由子组件 :param 传）。
+ *   2. `$slots.header` 的判断是“父组件有没有传这个插槽”，不是“插槽内容是否为空”；
+ *      传了 `<template #header></template>` 也算有，头部会渲染成一条空栏。
+ *   3. 在 <script setup> 里解构 `$slots`：它只能在模板表达式里用（或 `useSlots()`）；
+ *      这里直接用 `$slots` 是模板作用域内的属性，不需要 import。
+ *   4. 给插槽内容再套一层 div 时注意样式：本组件的 panel-head 用 flex 布局，两个 div 分别是左右两侧，
+ *      少包一层 div，按钮会被当成标题的一部分。
+ *   5. 期望父组件“没传插槽时”出现默认文案：不会自动发生，要在 <slot> 内部写默认内容，或在父组件决定。
+ *
+ * 【阅读顺序】
+ *   本文件（插槽的最小骨架）→ ResponsePanel.vue（真实用法：三类插槽 + 作用域）
+ *   → 03-collections/RequestList.vue（作用域插槽，把 request 数据交给父组件渲染）
+ *   → 08-settings/README.md 的「slots」卡片做复习。
+ *
+ * 【对应 zx 笔记】
+ *   - [Vue 3 的 slots 是什么](https://cordis.234.wiki/notes/b5297117-c826-4d75-87b0-548932c6d14b)
+ *   - [Vue 3 组件通信：props 与自定义事件](https://cordis.234.wiki/notes/c38a3444-1abd-46bb-87ec-62d874d605ef)
  */
 
 /**
@@ -32,11 +55,16 @@
 
 <template>
   <section class="panel">
+    <!-- 头部只在“有人传了 header 或 actions”时才渲染，避免空标题栏占位。
+         $slots 是模板里直接可用的对象，键就是插槽名。 -->
     <header v-if="$slots.header || $slots.actions" class="panel-head">
+      <!-- 两层 div 分别是标题区和按钮区，配合 .panel-head 的 flex 做左右分布。 -->
       <div><slot name="header" /></div>
       <div><slot name="actions" /></div>
     </header>
+    <!-- 默认插槽：父组件写在 <AppPanel> 和 </AppPanel> 之间的内容（不含 template 包裹的部分）。 -->
     <slot />
+    <!-- 页脚同理，只在使用方需要时才出现。 -->
     <footer v-if="$slots.footer" class="panel-foot">
       <slot name="footer" />
     </footer>

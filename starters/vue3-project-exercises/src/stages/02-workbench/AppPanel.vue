@@ -28,6 +28,28 @@
  * 一个最小的面板插槽组件。
  * header / actions / footer 是具名插槽，默认插槽放正文。
  */
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是“具名插槽”的样板）
+ *
+ * 本文件练什么：子组件只提供布局位置，内容由父组件决定。
+ *   输入：$slots.header / $slots.actions / $slots.footer（由父组件模板决定有没有）；
+ *   输出：<section class="panel">，默认插槽放在中间。
+ *   注意 v-if="$slots.header || $slots.actions"：没有对应内容时连面板头都不渲染。
+ *
+ * 在哪被使用：ResponsePanel 用 #header 放“响应”、#actions 放状态码、
+ * #footer 放响应头折叠块。父级不传 footer，footer 就不会出现。
+ *
+ * 验收：打开 /，右侧响应区顶部有“响应”；没发请求时没有状态码；
+ * 响应头折叠块只在有响应时出现。
+ *
+ * 常见错误：
+ *   - 把内容写死在 AppPanel 里，组件就不再通用；
+ *   - 用 props 传标题而不是 header 插槽，遇到需要按钮/状态码时又得改组件；
+ *   - 忘记 <slot />，父级正文消失。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/AppPanel.vue
+ */
 </script>
 
 <template>

@@ -51,4 +51,29 @@ export default {
     },
   },
 }
+
+/*
+ * 练习指导 · 阶段 08（Options API 子组件，已完成，只读理解）
+ *
+ * 本文件练什么：子组件自己的模板 ref、自己的 data，以及如何“向上够”父实例。
+ *   输入：无 props（这是旧写法的缺点之一：依赖隐式层级）。
+ *   输出：focus() 被父级调用时聚焦按钮；notifyParent() 调父级 receive()。
+ *
+ * 关键点：
+ *   - 模板 ref="button" 指向真实 <button>，this.$refs.button 是 DOM 元素；
+ *   - this.$parent 是“组件实例的父级”，不是 DOM 父节点；
+ *   - computed parentCount 读父级 count，父级一变这里就重新求值。
+ *
+ * 验收：
+ *   - 父级点“通过 $refs 聚焦”，控制台 document.activeElement 是子组件按钮；
+ *   - 点子组件按钮，父级计数 +1；
+ *   - 父级计数变化时，子组件显示的数字同步更新。
+ *
+ * 常见错误：
+ *   - 把 $parent 当 DOM 用（它没有 querySelector）；
+ *   - 父级没有 receive 方法时不加 typeof 判断，直接调用会抛错；
+ *   - 用 this.$refs.button.focus 少写括号，什么也没发生。
+ *
+ * 参考版：starters/vue3-project/src/stages/08-settings/OptionsApiChild.vue
+ */
 </script>

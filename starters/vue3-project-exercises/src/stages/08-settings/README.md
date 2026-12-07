@@ -4,11 +4,23 @@
 
 ## 先读
 
-- `pinia.js`
-- `settings.js`
-- `SettingsView.vue`
-- `SettingsGeneralView.vue`
-- `OptionsApiLab.vue`
+- `src/stages/08-settings/pinia.js`
+- `src/stages/08-settings/settings.js`
+- `src/stages/08-settings/SettingsView.vue`
+- `src/stages/08-settings/SettingsGeneralView.vue`
+- `src/stages/08-settings/SettingsDataView.vue`
+- `src/stages/08-settings/OptionsApiLab.vue`
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `pinia.js` | `createPinia` + 持久化插件：`readAll`、`writeAll`、恢复、订阅 | **改 3 处 TODO** |
+| `settings.js` | Options Store：`compact`、`timeout`、`toggleCompact`、`setTimeout`、`reset` | **改 3 个 action TODO** |
+| `SettingsView.vue` | 设置外壳 + 嵌套 `RouterView` | 读 |
+| `SettingsGeneralView.vue` | 通用设置、`$patch`、provide/inject | 读，不改 |
+| `SettingsDataView.vue` | 重置集合/历史/设置 | 读，不改 |
+| `OptionsApiLab.vue` / `OptionsApiChild.vue` | `$refs` / `$parent` 旧写法对照 | 读，不改 |
 
 ## 关键知识点
 
@@ -28,13 +40,35 @@
 
 ## 本阶段必须完成
 
-- [ ] 补插件恢复与订阅
-- [ ] 补设置页保存/重置
-- [ ] 补数据清理与旧写法对照
+- [ ] `toggleCompact`：只把 `this.compact` 取反
+- [ ] `setTimeout`：`Number(value)` → `NaN` 回 10000 → clamp 到 1000–60000
+- [ ] `reset`：用 `this.$patch({ compact: false, timeout: 10000 })` 一次恢复
+- [ ] `readAll()`：解析 `localStorage['vue3-api-console-v1']`，失败返回 `{}`
+- [ ] `writeAll(value)`：序列化写回，失败不抛异常
+- [ ] `pinia.use`：先按 `store.$id` 恢复快照，再 `$subscribe(..., { detached: true })` 写回
+- [ ] 写回前重新 `readAll()`，只覆盖当前 store 的键，保留其他 store 快照
+- [ ] 验证 `settings.timeout` 的 clamp（1000–60000）与 `$patch` 重置
+- [ ] 读 `OptionsApiLab` / `OptionsApiChild`，说出 `$refs`、`$parent` 的替代写法
+- [ ] 读 `SettingsDataView`，确认重置前有 `confirm`，且一次跨三个 store
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] `/settings/general` 改超时或紧凑模式，刷新后保持。
+- [ ] localStorage 只有 `vue3-api-console-v1` 一个键，内部按 `collections` / `history` / `environments` / `settings` 分组。
+- [ ] 把该键改成非法 JSON 后刷新，应用仍能启动并回默认值。
+- [ ] 删除集合、发请求、重放之后刷新，三份数据都还在。
+- [ ] `/settings` 重定向到 `/settings/general`；子页只切换内容区。
+- [ ] 能解释 `$patch`、`$subscribe`、`detached: true`、深拷贝各自的作用。
+- [ ] 三个 action 的边界正确：500→1000、999999→60000、abc→10000；`reset` 一次恢复两个默认值。
+- [ ] 能说出 `$refs` / `$parent` 为什么在新代码里不推荐。
+
+## 如何自测
+
+1. 改设置 → 刷新 → 值还在；清空 localStorage → 刷新 → 回默认。
+2. DevTools → Application → Local Storage，检查键名与 JSON 结构。
+3. 手动把值改成 `{oops`，刷新，确认不白屏。
+4. 发请求、建集合、清历史，刷新后逐一核对。
+5. 在数据页点“重置本地数据”，取消一次、确定一次。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

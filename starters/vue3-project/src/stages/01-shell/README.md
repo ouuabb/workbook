@@ -2,11 +2,22 @@
 
 > 参考版：先理解项目怎样启动、导航从哪里来、全局设置怎样提供。
 
-## 先读
+## 逐文件导读
 
-- `src/main.js`
-- `src/App.vue`
-- `src/styles.css`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `src/main.js` | `createApp`、`app.use`、`mount`、安装顺序 | 三个 import 和最后三行调用 | 知道 Pinia 为什么必须比 Router 先安装；能说出 `#app` 在 `index.html` 里 |
+| `src/stages/01-shell/App.vue` | `provide` / `inject`、`RouterLink` / `RouterView`、具名导航 | 模板里的 5 个链接，再回头看 `<script setup>` 里的 `provide('appSettings', settings)` | 改导航文字能看到变化；把 provide 的键名改掉，响应区的“紧凑模式”应失效但不报错（inject 有兜底） |
+| `src/styles.css` | 全局样式与类名约定（不是 Vue API） | 只读，不用改；先扫一眼 `.site-header`、`.page-head`、`.btn` 三类 | 能对上页面里出现的 class 名，知道样式为什么生效 |
+
+> 注意：`src/App.vue` 不存在，外壳组件在 `src/stages/01-shell/App.vue`；项目根目录的 `index.html` 里才有 `#app`。
+
+## 本阶段读法
+
+1. 先读 `src/main.js`：只有 20 多行，但决定了“谁先谁后”。
+2. 再读 `App.vue` 的模板：导航是 `RouterLink`，页面出口是 `RouterView`，两者都由 09-router 的路由表驱动。
+3. 最后看 `provide`：它是本项目“全局设置”的第一站，下一站是 02 阶段的 `ResponsePanel.vue`。
+4. 顺序不要反：先搞清启动，再看页面，否则后面每个页面的 `useRoute()` 都会显得没有来源。
 
 ## 关键知识点
 

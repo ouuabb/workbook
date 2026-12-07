@@ -2,10 +2,19 @@
 
 > 参考版：记录最近请求，支持按方法筛选、重放和清空。
 
-## 先读
+## 逐文件导读
 
-- `history.js`
-- `HistoryView.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `history.js` | Setup Store、数组上限、跨 store 清理 | `record()` 里 `unshift` → `slice(0, 50)` 的顺序 | 连发 60 次后只剩 50 条；删集合后它的历史记录一起消失 |
+| `HistoryView.vue` | `computed` 过滤、query 同步、编程式导航（重放） | 两个 `watch` 的方向，和 `replay()` 只传 id 的设计 | 地址出现 `?method=GET` 且刷新后仍生效；重放能回填工作台 |
+
+## 本阶段读法
+
+1. 先读 `history.js`：历史是“只追加 + 截断”的日志，没有编辑功能。
+2. 再读 `HistoryView.vue` 的 `filtered` 和两个 `watch`：与 03 的搜索是同一套模式。
+3. 最后读 `replay()`：只把 id 交给工作台，接收端在 `02-workbench/HomeView.vue` 的 `watch(route.query.replay)`。
+4. 对照思考：为什么历史记录里存的是带 `{{baseUrl}}` 的原始 URL，而不是解析后的地址。
 
 ## 关键知识点
 

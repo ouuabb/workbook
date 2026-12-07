@@ -21,6 +21,30 @@ defineProps({
   collectionId: { type: String, required: true },
   requests: { type: Array, default: () => [] },
 })
+
+/*
+ * 练习指导 · 阶段 03（本文件已完成，是“作用域插槽”的样板）
+ *
+ * 本文件练什么：列表组件只负责排版，右侧操作由父级通过作用域插槽决定。
+ *   输入：collectionId（拼链接用）、requests（父级过滤/查询后的数组）。
+ *   输出：<ul class="list">；默认每行右侧是“编辑”，父级可用 #actions="{ request }" 覆盖。
+ *
+ * 作用域插槽的关键：<slot name="actions" :request="request"> 把当前行数据
+ * 回传给父级；父级模板里写 #actions="{ request }" 就能拿到，不需要子组件知道
+ * 父级要放编辑、删除还是“去工作台发送”。
+ *
+ * 验收：
+ *   - 集合详情里每行都有“编辑”链接，点进 /collections/:cid/requests/:rid；
+ *   - 集合详情页覆盖 #actions 后，右侧变成“去工作台发送”；
+ *   - 空数组显示“这个集合还没有请求。”。
+ *
+ * 常见错误：
+ *   - 在 RequestList 里写死删除按钮，父级无法按场景替换；
+ *   - 作用域插槽忘了 :request，父级拿不到当前行；
+ *   - 用 index 当 key，删除中间行后链接串行。
+ *
+ * 参考版：starters/vue3-project/src/stages/03-collections/RequestList.vue
+ */
 </script>
 
 <template>

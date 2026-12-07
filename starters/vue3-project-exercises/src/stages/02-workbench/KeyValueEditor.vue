@@ -50,6 +50,33 @@ function remove(index) {
     props.rows.filter((_, rowIndex) => rowIndex !== index),
   )
 }
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是“受控组件”的样板）
+ *
+ * 本文件练什么：父级持有数据、子级只负责渲染和发事件（单向数据流）。
+ *   输入：props.title（标题）、props.rows（Array<{ key, value }>，父级的数组）。
+ *   输出：update:rows 事件，携带“下一份完整数组”，由父级决定是否替换。
+ *   为什么不直接改 props.rows：props 只读；子组件改数组会让数据来源变模糊，
+ *   也无法在父级做撤销、持久化或校验。
+ *
+ * 在哪些地方被使用：HomeView（Query 参数、请求头）、RequestDetailView（同两项）。
+ *
+ * 验收：
+ *   - 点“+ 添加”多一行空键值；删除按钮只删当前行；
+ *   - 在任一行输入，父级 draft.params / draft.headers 立刻更新；
+ *   - 空 key 的行在发送时被 format.js 的 toHeaderObject/appendQuery 过滤掉。
+ *
+ * 常见错误：
+ *   - 用 :key="index" 删除中间行时复用错 DOM（本文件用了 index，练习时想想
+ *     为什么这里还能接受、什么情况下必须换成稳定 id）；
+ *   - 直接 props.rows.push(...)：Vue 会告警 “Set operation on key ... failed”，
+ *     且父级 store 不会按预期更新；
+ *   - 只 emit 变化的那一行而不是完整数组，父级无法直接替换。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/KeyValueEditor.vue
+ * 本阶段不要改这个文件；把注意力放在 HomeView 如何接住 update:rows。
+ */
 </script>
 
 <template>

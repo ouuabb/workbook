@@ -50,6 +50,33 @@ defineExpose({
     input.value?.focus()
   },
 })
+
+/*
+ * 练习指导 · 阶段 02（本文件已完成，是样板，不是 TODO）
+ *
+ * 本文件练什么：一个“像原生 input”的自定义组件由哪几层组成。
+ *   1. v-model：外部 v-model 展开成 :modelValue + @update:modelValue；
+ *      组件内用可写 computed 把两者接起来（get 读 prop，set 发 emit）。
+ *   2. $attrs：defineOptions({ inheritAttrs: false }) 后，placeholder / aria-label /
+ *      type / @keyup.enter 这类属性不会自动落在根节点，需要 v-bind="$attrs" 显式透传。
+ *   3. 模板 ref + defineExpose：父组件想调 focus()，必须由子组件显式暴露。
+ *
+ * 在哪些地方被使用：HomeView 的 URL 输入、CollectionsView 的搜索/名称、
+ * CollectionDetailView、RequestDetailView、EnvironmentsView、SettingsGeneralView。
+ *
+ * 验收（改坏任一处都能观察到）：
+ *   - 在 HomeView 输入 URL，draft.url 跟着变（v-model 生效）；
+ *   - placeholder 和 aria-label 出现在真实 <input> 上（$attrs 生效）；
+ *   - 刷新 / 进入页面时 URL 输入框自动聚焦（defineExpose + focus 生效）。
+ *
+ * 常见错误：
+ *   - 删掉 inheritAttrs: false：$attrs 同时落在组件根节点和 input 上，出现重复属性；
+ *   - computed 只写 get 不写 set：输入时报 “computed value is readonly”；
+ *   - 直接改 props.modelValue：违反单向数据流，值会回弹。
+ *
+ * 参考版：starters/vue3-project/src/stages/02-workbench/AppInput.vue
+ * 本阶段不要改这个文件；需要新能力时先想清楚是不是该由父级状态解决。
+ */
 </script>
 
 <template>

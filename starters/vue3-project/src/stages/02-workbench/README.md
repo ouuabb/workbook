@@ -2,13 +2,25 @@
 
 > 参考版：完成“填写请求 → 发送 → 展示响应 → 保存到集合”的主流程。
 
-## 先读
+## 逐文件导读
 
-- `HomeView.vue`
-- `useRequestRunner.js`
-- `ResponsePanel.vue`
-- `AppInput.vue`
-- `KeyValueEditor.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `format.js` | 纯函数、工具与业务分离 | 7 个函数各自的“输入 → 输出” | 能说出 `{{baseUrl}}` 缺失时为什么不报错、而是保留原样 |
+| `AppInput.vue` | `v-model`、可写 `computed`、`$attrs`、模板 ref、`defineExpose` | `computed({ get, set })` 与 `inheritAttrs: false` | 首屏 URL 输入框自动聚焦；`@keyup.enter` 能发送（它靠 `$attrs` 透传） |
+| `KeyValueEditor.vue` | props / emits、单向数据流、`v-model:rows` 语法糖 | `update()` 里“生成新数组再 emit” | 增删行、改 key 后点发送，URL 上出现 `?a=1` |
+| `AppPanel.vue` | 具名插槽、默认插槽、`$slots` 判断 | 三个 `<slot>` 的位置 | 能说清 header / 默认 / footer 分别由谁提供内容 |
+| `ResponsePanel.vue` | props、`inject` 兜底、`computed` 派生 | 三态判断的先后顺序 | 请求中 / 失败 / 成功三种状态都显示正确，且紧凑模式能切换 |
+| `useRequestRunner.js` | composable、`AbortController`、生命周期清理 | `send()` 的 try / catch / finally | 点“停止”后请求真的中断；离开页面不报错 |
+| `HomeView.vue` | `ref` / `reactive` / `toRefs`、`computed`、`watch` / `watchEffect`、模板 ref | 先看数据流图，再看 `submit()` | 能指出 `draft` 的哪一部分进了 URL、哪一部分进了历史 |
+
+## 本阶段读法
+
+1. 先读 `AppInput.vue` 和 `KeyValueEditor.vue`：它们是“叶子组件”，理解 props / emits 怎么闭环。
+2. 再读 `AppPanel.vue` → `ResponsePanel.vue`：看插槽和展示组件如何拼起来。
+3. 然后读 `useRequestRunner.js`：唯一的副作用集中地，理解取消与清理。
+4. 最后读 `HomeView.vue`：它把前面所有东西串成一条主流程（这也是为什么它最长）。
+5. 卡住时先回到 `format.js`：URL 怎么拼、占位符怎么换，都在那里。
 
 ## 关键知识点
 

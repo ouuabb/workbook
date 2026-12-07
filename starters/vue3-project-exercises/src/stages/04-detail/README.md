@@ -4,7 +4,16 @@
 
 ## 先读
 
-- `RequestDetailView.vue`
+- `src/stages/04-detail/RequestDetailView.vue`
+- `src/stages/03-collections/collections.js`（`requestById` / `updateRequest` / `removeRequest`）
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `RequestDetailView.vue` | 草稿、脏标记、保存/删除、组件内守卫 | **改 4 处 TODO** |
+| `../03-collections/collections.js` | 提供 `requestById`、`updateRequest`、`removeRequest` | 阶段 03 先补，直接用 |
+| `../02-workbench/AppInput.vue` / `KeyValueEditor.vue` | 表单控件 | 读契约 |
 
 ## 关键知识点
 
@@ -23,13 +32,27 @@
 
 ## 本阶段必须完成
 
-- [ ] 补请求重载与保存
-- [ ] 补 dirty 标记
-- [ ] 补离开确认
+- [ ] `watch([collectionId, requestId], ...)`：复制 store 数据进草稿，`params`/`headers` 逐行浅拷贝
+- [ ] 给 `watch` 加上 `{ immediate: true }`，首次进入就有值
+- [ ] `save()`：`updateRequest(...)` 后清 `dirty` 并提示
+- [ ] `remove()`：确认 → 删除 → 提示 → 回集合详情
+- [ ] `onBeforeRouteLeave`：dirty 时返回 `confirm` 的布尔值
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] 首次进入表单已填满；此时返回不弹确认。
+- [ ] 改任意字段后返回会弹确认；取消留在原页，确定才离开。
+- [ ] 保存后脏标记清空，再返回不弹确认；刷新后修改仍在。
+- [ ] 删除请求后回集合详情，列表少一项。
+- [ ] 草稿与 store 数据分离，没有一边输入一边写库。
+- [ ] 能说出守卫返回 `false`、`undefined`、路由地址分别代表什么。
+
+## 如何自测
+
+1. 进入编辑页，改名称后点“返回集合”，取消一次、确定一次。
+2. 只改方法下拉但不保存，返回时也应弹确认。
+3. 保存后刷新，确认值还在。
+4. 删除请求，确认回到集合详情且计数减少。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

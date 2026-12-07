@@ -33,6 +33,31 @@ function resetAll() {
   settings.$patch({ compact: false, timeout: 10000 })
   toast.show('本地数据已重置')
 }
+
+/*
+ * 练习指导 · 阶段 08（数据设置，已完成）
+ *
+ * 本文件练什么：一个动作里跨三个 store，并用 confirm 做不可撤销操作的闸门。
+ *   输入：无 props；输出：collections.reset()、history.clear()、
+ *         settings.$patch({...})，最后 toast 反馈。
+ *
+ * 为什么按这个顺序：
+ *   先重置集合，再清历史（历史里可能引用已删除的 collectionId），
+ *   最后改设置；顺序不影响结果，但读代码时应能说出每一步改的是哪份数据。
+ *
+ * 验收：
+ *   - 点“重置本地数据”先弹 confirm；取消则什么都不变；
+ *   - 确定后：集合回种子数据（1 个 JSONPlaceholder、2 个请求）、历史清空、
+ *     设置回默认，页面计数同步变化；
+ *   - 刷新后仍是重置后的状态（插件生效时）。
+ *
+ * 常见错误：
+ *   - 用 window.localStorage.clear() 图省事，清掉本应用之外的键；
+ *   - 只清 store 不重置设置，用户以为“恢复出厂”；
+ *   - confirm 放在异步之后，用户已经等待一轮才被询问。
+ *
+ * 参考版：starters/vue3-project/src/stages/08-settings/SettingsDataView.vue
+ */
 </script>
 
 <template>

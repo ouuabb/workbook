@@ -40,18 +40,20 @@ docs/stages.md                   分阶段任务
 
 | 阶段 | 主题 | 主要文件 |
 | --- | --- | --- |
-| 01 | 能跑起来 | `README.md`、`src/stages/09-router/index.js` |
-| 02 | 请求工作台 | `src/stages/02-workbench/HomeView.vue` |
-| 03 | 集合与请求 | `src/stages/03-collections/CollectionsView.vue`、`src/stages/03-collections/CollectionDetailView.vue` |
+| 01 | 应用外壳与入口 | `src/main.js`、`src/stages/01-shell/App.vue` |
+| 02 | 请求工作台 | `src/stages/02-workbench/HomeView.vue`，以及 `useRequestRunner.js`、`ResponsePanel.vue`、`AppInput.vue`、`KeyValueEditor.vue`、`AppPanel.vue`、`format.js` |
+| 03 | 集合与请求 | `src/stages/03-collections/CollectionsView.vue`、`CollectionDetailView.vue`、`collections.js`、`RequestList.vue` |
 | 04 | 编辑与离开守卫 | `src/stages/04-detail/RequestDetailView.vue` |
-| 05 | 历史与 query | `src/stages/05-history/HistoryView.vue` |
-| 06 | 环境变量 | `src/stages/06-environments/EnvironmentsView.vue` |
-| 07 | 组件契约 | `src/stages/02-workbench/AppInput.vue`、`src/stages/02-workbench/KeyValueEditor.vue` |
-| 08 | 通知与 mitt | `src/stages/07-feedback/ToastHost.vue`、`src/stages/07-feedback/useToast.js` |
-| 09 | Pinia 持久化与插件 | `src/stages/08-settings/pinia.js` |
-| 10 | 路由守卫与集成 | `src/stages/09-router/index.js`、全部页面 |
+| 05 | 历史与 query | `src/stages/05-history/HistoryView.vue`、`history.js` |
+| 06 | 环境变量 | `src/stages/06-environments/EnvironmentsView.vue`、`environments.js` |
+| 07 | 通知与事件总线 | `src/stages/07-feedback/ToastHost.vue`、`useToast.js`、`emitter.js` |
+| 08 | 设置与状态持久化 | `src/stages/08-settings/pinia.js`、`settings.js`、设置子页与 Options API 对照 |
+| 09 | 路由与守卫 | `src/stages/09-router/index.js`、`NotFoundView.vue` |
+| 10 | 集成验收 | 前 9 个阶段的全部页面与 store |
 
-每个阶段的目标、步骤和验收标准都在 `docs/stages.md`。
+阶段编号与 `src/stages/` 目录一一对应。组件契约（`v-model`、`$attrs`、props/emits、具名插槽、作用域插槽）分散在 02、03、07 的阅读任务里，不单独占一个阶段。
+
+每个阶段的目标、步骤和验收标准都在 `docs/stages.md`；每个阶段目录下的 `README.md` 还提供“本阶段文件导览 / 完成标准 / 如何自测”。
 
 ## 验收
 

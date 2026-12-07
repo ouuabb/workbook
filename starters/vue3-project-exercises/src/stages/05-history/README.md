@@ -4,8 +4,17 @@
 
 ## 先读
 
-- `history.js`
-- `HistoryView.vue`
+- `src/stages/05-history/history.js`
+- `src/stages/05-history/HistoryView.vue`
+- `src/stages/02-workbench/format.js`（`formatTime` / `statusClass`）
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `history.js` | Setup Store：`record`、`removeForCollection`、`clear`，最多 50 条 | **改 3 个 action TODO** |
+| `HistoryView.vue` | 列表、方法筛选、重放、清空 | **改 5 处 TODO** |
+| `../02-workbench/format.js` | 时间与状态码样式 | 直接调用 |
 
 ## 关键知识点
 
@@ -22,13 +31,31 @@
 
 ## 本阶段必须完成
 
-- [ ] 补历史记录与上限
-- [ ] 补 query 方法筛选
-- [ ] 补重放和清空
+- [ ] `record`：默认 `id`/`at`/`status=0`/`elapsed=0` 在前，再用 `...entry` 覆盖
+- [ ] `record`：`unshift` 到最前，并 `slice(0, 50)` 截断
+- [ ] `removeForCollection`：`filter` 掉指定 `collectionId`，无命中时静默通过
+- [ ] `clear`：把 `entries` 重新赋值为空数组
+- [ ] `filtered`：`'all'` 返回全部，否则按 `entry.method` 过滤
+- [ ] `watch(() => route.query.method)`：地址栏 → `method`，空则 `'all'`
+- [ ] `watch(method)`：`method` → 地址栏，`'all'` 写成 `undefined`
+- [ ] `replay(entry)`：跳到 `home` 并带 `query.replay`
+- [ ] `clear()`：空列表直接返回；否则确认 → `clear()` → 提示
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] 切方法后列表变少，地址栏出现 `?method=GET`。
+- [ ] 刷新后筛选保持；前进/后退跟着 query 变。
+- [ ] 重放回到工作台，草稿被填回（依赖阶段 02 的 `loadReplay`）。
+- [ ] 清空后显示空状态，刷新也不会复活。
+- [ ] 历史最多 50 条；删除集合后相关历史被一起清掉。
+- [ ] 调用方传 `status: 404` 时记录为 404，而不是默认 0；最新一条在数组最前。
+
+## 如何自测
+
+1. 发 3 个不同方法的请求。
+2. 在历史页切方法、刷新、后退。
+3. 重放一条，确认方法/URL/参数/请求头都被带回。
+4. 清空历史，刷新确认仍为空。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

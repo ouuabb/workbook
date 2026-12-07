@@ -5,7 +5,7 @@
  * 本文件职责：全局外壳：顶部导航、RouterView、ToastHost，以及 provide 的设置对象。
  * 本阶段目标：先理解项目怎样启动、导航从哪里来、全局设置怎样提供。
  * 关键知识点：createApp、Pinia 与 Router 的安装顺序、provide / inject、RouterLink / RouterView
- * 阅读顺序：src/main.js → src/App.vue → src/styles.css
+ * 阅读顺序：src/main.js → src/stages/01-shell/App.vue → src/styles.css
  *
  * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。 *
  * 对应 zx 笔记（知识点说明优先引用这些笔记）：
@@ -25,6 +25,36 @@ const settings = useSettingsStore()
 // provide / inject：App 把设置对象提供给整棵组件树。
 // 子组件不需要逐层 props，就能读到全局设置。
 provide('appSettings', settings)
+
+/*
+ * ────────────────────────────────────────────────────────────
+ * 练习指导 · 阶段 01（应用外壳）
+ * ────────────────────────────────────────────────────────────
+ * 本文件练什么：根组件如何只做“布局 + 出口 + 全局依赖”，不承载业务。
+ *
+ * 输入：settings store（Pinia 单例）；输出：导航、<RouterView /> 出口、footer、<ToastHost />。
+ * 本阶段不改业务代码，只做下面 3 个观察/小改动：
+ *   1. 对照 ../09-router/index.js，说出 5 个导航项分别匹配哪个 name；
+ *   2. 把 provide 的键名 'appSettings' 改成 'settings'，同时改
+ *      ../02-workbench/ResponsePanel.vue 里的 inject；确认紧凑模式失效/恢复后改回。
+ *      （这一步是为了让你看见 provide/inject 的“键”就是契约，不是魔法。）
+ *   3. 把 footer 文案改一句，刷新后仍在（静态模板不涉及状态）。
+ *
+ * 验收：
+ *   - / 与 /settings/general 都能渲染，且导航只出现一次（没有重复外壳）；
+ *   - ResponsePanel 能读到 compact（阶段 08 打开紧凑模式后响应区变矮）；
+ *   - 控制台没有 “injection "appSettings" not found” 警告。
+ *
+ * 常见错误：
+ *   - 只改 provide 键名不改 inject：ResponsePanel 静默使用默认值 { compact: false }，
+ *     不报错但功能失效；
+ *   - 在 App.vue 里写请求逻辑，导致每个页面都跑一遍；
+ *   - 忘记 <RouterView />，导航变了但内容不换；
+ *   - <ToastHost /> 放到 <RouterView /> 里面，切页时 toast 被卸载。
+ *
+ * 参考版：starters/vue3-project/src/stages/01-shell/App.vue
+ * ────────────────────────────────────────────────────────────
+ */
 </script>
 
 <template>

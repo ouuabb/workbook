@@ -4,10 +4,19 @@
 
 ## 先读
 
-- `collections.js`
-- `CollectionsView.vue`
-- `CollectionDetailView.vue`
-- `RequestList.vue`
+- `src/stages/03-collections/collections.js`
+- `src/stages/03-collections/CollectionsView.vue`
+- `src/stages/03-collections/CollectionDetailView.vue`
+- `src/stages/03-collections/RequestList.vue`
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `collections.js` | Setup Store：集合与请求的增删改查、种子数据 | **改 8 个 action TODO** |
+| `CollectionsView.vue` | 集合列表、query 搜索、创建、删除 | **改 5 处 TODO** |
+| `CollectionDetailView.vue` | 集合详情、新建请求、删除集合 | **改 2 处 TODO** |
+| `RequestList.vue` | 请求列表 + `#actions` 作用域插槽 | 读，不改 |
 
 ## 关键知识点
 
@@ -27,13 +36,33 @@
 
 ## 本阶段必须完成
 
-- [ ] 补完集合同步与增删
-- [ ] 补 query 搜索
-- [ ] 补集合详情与请求列表
+- [ ] `collections.js` 的 8 个 action：`byId`、`requestById`、`addCollection`、`addRequest`、`updateRequest`、`removeRequest`、`removeCollection`、`reset`
+- [ ] `addRequest` 深复制 `params`/`headers`，集合不存在时返回 `null`
+- [ ] `removeCollection` 删除集合后调用 `useHistoryStore().removeForCollection(id)`
+- [ ] `filtered`：按 `q` 过滤名称/说明，空关键字返回全部
+- [ ] 两个 `watch`：输入框 ↔ `route.query.q` 双向同步，空值写成 `undefined`
+- [ ] `createCollection()`：空名称拦截、创建、清表单、跳详情
+- [ ] `removeCollection()`：确认后调用 action，提示删除成功
+- [ ] 集合详情的 `addRequest()`：新建请求并跳到请求编辑页
+- [ ] 集合详情的 `removeCollection()`：删除后回列表，不在已删除页面停留
+- [ ] 读 `RequestList.vue`，说出 `#actions` 作用域插槽如何拿到当前请求
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] 搜索实时生效，地址栏出现 `?q=xxx`，刷新后筛选保持。
+- [ ] 空名称被拦截；创建成功跳到 `/collections/:collectionId`。
+- [ ] 删除前有确认；删除后列表与请求计数同步变化。
+- [ ] 集合详情刷新仍能显示；不存在的集合显示“集合不存在。”
+- [ ] 列表右侧操作来自父级插槽，不是 `RequestList` 内部写死。
+- [ ] 删除集合后历史页里该集合的记录一起消失；`reset` 后恢复成种子集合。
+- [ ] 新建请求后再改页面草稿的参数，store 里的请求不受影响（深复制生效）。
+
+## 如何自测
+
+1. 建 3 个集合，搜索其中一个的字，再清空，刷新确认 `?q=` 一致。
+2. 创建集合后立刻删除，确认确认框与跳转。
+3. 进集合详情新建请求，返回列表看计数。
+4. 访问 `/collections/不存在的id`，阶段 09 完成后应被重定向。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

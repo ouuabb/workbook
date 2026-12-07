@@ -25,6 +25,34 @@ const { compact, timeout } = storeToRefs(settings)
 
 // 这个页面是 App 的子组件，能直接拿到 App provide 的对象。
 const appSettings = inject('appSettings', null)
+
+/*
+ * 练习指导 · 阶段 08（通用设置，已完成）
+ *
+ * 本文件练什么：同一份设置同时通过 Pinia 和 provide/inject 到达两个消费者。
+ *   输入：settings store（compact / timeout）；inject('appSettings') 的兜底 null。
+ *   输出：v-model 直接写 store 的 compact / timeout；按钮触发 $patch 恢复默认。
+ *
+ * 数据流（三条，都要能讲清）：
+ *   1. 复选框 ↔ compact：storeToRefs 保持响应，勾选即写 store；
+ *   2. 数字输入 ↔ timeout：v-model.number 写 ref，@change 再走 setTimeout 做 clamp；
+ *   3. 紧凑模式 → ResponsePanel：App.vue provide 整个 store，ResponsePanel inject 读取。
+ *
+ * 验收：
+ *   - 勾选紧凑模式，右侧响应区高度变化；刷新后保持（需 pinia.js 插件）；
+ *   - 超时输入 500 → 1000，输入 999999 → 60000，输入非数字 → 10000；
+ *   - 点“恢复默认”两个控件同时回默认；
+ *   - 页面里显示的“当前 inject 到的值”随复选框变化。
+ *
+ * 常见错误：
+ *   - 把 provide 的值解构成普通对象，失去响应性；
+ *   - 在模板里写 timeout.value（模板已自动解包，.value 是 undefined）；
+ *   - 直接 settings.$patch 时不写全字段，漏掉 timeout；
+ *   - 用 inject('appSettings', { compact: false }) 后又修改它，误以为能改全局。
+ *
+ * 参考版：starters/vue3-project/src/stages/08-settings/SettingsGeneralView.vue
+ * 本文件已完整；阶段 08 的练习在 settings.js 的 3 个 action 和 pinia.js 的持久化插件。
+ */
 </script>
 
 <template>

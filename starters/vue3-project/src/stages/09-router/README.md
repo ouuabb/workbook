@@ -2,10 +2,20 @@
 
 > 参考版：把动态路由、嵌套路由、懒加载、三类守卫、meta、scroll 和 404 串起来。
 
-## 先读
+## 逐文件导读
 
-- `index.js`
-- `NotFoundView.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `index.js` | 路由对象、`createRouter`、动态/嵌套路由、懒加载、`meta`、三类守卫、`scrollBehavior`、404 | 先读文件顶部“最小路由对象”和“运行时 route 对象”，再读 `routes` | 能不看代码说出 `path` / `name` / `component` / `props` / `meta` 各自被谁读取 |
+| `NotFoundView.vue` | 通配路由兜底、`useRoute()` 读取 `fullPath` | 模板里 `route.fullPath` 的用法 | 访问 `/foo/bar` 显示“页面不存在”，地址完整回显 |
+
+## 本阶段读法
+
+1. 第 1 遍：只读 `index.js` 开头的教学注释，建立“路由对象 / 运行时 route 对象 / 守卫链”三层概念。
+2. 第 2 遍：逐条读 `routes`，对照地址栏逐个访问，注意 `props: true` 与 `beforeEnter` 各出现在哪条记录上。
+3. 第 3 遍：读 `createRouter` 的 `history` 与 `scrollBehavior`，再读 `beforeEach` / `afterEach`。
+4. 最后读 `NotFoundView.vue`：它只是一个普通页面，能被渲染完全靠最后那条通配记录。
+5. 别跳过 `RequestDetailView.vue` 里的 `onBeforeRouteLeave`——三类守卫里只剩它不在这两个文件里。
 
 ## 关键知识点
 

@@ -1,6 +1,31 @@
 /**
  * 阶段 09-router · 路由与守卫
  *
+ * 【本文件在教什么】
+ * 这是整个项目里唯一“配置即代码”的文件：它不渲染任何东西，只回答三个问题——
+ *   1. 哪个地址对应哪个组件？（routes 表）
+ *   2. 进入某个地址前后要不要拦截？（beforeEnter / beforeEach / 组件内守卫）
+ *   3. 地址变了以后页面标题、滚动位置怎么处理？（afterEach / scrollBehavior）
+ * 读懂它的顺序：先看“最小路由对象”，再看“一个路由对象到底在配什么”，
+ * 然后看“运行时 route 对象长什么样”（页面里拿到的那份数据），最后才是守卫与滚动。
+ *
+ * 【本文件结构】
+ *   import → 大段教学注释（最小示例 / 字段逐个解释 / route 对象 / 守卫顺序 / 常见错误）
+ *   → routes 数组（8 条记录，含 1 条嵌套父路由）→ createRouter（history + scrollBehavior）
+ *   → beforeEach（存在性校验）→ afterEach（标题）→ export default router
+ *
+ * 【在本项目的数据流】
+ *   main.js: app.use(router)
+ *     → 浏览器地址变化 → Vue Router 匹配 routes → 命中记录的 component 渲染到 <RouterView />
+ *     → 守卫链依次执行：组件内离开守卫 → beforeEach → beforeEnter → afterEach
+ *     → 页面里 useRoute() 读 params/query，useRouter() 发起 router.push
+ *     → 各页面通过 name 跳转（home / collection-detail / request-detail / settings-* …），
+ *       所以改 name 等于改所有跳转点；改 path 只影响直接输入地址和刷新。
+ *
+ * 【常见错误速查】
+ *   把 route（当前地址对象）和 router（导航器）搞混；在守卫里写 this；通配路由放前面；
+ *   redirect 写成字符串路径；以为同路由换参数会重建组件。详见文件内“常见错误”一节。
+ *
  * 本文件职责：路由表：7 类页面、动态/嵌套路由、懒加载、三类守卫、meta、scroll、404。
  * 本阶段目标：把动态路由、嵌套路由、懒加载、三类守卫、meta、scroll 和 404 串起来。
  * 关键知识点：动态路由、嵌套路由、beforeEnter、beforeEach、afterEach、scrollBehavior、404
@@ -96,6 +121,82 @@ import { useCollectionsStore } from '../03-collections/collections.js'
  * 匹配顺序
  * - Vue Router 不是“谁性能好谁先匹配”，而是按路由表的优先级和顺序匹配。
  * - 具体路径优先于动态路径，通配路径放最后，避免把正常地址吃掉。
+ *
+ * ------------------------------------------------------------
+ * 运行时 useRoute() 拿到的 route 对象长什么样
+ * ------------------------------------------------------------
+ *
+ * 上面讲的是写出来的“路由记录”。页面里拿到的则是“当前路由对象”，由 useRoute() 返回。
+ * 地址是 /collections/c-1/requests/r-2?tab=raw#headers 时，它大致长这样：
+ *
+ * {
+ *   path: '/collections/c-1/requests/r-2',          // 不含 query 和 hash
+ *   fullPath: '/collections/c-1/requests/r-2?tab=raw#headers',  // 完整地址
+ *   name: 'request-detail',
+ *   params: { collectionId: 'c-1', requestId: 'r-2' },
+ *   query: { tab: 'raw' },
+ *   hash: '#headers',
+ *   meta: { title: '请求详情' },
+ *   matched: [ 路由记录, 路由记录 ],                  // 从父到子匹配到的所有记录
+ * }
+ *
+ * 几个关键事实：
+ * - 这个对象是响应式的、只读的：不要写 route.params.x = ...；要变地址就用 router.push。
+ * - params 里的值永远是字符串；要数字请自己 Number()。
+ * - query 的值可能是 string、string[] 或 null（同名参数重复出现会变数组）。
+ * - route（当前在哪）和 router（怎么去别处）是两个对象，分别由 useRoute / useRouter 得到。
+ * - 组件里不要直接 import 这个文件里的 router 来读地址，用 useRoute() 才能跟着导航更新。
+ * - matched 是数组，嵌套路由时能拿到父记录，常见用途是面包屑。
+ * - 项目里真正用到这些字段的地方：HomeView 读 route.query.replay，CollectionDetailView 用 props
+ *   接收 params（因为路由上写了 props: true），RequestDetailView 同时用 toRef 把两个 params 变成 ref。
+ *
+ * ------------------------------------------------------------
+ * 一次导航里守卫的执行顺序
+ * ------------------------------------------------------------
+ *
+ * 离开的组件 onBeforeRouteLeave（未保存拦截）
+ *   → 全局 beforeEach（本文件最后那个“请求是否存在”的检查）
+ *   → 目标路由的 beforeEnter（集合详情那条）
+ *   → 组件内 onBeforeRouteUpdate（同一组件只换参数时才会触发）
+ *   → 全局 beforeResolve（本项目没用）
+ *   → 全局 afterEach（导航已确认，改 document.title 的地方）
+ *
+ * 记两句就够：离开的守卫最先跑，afterEach 最后跑；beforeEach 执行时新页面组件还没被创建，
+ * 所以那里不能访问组件的 ref，只能读 to / from（两个 route 对象）和 store。
+ *
+ * ------------------------------------------------------------
+ * 其它容易忽略的点
+ * ------------------------------------------------------------
+ *
+ * RouterLink
+ * - 渲染成 <a>，并自动加 router-link-active / router-link-exact-active 类；
+ *   本项目 styles.css 用 .nav a.router-link-active 做导航高亮，所以这里不用手写 active 判断。
+ * - 推荐 :to="{ name: 'history' }"：改 path 时不用改所有链接。
+ *
+ * 懒加载
+ * - () => import(...) 返回 Promise，打包器会把该页面拆成独立 chunk，首次进入该路由才下载。
+ * - 写成普通 import 也能跑，但所有页面会进主包，首屏更大。
+ * - 开发时第一次点进某页，Network 面板会多一个 .js 请求，这就是懒加载在生效。
+ *
+ * props
+ * - 除了 props: true，还能写成函数：props: (route) => ({ id: route.params.id })，
+ *   用来改名、转类型，或者只挑一部分参数传给组件。
+ * - 注意 props 只能拿 params，拿不到 query；需要 query 就在组件里自己 useRoute()。
+ *
+ * ------------------------------------------------------------
+ * 常见错误
+ * ------------------------------------------------------------
+ *
+ * 1. useRoute 和 useRouter 混用：route 是对象，router 才有 push / replace / back。
+ * 2. 在 setup 之外调用 useRoute()：必须在组件 setup 期间，否则拿不到当前实例。
+ * 3. 以为同一路由只换参数会重建组件：组件会被复用，要用 watch 监听参数（RequestDetailView 就这么做）。
+ * 4. 以为 beforeEnter 会在参数变化时重跑：它只在“进入这条路由”时执行一次。
+ * 5. 守卫里写 this：守卫是普通函数，没有组件实例；需要数据就从 store 或闭包里取。
+ * 6. 通配路由放到 routes 最前面：后面的具体路由全被它吃掉；404 必须放最后。
+ * 7. redirect 写成字符串 'settings-general'：会被当成路径而不是路由名，应写 { name: 'settings-general' }。
+ * 8. 以为 router.push 之后 DOM 已经更新：导航是异步的，需要时 await router.push(...)。
+ * 9. 不处理 push 的 rejection：重复导航到当前地址会返回一个 rejected 的 Promise。
+ * 10. 在 beforeEach 里做慢请求：会拖慢每一次导航；轻量校验放守卫，重逻辑放页面。
  */
 
 const routes = [
@@ -259,7 +360,21 @@ router.beforeEach((to) => {
 router.afterEach((to) => {
   // afterEach 在导航确认后执行，适合做标题、埋点、结束进度条
   // meta 是路由的静态信息，适合放标题、是否需要登录等标记
+  // 标题格式：'请求详情 · API 调试台'；to.meta 没有 title 时退回项目名。
+  // 二选一的原因：首屏/404 也要有标题，不能出现 'undefined · API 调试台'。
   document.title = `${to.meta.title || 'API 调试台'} · API 调试台`
 })
 
+/*
+ * 导出的是“路由实例”，不是当前路由对象。
+ * - 其它模块 import router 主要是为了 app.use(router)（见 src/main.js）。
+ * - 页面内部更推荐 useRouter() / useRoute()：它们绑定当前应用实例，测试和多应用场景下更安全。
+ * 实例上常用的方法：
+ *   router.push(...)     跳转并留下历史记录
+ *   router.replace(...)  跳转但不留历史（筛选同步用这个）
+ *   router.back()        后退
+ *   router.currentRoute.value  当前路由对象（响应式）
+ *   router.isReady()     等首次导航完成
+ * 不执行 app.use(router)，RouterView / RouterLink / useRoute 都不会生效。
+ */
 export default router

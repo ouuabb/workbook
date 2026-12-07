@@ -4,11 +4,25 @@
 
 ## 先读
 
-- `HomeView.vue`
-- `useRequestRunner.js`
-- `ResponsePanel.vue`
-- `AppInput.vue`
-- `KeyValueEditor.vue`
+- `src/stages/02-workbench/HomeView.vue`
+- `src/stages/02-workbench/useRequestRunner.js`
+- `src/stages/02-workbench/ResponsePanel.vue`
+- `src/stages/02-workbench/AppInput.vue`
+- `src/stages/02-workbench/KeyValueEditor.vue`
+- `src/stages/02-workbench/AppPanel.vue`
+- `src/stages/02-workbench/format.js`
+
+## 本阶段文件导览
+
+| 文件 | 角色 | 本阶段要做什么 |
+| --- | --- | --- |
+| `HomeView.vue` | 工作台：草稿、发送、重放、保存 | **改 7 处 TODO** |
+| `useRequestRunner.js` | fetch / 取消 / 超时 / 计时 / 卸载清理 | 读契约，不改 |
+| `ResponsePanel.vue` | 响应区：状态码、耗时、JSON、错误 | 读，不改 |
+| `AppInput.vue` | `v-model`、`$attrs`、`defineExpose` | 读，不改 |
+| `KeyValueEditor.vue` | 数组行的增删 | 读，不改 |
+| `AppPanel.vue` | 具名插槽 header/actions/footer | 读，不改 |
+| `format.js` | `interpolate`、`appendQuery`、`toHeaderObject` | 直接调用 |
 
 ## 关键知识点
 
@@ -39,13 +53,29 @@
 
 ## 本阶段必须完成
 
-- [ ] 补完请求草稿与字段绑定
-- [ ] 实现发送、取消与耗时
-- [ ] 实现响应展示与保存入口
+- [ ] `resolvedUrl`：`interpolate` 替换环境变量 + `appendQuery` 拼接 Query
+- [ ] `watchEffect`：按 method/url 设置 `document.title`
+- [ ] `loadReplay(id)`：从历史找到记录并填回草稿，清掉 `replay` 参数
+- [ ] `watch(() => route.query.replay)` 与 `onMounted`：首次进入也能重放，并聚焦 URL
+- [ ] `submit()`：调用 `send`，只有成功时才写历史
+- [ ] `saveRequest()`：保存到集合并跳到请求详情
+- [ ] 用一个 `ref` 拿到 `AppInput` 实例并调用 `focus()`（模板 ref）
 
-## 验收
+## 完成标准
 
-按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
+- [ ] 默认 GET 返回 200，状态码、耗时、JSON 出现在右侧。
+- [ ] “实际请求”行随环境变量和 Query 参数变化。
+- [ ] 发送中按钮变“停止”；取消后显示“请求已取消，或超过设定时间。”
+- [ ] 成功后历史多一条；重放能把草稿填回。
+- [ ] 保存后跳到 `/collections/:collectionId/requests/:requestId`。
+- [ ] 页面里没有另写 fetch/AbortController，`draft` 也没有被解构成普通值。
+
+## 如何自测
+
+1. 发默认 GET；再把 URL 改成 `{{baseUrl}}/posts/999999`，确认 404 也正常展示。
+2. 在设置页把超时改为 1000，请求一个慢接口，观察取消文案。
+3. 发送后去 `/history` 重放，确认 method/URL/参数/请求头都回来了。
+4. 新建集合后保存请求，刷新详情页（需阶段 08 的插件）。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
 

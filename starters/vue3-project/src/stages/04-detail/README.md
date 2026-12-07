@@ -2,9 +2,18 @@
 
 > 参考版：编辑已有请求，并处理“有未保存修改时离开”的组件内守卫。
 
-## 先读
+## 逐文件导读
 
-- `RequestDetailView.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `RequestDetailView.vue` | `toRef` 路由参数、`reactive` 草稿、`watch` 重新灌入、`onBeforeRouteLeave` | 文件头的数据流，再看 `watch(..., { immediate: true })` | 改一个字段后点返回会弹确认；保存后再返回不弹；换一个 `requestId` 时表单更新 |
+
+## 本阶段读法
+
+1. 先读 `watch` 那一段：理解“草稿从哪里来、什么时候重新灌”。
+2. 再读 `save()`：看清保存时为什么要深拷贝 `params` / `headers`。
+3. 最后读 `onBeforeRouteLeave`：它是本阶段唯一的新 API，注意“返回 true / false / 路由地址”的区别。
+4. 刷新页面或直接关闭标签页不会触发组件内守卫，这是 Vue Router 的设计，不是 bug。
 
 ## 关键知识点
 

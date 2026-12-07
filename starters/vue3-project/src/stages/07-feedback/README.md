@@ -2,11 +2,20 @@
 
 > 参考版：用 mitt 把“请求完成、复制、保存”这类反馈送到全局 Toast。
 
-## 先读
+## 逐文件导读
 
-- `emitter.js`
-- `useToast.js`
-- `ToastHost.vue`
+| 文件 | 对应知识点 | 先读什么 | 验收什么 |
+| --- | --- | --- | --- |
+| `emitter.js` | mitt 最小 API、模块级单例 | `export const emitter = mitt()` 为什么只建一次 | 能解释“每个组件各建一个 emitter 就收不到消息” |
+| `useToast.js` | 无状态 composable、统一 payload | `show()` 只有一行 emit | 能说出它为什么不返回响应式状态 |
+| `ToastHost.vue` | 订阅 / 取消订阅、定时器清理、列表 key | `onMounted` 与 `onUnmounted` 是否成对 | 提示 2.6 秒后自动消失；切页面时提示不中断 |
+
+## 本阶段读法
+
+1. 先读 `emitter.js`：理解“发布方和订阅方必须拿到同一个实例”。
+2. 再读 `useToast.js`：发布端有多薄。
+3. 然后读 `ToastHost.vue`：订阅端怎么接收、排队、自动关闭、卸载清理。
+4. 最后回到任意页面看 `toast.show(...)` 的调用，确认业务代码完全不知道提示框长什么样。
 
 ## 关键知识点
 

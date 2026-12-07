@@ -2,7 +2,7 @@
 /**
  * 阶段 02-workbench · 请求工作台
  *
- * 本文件职责
+ * 本文件在教什么
  * 请求工作台把“请求草稿、环境变量、发送、响应、历史”串成一条完整链路。
  * 它是整个项目最核心的页面，也是后面集合、详情、历史页面的入口。
  *
@@ -23,6 +23,32 @@
  * - 具名插槽：ResponsePanel 如何把响应区域交给 AppPanel 排版。
  * - Pinia：集合、环境、历史、设置四个 store 在这里协作。
  * - Vue Router：query 参数 replay 如何恢复历史请求。
+ *
+ * 本页的数据流（读代码时按这条线走）
+ *   草稿 draft（reactive）= 用户正在编辑的那一份，才是“真相来源”
+ *     → resolvedUrl（computed）：draft.url 用当前环境变量替换占位符，再拼上 draft.params
+ *     → submit() 调 send()：真正发出去的是 resolvedUrl，不是 draft.url
+ *     → 成功后 historyStore.record() 存一份草稿快照 + 状态码/耗时
+ *     → 点历史页的“重放”会跳回这里并带上 ?replay=<id>
+ *     → watch(route.query.replay) → loadReplay() 把快照写回 draft，并 router.replace 去掉参数
+ *   另一条线：saveRequest() 把 draft 交给 collectionsStore.addRequest()，
+ *     成功后用 router.push({ name: 'request-detail', params: { collectionId, requestId } }) 跳详情页。
+ *
+ * 本文件刻意保留的两个“设计决定”（不是遗漏）
+ *   1. 发出去的是 resolvedUrl，但历史里记录的 url 是 draft.url（带 {{baseUrl}}）。
+ *      这样重放时会按“当时的环境”重新解析；如果记成完整 URL，换环境后重放就失去意义了。
+ *   2. 历史里的 request 用 JSON.parse(JSON.stringify(draft)) 拍快照，而不是存 draft 本身。
+ *      reactive 是 Proxy，直接塞进 Pinia 再写 localStorage 会拿到代理/循环引用问题；
+ *      快照还能保证“以后改草稿不会改到历史”。
+ *
+ * 常见错误
+ *   1. 解构 store：`const { activeId } = environmentStore` 会丢掉响应性，必须用 storeToRefs。
+ *      反过来，computed 里通过 store 实例读 getter（`environmentStore.activeEnvironment`）是响应式的，两种写法都对。
+ *   2. 把 `route.query.replay` 写成 `route.query.replay.value`：route 是响应式对象，不是 ref。
+ *   3. 用 watch 来算 resolvedUrl：这是“派生值”，应该用 computed；用 watch 要自己维护另一份状态，容易不同步。
+ *   4. 忘记 watchEffect 的自动停止：它随组件卸载自动停止，不需要手动清；但改了 document.title 后，
+ *      如果页面还挂着就不会恢复——本项目里路由 afterEach 会统一改标题，两处是协同关系，不是重复。
+ *   5. 在 onMounted 之外读 urlInput.value：挂载前模板 ref 是 null，要写 ?. 或判空。
  *
  * 对应 zx 笔记
  * - [Vue 3 的 ref 是什么](https://cordis.234.wiki/notes/9b581499-812c-413f-84e2-635201f7f6b1)
@@ -131,6 +157,10 @@ const { loading, response, error, elapsed, send, stop } = useRequestRunner()
 // watchEffect 会自动收集回调里用到的响应式依赖；第一次立即执行。
 // 这里用到的 method、url 改变时，标题就会跟着变。
 // 如果只需要“依赖变化后执行动作”，watchEffect 比手写 watch 更省事。
+// 为什么不需要清理：watchEffect 创建的副作用绑定在当前组件实例上，组件卸载时 Vue 会自动停止它；
+// 只有副作用是“外部订阅”（setInterval、emitter.on、addEventListener）时才需要手动清。
+// 这里改的 document.title 会和 09-router/index.js 的 afterEach 协同：进入页面时 afterEach 先按 meta 定标题，
+// 之后用户改方法或 URL，本 watchEffect 再覆盖成“METHOD URL · API 调试台”。
 watchEffect(() => {
   document.title = `${method.value} ${url.value || '新请求'} · API 调试台`
 })
@@ -172,6 +202,8 @@ onMounted(() => {
   // 模板 ref + 子组件 defineExpose：调用子组件暴露的 focus。
   urlInput.value?.focus()
 
+  // 没有集合时 collections.value[0] 是 undefined，`?.id` 得到 undefined，再用 `|| ''` 兜底成空串。
+  // 空串对应下拉框的“选择集合”占位项，saveRequest 会据此提示“先创建一个集合”。
   collectionId.value = collections.value[0]?.id || ''
   if (route.query.replay) loadReplay(String(route.query.replay))
 })
@@ -192,7 +224,9 @@ async function submit() {
     timeout: settings.timeout,
   })
 
-  // 只有成功拿到响应才记历史；取消或超时不会进入这里。
+  // 只有成功拿到响应才记历史；取消或超时不会进入这里（此时 response 还是 null）。
+  // 注意记录的 url 是 url.value（草稿里的 {{baseUrl}}），不是 resolvedUrl：
+  // 这是有意的设计——重放时按“当前环境”重新解析，环境切了，历史请求也跟着切。
   if (response.value) {
     historyStore.record({
       method: method.value,

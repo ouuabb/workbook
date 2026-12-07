@@ -44,6 +44,32 @@ onUnmounted(() => {
   timers.forEach((timer) => clearTimeout(timer))
   timers.clear()
 })
+
+/*
+ * 练习指导 · 阶段 07（本文件已完成，是“订阅 + 定时器 + 卸载清理”的样板）
+ *
+ * 本文件练什么：全局只挂一个订阅者，把事件变成短生命周期的列表项。
+ *   输入：emitter 的 'toast' 事件（payload 来自 useToast）。
+ *   输出：.toast-host 里按顺序渲染的 .toast 项；2.6 秒后自动移除。
+ *
+ * 三个关键实现点：
+ *   1. onMounted 里 emitter.on：必须在挂载后订阅，确保只订阅一次；
+ *   2. push 时同时记录 setTimeout，remove 时 clearTimeout 并从 Map 删除；
+ *   3. onUnmounted 里 off + 清空所有定时器，避免组件销毁后回调操作 items。
+ *
+ * 验收：
+ *   - 连续快速点 3 次保存，出现 3 条提示，各自 2.6 秒后消失；
+ *   - 提示出现期间切换路由，提示不被重复、也不残留；
+ *   - 控制台无 “Cannot read properties of null” 之类卸载后更新告警。
+ *
+ * 常见错误：
+ *   - 只在 onUnmounted 里 off，不移除定时器：定时器仍会回调已销毁组件的 ref；
+ *   - 每条 toast 用同一个 id / key，出现覆盖或复用错 DOM；
+ *   - 把 2.6 秒写成硬编码却忘了在 remove 时清理，快速连点后定时器叠加。
+ *
+ * 参考版：starters/vue3-project/src/stages/07-feedback/ToastHost.vue
+ * 本文件已完整；阶段 07 的 TODO 是理解并复述这三个清理动作，不需要改代码。
+ */
 </script>
 
 <template>
