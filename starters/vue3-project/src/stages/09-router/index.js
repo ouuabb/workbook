@@ -96,9 +96,23 @@ const router = createRouter({
   },
 })
 
+/**
+ * 三类守卫在这里各管什么：
+ *
+ * 1. beforeEnter：只守一条路由，检查集合是否存在；
+ * 2. beforeEach：每次跳转都跑，这里检查“请求详情”的两个 id 是否仍有效；
+ * 3. onBeforeRouteLeave：不在本文件，放在 RequestDetailView 里，
+ *    只在“有未保存修改”时询问用户。
+ *
+ * 守卫的返回值：
+ * - true / undefined：放行；
+ * - 路由地址：重定向；
+ * - false：取消导航。
+ *
+ * 注意：这里不是登录鉴权，而是“数据还在不在”的存在性校验。
+ */
 router.beforeEach((to) => {
   // 全局守卫处理“跨页面数据校验”。
-  // 这不是登录鉴权，而是确认集合和请求仍然存在。
   if (to.name === 'request-detail') {
     const collections = useCollectionsStore()
     const collection = collections.byId(String(to.params.collectionId))

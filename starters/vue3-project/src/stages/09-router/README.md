@@ -17,6 +17,12 @@
 - scrollBehavior
 - 404
 
+## 对应 zx 笔记
+
+- [Vue Router 官方文档](https://router.vuejs.org/zh/)
+- [动态路由](https://router.vuejs.org/zh/guide/essentials/dynamic-matching.html)
+- [导航守卫](https://router.vuejs.org/zh/guide/advanced/navigation-guards.html)
+
 ## 本阶段必须完成
 
 - [ ] 补请求存在校验

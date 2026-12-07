@@ -15,6 +15,12 @@
 - provide / inject
 - RouterLink / RouterView
 
+## 对应 zx 笔记
+
+- [Vue 3 的 setup 是什么](https://cordis.234.wiki/notes/dc9c6d0a-f1d0-4f5f-a661-d15f8636e9ae)
+- [Vue 3 的 script setup 是什么](https://cordis.234.wiki/notes/35b0bb0f-5351-4830-bf05-35612b542606)
+- [Vue 3 的 $refs、$parent 与 provide/inject](https://cordis.234.wiki/notes/ba9a2df2-7a05-4585-9688-a9ca7d2f97e0)
+
 ## 本阶段必须完成
 
 - [ ] 跑通项目并找到入口文件

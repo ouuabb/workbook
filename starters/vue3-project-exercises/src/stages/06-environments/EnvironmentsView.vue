@@ -7,7 +7,11 @@
  * 关键知识点：Options Store、getters、可写 computed、跨组件共享
  * 阅读顺序：environments.js → EnvironmentsView.vue
  *
- * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。
+ * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。 *
+ * 对应 zx 笔记（知识点说明优先引用这些笔记）：
+ * - [Vue 3 的 computed 是什么](https://cordis.234.wiki/notes/f8789082-9c03-4e60-a5cc-1e33f30816d1)
+ * - [Vue 3 的 reactive 是什么](https://cordis.234.wiki/notes/cb772820-6e13-45c1-8717-e16ee464194c)
+ *
  */
 
 // TODO 阶段 06：环境变量

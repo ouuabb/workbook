@@ -7,7 +7,13 @@
  * 关键知识点：toRef 路由参数、reactive 草稿、watch、onBeforeRouteLeave、props / emits
  * 阅读顺序：RequestDetailView.vue
  *
- * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。
+ * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。 *
+ * 对应 zx 笔记（知识点说明优先引用这些笔记）：
+ * - [Vue 3 的 toRef 与 toRefs 是什么](https://cordis.234.wiki/notes/a94b9655-fe7d-4737-be14-504a49bb70ef)
+ * - [Vue 3 的 reactive 是什么](https://cordis.234.wiki/notes/cb772820-6e13-45c1-8717-e16ee464194c)
+ * - [Vue 3 的 watch 是什么](https://cordis.234.wiki/notes/332e6f29-a0d9-4ec8-95c2-9da024c088a6)
+ * - [Vue 3 的生命周期钩子是什么](https://cordis.234.wiki/notes/86c236a4-790e-4090-97ec-557ff4115e35)
+ *
  */
 
 import { reactive, ref, toRef, watch } from 'vue'
@@ -41,8 +47,16 @@ const draft = reactive({
 })
 const dirty = ref(false)
 
-// 路由参数变化时重新取数据；首次也会执行。
-// 这里用 watch 而不是 computed，因为需要把数据复制到可编辑的 reactive 草稿。
+/**
+ * 为什么用 watch，而不是 computed？
+ *
+ * 页面要编辑一份“草稿”。草稿必须能改，不能只是 store 的只读投影。
+ * 所以路由参数变化时，把 store 里的请求复制进 reactive 草稿；
+ * 用户改草稿不会立刻改 store，点保存才写回。
+ *
+ * 第一次进入也要复制，所以传 immediate: true。
+ * 如果这里用 computed，用户一输入就会改到 store；离开确认也就失去意义。
+ */
 watch(
   [collectionId, requestId],
   () => {

@@ -6,7 +6,11 @@
  * 关键知识点：Setup Store、数组上限、query 同步、编程式导航
  * 阅读顺序：history.js → HistoryView.vue
  *
- * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。
+ * 阅读提示：先看阶段 README，再顺着本文件的注释和数据流读；不要只看最后的模板。 *
+ * 对应 zx 笔记（知识点说明优先引用这些笔记）：
+ * - [Vue 3 的 watch 是什么](https://cordis.234.wiki/notes/332e6f29-a0d9-4ec8-95c2-9da024c088a6)
+ * - [Vue 3 的 computed 是什么](https://cordis.234.wiki/notes/f8789082-9c03-4e60-a5cc-1e33f30816d1)
+ *
  */
 
 import { computed, ref } from 'vue'

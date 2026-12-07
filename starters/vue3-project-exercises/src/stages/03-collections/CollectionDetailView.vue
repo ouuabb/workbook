@@ -7,7 +7,12 @@
  * 关键知识点：Setup Store、getters、actions、storeToRefs、路由参数、作用域插槽
  * 阅读顺序：collections.js → CollectionsView.vue → CollectionDetailView.vue → RequestList.vue
  *
- * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。
+ * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。 *
+ * 对应 zx 笔记（知识点说明优先引用这些笔记）：
+ * - [Vue 3 的 reactive 是什么](https://cordis.234.wiki/notes/cb772820-6e13-45c1-8717-e16ee464194c)
+ * - [Vue 3 的 toRef 与 toRefs 是什么](https://cordis.234.wiki/notes/a94b9655-fe7d-4737-be14-504a49bb70ef)
+ * - [Vue 3 组件通信：props 与自定义事件](https://cordis.234.wiki/notes/c38a3444-1abd-46bb-87ec-62d874d605ef)
+ *
  */
 
 // TODO 阶段 03：集合详情
