@@ -4,8 +4,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   server: {
-    host: '127.0.0.1',
-    port: 5175,
-    strictPort: true
-  }
+    port: 5176,
+    strictPort: true,
+  },
 })

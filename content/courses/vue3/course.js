@@ -1,8 +1,7 @@
 /**
  * Vue 3 核心课程元数据。
  *
- * Router 与 Pinia 已拆成两个独立课程，这里只保留 Vue 3 本身：
- * 响应式、模板、组件通信、生命周期、composables 与基础类型。
+ * Router 与 Pinia 已拆成两个独立课程，这里只保留 Vue 3 本身。
  */
 export default {
   id: 'vue3',
@@ -20,121 +19,141 @@ export default {
     name: 'Vue 3 starter',
     path: '../starters/vue3-starter.zip',
     dir: 'vue3',
-    command: 'npm install && npm run dev'
+    command: 'npm install && npm run dev',
   },
   projectStarter: {
-    name: 'Vue 3 学习工作台',
+    name: '阅读清单 · 参考版',
     path: '../starters/vue3-project-starter.zip',
     dir: 'vue3-project',
-    command: 'npm install && npm run dev'
+    command: 'npm install && npm run dev',
   },
   exerciseStarter: {
-    name: 'Vue 3 学习工作台 · 练习版',
+    name: '阅读清单 · 练习版',
     path: '../starters/vue3-project-exercises-starter.zip',
     dir: 'vue3-project-exercises',
-    command: 'npm install && npm run dev'
+    command: 'npm install && npm run dev',
   },
   finalProject: {
-    title: '学习工作台：18 个知识点的综合练习',
+    title: '阅读清单：把 Vue 3 核心串起来',
     brief:
-      '把 18 个 Vue 3 核心知识点放进同一个可运行的单页项目：任务列表、表单、统计、主题、通知和组件插槽都能操作。源码按 src/stages/01-shell 到 08-communication 分阶段组织，先运行，再按阶段改造。',
+      '一个极简的多页面阅读记录应用。欢迎页、首页、书单、详情、统计和设置页把响应式、computed、watch、组件通信、生命周期、插槽、Vue Router 与 Pinia 串成一条真实链路。',
     requirements: [
-      '一个可直接运行的工作台，不接后端，不做登录。',
-      '任务能新增、完成、删除、筛选，并持久化到 localStorage。',
-      '至少五个子组件，覆盖 props、emits、v-model、插槽和 mitt。',
-      '至少三个 composable，覆盖任务、时钟和通知。',
-      '每个阶段目录有独立 README，最终在 src/app/StudyBoard.vue 拼装。',
-      '用 computed、watch、watchEffect、模板 ref 和 provide/inject 串起交互。'
+      '一个多页面应用，不接后端，不做登录系统。',
+      '欢迎页保存名字，未填写时由路由守卫重定向。',
+      '书单支持搜索、状态筛选、新增、删除和切换阅读状态。',
+      '详情页支持编辑书名、作者、评分和标签，并在离开时处理未保存修改。',
+      '统计页从同一份 Pinia 状态计算完成率和评分分布。',
+      '设置页使用嵌套路由；页面只保留可读性所需的最小样式。',
     ],
     checks: [
-      '新增和完成任务的统计同步变化，刷新后数据仍在。',
-      '任务列表至少使用一种作用域插槽，一种具名插槽。',
-      '点击任务卡片的按钮，父组件收到事件，子组件不直接改任务数组。',
-      '开关主题能跨层生效，搜索框能被按钮聚焦。',
-      'toast 出现后自动消失，组件卸载后不再触发旧回调。'
+      '清空 localStorage 后打开 /books，会跳到欢迎页；填写名字后回到 /books。',
+      '书单的搜索和筛选同步到 URL，刷新或后退后条件仍在。',
+      '新增、删除、切换状态后，首页和统计页同步变化。',
+      '详情页修改后直接返回会提示未保存；保存后列表同步。',
+      '参考版和练习版都能独立 npm install、npm run dev、npm run build。',
+      '练习版按 docs/stages.md 的 10 个阶段有明确 TODO，不直接给答案。',
     ],
     stages: [
       {
-        title: '应用外壳与主题',
-        scenario: '打开工作台，先看清页面骨架：顶部状态、任务区、右侧表单。',
-        covers: ['setup', 'script setup', 'provide/inject'],
+        title: '根组件与守卫',
+        scenario: '打开应用，先决定谁有资格进入业务页面。',
+        covers: ['setup', 'script setup', '路由守卫'],
         tasks: [
-          '打开 App.vue，指出哪些顶层变量直接进入了模板。',
-          '把 LegacyStatus 的 Options setup 改成 script setup，保持显示一致。',
-          '让 ThemeToggle 通过 inject 修改根组件提供的主题。'
-        ]
+          '在 router.beforeEach 中检查读者名字。',
+          '未填写时跳到 /welcome，并用 query 保存 redirect。',
+          '已填写时访问欢迎页，自动回首页。',
+        ],
       },
       {
-        title: '任务状态与解构',
-        scenario: '任务数据既是列表，也是筛选条件和表单草稿，先决定谁用 ref、谁用 reactive。',
-        covers: ['ref', 'reactive', 'ref 与 reactive 对比', 'toRefs'],
+        title: '书单状态',
+        scenario: '书单、筛选条件和关键词共同决定页面看到的内容。',
+        covers: ['ref', 'reactive', 'toRef', 'toRefs'],
         tasks: [
-          '在 useTasks 中找出 reactive 整体和 toRefs 解构。',
-          '解释为什么直接解构 reactive 后响应性会丢失。',
-          '给表单增加一个 editingId 字段，用 ref 实现编辑状态。'
-        ]
+          '在 store 中完成筛选和统计。',
+          '实现新增、更新、删除和状态切换。',
+          '在详情页用 toRef 监听动态参数。',
+        ],
       },
       {
-        title: '统计、筛选与副作用',
-        scenario: '完成任务后，列表、完成率和页面标题都要跟着变化。',
+        title: '派生与副作用',
+        scenario: '输入关键词、切换筛选、刷新页面，结果都要保持一致。',
         covers: ['computed', 'watch', 'watchEffect'],
         tasks: [
-          '给任务增加「只看高优先级」筛选。',
-          '把关键词搜索改成 250ms 防抖。',
-          '让页面标题在完成率低于 30% 时带一个提示前缀。'
-        ]
+          '用 computed 计算筛选结果和统计。',
+          '用 watch 同步 URL query。',
+          '用 watchEffect 更新统计页标题。',
+        ],
       },
       {
-        title: '生命周期与清理',
-        scenario: '页面上的时钟每秒走一次，通知几秒后自动消失，离开页面时都要清理。',
-        covers: ['onMounted', 'onUnmounted', 'watchEffect 的清理'],
+        title: '生命周期与模板 ref',
+        scenario: '输入框需要自动聚焦，时钟需要在离开时停止。',
+        covers: ['onMounted', 'onUnmounted', '模板 ref', 'defineExpose'],
         tasks: [
-          '把 useClock 改成页面不可见时暂停计时。',
-          '在 StudyBoard 挂载和卸载时各打印一条日志。',
-          '删掉 ToastStack 的 clearTimeout，观察后再恢复。'
-        ]
+          '欢迎页挂载后聚焦输入框。',
+          '书单页调用子组件暴露的 focus。',
+          '清理时钟和 toast 的定时器/订阅。',
+        ],
       },
       {
-        title: '模板引用与组件实例',
-        scenario: '搜索框在页面顶部，新增任务按钮在右侧，父组件要能直接聚焦或清空子组件。',
-        covers: ['模板 ref', 'defineExpose', '$refs'],
+        title: '组件契约',
+        scenario: '列表只展示，父页面决定数据怎么改。',
+        covers: ['props', 'emits', '具名插槽', '作用域插槽'],
         tasks: [
-          '点击「聚焦搜索」，让搜索框获得焦点。',
-          '通过 composer 模板 ref 清空 TaskComposer 的表单。',
-          '给 TaskComposer 增加 focusTitle，让父组件也能聚焦标题。'
-        ]
+          '让 BookCard 只通过 props 接收数据。',
+          '用 emits 把编辑、删除、切换交回父页面。',
+          '补 AppPanel 和 BookCard 的插槽。',
+        ],
       },
       {
-        title: '组件契约：props 与事件',
-        scenario: '任务卡只负责展示，新增表单只负责收集，所有数据修改都回到 STUDYBOARD。',
-        covers: ['props', '自定义事件', '单向数据流'],
+        title: '表单与透传',
+        scenario: '书名、作者、评分和标签共用一套输入控件。',
+        covers: ['v-model', '$attrs', '组件实例 ref'],
         tasks: [
-          '给 TaskCard 增加 edit 事件，并在父组件里实现编辑。',
-          '确认子组件没有直接修改 task.done。',
-          '给 StatCard 增加 loading 状态和占位显示。'
-        ]
+          '用 modelValue 和 update:modelValue 实现 v-model。',
+          '把未声明的属性透传给 input。',
+          '暴露 focus 方法给父页面。',
+        ],
       },
       {
-        title: '复用与插槽',
-        scenario: '任务面板、统计卡和提示卡的外观相似，用插槽做出差异。',
-        covers: ['自定义 hooks', '默认插槽', '具名插槽', '作用域插槽'],
+        title: '详情与离开守卫',
+        scenario: '修改详情后直接返回，不能悄悄丢掉。',
+        covers: ['动态路由', 'reactive', 'watch', 'onBeforeRouteLeave', '$parent'],
         tasks: [
-          '把 Panel 改成可折叠面板，用 v-model 控制展开。',
-          '增加 actions 具名插槽，把操作按钮交给父组件。',
-          '给任务列表增加作用域插槽，让父组件决定每一行怎么渲染。'
-        ]
+          '按 id 找到书并填充表单。',
+          '保存后清空 dirty 标记。',
+          '未保存时用组件内守卫确认离开。',
+        ],
       },
       {
-        title: '跨组件通信',
-        scenario: '一个新增动作要通知顶部提示，一个输入框要支持 v-model，一个主题要跨层生效。',
-        covers: ['mitt', 'v-model', '$attrs', '$refs', '$parent', 'provide/inject'],
+        title: '路由进阶',
+        scenario: '设置页是两个子页面，未知地址要有兜底。',
+        covers: ['嵌套路由', '懒加载', 'meta', 'scrollBehavior', '404'],
         tasks: [
-          '用 mitt 增加 task-removed 通知，并在统计卡上闪一下。',
-          '给 BaseInput 增加 type 和 maxlength 透传测试。',
-          '把 TaskComposer 的 $parent 调用改成 emit，并说明原因。',
-          '把主题从 provide/inject 改成逐层 props，比较改动量。'
-        ]
-      }
-    ]
-  }
+          '确认所有页面使用 import() 懒加载。',
+          '实现 /settings 的嵌套子路由。',
+          '补 meta.title、滚动行为和 404。',
+        ],
+      },
+      {
+        title: 'Pinia 插件与组合',
+        scenario: '刷新后数据还在，书单知道是谁添加的。',
+        covers: ['Options Store', 'Setup Store', '$patch', '$subscribe', '插件'],
+        tasks: [
+          '用 $patch 恢复 localStorage 状态。',
+          '用 $subscribe 写回状态。',
+          '让 books store 读取 session store。',
+        ],
+      },
+      {
+        title: '集成验收',
+        scenario: '从欢迎页开始，把新增、筛选、详情、统计和刷新跑成一条链路。',
+        covers: ['数据流', '边界状态', '构建'],
+        tasks: [
+          '完成全链路手工验收。',
+          '检查移动端宽度和空状态。',
+          '分别构建参考版与练习版。',
+        ],
+      },
+    ],
+  },
 }

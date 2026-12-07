@@ -1,7 +1,16 @@
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import App from './App.vue'
+import router from './router/index.js'
+import { persistedState } from './stores/index.js'
 import './styles.css'
 
-// 整个项目的入口：只挂载根组件。
-// Router 与 Pinia 属于另外两条练习线，本项目只练 Vue 3 核心。
-createApp(App).mount('#app')
+// Pinia 是 Vue 3 的状态容器。先安装 Pinia，再安装 Router。
+// Router 的守卫会读取 session store，因此顺序不能反过来。
+const pinia = createPinia()
+pinia.use(persistedState)
+
+const app = createApp(App)
+app.use(pinia)
+app.use(router)
+app.mount('#app')

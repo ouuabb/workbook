@@ -18,7 +18,7 @@ npm run dev     # 构建并启动预览，http://127.0.0.1:4174/
 | 课程 | 单点 | 结课练习 |
 | --- | --- | --- |
 | Vue 2 + Vuex 3 + Router 3 | 17 节 | 三页学习清单 |
-| Vue 3 核心（Composition API） | 19 节 | 学习工作台（18 个知识点综合项目） |
+| Vue 3 核心（Composition API） | 19 节 | 阅读清单（18 个知识点综合项目） |
 | Vue Router 4 | 8 节 | 一条五页路由链 |
 | Pinia 4 | 8 节 | 一个能持久化的购物车 |
 
@@ -36,13 +36,14 @@ Vue 3 的 57 个原始练习文件另见站点「源码」页，所有注释按�
 
 ### Vue 3 综合项目
 
-Vue 3 的结课练习不是单页清单，而是一个可直接运行的学习工作台：
+Vue 3 的结课练习是一个极简的多页面「阅读清单」：
 
 - 参考版下载：`starters/vue3-project-starter.zip`，或课程结课页的「下载参考版」。
 - 练习版下载：`starters/vue3-project-exercises-starter.zip`；源码 `starters/vue3-project-exercises/`，端口 `5176`。
 - 参考版源码：`starters/vue3-project/`，端口 `5175`。
-- 覆盖 18 个核心知识点，分 8 个阶段，README 内含逐阶段任务。
-- 练习版保留文件结构、模板和样式，状态、事件、生命周期、插槽和整合逻辑留成跨文件 TODO。
+- 覆盖 18 个 Vue 3 核心知识点，并串起 Vue Router 与 Pinia 的核心用法。
+- 页面包括欢迎、首页、书单、详情、统计和嵌套设置；不接后端，不做登录。
+- 练习版按 10 个阶段在文件内标 TODO，任务和验收见 `docs/stages.md`。
 - 第一遍照着参考版抄并跑通；第二遍再按阶段 TODO 重写，不要从零搭环境。
 
 ## 两日冲刺
@@ -83,7 +84,7 @@ content/courses/       课程数据和 Vue 3 原始源码
   pinia/              8 个单点 + practice.js
 scripts/               静态站生成器与预览服务
 assets/                样式与复制脚本
-starters/              本地 starter + vue3-project 综合项目
+starters/              本地 starter + 阅读清单参考版/练习版
 site/                  生成产物
 .github/workflows/     Pages 自动发布
 ```

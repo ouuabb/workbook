@@ -1,16 +1,18 @@
 {
-  "name": "vue3-study-board",
+  "name": "reading-list-reference",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5175 --strictPort",
+    "dev": "vite --port 5175",
     "build": "vite build",
-    "preview": "vite preview --port 4175 --strictPort"
+    "preview": "vite preview --port 5175"
   },
   "dependencies": {
     "mitt": "^3.0.1",
-    "vue": "^3.5.13"
+    "pinia": "^4.1.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
