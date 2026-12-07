@@ -23,6 +23,14 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * onUnmounted 在组件卸载时执行，用来取消请求、清计时器、解绑事件。
+ * AbortController 的 signal 传给 fetch；调用 abort() 会抛出 AbortError。
+ * 请求状态和响应状态都放在 composable 里，页面只负责触发和展示。
+ */
+
 import { onUnmounted, ref } from 'vue'
 import { toHeaderObject } from './format.js'
 

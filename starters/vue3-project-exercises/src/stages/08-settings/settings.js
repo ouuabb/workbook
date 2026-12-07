@@ -14,6 +14,14 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * Pinia 的 Options Store 和 Vuex 很像：state、getters、actions。
+ * storeToRefs 只解构 state/getter；action 仍从 store 上调用。
+ * $patch 适合一次改多个字段，或恢复一组默认设置。
+ */
+
 import { defineStore } from 'pinia'
 
 /**

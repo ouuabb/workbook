@@ -36,3 +36,24 @@
 按上面的任务逐项运行，确认页面可操作、控制台无报错，再进入下一阶段。
 
 完整任务边界见 `docs/stages.md`；不要把参考版直接复制进本项目。
+
+## 知识卡片（会在后续文件重复出现）
+
+> 重复不是复制粘贴错误，是复习。第一次没记住，就在下一个文件里再读一遍。
+
+**Pinia Setup Store**
+
+- Setup Store 用 `ref`、`computed`、函数来定义 state、getter、action。
+- `storeToRefs` 只把 state 和 getter 转成 ref；action 仍然从 store 上取，不能解构。
+- 修改 state 要在 action 里完成，页面不要直接改 store 内部数组。
+
+**toRefs**
+
+- 从 reactive 对象解构之前，先用 `toRefs` 把属性转成 ref；这样解构后还连着原对象。
+- 模板自动解包；JavaScript 里仍然通过 `.value` 读写。
+
+**路由参数**
+
+- 动态路由参数从 `props` 或 `toRef(props, 'id')` 读。
+- 参数变化时页面不会自动重建，需要 `watch` 重新取数据。
+

@@ -36,6 +36,14 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * Options API 的 $refs 用来访问模板 ref，$parent 用来访问父组件实例。
+ * 这两种写法现在不推荐作为首选，但读旧代码时必须认识。
+ * 组合式 API 优先用模板 ref、emit、provide/inject 表达同样的关系。
+ */
+
 import OptionsApiChild from './OptionsApiChild.vue'
 
 export default {

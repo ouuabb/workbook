@@ -16,6 +16,15 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * toRef 把 props 的一个属性转成 ref，同时保持连接。
+ * watch 适合“路由参数变了，重新复制草稿”这种副作用。
+ * 编辑草稿和持久化数据分开：用户改草稿，点保存才写回 store。
+ * onBeforeRouteLeave 返回 false 会取消导航。
+ */
+
 import { reactive, ref, toRef, watch } from 'vue'
 import { onBeforeRouteLeave, RouterLink, useRouter } from 'vue-router'
 import AppInput from '../02-workbench/AppInput.vue'

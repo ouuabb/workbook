@@ -15,6 +15,14 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * Pinia 的 storeToRefs 只把 state 和 getter 转成 ref。
+ * action 是函数，不能从 storeToRefs 里拿，仍然要写 collectionsStore.addCollection()。
+ * 修改集合列表时不要直接改 store 内部数组，走 action。
+ */
+
 // TODO 阶段 03：集合列表
 //
 // 目标：

@@ -42,6 +42,15 @@
  * 第三遍只保留模板，尝试把脚本重新写出来。
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * ref：把值包成带 .value 的响应式对象；模板自动解包，JavaScript 里要写 .value。
+ * reactive：适合一组会一起变化的字段；直接解构会失去响应，要解构就先用 toRefs。
+ * computed：只读 ref，依赖变化才重新计算；不要在 getter 里改别的状态。
+ * watch：某个值变化后做一件明确的事；watchEffect：自动收集依赖，依赖变了就重新跑。
+ */
+
 import { computed, onMounted, reactive, ref, toRefs, watch, watchEffect } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'

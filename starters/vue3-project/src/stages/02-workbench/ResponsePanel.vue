@@ -24,6 +24,14 @@
  *
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * provide/inject 让祖先直接传依赖给后代，不需要逐层 props。
+ * inject 的第二个参数是默认值，适合组件单独使用时兜底。
+ * 具名插槽由子组件决定位置，父组件负责内容。
+ */
+
 import { computed, inject } from 'vue'
 import AppPanel from './AppPanel.vue'
 import { prettyBody, statusClass } from './format.js'

@@ -9,6 +9,15 @@
  * 练习版：先读本文件里的 TODO 和阶段 README，再补代码；卡住 20 分钟再对照参考版。
  */
 
+/*
+ * 知识卡片（会重复出现）
+ *
+ * 动态路由参数写在冒号后面，参数变化不会自动重建组件。
+ * beforeEach 是全局守卫；beforeEnter 是路由独享守卫；onBeforeRouteLeave 在组件内。
+ * 返回 false 取消导航，返回路由地址表示重定向。
+ * meta 放标题等静态信息；afterEach 统一改 document.title。
+ */
+
 import { createRouter, createWebHistory } from 'vue-router'
 
 // TODO 阶段 10：读懂路由表后，补全局守卫、路由独享守卫和 scrollBehavior。
