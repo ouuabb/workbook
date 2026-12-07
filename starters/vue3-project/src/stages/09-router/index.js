@@ -18,8 +18,39 @@ import { useCollectionsStore } from '../03-collections/collections.js'
 
 /*
  * ============================================================
- * 一个路由对象到底在配什么
+ * 先看一个最小路由对象
  * ============================================================
+ *
+ * const AboutView = () => import('./AboutView.vue')
+ *
+ * const aboutRoute = {
+ *   path: '/about',
+ *   name: 'about',
+ *   component: AboutView,
+ * }
+ *
+ * // 把路由对象交给 createRouter，路由表才有意义
+ * const router = createRouter({
+ *   history: createWebHistory(),
+ *   routes: [aboutRoute],
+ * })
+ *
+ * 浏览器访问 /about 时，Vue Router 会做这几件事：
+ *
+ * 1. 用当前地址 /about 去匹配 aboutRoute.path；
+ * 2. 匹配成功后，找到 aboutRoute.component；
+ * 3. 把该组件渲染到最近的 <RouterView /> 所在位置；
+ * 4. 如果路径里写了动态段（例如 /users/:id），
+ *    匹配结果会把 id 放进 route.params；
+ * 5. name、meta、props 这些字段不会改变匹配结果，
+ *    它们分别服务于“代码跳转、静态信息、页面参数”。
+ *
+ * 所以一个路由对象首先是“地址和组件的对应关系”；
+ * 守卫、meta、props 都是在这个对应关系上附加的能力。
+ *
+ * ------------------------------------------------------------
+ * 一个路由对象到底在配什么
+ * ------------------------------------------------------------
  *
  * 下面 routes 里的每一个对象，都是一条“路由记录”（route record）。
  * 它至少要有 path 和 component；如果是重定向，则用 redirect 代替 component。
