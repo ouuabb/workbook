@@ -436,11 +436,6 @@ function rootPage(courses) {
       <a class="button button--primary" href="${courses[0].id}/index.html">从 ${escapeHtml(courses[0].shortTitle || courses[0].title)} 开始</a>
       <a class="button button--ghost" href="#courses">查看全部课程</a>
     </div>
-    <div class="hero-notes">
-      <span><b>01</b> 一个概念</span>
-      <span><b>02</b> 一段完整代码</span>
-      <span><b>03</b> 抄完再复写</span>
-    </div>
   </section>
 
   <section class="section wrap" id="courses">
