@@ -18,19 +18,19 @@ export default {
   start: 'setup-basics',
   starter: {
     name: 'Vue 3 starter',
-    path: '../starters/vue3-starter.tgz',
+    path: '../starters/vue3-starter.zip',
     dir: 'vue3',
     command: 'npm install && npm run dev'
   },
   projectStarter: {
     name: 'Vue 3 学习工作台',
-    path: '../starters/vue3-project-starter.tgz',
+    path: '../starters/vue3-project-starter.zip',
     dir: 'vue3-project',
     command: 'npm install && npm run dev'
   },
   exerciseStarter: {
     name: 'Vue 3 学习工作台 · 练习版',
-    path: '../starters/vue3-project-exercises-starter.tgz',
+    path: '../starters/vue3-project-exercises-starter.zip',
     dir: 'vue3-project-exercises',
     command: 'npm install && npm run dev'
   },

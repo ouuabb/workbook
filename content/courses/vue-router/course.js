@@ -18,7 +18,7 @@ export default {
   start: 'router-setup',
   starter: {
     name: 'Vue 3 starter',
-    path: '../starters/vue3-starter.tgz',
+    path: '../starters/vue3-starter.zip',
     dir: 'vue3',
     command: 'npm install && npm run dev'
   },

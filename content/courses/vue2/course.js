@@ -18,7 +18,7 @@ export default {
   start: 'template',
   starter: {
     name: 'Vue 2 starter',
-    path: '../starters/vue2-starter.tgz',
+    path: '../starters/vue2-starter.zip',
     command: 'npm install && npm run dev'
   },
   finalProject: {
