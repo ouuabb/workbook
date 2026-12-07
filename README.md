@@ -38,10 +38,12 @@ Vue 3 的 57 个原始练习文件另见站点「源码」页，所有注释按�
 
 Vue 3 的结课练习不是单页清单，而是一个可直接运行的学习工作台：
 
-- 下载：`starters/vue3-project-starter.tgz`，或课程结课页的「下载综合项目」。
-- 源码：`starters/vue3-project/`，端口 `5175`。
-- 覆盖 18 个核心知识点，分 8 个阶段，README 内含逐阶段改造任务。
-- 先运行，再按阶段合上参考实现复写；不要从零搭环境。
+- 参考版下载：`starters/vue3-project-starter.tgz`，或课程结课页的「下载参考版」。
+- 练习版下载：`starters/vue3-project-exercises-starter.tgz`；源码 `starters/vue3-project-exercises/`，端口 `5176`。
+- 参考版源码：`starters/vue3-project/`，端口 `5175`。
+- 覆盖 18 个核心知识点，分 8 个阶段，README 内含逐阶段任务。
+- 练习版保留文件结构、模板和样式，状态、事件、生命周期、插槽和整合逻辑留成跨文件 TODO。
+- 先运行，再按阶段实现；卡住时对照参考版，不要从零搭环境。
 
 ## 两日冲刺
 

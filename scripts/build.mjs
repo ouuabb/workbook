@@ -675,6 +675,7 @@ ${footer(1)}`
 
 function practicePage(course, courses) {
   const project = course.projectStarter
+  const exercise = course.exerciseStarter
   const requirements = course.finalProject.requirements.map((item) => `<li>${inline(item)}</li>`).join('')
   const checks = course.finalProject.checks.map((item) => `<li>${inline(item)}</li>`).join('')
   const stages = (course.finalProject.stages || [])
@@ -691,15 +692,26 @@ function practicePage(course, courses) {
     )
     .join('')
   const projectButton = project
-    ? `<a class="button button--primary" href="${project.path}">下载综合项目</a>`
+    ? `<a class="button button--ghost" href="${project.path}">下载参考版</a>`
     : ''
-  const starterButton = `<a class="button ${project ? 'button--ghost' : 'button--primary'}" href="${course.starter.path}">下载 starter</a>`
+  const exerciseButton = exercise
+    ? `<a class="button button--primary" href="${exercise.path}">下载练习版</a>`
+    : ''
+  const starterButton = `<a class="button button--ghost" href="${course.starter.path}">下载单点 starter</a>`
   const projectAside = project
     ? `<div class="aside-card">
-        <p class="eyebrow">PROJECT STARTER</p>
+        <p class="eyebrow">REFERENCE</p>
         <h3>${escapeHtml(project.name)}</h3>
-        <p>完整练习项目已经配好依赖和示例数据。解压后运行 <code>${escapeHtml(project.command)}</code>，按阶段改造。</p>
-        <a class="text-link" href="${project.path}">下载综合项目 <span aria-hidden="true">↓</span></a>
+        <p>完整参考实现。卡住时对照，不要一上来照着抄。解压后运行 <code>${escapeHtml(project.command)}</code>。</p>
+        <a class="text-link" href="${project.path}">下载参考版 <span aria-hidden="true">↓</span></a>
+      </div>`
+    : ''
+  const exerciseAside = exercise
+    ? `<div class="aside-card aside-card--accent">
+        <p class="eyebrow">EXERCISE</p>
+        <h3>${escapeHtml(exercise.name)}</h3>
+        <p>结构、模板和样式已给出；状态、事件、生命周期、插槽与整合逻辑留成 TODO。解压后运行 <code>${escapeHtml(exercise.command)}</code>。</p>
+        <a class="text-link" href="${exercise.path}">下载练习版 <span aria-hidden="true">↓</span></a>
       </div>`
     : ''
 
@@ -717,6 +729,7 @@ function practicePage(course, courses) {
     <h1>${escapeHtml(course.finalProject.title)}</h1>
     <p>${inline(course.finalProject.brief)}</p>
     <div class="hero-actions">
+      ${exerciseButton}
       ${projectButton}
       ${starterButton}
       <a class="button button--ghost" href="index.html">回到课程目录</a>
@@ -726,13 +739,13 @@ function practicePage(course, courses) {
     <article class="practice-sheet">
       <section>
         <div class="section-label"><span>01</span><h2>做什么</h2></div>
-        <p>${project ? '先运行综合项目，再按阶段改造。它已经包含可操作的页面和数据流，不需要从空文件开始。' : '从空项目开始，用这一门课学到的知识做一个三页小应用。'}不要加登录、后台、权限、图表；只把知识点串起来。</p>
+        <p>${exercise ? '先下载练习版，按阶段补 TODO；卡住时再打开参考版对照。练习版已经给出文件结构、模板和样式，但状态、事件和整合逻辑需要自己写。' : project ? '先运行综合项目，再按阶段改造。它已经包含可操作的页面和数据流，不需要从空文件开始。' : '从空项目开始，用这一门课学到的知识做一个三页小应用。'}不要加登录、后台、权限、图表；只把知识点串起来。</p>
         <ol class="requirements">${requirements}</ol>
       </section>
       <section>
         <div class="section-label"><span>02</span><h2>怎么练</h2></div>
         <ol class="practice-steps practice-steps--large">
-          <li><span>1</span><div><strong>先运行</strong><p>${project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
+          <li><span>1</span><div><strong>先运行</strong><p>${exercise ? '解压练习版，安装依赖，确认页面能打开；再按阶段补 TODO。需要对照时，单独下载参考版。' : project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
           <li><span>2</span><div><strong>按阶段复写</strong><p>每进入一个阶段，先合上参考实现，按任务独立写一遍，再对照差异。</p></div></li>
           <li><span>3</span><div><strong>自己验收</strong><p>按下面的标准逐条走一遍，把不能解释的地方补回课程。</p></div></li>
         </ol>
@@ -747,6 +760,7 @@ function practicePage(course, courses) {
       </section>
     </article>
     <aside class="course-aside">
+      ${exerciseAside}
       ${projectAside}
       <div class="aside-card">
         <p class="eyebrow">STARTER</p>
@@ -887,10 +901,11 @@ async function build() {
       }
     }
 
-    // 综合项目 starter 独立于单点 starter，按目录去重后一起打包。
-    const projectDirs = new Set(
-      courses.map((course) => course.projectStarter?.dir).filter(Boolean)
-    )
+    // 综合项目与练习版独立于单点 starter，按目录去重后一起打包。
+    const projectDirs = new Set([
+      ...courses.map((course) => course.projectStarter?.dir).filter(Boolean),
+      ...courses.map((course) => course.exerciseStarter?.dir).filter(Boolean)
+    ])
 
     for (const dir of projectDirs) {
       const starterDir = path.join(startersRoot, dir)

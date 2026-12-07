@@ -28,6 +28,12 @@ export default {
     dir: 'vue3-project',
     command: 'npm install && npm run dev'
   },
+  exerciseStarter: {
+    name: 'Vue 3 学习工作台 · 练习版',
+    path: '../starters/vue3-project-exercises-starter.tgz',
+    dir: 'vue3-project-exercises',
+    command: 'npm install && npm run dev'
+  },
   finalProject: {
     title: '学习工作台：18 个知识点的综合练习',
     brief:
