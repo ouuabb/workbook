@@ -2159,3 +2159,188 @@ h3 {
     margin-top: 4px;
   }
 }
+
+/* =========================================================
+   极简练习模式
+   页面是练习册，不是产品落地页：去掉装饰网格、色块、
+   悬浮阴影和大字号，把注意力留给概念与代码。
+   ========================================================= */
+:root {
+  --radius: 3px;
+  --radius-sm: 2px;
+  --shadow: none;
+}
+
+body {
+  background: var(--paper);
+}
+
+.home-hero {
+  padding-top: 3.4rem;
+  padding-bottom: 2.2rem;
+}
+
+.home-hero::before,
+.hero-notes,
+.course-card::before,
+.course-card::after {
+  display: none;
+}
+
+.home-hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.home-hero h1 em {
+  color: var(--green);
+  background: none;
+  font-style: normal;
+}
+
+.hero-lead {
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  margin-top: 1.6rem;
+}
+
+.section {
+  padding-block: 2.4rem;
+}
+
+.section-heading {
+  margin-bottom: 1.2rem;
+}
+
+.section-note {
+  max-width: 42ch;
+}
+
+.course-grid {
+  gap: 0.8rem;
+}
+
+.course-card {
+  min-height: 0;
+  padding: 1.3rem 1.4rem;
+  transition: none;
+}
+
+.course-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.course-card h2 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.course-card > p:not(.course-card-subtitle) {
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+
+.course-card-meta {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+}
+
+.method-panel,
+.starter-panel {
+  padding: 1.5rem;
+}
+
+.starter-panel {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.starter-panel .eyebrow {
+  color: var(--green);
+}
+
+.starter-panel h2 {
+  color: var(--ink);
+}
+
+.starter-panel p {
+  color: var(--muted);
+}
+
+.starter-link {
+  border-color: var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+
+.starter-link:hover {
+  color: var(--green);
+  background: var(--paper-soft);
+}
+
+.button {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.button:hover {
+  transform: none;
+}
+
+.course-hero {
+  padding-top: 2.8rem;
+  padding-bottom: 2rem;
+}
+
+.course-hero h1,
+.lesson-hero h1,
+.practice-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.panel,
+.aside-card,
+.code-card,
+.final-card,
+.lesson-hero,
+.practice-hero,
+.method-panel,
+.starter-panel {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+@media (max-width: 860px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    padding-top: 2.4rem;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+  }
+
+  .method-panel,
+  .starter-panel {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .course-card {
+    padding: 1.1rem;
+  }
+
+  .course-facts div {
+    padding-block: 0.5rem;
+  }
+}

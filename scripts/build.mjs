@@ -231,7 +231,7 @@ const cleanPracticeTitle = (title = '') => {
     .trim()
 }
 
-// 只保留一个动作：跑通 → 复写 → 改坏再修。
+// 先抄 → 跑通 → 改坏再修 → 第二遍复写。
 // 旧练习文案里引用了已删除的 Lab，这里统一改成基于当前示例的自包含步骤。
 const makePractice = (lesson) => {
   const title = cleanPracticeTitle(lesson.practice?.title) || '完成一次最小改动'
@@ -239,18 +239,18 @@ const makePractice = (lesson) => {
 
   return {
     title,
-    brief: `用 starter 跑通「${lesson.code.label}」，再脱离页面复写一次。`,
+    brief: `先把「${lesson.code.label}」原样抄进 starter 跑通，再改一行观察，最后合上页面复写关键段。`,
     steps: [
-      `把示例代码放进 starter 的 src/views/Playground.vue${extraHint}，先原样跑通，确认控制台没有报错。`,
-      '关掉本页，凭记忆重写本节最关键的一段；不要复制整页，只保留一个知识点。',
+      `把示例代码原样抄进 starter 的 src/views/Playground.vue${extraHint}，跑通，确认控制台没有报错。`,
+      '第一遍不用默写：逐行读注释，改一个变量或条件，观察页面变化，再改回来。',
       `按「${title}」做一个最小改动，再故意改坏一个边界，观察页面或控制台的变化并修回。`
     ],
     checks: [
       `示例能跑通；改动后的行为与本节单点一致：${lesson.point}`,
-      '能脱稿解释代码里最关键的一行，而不是只背 API 名称。',
+      '能解释代码里最关键的一行，而不是只背 API 名称。',
       '能说出至少一个常见错误，并解释它为什么会发生。'
     ],
-    answer: `标准答案就是上方的完整示例和注释。先自己写；卡住时只对照关键行找差异，不要整段复制。做完后要能复述：${lesson.point}`
+    answer: `标准答案就是上方的完整示例和注释。第一遍可以照着抄；第二遍再合上示例自己写，卡住时只对照关键行。做完后要能复述：${lesson.point}`
   }
 }
 
@@ -431,7 +431,7 @@ function rootPage(courses) {
   <section class="home-hero wrap">
     <p class="eyebrow">CODE PRACTICE · ONE POINT AT A TIME</p>
     <h1>把 Vue 拆成<br><em>一个一个点</em>来练。</h1>
-    <p class="hero-lead">${totalLessons} 个知识点，${courses.length} 条练习路径。每节只保留概念、完整示例代码和一套精简练习；看懂之后，关掉页面，自己写一遍。</p>
+    <p class="hero-lead">${totalLessons} 个知识点，${courses.length} 条练习路径。每节只保留概念、完整示例代码和一套精简练习；第一遍照着抄、跑通，第二遍再关掉页面自己写。</p>
     <div class="hero-actions">
       <a class="button button--primary" href="${courses[0].id}/index.html">从 ${escapeHtml(courses[0].shortTitle || courses[0].title)} 开始</a>
       <a class="button button--ghost" href="#courses">查看全部课程</a>
@@ -439,7 +439,7 @@ function rootPage(courses) {
     <div class="hero-notes">
       <span><b>01</b> 一个概念</span>
       <span><b>02</b> 一段完整代码</span>
-      <span><b>03</b> 一次亲手复写</span>
+      <span><b>03</b> 抄完再复写</span>
     </div>
   </section>
 
@@ -464,7 +464,7 @@ function rootPage(courses) {
       <ol class="method-list">
         <li><span>1</span><div><strong>读概念</strong><p>先看一句话和一段解释，知道这个点在解决什么。</p></div></li>
         <li><span>2</span><div><strong>抄一遍示例</strong><p>把完整代码放进本地 starter，跑通，逐行读注释。</p></div></li>
-        <li><span>3</span><div><strong>关掉页面重写</strong><p>不看示例，凭记忆写核心代码；写不出来再回看，不直接复制。</p></div></li>
+        <li><span>3</span><div><strong>抄完再重写</strong><p>第一遍照着示例抄并跑通；第二遍再关掉页面，凭记忆写核心代码。</p></div></li>
       </ol>
     </div>
     <div class="starter-panel">
@@ -578,7 +578,7 @@ npm run dev</code></pre>
       </div>
       <div class="aside-card aside-card--muted">
         <p class="eyebrow">RULE</p>
-        <p>示例代码是参考答案。先读，再关掉页面自己写；不要从头到尾复制。</p>
+        <p>示例代码就是给你抄的。第一遍原样抄进 starter 跑通，第二遍再关掉页面自己写。</p>
       </div>
     </aside>
   </div>
@@ -668,7 +668,7 @@ function lessonPage(course, courses, lesson) {
     .map(
       (step, index) =>
         `<li><span>${index + 1}</span><div><strong>${
-          ['先跑通', '复写核心', '改坏再修'][index] || '练习'
+          ['原样抄', '改一处观察', '改坏再修'][index] || '练习'
         }</strong><p>${inline(step)}</p></div></li>`
     )
     .join('')
@@ -840,7 +840,7 @@ function practicePage(course, courses) {
     ? `<div class="aside-card">
         <p class="eyebrow">REFERENCE</p>
         <h3>${escapeHtml(project.name)}</h3>
-        <p>完整参考实现。卡住时对照，不要一上来照着抄。解压后运行 <code>${escapeHtml(project.command)}</code>。</p>
+        <p>完整参考实现。第一遍直接照着抄并跑通；第二遍再合上参考自己写。解压后运行 <code>${escapeHtml(project.command)}</code>。</p>
         <a class="text-link" href="${project.path}">下载参考版 <span aria-hidden="true">↓</span></a>
       </div>`
     : ''
@@ -877,14 +877,14 @@ function practicePage(course, courses) {
     <article class="practice-sheet">
       <section>
         <div class="section-label"><span>01</span><h2>做什么</h2></div>
-        <p>${exercise ? '先下载练习版，按阶段补 TODO；卡住时再打开参考版对照。练习版已经给出文件结构、模板和样式，但状态、事件和整合逻辑需要自己写。' : project ? '先运行综合项目，再按阶段改造。它已经包含可操作的页面和数据流，不需要从空文件开始。' : '从空项目开始，用这一门课学到的知识做一个三页小应用。'}不要加登录、后台、权限、图表；只把知识点串起来。</p>
+        <p>${exercise ? '第一遍先下载参考版，照着抄当前阶段并跑通；第二遍再用练习版按 TODO 重写。练习版已经给出文件结构、模板和样式，但状态、事件和整合逻辑需要自己写。' : project ? '先运行综合项目，再按阶段改造。它已经包含可操作的页面和数据流，不需要从空文件开始。' : '从空项目开始，用这一门课学到的知识做一个三页小应用。'}不要加登录、后台、权限、图表；只把知识点串起来。</p>
         <ol class="requirements">${requirements}</ol>
       </section>
       <section>
         <div class="section-label"><span>02</span><h2>怎么练</h2></div>
         <ol class="practice-steps practice-steps--large">
-          <li><span>1</span><div><strong>先运行</strong><p>${exercise ? '解压练习版，安装依赖，确认页面能打开；再按阶段补 TODO。需要对照时，单独下载参考版。' : project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
-          <li><span>2</span><div><strong>按阶段复写</strong><p>每进入一个阶段，先合上参考实现，按任务独立写一遍，再对照差异。</p></div></li>
+          <li><span>1</span><div><strong>先照着抄</strong><p>${exercise ? '第一遍下载参考版，把当前阶段文件原样抄进练习版并跑通；第二遍再按 TODO 重写。' : project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
+          <li><span>2</span><div><strong>抄完再重写</strong><p>第一遍照着参考实现抄并跑通；第二遍合上参考，按任务独立写一遍，再对照差异。</p></div></li>
           <li><span>3</span><div><strong>自己验收</strong><p>按下面的标准逐条走一遍，把不能解释的地方补回课程。</p></div></li>
         </ol>
       </section>
