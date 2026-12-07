@@ -70,7 +70,7 @@ function dosDateTime(date) {
  * 生成单层 ZIP：压缩包里只有一个项目根目录。
  * 条目用 deflate；压缩后反而变大时退回 store，避免无效压缩。
  */
-async function writeZip(sourceDir, archiveRoot, targetFile) {
+async function writeZip(sourceDir, targetFile) {
   const files = []
 
   async function walk(dir, relative = '') {
@@ -95,7 +95,7 @@ async function writeZip(sourceDir, archiveRoot, targetFile) {
       if (entry.isDirectory()) {
         await walk(full, next)
       } else if (entry.isFile()) {
-        files.push({ full, name: `${archiveRoot}/${next}` })
+        files.push({ full, name: next })
       }
     }
   }
@@ -571,7 +571,7 @@ function coursePage(course, courses) {
         <h3>本地准备</h3>
         <p>下载 starter，安装依赖，把每节代码放进 <code>src/views/Playground.vue</code>。项目里的路由已经指到它。</p>
         <a class="text-link" href="${course.starter.path}">下载 ${escapeHtml(course.starter.name)} <span aria-hidden="true">↓</span></a>
-        <pre class="mini-command"><code>unzip ${path.basename(course.starter.path)}
+        <pre class="mini-command"><code>Expand-Archive .\\${path.basename(course.starter.path)} -DestinationPath ${course.starter.dir || (course.id === 'vue2' ? 'vue2' : 'vue3')}
 cd ${course.starter.dir || (course.id === 'vue2' ? 'vue2' : 'vue3')}
 npm install
 npm run dev</code></pre>
@@ -1030,7 +1030,7 @@ async function build() {
       if (!existsSync(starterDir)) continue
       const archive = path.join(siteRoot, 'starters', `${course.id}-starter.zip`)
       try {
-        await writeZip(starterDir, course.id, archive)
+        await writeZip(starterDir, archive)
       } catch (error) {
         throw new Error(`打包 ${course.id} starter 失败: ${error.message}`)
       }
@@ -1047,7 +1047,7 @@ async function build() {
       if (!existsSync(starterDir)) continue
       const archive = path.join(siteRoot, 'starters', `${dir}-starter.zip`)
       try {
-        await writeZip(starterDir, dir, archive)
+        await writeZip(starterDir, archive)
       } catch (error) {
         throw new Error(`打包 ${dir} starter 失败: ${error.message}`)
       }

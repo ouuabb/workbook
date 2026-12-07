@@ -57,12 +57,14 @@ Vue 3 的结课练习不是单页清单，而是一个可直接运行的学习�
 
 课程首页可直接下载 `.zip`：
 
-```bash
-unzip vue3-starter.zip
+```powershell
+Expand-Archive .\vue3-starter.zip -DestinationPath vue3
 cd vue3
 npm install
 npm run dev
 ```
+
+ZIP 根目录直接是项目文件，不再套项目名文件夹；解压工具创建的同名目录就是唯一一层。
 
 - Vue 2：`http://127.0.0.1:5172/`
 - Vue 3：`http://127.0.0.1:5173/`
