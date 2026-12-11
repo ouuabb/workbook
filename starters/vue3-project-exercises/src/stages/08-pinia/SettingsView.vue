@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 本文件职责：设置外壳：设置页的嵌套 RouterView 和二级导航。
  * 本阶段目标：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
@@ -39,7 +39,7 @@ import { RouterLink, RouterView } from 'vue-router'
  *   - 忘记 <RouterView />，地址变了但下面空白；
  *   - 二级导航用 to="/settings"（会又触发 redirect）。
  *
- * 参考版：starters/vue3-project/src/stages/08-settings/SettingsView.vue
+ * 参考版：starters/vue3-project/src/stages/08-pinia/SettingsView.vue
  */
 </script>
 

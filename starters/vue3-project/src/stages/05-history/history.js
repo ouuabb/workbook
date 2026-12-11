@@ -23,7 +23,7 @@
  *   HomeView.submit() 收到响应后
  *     → historyStore.record({ method, url: draft.url, status, elapsed, collectionId, request: 草稿快照 })
  *     → unshift 到 entries 头部（最新的在最上面），再 slice(0, 50)
- *     → 08-settings/pinia.js 的持久化插件通过 $subscribe 把整份 state 写进 localStorage
+ *     → 08-pinia/pinia.js 的持久化插件通过 $subscribe 把整份 state 写进 localStorage
  *     → HistoryView 用 storeToRefs 读 entries，按 method 过滤、显示、点“重放”
  *   删除集合时：collections.removeCollection() 内部调用本 store 的 removeForCollection()，
  *   防止历史里留下“点开就报错”的孤儿记录。

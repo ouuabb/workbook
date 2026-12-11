@@ -18,7 +18,7 @@
 1. `01-shell`：入口与外壳是否讲得通。
 2. `02-workbench` → `03-collections` → `04-detail` → `05-history`：主流程一条线。
 3. `06-environments` → `07-feedback`：横切能力。
-4. `08-settings` → `09-router`：配置类与导航类收尾。
+4. `08-pinia` → `09-router`：配置类与导航类收尾。
 
 ## 关键知识点
 

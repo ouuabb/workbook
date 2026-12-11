@@ -1,5 +1,5 @@
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. Options Store 的完整写法：`defineStore(id, { state, getters, actions })`，与 03/05 的 Setup Store 对照。
@@ -66,7 +66,7 @@ import { defineStore } from 'pinia'
 
 /**
  * Options Store：适合“字段少、行为简单”的设置。
- * 它会被 08-settings/pinia.js 的持久化插件自动保存到 localStorage['vue3-api-console-v1']。
+ * 它会被 08-pinia/pinia.js 的持久化插件自动保存到 localStorage['vue3-api-console-v1']。
  *
  * 第一个参数 'settings' 是 store id：
  * - 组件里不需要再传 id，`useSettingsStore()` 会自动找到它；

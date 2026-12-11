@@ -27,8 +27,8 @@
 - **props / emits**：`src/stages/02-workbench/KeyValueEditor.vue` 用 `modelValue` 接收行，`update:rows` 回传；`src/stages/03-collections/RequestList.vue` 用作用域插槽暴露 `request`。
 - **v-model / $attrs**：`src/stages/02-workbench/AppInput.vue` 的 `modelValue`、`update:modelValue`，以及禁用 `inheritAttrs` 后手动绑定 `$attrs`。
 - **slots**：`src/stages/02-workbench/AppPanel.vue` 的具名插槽；`src/stages/03-collections/RequestList.vue` 的作用域插槽。
-- **provide / inject**：`src/stages/01-shell/App.vue` 提供 `appSettings`；`src/stages/02-workbench/ResponsePanel.vue` 注入（带默认值兜底）；`src/stages/08-settings/SettingsGeneralView.vue` 再次注入同一个 store，演示“跨层拿同一个实例”。
-- **Options API 对照**：`src/stages/08-settings/OptionsApiLab.vue` 和 `src/stages/08-settings/OptionsApiChild.vue` 演示 `$refs`、`$parent`。
+- **provide / inject**：`src/stages/01-shell/App.vue` 提供 `appSettings`；`src/stages/02-workbench/ResponsePanel.vue` 注入（带默认值兜底）；`src/stages/08-pinia/SettingsGeneralView.vue` 再次注入同一个 store，演示“跨层拿同一个实例”。
+- **Options API 对照**：`src/stages/08-pinia/OptionsApiLab.vue` 和 `src/stages/08-pinia/OptionsApiChild.vue` 演示 `$refs`、`$parent`。
 
 ## 逻辑复用
 
@@ -39,7 +39,7 @@
 
 - **路由对象与运行时 route 对象**：`src/stages/09-router/index.js` 开头的教学注释（最小路由对象、逐字段解释、`useRoute()` 返回什么）。
 - **动态路由**：`/collections/:collectionId/requests/:requestId`。
-- **嵌套路由**：`/settings` 的 general/data 子路由；外壳在 `src/stages/08-settings/SettingsView.vue`。
+- **嵌套路由**：`/settings` 的 general/data 子路由；外壳在 `src/stages/08-pinia/SettingsView.vue`。
 - **query 同步**：`src/stages/03-collections/CollectionsView.vue` 的搜索；`src/stages/05-history/HistoryView.vue` 的方法筛选。
 - **编程式导航**：保存后跳转、重放历史、删除后返回。
 - **懒加载**：`src/stages/09-router/index.js` 的所有页面 import。
@@ -52,15 +52,15 @@
 
 ## Pinia
 
-- **Options Store**：`src/stages/08-settings/settings.js`、`src/stages/06-environments/environments.js`。
+- **Options Store**：`src/stages/08-pinia/settings.js`、`src/stages/06-environments/environments.js`。
 - **Setup Store**：`src/stages/03-collections/collections.js`、`src/stages/05-history/history.js`。
 - **state / getters / actions**：每个 store；对照阅读两个 Setup Store 与两个 Options Store。
-- **storeToRefs**：`src/stages/03-collections/CollectionsView.vue`、`src/stages/05-history/HistoryView.vue`、`src/stages/08-settings/SettingsGeneralView.vue`、`src/stages/06-environments/EnvironmentsView.vue`。
-- **$patch**：`src/stages/08-settings/SettingsDataView.vue` 的数据重置；`src/stages/08-settings/SettingsGeneralView.vue` 的恢复默认；`src/stages/08-settings/pinia.js` 的插件恢复。
-- **$subscribe**：`src/stages/08-settings/pinia.js` 的持久化插件。
-- **Pinia 插件**：`src/stages/08-settings/pinia.js` 创建时恢复状态，订阅时写回。
+- **storeToRefs**：`src/stages/03-collections/CollectionsView.vue`、`src/stages/05-history/HistoryView.vue`、`src/stages/08-pinia/SettingsGeneralView.vue`、`src/stages/06-environments/EnvironmentsView.vue`。
+- **$patch**：`src/stages/08-pinia/SettingsDataView.vue` 的数据重置；`src/stages/08-pinia/SettingsGeneralView.vue` 的恢复默认；`src/stages/08-pinia/pinia.js` 的插件恢复。
+- **$subscribe**：`src/stages/08-pinia/pinia.js` 的持久化插件。
+- **Pinia 插件**：`src/stages/08-pinia/pinia.js` 创建时恢复状态，订阅时写回。
 - **跨 store**：`src/stages/03-collections/collections.js` 的 `removeCollection` 调用 `history.removeForCollection`。
-- **persist key**：`vue3-api-console-v1`（定义在 `src/stages/08-settings/pinia.js` 的 `STORAGE_KEY`）。
+- **persist key**：`vue3-api-console-v1`（定义在 `src/stages/08-pinia/pinia.js` 的 `STORAGE_KEY`）。
 
 ## 验收时怎么用这份清单
 

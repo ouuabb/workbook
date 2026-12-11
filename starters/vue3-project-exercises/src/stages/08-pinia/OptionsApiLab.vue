@@ -21,7 +21,7 @@
 
 <script>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 本文件职责：Options API 对照：用 $refs 聚焦子组件，用 $parent 读取父页面状态。
  * 本阶段目标：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
@@ -89,7 +89,7 @@ export default {
  *   - 子组件被包在 v-if / v-for 里，$parent 指向的层级和想象不一致；
  *   - 在新组件里继续用 $parent 传数据，组件一挪位置就坏。
  *
- * 参考版：starters/vue3-project/src/stages/08-settings/OptionsApiLab.vue
+ * 参考版：starters/vue3-project/src/stages/08-pinia/OptionsApiLab.vue
  * 本文件已完整；阶段 08 不需要改它，只要能在口述时说出“为什么现在不推荐”。
  */
 </script>

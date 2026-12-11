@@ -257,7 +257,7 @@ const routes = [
   {
     // 父路由：只负责布局，本身没有独立页面
     path: '/settings',
-    component: () => import('../08-settings/SettingsView.vue'),
+    component: () => import('../08-pinia/SettingsView.vue'),
     children: [
       {
         // 空路径子路由：访问 /settings 时自动跳到 general
@@ -269,14 +269,14 @@ const routes = [
         // 注意：子路由 path 不要写成 '/settings/general'
         path: 'general',
         name: 'settings-general',
-        component: () => import('../08-settings/SettingsGeneralView.vue'),
+        component: () => import('../08-pinia/SettingsGeneralView.vue'),
         meta: { title: '通用设置' },
       },
       {
         // 完整地址是 /settings/data
         path: 'data',
         name: 'settings-data',
-        component: () => import('../08-settings/SettingsDataView.vue'),
+        component: () => import('../08-pinia/SettingsDataView.vue'),
         meta: { title: '数据设置' },
       },
     ],

@@ -1,15 +1,15 @@
-# 阶段 08-settings · 设置与状态持久化
+# 阶段 08-pinia · Pinia 专项：Store、插件与持久化
 
 > 练习版：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
 
 ## 先读
 
-- `src/stages/08-settings/pinia.js`
-- `src/stages/08-settings/settings.js`
-- `src/stages/08-settings/SettingsView.vue`
-- `src/stages/08-settings/SettingsGeneralView.vue`
-- `src/stages/08-settings/SettingsDataView.vue`
-- `src/stages/08-settings/OptionsApiLab.vue`
+- `src/stages/08-pinia/pinia.js`
+- `src/stages/08-pinia/settings.js`
+- `src/stages/08-pinia/SettingsView.vue`
+- `src/stages/08-pinia/SettingsGeneralView.vue`
+- `src/stages/08-pinia/SettingsDataView.vue`
+- `src/stages/08-pinia/OptionsApiLab.vue`
 
 ## 本阶段文件导览
 
@@ -22,14 +22,20 @@
 | `SettingsDataView.vue` | 重置集合/历史/设置 | 读，不改 |
 | `OptionsApiLab.vue` / `OptionsApiChild.vue` | `$refs` / `$parent` 旧写法对照 | 读，不改 |
 
+> 本阶段的全量索引在 [PINIA.md](./PINIA.md)：两种 Store、state/getters/actions、storeToRefs、$patch、$subscribe、插件、跨 store、持久化。README 只负责“做什么”，概念和边界看索引。
+
 ## 关键知识点
 
-- Options Store
+- Setup Store / Options Store
+- state / getters / actions
+- storeToRefs
 - $patch
 - $subscribe
-- 插件
+- Pinia 插件
+- 跨 store
+- localStorage 持久化
 - provide / inject
-- $refs / $parent
+- $refs / $parent（对照）
 
 ## 对应 zx 笔记
 

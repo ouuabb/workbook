@@ -36,7 +36,7 @@
  *
  * 【阅读顺序】
  *   CollectionDetailView.vue（谁传的 requests）→ 本文件（渲染 + 插槽）
- *   → 对照 02-workbench/AppPanel.vue（具名插槽，不带数据）和 08-settings/OptionsApiLab.vue（另一种父子通信）。
+ *   → 对照 02-workbench/AppPanel.vue（具名插槽，不带数据）和 08-pinia/OptionsApiLab.vue（另一种父子通信）。
  *
  * 【对应 zx 笔记】
  *   - [Vue 3 的 slots 是什么](https://cordis.234.wiki/notes/b5297117-c826-4d75-87b0-548932c6d14b)

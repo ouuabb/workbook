@@ -44,7 +44,7 @@
  * 【阅读顺序】
  *   本阶段 README → environments.js（数据在哪）→ 本文件（怎么改）
  *   → 02-workbench/HomeView.vue 的 variables / resolvedUrl（改完在哪生效）
- *   → 08-settings/SettingsGeneralView.vue 的 inject（另一种跨组件读设置的方式）。
+ *   → 08-pinia/SettingsGeneralView.vue 的 inject（另一种跨组件读设置的方式）。
  *
  * 【对应 zx 笔记】
  *   - [Vue 3 的 computed 是什么](https://cordis.234.wiki/notes/f8789082-9c03-4e60-a5cc-1e33f30816d1)

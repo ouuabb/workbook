@@ -40,7 +40,7 @@
  *
  * 【阅读顺序】
  *   先读本文件（v-model 与 $attrs 的正面例子）→ 02-workbench/HomeView.vue 看它怎么被使用（urlInput / v-model）
- *   → 02-workbench/KeyValueEditor.vue 看“不用 v-model 语法糖”的等价写法 → 08-settings/OptionsApiChild.vue 看 Options API 里 $refs 的旧写法。
+ *   → 02-workbench/KeyValueEditor.vue 看“不用 v-model 语法糖”的等价写法 → 08-pinia/OptionsApiChild.vue 看 Options API 里 $refs 的旧写法。
  *
  * 【对应 zx 笔记】
  *   - [Vue 3 的 v-model 与 $attrs](https://cordis.234.wiki/notes/cc0df465-6f37-4bad-be4d-27530994060b)

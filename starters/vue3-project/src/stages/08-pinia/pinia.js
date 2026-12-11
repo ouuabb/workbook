@@ -1,5 +1,5 @@
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. Pinia 插件的最小完整例子：`pinia.use(({ store }) => { … })`，每个 store 创建时执行一次。

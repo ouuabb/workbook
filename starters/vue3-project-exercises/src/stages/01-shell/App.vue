@@ -18,7 +18,7 @@
 import { provide } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import ToastHost from '../07-feedback/ToastHost.vue'
-import { useSettingsStore } from '../08-settings/settings.js'
+import { useSettingsStore } from '../08-pinia/settings.js'
 
 const settings = useSettingsStore()
 

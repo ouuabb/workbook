@@ -88,7 +88,7 @@ import { useToast } from '../07-feedback/useToast.js'
 import { useCollectionsStore } from '../03-collections/collections.js'
 import { useEnvironmentsStore } from '../06-environments/environments.js'
 import { useHistoryStore } from '../05-history/history.js'
-import { useSettingsStore } from '../08-settings/settings.js'
+import { useSettingsStore } from '../08-pinia/settings.js'
 import { appendQuery, interpolate } from './format.js'
 
 // route 是当前路由的只读视图；router 用来编程式跳转。

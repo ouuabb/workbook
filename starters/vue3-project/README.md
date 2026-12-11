@@ -65,10 +65,10 @@ npm run dev
 | getters / actions | 各 store |
 | storeToRefs | 各页面 |
 | $patch | 设置页恢复默认、重置数据 |
-| $subscribe | `src/stages/08-settings/pinia.js` 的持久化插件 |
-| Pinia 插件 | `src/stages/08-settings/pinia.js` |
+| $subscribe | `src/stages/08-pinia/pinia.js` 的持久化插件 |
+| Pinia 插件 | `src/stages/08-pinia/pinia.js` |
 | 跨 store | 删除集合时清理历史 |
-| localStorage | `src/stages/08-settings/pinia.js` |
+| localStorage | `src/stages/08-pinia/pinia.js` |
 
 ## 代码阅读顺序
 
@@ -76,7 +76,7 @@ npm run dev
 2. `src/stages/02-workbench/`：请求草稿、发送、响应。
 3. `src/stages/03-collections/` 和 `04-detail/`：集合、请求详情。
 4. `src/stages/05-history/` 和 `06-environments/`：历史、环境变量。
-5. `src/stages/07-feedback/` 和 `08-settings/`：通知、设置、持久化。
+5. `src/stages/07-feedback/` 和 `08-pinia/`：通知、Pinia 专项、设置、持久化。
 6. `src/stages/09-router/index.js`：页面和守卫。
 7. 每个阶段先读同目录的 `README.md`。
 

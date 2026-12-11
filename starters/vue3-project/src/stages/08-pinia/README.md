@@ -1,4 +1,4 @@
-# 阶段 08-settings · 设置与状态持久化
+# 阶段 08-pinia · Pinia 专项：Store、插件与持久化
 
 > 参考版：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
 
@@ -22,14 +22,20 @@
 4. 最后读 `OptionsApiLab` / `OptionsApiChild`：这是对照用的旧写法，新代码请用模板 ref + emit。
 5. 验收时故意把 localStorage 里的 JSON 改坏，刷新应回落到默认值而不是白屏。
 
+> 本阶段的全量索引在 [PINIA.md](./PINIA.md)：两种 Store、state/getters/actions、storeToRefs、$patch、$subscribe、插件、跨 store、持久化。README 只负责“怎么读”，概念和边界看索引。
+
 ## 关键知识点
 
-- Options Store
+- Setup Store / Options Store
+- state / getters / actions
+- storeToRefs
 - $patch
 - $subscribe
-- 插件
+- Pinia 插件
+- 跨 store
+- localStorage 持久化
 - provide / inject
-- $refs / $parent
+- $refs / $parent（对照）
 
 ## 对应 zx 笔记
 

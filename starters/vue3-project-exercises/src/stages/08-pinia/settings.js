@@ -1,5 +1,5 @@
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 本文件职责：设置 Store：紧凑模式、请求超时、恢复默认。
  * 本阶段目标：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
@@ -29,7 +29,7 @@ import { defineStore } from 'pinia'
 
 /**
  * Options Store：适合“字段少、行为简单”的设置。
- * 它会被 src/stages/08-settings/pinia.js 的持久化插件自动保存。
+ * 它会被 src/stages/08-pinia/pinia.js 的持久化插件自动保存。
  *
  * TODO 总览（3 个）：toggleCompact、setTimeout、reset。
  * state 的字段名和默认值是持久化契约的一部分，不要改名/改默认值。
@@ -109,6 +109,6 @@ export const useSettingsStore = defineStore('settings', {
  *   - clamp 顺序写反（先 min 后 max）导致大值被压成 1000；
  *   - 以为 storeToRefs 会把 action 变成 ref。
  *
- * 参考版：starters/vue3-project/src/stages/08-settings/settings.js
+ * 参考版：starters/vue3-project/src/stages/08-pinia/settings.js
  * 先按契约补完 3 个函数体，再完成 pinia.js 的持久化插件。
  */

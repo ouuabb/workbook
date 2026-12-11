@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. provide / inject 的“消费端”：`inject('appSettings', null)` 取 App.vue 提供的设置对象。

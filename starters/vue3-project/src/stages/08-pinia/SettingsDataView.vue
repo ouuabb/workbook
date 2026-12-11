@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. 跨 store 编排放在页面层：一次“重置”要同时动 collections、history、settings 三个 store，
@@ -39,7 +39,7 @@
  *      正确姿势是点本页按钮，或删键后刷新页面让插件重新初始化。
  *   7. 以为重置会触发页面整体刷新：不会，Pinia 状态原地更新，页面只重渲染依赖这些状态的部分。
  *   8. 把 localStorage 键名写死在多个文件：本文件模板里是手写的 `vue3-api-console-v1`，
- *      真正的常量在 08-settings/pinia.js 的 STORAGE_KEY；改键名时两处必须一起改（这是当前实现的耦合点）。
+ *      真正的常量在 08-pinia/pinia.js 的 STORAGE_KEY；改键名时两处必须一起改（这是当前实现的耦合点）。
  *
  * 【阅读顺序】
  *   pinia.js（写回机制）→ settings.js（被重置的字段）→ 本文件（三个 store 一起重置）

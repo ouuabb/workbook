@@ -1,6 +1,6 @@
 # 分阶段 TODO
 
-本文件按 `src/stages/` 的目录顺序写，**阶段编号与目录一一对应**：01-shell、02-workbench、03-collections、04-detail、05-history、06-environments、07-feedback、08-settings、09-router、10-integration。
+本文件按 `src/stages/` 的目录顺序写，**阶段编号与目录一一对应**：01-shell、02-workbench、03-collections、04-detail、05-history、06-environments、07-feedback、08-pinia、09-router、10-integration。
 
 每个阶段都按“目标 → 文件导览 → 步骤 → 完成标准 → 自测”写。练习版的原则是：结构、状态、组件契约和模板已经给好，只把主工作流留成 TODO；不要从零搭架子，也不要整页复制参考版。
 
@@ -17,7 +17,7 @@
 | 05 | `05-history` | Setup Store、数组上限、query 同步、编程式导航 | 历史 store 3 个 action + 页面 5 处 TODO |
 | 06 | `06-environments` | Options Store、getters、可写 computed、跨组件共享 | 环境 store 3 个 action + 页面 2 处 TODO |
 | 07 | `07-feedback` | mitt、组合式函数、生命周期清理、定时器清理 | 无 TODO，阅读 + 验证 |
-| 08 | `08-settings` | Options Store、$patch、$subscribe、Pinia 插件、provide/inject、$refs/$parent | `pinia.js` 3 处 TODO + `settings.js` 3 个 action |
+| 08 | `08-pinia` | Pinia 专项：Setup Store、Options Store、state/getters/actions、storeToRefs、$patch、$subscribe、插件、跨 store、持久化；设置页作为载体 | `pinia.js` 3 处 TODO + `settings.js` 3 个 action |
 | 09 | `09-router` | 动态/嵌套路由、beforeEnter、beforeEach、afterEach、scrollBehavior、404 | `index.js` 有 4 处 TODO |
 | 10 | `10-integration` | 全流程、边界、错误状态、持久化 | 无源码，按清单验收 |
 
@@ -301,14 +301,17 @@ npm run dev
 3. 快速点 3 次保存，等 3 秒，确认全部消失。
 4. 打开 DevTools 的 Performance/Memory 不必做；只检查切页后控制台无异常即可。
 
-## 08 设置与状态持久化
+## 08 Pinia 专项：Store、插件与持久化
 
-**目标**：完成设置页、Pinia 持久化插件，并对照 Options API 的 `$refs` / `$parent`。
+**目标**：把分散在各页的 Pinia 用法集中成一个专项：Setup Store / Options Store、state / getters / actions、storeToRefs、`$patch`、`$subscribe`、插件、跨 store。设置页只是载体，不是本阶段的目的。先读同目录的 `PINIA.md`，再读本阶段文件。
+
+**先建立全量索引**：`03-collections` 是 Setup Store，`05-history` 是 Setup Store + 跨 store，`06-environments` 是 Options Store，`08-pinia` 是插件与 `$patch` / `$subscribe`，`10-integration` 验证持久化。读完本阶段，应当能解释“为什么项目里同时出现两种 store 写法”。
 
 **文件导览**
 
 | 文件 | 角色 | 本阶段 |
 | --- | --- | --- |
+| `PINIA.md` | Pinia 全量索引：两种 Store、state/getters/actions、storeToRefs、$patch、$subscribe、插件、跨 store | 先读 |
 | `pinia.js` | `createPinia` + 插件：`readAll`、`writeAll`、按 `$id` 恢复、`$subscribe` 写回 | **3 处 TODO** |
 | `settings.js` | Options Store：`compact`、`timeout`、`toggleCompact`、`setTimeout`、`reset` | **3 个 action TODO** |
 | `SettingsView.vue` | 设置外壳 + 嵌套 `RouterView` | 读 |

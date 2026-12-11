@@ -40,7 +40,7 @@
  * 【阅读顺序】
  *   本文件（插槽的最小骨架）→ ResponsePanel.vue（真实用法：三类插槽 + 作用域）
  *   → 03-collections/RequestList.vue（作用域插槽，把 request 数据交给父组件渲染）
- *   → 08-settings/README.md 的「slots」卡片做复习。
+ *   → 08-pinia/README.md 的「slots」卡片做复习。
  *
  * 【对应 zx 笔记】
  *   - [Vue 3 的 slots 是什么](https://cordis.234.wiki/notes/b5297117-c826-4d75-87b0-548932c6d14b)

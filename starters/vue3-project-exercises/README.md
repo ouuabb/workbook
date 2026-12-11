@@ -30,7 +30,7 @@ src/
     05-history/                  历史页 + 历史 store
     06-environments/             环境页 + 环境 store
     07-feedback/                 ToastHost + mitt
-    08-settings/                 设置、持久化插件、Options API 对照
+    08-pinia/                 Pinia 专项、持久化插件、Options API 对照
     09-router/                   路由表 + 404
     10-integration/              验收说明
 docs/stages.md                   分阶段任务
@@ -47,7 +47,7 @@ docs/stages.md                   分阶段任务
 | 05 | 历史与 query | `src/stages/05-history/HistoryView.vue`、`history.js` |
 | 06 | 环境变量 | `src/stages/06-environments/EnvironmentsView.vue`、`environments.js` |
 | 07 | 通知与事件总线 | `src/stages/07-feedback/ToastHost.vue`、`useToast.js`、`emitter.js` |
-| 08 | 设置与状态持久化 | `src/stages/08-settings/pinia.js`、`settings.js`、设置子页与 Options API 对照 |
+| 08 | Pinia 专项：Store、插件与持久化 | `src/stages/08-pinia/pinia.js`、`settings.js`、设置子页与 Options API 对照 |
 | 09 | 路由与守卫 | `src/stages/09-router/index.js`、`NotFoundView.vue` |
 | 10 | 集成验收 | 前 9 个阶段的全部页面与 store |
 

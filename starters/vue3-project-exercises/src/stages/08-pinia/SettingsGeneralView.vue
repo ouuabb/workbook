@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 本文件职责：通用设置：inject 设置、$patch 重置、Options API 对照入口。
  * 本阶段目标：完成设置页、Pinia 持久化插件，并对照 Options API 的 $refs / $parent。
@@ -50,7 +50,7 @@ const appSettings = inject('appSettings', null)
  *   - 直接 settings.$patch 时不写全字段，漏掉 timeout；
  *   - 用 inject('appSettings', { compact: false }) 后又修改它，误以为能改全局。
  *
- * 参考版：starters/vue3-project/src/stages/08-settings/SettingsGeneralView.vue
+ * 参考版：starters/vue3-project/src/stages/08-pinia/SettingsGeneralView.vue
  * 本文件已完整；阶段 08 的练习在 settings.js 的 3 个 action 和 pinia.js 的持久化插件。
  */
 </script>

@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import { pinia } from './stages/08-settings/pinia.js'
+import { pinia } from './stages/08-pinia/pinia.js'
 import router from './stages/09-router/index.js'
 import App from './stages/01-shell/App.vue'
 import './styles.css'

@@ -48,7 +48,7 @@ import { RouterLink, RouterView } from 'vue-router'
 // 全局提示宿主：全站只挂这一个实例，页面不要各自写 toast。
 import ToastHost from '../07-feedback/ToastHost.vue'
 // 设置 store 是 Options Store（state / getters / actions 三段式），这里只用到它的 state。
-import { useSettingsStore } from '../08-settings/settings.js'
+import { useSettingsStore } from '../08-pinia/settings.js'
 
 // useXxx() 必须在 setup 里调用，且要在 app.use(pinia) 之后；
 // 在模块顶层（import 时）调用会报 “GetActivePinia was called with no active Pinia”。

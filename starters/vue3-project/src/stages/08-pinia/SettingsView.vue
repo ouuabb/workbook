@@ -1,6 +1,6 @@
 <script setup>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. 嵌套路由的“外壳组件”长什么样：它只负责标题、二级导航和 `<RouterView />`，

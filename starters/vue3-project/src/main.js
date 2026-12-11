@@ -14,10 +14,10 @@
  *
  * 【在本项目的数据流】
  *   index.html 的 <div id="app"> → 本文件 → App.vue（外壳）
- *        ├─ pinia 实例：src/stages/08-settings/pinia.js（自己 createPinia 并挂了 localStorage 持久化插件）
+ *        ├─ pinia 实例：src/stages/08-pinia/pinia.js（自己 createPinia 并挂了 localStorage 持久化插件）
  *        └─ router 实例：src/stages/09-router/index.js（路由表 + 三类守卫 + 页面标题）
  *   为什么这里 import 的不是 pinia 包默认导出的 createPinia：因为持久化插件要在创建时挂上去，
- *   所以 08-settings/pinia.js 里先 createPinia() 再 pinia.use(...)，这里直接用那个实例。
+ *   所以 08-pinia/pinia.js 里先 createPinia() 再 pinia.use(...)，这里直接用那个实例。
  *
  * 【常见错误】
  *   1. 先 use(router)、后 use(pinia)：路由守卫里调用 store 会抛
@@ -37,8 +37,8 @@
  */
 
 import { createApp } from 'vue'
-// 自己创建的 pinia 实例（不是 pinia 包默认那个），因为 08-settings/pinia.js 在上面挂了持久化插件。
-import { pinia } from './stages/08-settings/pinia.js'
+// 自己创建的 pinia 实例（不是 pinia 包默认那个），因为 08-pinia/pinia.js 在上面挂了持久化插件。
+import { pinia } from './stages/08-pinia/pinia.js'
 // router 实例与整张路由表都在这一个文件里：createWebHistory、守卫、滚动、404。
 import router from './stages/09-router/index.js'
 // 根组件只负责外壳：顶部导航 + <RouterView /> + 全局 Toast。

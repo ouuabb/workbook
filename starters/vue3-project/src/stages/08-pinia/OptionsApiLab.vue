@@ -25,7 +25,7 @@
 
 <script>
 /**
- * 阶段 08-settings · 设置与状态持久化
+ * 阶段 08-pinia · Pinia 专项：Store、插件与持久化
  *
  * 【本文件在教什么】
  * 1. 模板在前、Options API 的 `export default { … }` 在后——这不是推荐写法，而是刻意保留的“旧世界”样本：

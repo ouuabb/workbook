@@ -41,7 +41,8 @@ async function build() {
   if (existsSync(startersRoot)) {
     await fs.cp(startersRoot, path.join(siteRoot, 'starters'), {
       recursive: true,
-      filter: (source) => !source.includes('node_modules')
+      filter: (source) =>
+        !/node_modules|\.npm-cache|[\\/]dist([\\/]|$)/.test(source)
     })
 
     for (const course of courses) {

@@ -26,7 +26,7 @@
  *   CollectionsView.removeCollection() / CollectionDetailView.removeCollection()
  *     → removeCollection() → 过滤掉集合 → 调 history.removeForCollection() 清历史
  *   SettingsDataView 的“重置” → reset() 把集合恢复成种子数据
- *   所有 state 都在 `collections` 这个 ref 里，08-settings/pinia.js 的插件按 store id（'collections'）
+ *   所有 state 都在 `collections` 这个 ref 里，08-pinia/pinia.js 的插件按 store id（'collections'）
  *   把整个 state 写进 localStorage 的 vue3-api-console-v1 快照，刷新后由插件 $patch 回来。
  *
  * 【常见错误】
