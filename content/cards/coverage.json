@@ -1,0 +1,3422 @@
+{
+  "generatedAt": "2026-12-11T19:02:17.766Z",
+  "catalogCount": 79,
+  "cardLevelRule": "exercised > implemented > demonstrated > referenced",
+  "matrix": {
+    "VUE3-1.1.1": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/ToastHost.vue",
+        "starters/vue3-project-exercises/README.md",
+        "starters/vue3-project-exercises/src/components/ToastHost.vue",
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project-exercises/src/main.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ToastHost.vue",
+          "note": "这里实现了 setup 是什么：它是组合式 API 的入口函数，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/README.md",
+            "starters/vue3-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/README.md",
+          "note": "…` 是「这张卡在这里能看到完整实现」的引用，不需要改动。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/main.js"
+          ],
+          "primary": "starters/vue2-project/src/main.js",
+          "note": "Vue 2 对应写法是“组件选项对象”：Vue 3 的 setup() 是组合式 API 的唯一入口，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/main.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/main.js",
+          "note": "Vue 2 对应写法是“组件选项对象”：Vue 3 的 setup() 是组合式 API 的唯一入口，"
+        }
+      }
+    },
+    "VUE3-1.1.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/ToastHost.vue",
+        "starters/vue3-project-exercises/src/components/ToastHost.vue",
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project-exercises/src/main.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ToastHost.vue",
+          "note": "这里说明了 setup 的执行时机：它排在 beforeCreate 之前，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ToastHost.vue",
+          "note": "— setup 排在 beforeCreate 之前：此时 this 与 DOM 都还没建立，不能用 $el/$refs/$emit"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/main.js"
+          ],
+          "primary": "starters/vue2-project/src/main.js",
+          "note": "Vue 2 对应写法是 beforeCreate/created：Vue 3 的 setup 在 beforeCreate 之前、"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/main.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/main.js",
+          "note": "Vue 2 对应写法是 beforeCreate/created：Vue 3 的 setup 在 beforeCreate 之前、"
+        }
+      }
+    },
+    "VUE3-1.1.3": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/ToastHost.vue",
+        "starters/vue3-project-exercises/src/components/ToastHost.vue",
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project-exercises/src/main.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ToastHost.vue",
+          "note": "这里解释了 setup 里的 this 为什么是 undefined："
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ToastHost.vue",
+          "note": "— setup 里的 this 是 undefined：普通函数调用 + 模块严格模式，数据只能来自参数/组合式函数/自建状态"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/main.js"
+          ],
+          "primary": "starters/vue2-project/src/main.js",
+          "note": "Vue 2 对应写法是“this 指向组件实例”：Vue 3 的 setup 中 this 是 undefined，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/main.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/main.js",
+          "note": "Vue 2 对应写法是“this 指向组件实例”：Vue 3 的 setup 中 this 是 undefined，"
+        }
+      }
+    },
+    "VUE3-1.1.4": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/ToastHost.vue",
+        "starters/vue3-project-exercises/src/components/ToastHost.vue",
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project-exercises/src/main.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ToastHost.vue",
+          "note": "这里实现了 setup 的返回值如何暴露给模板：返回对象的键直接进入"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ToastHost.vue",
+          "note": "— setup 的返回值键直接进入模板作用域（items/seq/dismiss…），ref 在模板里自动解包"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/main.js"
+          ],
+          "primary": "starters/vue2-project/src/main.js",
+          "note": "Vue 2 对应写法是“把属性挂在 this 上”：Vue 3 的 setup 必须 return 一个对象，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/main.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/main.js",
+          "note": "Vue 2 对应写法是“把属性挂在 this 上”：Vue 3 的 setup 必须 return 一个对象，"
+        }
+      }
+    },
+    "VUE3-1.2.1": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/App.vue",
+        "starters/vue3-project-exercises/src/App.vue",
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project-exercises/src/App.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/App.vue"
+          ],
+          "primary": "starters/vue3-project/src/App.vue",
+          "note": "这里实现了 script setup 的核心约定：顶层声明（下面的 appMeta、provide 调用）"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/App.vue",
+          "note": "— script setup 的顶层声明自动暴露给模板，不需要写 setup() 也不需要 return"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/App.vue"
+          ],
+          "primary": "starters/vue2-project/src/App.vue",
+          "note": "Vue 2 对应写法是 <script> + export default {}：Vue 3 的 <script setup> 是一种编译期语法糖，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/App.vue",
+          "note": "Vue 2 对应写法是 <script> + export default {}：Vue 3 的 <script setup> 是一种编译期语法糖，"
+        }
+      }
+    },
+    "VUE3-1.2.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/App.vue",
+        "starters/vue3-project-exercises/src/App.vue",
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project-exercises/src/App.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/App.vue"
+          ],
+          "primary": "starters/vue3-project/src/App.vue",
+          "note": "这里对比了 script setup 与普通 setup：两者能力等价，但 script setup 是编译期语法糖，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/App.vue",
+          "note": "— script setup 是编译期语法糖：不能写 export default（除 defineOptions）、没有 this；普通 setup 则要手写 return"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/App.vue"
+          ],
+          "primary": "starters/vue2-project/src/App.vue",
+          "note": "Vue 2 对应写法是 components 选项 + 选项式暴露：<script setup> 是编译期语法糖，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/App.vue",
+          "note": "Vue 2 对应写法是 components 选项 + 选项式暴露：<script setup> 是编译期语法糖，"
+        }
+      }
+    },
+    "VUE3-1.2.3": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/AppButton.vue",
+        "starters/vue3-project-exercises/src/components/AppButton.vue",
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project-exercises/src/App.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppButton.vue",
+          "note": "这里实现了 script setup 的组件名与 defineOptions："
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppButton.vue",
+          "note": "— defineOptions 是编译期宏，用来在 script setup 里设置组件名与 inheritAttrs"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/App.vue"
+          ],
+          "primary": "starters/vue2-project/src/App.vue",
+          "note": "Vue 2 对应写法是 name 选项：Vue 3 的 defineOptions({ name: 'App' }) 用于在 script setup 中"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/App.vue",
+          "note": "Vue 2 对应写法是 name 选项：Vue 3 的 defineOptions({ name: 'App' }) 用于在 script setup 中"
+        }
+      }
+    },
+    "VUE3-2.1.1": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/views/DashboardView.vue",
+        "starters/vue3-project-exercises/src/views/DashboardView.vue",
+        "starters/vue2-project/src/store/modules/settings.js",
+        "starters/vue2-project-exercises/src/store/modules/settings.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/DashboardView.vue",
+          "note": "这里实现了 ref 的创建与使用：ref 适合放基本类型或「整体替换」的对象。"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/DashboardView.vue",
+          "note": "— ref 的创建与使用：ref 适合基本类型或整体替换的对象，脚本里读要 .value。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/settings.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/settings.js",
+          "note": "Vue 2 对应写法是 data() 返回对象：Vue 3 的 ref 把值包成 { value }，需要 ref() 声明、"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/settings.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/settings.js",
+          "note": "Vue 2 对应写法是 data() 返回对象：Vue 3 的 ref 把值包成 { value }，需要 ref() 声明、"
+        }
+      }
+    },
+    "VUE3-2.1.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/views/CollectionDetailView.vue",
+        "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+        "starters/vue2-project/src/store/modules/history.js",
+        "starters/vue2-project-exercises/src/store/modules/history.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/CollectionDetailView.vue",
+          "note": "这里实现了 .value 规则：脚本里 ref 是「盒子」，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+          "note": "— 脚本里的 .value 规则：ref 是盒子，读写都要经过 .value。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/history.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/history.js",
+          "note": "Vue 2 对应写法是 data() 里的普通属性：Vue 3 的 ref 需要 .value 才能读写，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/history.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/history.js",
+          "note": "Vue 2 对应写法是 data() 里的普通属性：Vue 3 的 ref 需要 .value 才能读写，"
+        }
+      }
+    },
+    "VUE3-2.1.3": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/views/CollectionDetailView.vue",
+        "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/views/DashboardView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/CollectionDetailView.vue",
+          "note": "这里实现了模板自动解包：模板里写的是 {{ draftName }} 和"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+          "note": "— 模板自动解包：模板里写 {{ draftName }} / v-model=\"draftName\" 不加 .value，脚本里仍必须写 .value。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，"
+        }
+      }
+    },
+    "VUE3-2.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/store/modules/collections.js",
+        "starters/vue2-project-exercises/src/store/modules/collections.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里实现了「ref 里放对象」：draft 是 ref，但 .value 是普通对象，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：用 ref 承载对象草稿，让深层修改（params.push）与整体替换都能触发更新"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/collections.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/collections.js",
+          "note": "Vue 2 对应写法是 data() 返回对象：Vue 2 里没有 ref，任何放进 data 的对象"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/collections.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/collections.js",
+          "note": "Vue 2 对应写法是 data() 返回对象：Vue 2 里没有 ref，任何放进 data 的对象"
+        }
+      }
+    },
+    "VUE3-2.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useToast.js",
+        "starters/vue3-project-exercises/src/stores/environments.js",
+        "starters/vue2-project/src/store/modules/environments.js",
+        "starters/vue2-project-exercises/src/store/modules/environments.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useToast.js",
+          "note": "这里实现了 ref 在 reactive 里自动解包：seq 是 ref，但通过 state.seq"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/environments.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/environments.js",
+          "note": "// 目标：切换激活环境——同时改 activeId 与每个环境的 active 标记，让两份表示始终一致"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/environments.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/environments.js",
+          "note": "Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/environments.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/environments.js",
+          "note": "Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，"
+        }
+      }
+    },
+    "VUE3-2.2.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useToast.js",
+        "starters/vue3-project-exercises/src/stores/environments.js",
+        "starters/vue2-project/src/store/modules/collections.js",
+        "starters/vue2-project-exercises/src/store/modules/collections.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useToast.js",
+          "note": "这里实现了 reactive 是什么：state 是 Proxy，push 时对 items 的写入"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/environments.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/environments.js",
+          "note": "// 目标：把 localStorage 里的环境快照恢复成 list 与 activeId（就地替换，不换数组对象）"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/collections.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/collections.js",
+          "note": "Vue 2 对应写法是 Vue.observable(collection)：Vue 2 没有 reactive()；"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/collections.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/collections.js",
+          "note": "Vue 2 对应写法是 Vue.observable(collection)：Vue 2 没有 reactive()；"
+        }
+      }
+    },
+    "VUE3-2.2.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/settings.js",
+        "starters/vue3-project-exercises/src/stores/settings.js",
+        "starters/vue2-project/src/store/modules/settings.js",
+        "starters/vue2-project-exercises/src/store/modules/settings.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/settings.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/settings.js",
+          "note": "这里实现了「reactive 只能接收对象」的取舍：theme 是字符串、timeoutMs 是数字，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/settings.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/settings.js",
+          "note": "// 目标：恢复设置快照，逐项兜底：合法值直接用，非法值回落到默认值"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/modules/settings.js"
+          ],
+          "primary": "starters/vue2-project/src/store/modules/settings.js",
+          "note": "Vue 2 对应写法是 data() 必须返回对象：Vue 3 的 reactive 只能接收对象/数组，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/settings.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/settings.js",
+          "note": "Vue 2 对应写法是 data() 必须返回对象：Vue 3 的 reactive 只能接收对象/数组，"
+        }
+      }
+    },
+    "VUE3-2.2.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/collections.js",
+        "starters/vue3-project-exercises/src/stores/collections.js",
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/collections.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/collections.js",
+          "note": "这里实现了 reactive 的深层代理：collections 是 Proxy，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/collections.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/collections.js",
+          "note": "// 目标：集合的增 / 改 / 删：新增返回新对象、修改只 patch 白名单字段、删除用 splice 就地移除"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/KeyValueEditor.vue",
+          "note": "Vue 2 对应写法是“data() 的深层递归 getter/setter”：Vue 3 的 reactive(obj) 返回深层代理，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "Vue 2 对应写法是“data() 的深层递归 getter/setter”：Vue 3 的 reactive(obj) 返回深层代理，"
+        }
+      }
+    },
+    "VUE3-2.2.4": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/views/DashboardView.vue",
+        "starters/vue3-project-exercises/src/views/DashboardView.vue",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/views/DashboardView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/DashboardView.vue",
+          "note": "这里实现了 storeToRefs：解构 store 时必须经过它，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/DashboardView.vue",
+          "note": "— storeToRefs：解构 store 必须经过它，直接解构拿到的是会过期的快照。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，"
+        }
+      }
+    },
+    "VUE3-2.2.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/collections.js",
+        "starters/vue3-project-exercises/src/stores/collections.js",
+        "starters/vue2-project/src/views/CollectionsView.vue",
+        "starters/vue2-project-exercises/src/views/CollectionsView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/collections.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/collections.js",
+          "note": "这里实现了「整体替换丢响应式」的规避：所有写操作都用 splice / push /"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/collections.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/collections.js",
+          "note": "// 目标：用一份外部数据整体替换集合列表，同时不丢响应式（导入 JSON、恢复快照都要走这里）"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/CollectionsView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/CollectionsView.vue",
+          "note": "Vue 2 对应写法是“通过 mutation 替换整个数组，别缓存旧引用”：Vue 3 里"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/CollectionsView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/CollectionsView.vue",
+          "note": "// 目标：删除走 action → mutation → 新数组，组件不缓存旧引用；并给出确认与提示"
+        }
+      }
+    },
+    "VUE3-2.2.6": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/utils/storage.js",
+        "starters/vue2-project-exercises/src/utils/storage.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了 shallowRef 的边界：SendResult 每次都是整体替换的对象，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+          "note": "// 目标：用 shallowRef 承载 SendResult：只关心「换了一个新对象」，不对 body 字符串做深层代理"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/utils/storage.js"
+          ],
+          "primary": "starters/vue2-project/src/utils/storage.js",
+          "note": "Vue 2 对应写法是 Object.freeze：shallowRef 只代理第一层，深层修改不触发更新；"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/utils/storage.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/utils/storage.js",
+          "note": "* 目标：用 Object.freeze 冻结“只读种子快照”，避免 Vue 递归把常量变成响应式"
+        }
+      }
+    },
+    "VUE3-2.3.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/history.js",
+        "starters/vue3-project-exercises/src/stores/history.js",
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/history.js",
+          "note": "这里实现了 ref 与 reactive 的选型：entries 需要整体替换、清空、截断，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/history.js",
+          "note": "// 目标：把 localStorage 里的历史快照恢复成 entries（整体替换 ref 的 .value，不逐条改）"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，"
+        }
+      }
+    },
+    "VUE3-2.3.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/CollectionDetailView.vue",
+        "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+        "starters/vue2-project/src/store/index.js",
+        "starters/vue2-project-exercises/src/store/index.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/CollectionDetailView.vue",
+          "note": "这里实现了 toRef：draft 是 reactive 对象，`toRef(draft, 'name')`"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+          "note": "// 目标：为 draft.name 建一个可写的 ref 视图，让 v-model 直接绑它，又不丢失与 draft 的连接"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/index.js"
+          ],
+          "primary": "starters/vue2-project/src/store/index.js",
+          "note": "Vue 2 对应写法是 mapGetters / 手写 computed：Vue 3 的 toRef(state, 'x') 把某个属性"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/index.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/index.js",
+          "note": "Vue 2 对应写法是 mapGetters / 手写 computed：Vue 3 的 toRef(state, 'x') 把某个属性"
+        }
+      }
+    },
+    "VUE3-2.3.3": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/composables/useToast.js",
+        "starters/vue3-project-exercises/src/composables/useToast.js",
+        "starters/vue2-project/src/store/index.js",
+        "starters/vue2-project-exercises/src/store/index.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useToast.js",
+          "note": "这里实现了 toRefs：state 是 reactive 对象，直接 `const { items } = state`"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useToast.js",
+          "note": "— toRefs 把 reactive 拆成一组 ref：解构后仍与源对象连接，直接解构会丢响应式"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/store/index.js"
+          ],
+          "primary": "starters/vue2-project/src/store/index.js",
+          "note": "Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/index.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/index.js",
+          "note": "Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)"
+        }
+      }
+    },
+    "VUE3-2.3.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/index.js",
+        "starters/vue3-project-exercises/src/stores/index.js",
+        "starters/vue2-project/src/views/HistoryView.vue",
+        "starters/vue2-project-exercises/src/store/modules/collections.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/index.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/index.js",
+          "note": "这里实现了响应式丢失的三条排查线：持久化订阅直接读 $state（不解构），"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/index.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/index.js",
+          "note": "// 目标：实现「store 变化 → localStorage」的持久化插件，并在 store 创建时恢复快照"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/HistoryView.vue",
+          "note": "Vue 2 对应写法同样是“保存 id，不保存对象快照”：Vue 3 里把 reactive 对象"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/collections.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/collections.js",
+          "note": "// 目标：让集合/请求的“改名、换方法、改 URL、增删字段”都能被 Vue 2 追踪到，并保持列表、详情、侧边栏同步"
+        }
+      }
+    },
+    "VUE3-3.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/RequestMethodBadge.vue",
+        "starters/vue3-project-exercises/src/components/RequestMethodBadge.vue",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/store/index.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/RequestMethodBadge.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/RequestMethodBadge.vue",
+          "note": "这里实现了 computed 是什么：`tone` 是完全由 props.method 派生的只读值，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/RequestMethodBadge.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/RequestMethodBadge.vue",
+          "note": "computed 是什么：`tone` 是完全由 props.method 派生的只读值，"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是 computed 选项：Vue 3 的 computed(() => ...) 是基于依赖的派生状态，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/index.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/index.js",
+          "note": "// 目标：用根 getters 把模块 getter 汇总成组件直接可用的只读视图（collectionCount/totalRequests/activeEnvironment…）"
+        }
+      }
+    },
+    "VUE3-3.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/history.js",
+        "starters/vue3-project-exercises/src/stores/history.js",
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/history.js",
+          "note": "这里实现了 computed 的缓存：filtered 只依赖 entries 与 filters，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/history.js",
+          "note": "// 目标：用 computed 做「按方法 + 关键词过滤」，并享受它的缓存（重渲染不重新过滤）"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/ResponsePanel.vue",
+          "note": "Vue 2 对应写法是 computed 选项：Vue 3 的 computed(ref) 与 Vue 2 的 computed 一样"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/ResponsePanel.vue",
+          "note": "// 目标：把响应体格式化成带缩进的 JSON，并用 computed 的缓存避免重复格式化"
+        }
+      }
+    },
+    "VUE3-3.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/HistoryView.vue",
+        "starters/vue3-project-exercises/src/views/HistoryView.vue",
+        "starters/vue2-project/src/views/HistoryView.vue",
+        "starters/vue2-project-exercises/src/views/HistoryView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/HistoryView.vue",
+          "note": "这里实现了 computed 与方法的取舍：filtered 在 store 里是 computed，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/HistoryView.vue",
+          "note": "// 目标：重放一条历史：复用 runner 按记录的 method/url 再发一次，新记录写回历史"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/HistoryView.vue",
+          "note": "Vue 2 对应写法是 computed 与 method 的分工：Vue 3 的 computed 有缓存，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/HistoryView.vue",
+          "note": "// 目标：实现与 successRate computed 算法相同的 method，亲自对比“缓存”与“每次重算”"
+        }
+      }
+    },
+    "VUE3-3.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/SettingsGeneralView.vue",
+        "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/SettingsGeneralView.vue",
+          "note": "这里实现了可写 computed 的 get / set：输入框里填的是「秒」，store 里存的是"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "// 目标：用可写 computed 把输入框的「秒」与 store 里的「毫秒」双向换算"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是带 get/set 的 computed：Vue 3 的 computed({ get, set }) 返回"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "// 目标：把 timeoutModel 写成带 get/set 的可写 computed，让草稿字段成为表单的唯一真相"
+        }
+      }
+    },
+    "VUE3-3.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/CollectionsView.vue",
+        "starters/vue3-project-exercises/src/views/CollectionsView.vue",
+        "starters/vue2-project/src/views/EnvironmentsView.vue",
+        "starters/vue2-project-exercises/src/store/modules/environments.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/CollectionsView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/CollectionsView.vue",
+          "note": "这里实现了 computed 的依赖边界：表达式只读了每个集合的"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/CollectionsView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/CollectionsView.vue",
+          "note": "// 目标：新建集合：校验名称 → 调 store 的 createCollection → 清空草稿 → 跳转新集合详情"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/EnvironmentsView.vue",
+          "note": "Vue 2 对应写法是 computed 的依赖追踪边界：Vue 3 的 computed 只追踪 getter 里"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/environments.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/environments.js",
+          "note": "// 目标：让“当前激活环境”成为可追踪的派生值——getter active 只依赖 activeId 与 environments，切换后所有读取方自动更新"
+        }
+      }
+    },
+    "VUE3-4.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/stores/history.js",
+        "starters/vue3-project-exercises/src/stores/history.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/history.js",
+          "note": "这里实现了 watch 的基本用法：显式指定数据源（getter），"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/history.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/history.js",
+          "note": "// 目标：用 watch 监听「历史上限」这个外部 store 的值，变化时按新上限截断历史"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/RequestDetailView.vue",
+          "note": "Vue 2 对应写法是 watch 选项 / this.$watch：Vue 3 的 watch(source, cb) 显式声明"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：用 watch 选项监听路由参数 requestId，在组件被复用时重新载入草稿"
+        }
+      }
+    },
+    "VUE3-4.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/HistoryView.vue",
+        "starters/vue3-project-exercises/src/views/HistoryView.vue",
+        "starters/vue2-project/src/views/EnvironmentsView.vue",
+        "starters/vue2-project-exercises/src/views/EnvironmentsView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/HistoryView.vue",
+          "note": "这里实现了数组形式的 watch 源：两个筛选条件放进同一个数组，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/HistoryView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/HistoryView.vue",
+          "note": "// 目标：用数组形式的 watch 源监听两个筛选条件，任一变化时收起展开行"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/EnvironmentsView.vue",
+          "note": "Vue 2 对应写法是 this.$watch 的“函数源”：Vue 3 的 watch 源可以是 ref、"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/EnvironmentsView.vue",
+          "note": "// 目标：用 this.$watch 的“函数源”监听环境 id 列表，环境被删除时自动把表单切回新建"
+        }
+      }
+    },
+    "VUE3-4.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/EnvironmentsView.vue",
+        "starters/vue3-project-exercises/src/views/EnvironmentsView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/EnvironmentsView.vue",
+          "note": "这里实现了 watch 回调的 new / old 参数：切换环境时同时拿到前后两个 id，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/EnvironmentsView.vue",
+          "note": "// 目标：切换环境时用 watch 的 (next, prev) 两个参数提示「从 A 切到了 B」"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是 watcher 回调的 (newValue, oldValue)：Vue 3 的 watch 回调签名"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "// 目标：实现 watcher 回调 syncDraft(newValue, oldValue)，用新值覆盖草稿并清空错误"
+        }
+      }
+    },
+    "VUE3-4.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/README.md",
+        "starters/vue3-project/src/views/CollectionDetailView.vue",
+        "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/README.md",
+            "starters/vue3-project/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/README.md",
+          "note": "这里实现了 watch 的 immediate`，**必须在同一行（或下一行）写明实现了什么**；"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/CollectionDetailView.vue",
+          "note": "// 目标：用 watch(collection, { immediate: true }) 让「首次进入」和「A 切到 B」复用同一段草稿同步"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是 this.$watch 的 immediate：Vue 3 的 watch(source, cb, { immediate: true })"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "// 目标：用 this.$watch 的 immediate 在页面打开时就把 store 值灌进草稿"
+        }
+      }
+    },
+    "VUE3-4.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project-exercises/src/views/EnvironmentsView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里实现了 watch 的 deep：draft 的顶层引用一直没变，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：监听草稿内部的字段修改（draft.value.url 这种），把 dirty 标记点亮"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是 this.$watch 的 deep：Vue 3 对 reactive 对象默认隐式深层监听，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/EnvironmentsView.vue",
+          "note": "// 目标：watch 选项 + deep:true 监听表单里的变量数组，用户改动后清掉旧的校验错误"
+        }
+      }
+    },
+    "VUE3-4.1.6": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里实现了「源是 getter 的 watch」：只读 route.params.requestId，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：源写成 getter 的 watch，只在切换到另一条请求时重建草稿"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/RequestDetailView.vue",
+          "note": "Vue 2 对应写法是字符串路径 watch：Vue 3 监听对象属性要写成 getter 源"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/RequestDetailView.vue",
+          "note": "Vue 2 对应写法是字符串路径 watch：Vue 3 监听对象属性要写成 getter 源"
+        }
+      }
+    },
+    "VUE3-4.1.7": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里实现了 watch 的 flush 时机：默认 'pre' 在组件重新渲染之前执行，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "watch 的 flush 时机：默认 'pre' 在组件重新渲染前执行，那一刻新响应还没进 DOM；"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是“watcher 在 DOM 更新前执行”：Vue 3 的 flush: 'pre' 是默认值，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "Vue 2 对应写法是“watcher 在 DOM 更新前执行”：Vue 3 的 flush: 'pre' 是默认值，"
+        }
+      }
+    },
+    "VUE3-4.1.8": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/views/EnvironmentsView.vue",
+        "starters/vue2-project-exercises/src/store/plugins/persist.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js",
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了 watch 的停止函数：watch 的返回值是一个 stop 函数。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+          "note": "// 目标：把 watch 的返回值（stop 函数）保存下来并通过 hook 的 stop() 暴露出去"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/EnvironmentsView.vue",
+          "note": "Vue 2 对应写法是保存 $watch 返回的 unwatch 并在销毁前调用：Vue 3 的 watch"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/plugins/persist.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/plugins/persist.js",
+          "note": "// 目标：用 store.subscribe 监听 mutation，把对应模块写入 localStorage（前缀 vue2-console:），并返回停止订阅的函数"
+        }
+      }
+    },
+    "VUE3-4.2.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project/src/views/SettingsGeneralView.vue",
+        "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js",
+            "starters/vue3-project/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了 watchEffect 是什么：建立时立即执行一次，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/SettingsGeneralView.vue",
+          "note": "// 目标：用 watchEffect 自动收集「超时 / 历史上限 / 主题」三个依赖，任一变化就刷新 lastChangeAt"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是“手动声明依赖 + this.$watch”：Vue 3 的 watchEffect 会自动收集"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是“手动声明依赖 + this.$watch”：Vue 3 的 watchEffect 会自动收集"
+        }
+      }
+    },
+    "VUE3-4.2.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/stores/settings.js",
+        "starters/vue3-project-exercises/src/stores/settings.js",
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/stores/settings.js"
+          ],
+          "primary": "starters/vue3-project/src/stores/settings.js",
+          "note": "这里实现了 watchEffect 与 watch 的区别：主题同步只需要「依赖变了就重跑」，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/stores/settings.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/stores/settings.js",
+          "note": "watchEffect 与 watch 的区别：主题同步只需要「依赖变了就重跑」，"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是 Promise.race + 手动计时器：Vue 3 的 watch 明确监听某个源并"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/requestRunner.js",
+          "note": "Vue 2 没有 watchEffect 的“自动收集依赖 + 自动清理”语义：Vue 3 的 watchEffect"
+        }
+      }
+    },
+    "VUE3-4.2.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project-exercises/README.md",
+        "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了 watchEffect 的清理函数：每次重跑前先清掉上一次的防抖定时器，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+          "note": "// 目标：用 watchEffect 维护 URL 预览：自动收集草稿字段与环境变量的依赖，并给「最后一次输入」做防抖"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是“在 finally/守卫里手动清理”：Vue 3 的 watchEffect 支持"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/README.md",
+            "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project-exercises/README.md",
+          "note": "// 目标：把一次请求真正发出去（拼 URL、过滤启用项、fetch + 超时）"
+        }
+      }
+    },
+    "VUE3-5.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppShell.vue",
+        "starters/vue3-project-exercises/src/components/AppShell.vue",
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project-exercises/src/App.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppShell.vue",
+          "note": "这里实现了生命周期钩子是什么：钩子是组件在创建、挂载、更新、卸载"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppShell.vue",
+          "note": "// 目标：页面加载时启动每秒刷新的时钟，理解「DOM 就绪之后才做副作用」"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/App.vue"
+          ],
+          "primary": "starters/vue2-project/src/App.vue",
+          "note": "Vue 2 对应写法是选项式生命周期钩子：Vue 3 的组合式钩子是 onBeforeMount/onMounted/"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/App.vue",
+          "note": "// 目标：用选项式生命周期钩子完成根组件初始化，并理解各钩子的执行时机与可见状态"
+        }
+      }
+    },
+    "VUE3-5.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/DashboardView.vue",
+        "starters/vue3-project-exercises/src/views/DashboardView.vue",
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project-exercises/src/components/AppShell.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/DashboardView.vue",
+          "note": "这里实现了 onMounted：模板 ref 在挂载完成后才指向真实元素。"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/DashboardView.vue",
+          "note": "— onMounted：模板 ref 在挂载完成后才指向真实元素，setup 顶层读它还是 null。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppShell.vue",
+          "note": "Vue 2 对应写法是 mounted：Vue 3 的 onMounted 在组件挂载完成后调用，此时可以访问"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppShell.vue",
+          "note": "// 目标：在 mounted 里完成“只在浏览器端执行”的初始化，并在 beforeDestroy 里对称清理"
+        }
+      }
+    },
+    "VUE3-5.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/ResponsePanel.vue",
+        "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ResponsePanel.vue",
+          "note": "这里实现了 onUpdated：它在组件因响应式变化重渲染之后执行。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+          "note": "// 目标：onUpdated 只在「换了一份新 result」时复位滚动条，并加守卫防止循环更新"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/ResponsePanel.vue",
+          "note": "Vue 2 对应写法是 updated：Vue 3 的 onUpdated 在组件因响应式数据变化重新渲染后调用；"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/ResponsePanel.vue",
+          "note": "// 目标：在 updated 里测量渲染后的响应体高度并记录时间，理解“更新后读 DOM”的时机"
+        }
+      }
+    },
+    "VUE3-5.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/components/ToastHost.vue",
+        "starters/vue2-project-exercises/src/components/ToastHost.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了 onUnmounted 与清理：组件卸载时取消在途请求。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+          "note": ",// 目标：组件卸载时做清理：取消在途请求，并广播 runner:disposed 事件,// 输入：当前 composable 实例的 controller、requestBus,// 输出：卸载后不再有请求回写已卸载组件；订阅方收到 runner:disposed,// 验收：发送中切走页面，控制台不出现「onUnmounted 之后仍在更新响应式数据」的告警；工作台的发送计数在离开后不再增长,// 提示：onUnmounted 是\"清理\"的统一入口，里面调 stop() 即可；不清理的后果是内存泄漏 + 状态回写已卸载组件,// 占位实现：卸载时什么都不做（练习时补 onUnmounted(() => { stop(); requestBus.emit('runner:disposed', { reason: 'unmounted' }) })）。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/ToastHost.vue",
+          "note": "Vue 2 对应写法是 beforeDestroy + this.$off：Vue 3 的 onUnmounted 在组件卸载后执行，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/ToastHost.vue",
+          "note": "// 目标：在 beforeDestroy 里清理副作用：退订事件总线 + 清除所有自动关闭定时器"
+        }
+      }
+    },
+    "VUE3-5.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppShell.vue",
+        "starters/vue3-project-exercises/src/components/AppShell.vue",
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppShell.vue",
+          "note": "这里实现了组合式与选项式生命周期的对应：onMounted 对应 mounted、"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppShell.vue",
+          "note": "// 目标：卸载时清掉定时器，并理解组合式生命周期与选项式 mounted/destroyed 的对应"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/requestRunner.js",
+          "note": "Vue 2 对应写法是 beforeDestroy：Vue 3 的组合式生命周期是 onBeforeUnmount，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/requestRunner.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/requestRunner.js",
+          "note": "// 目标：在 beforeDestroy 里中断在途请求并清掉超时定时器，避免已销毁组件再被赋值"
+        }
+      }
+    },
+    "VUE3-5.1.6": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppPanel.vue",
+        "starters/vue3-project-exercises/src/components/AppPanel.vue",
+        "starters/vue2-project/src/views/CollectionDetailView.vue",
+        "starters/vue2-project-exercises/src/views/CollectionDetailView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppPanel.vue",
+          "note": "这里实现了父子组件挂载顺序：本文件是子组件，父组件（如 DashboardView）"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppPanel.vue",
+          "note": "— 父子挂载顺序：父 beforeMount → 子 mounted → 父 mounted，卸载顺序相反"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/CollectionDetailView.vue",
+          "note": "Vue 2 对应写法是 mounted / beforeDestroy：Vue 3 的父子挂载顺序同样是“子先父后”"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/CollectionDetailView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/CollectionDetailView.vue",
+          "note": "// 目标：用 mounted 标记页面“已挂载”，并理解父子组件挂载顺序"
+        }
+      }
+    },
+    "VUE3-6.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/KeyValueEditor.vue",
+        "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/views/SettingsDataView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsDataView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/KeyValueEditor.vue",
+          "note": "这里实现了模板 ref 是什么：`:ref` 接收一个函数，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "目标：用模板 ref 的函数形态收集每一行的键输入框，实现「按行号精确聚焦」"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsDataView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsDataView.vue",
+          "note": "Vue 2 对应写法是 this.$refs：Vue 3 的模板 ref 在 setup 里声明 const el = ref(null)，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsDataView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsDataView.vue",
+          "note": "// 目标：用 this.$refs 拿到原生的文件输入并触发 click，理解模板 ref 的挂载时机"
+        }
+      }
+    },
+    "VUE3-6.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/KeyValueEditor.vue",
+        "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/views/SettingsDataView.vue",
+        "starters/vue2-project-exercises/src/views/SettingsDataView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/KeyValueEditor.vue",
+          "note": "这里实现了模板 ref 获取 DOM：`:ref` 的函数形态让我们能为"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：为「每一行动态渲染的输入框」保存/清理 DOM 引用"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/SettingsDataView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/SettingsDataView.vue",
+          "note": "Vue 2 对应写法是模板 ref 字符串：Vue 3 里 const inputRef = ref(null) 再"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/SettingsDataView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/SettingsDataView.vue",
+          "note": "Vue 2 对应写法是模板 ref 字符串：Vue 3 里 const inputRef = ref(null) 再"
+        }
+      }
+    },
+    "VUE3-6.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/views/DashboardView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里实现了父组件通过模板 ref 调用子组件方法：子组件用 defineExpose 公开"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：响应到达后通过模板 ref 调用子组件的公开方法 scrollToTop()，把响应面板滚回顶部"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是 this.$refs.recentPanel：Vue 3 的模板 ref 指向组件实例，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/DashboardView.vue",
+          "note": "// 目标：在 mounted 里通过 this.$refs.recentPanel 读取子组件实例，拿到它的 $el 与内部行数"
+        }
+      }
+    },
+    "VUE3-6.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/ResponsePanel.vue",
+        "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ResponsePanel.vue",
+          "note": "这里实现了 defineExpose 与组件封装边界：父组件用 `ref=\"panelRef\"` 拿到"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+          "note": "— defineExpose：父组件用 ref 拿到的组件实例只能访问这里列出的成员，内部状态默认封闭。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 this.$refs.input.focus()：Vue 3 的 <script setup> 组件默认封闭，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：暴露语义化方法 focus()，父级通过组件 ref 调用，而不是直接摸内部 DOM"
+        }
+      }
+    },
+    "VUE3-6.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/KeyValueEditor.vue",
+        "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/KeyValueEditor.vue",
+          "note": "这里实现了 nextTick 是什么：`commit()` 只是把新数组 emit 出去，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：新增一行后，等 DOM 真正渲染完成再聚焦到新行的键输入框"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/ResponsePanel.vue",
+          "note": "Vue 2 对应写法是 this.$nextTick(callback)：Vue 3 的 nextTick 返回 Promise，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/ResponsePanel.vue",
+          "note": "// 目标：结果更新后用 this.$nextTick 等 DOM 渲染完成，再把响应体滚动到顶部"
+        }
+      }
+    },
+    "VUE3-7.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppButton.vue",
+        "starters/vue3-project-exercises/src/components/AppButton.vue",
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project-exercises/src/components/AppPanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppButton.vue",
+          "note": "这里实现了 props 是什么：variant/size/disabled 都是父组件传入的只读输入，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppButton.vue",
+          "note": "— props 是父组件传入的只读输入，子组件只读不写"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppPanel.vue",
+          "note": "Vue 2 对应写法是 props 选项 + 模板直接使用：Vue 3 的 props 由 defineProps 声明，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppPanel.vue",
+          "note": "// 目标：补全 title/desc/flush 三个 props 的类型与默认值，让面板头部按配置渲染"
+        }
+      }
+    },
+    "VUE3-7.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppInput.vue",
+        "starters/vue3-project-exercises/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppInput.vue",
+          "note": "这里实现了 defineProps 的运行时声明：用对象写法声明每个 prop 的"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：用对象写法声明 AppInput 的全部 props（类型、默认值、Boolean 简写）"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 props 选项里的运行时声明：Vue 3 的 defineProps(['value']) 只声明名字，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 props 选项里的运行时声明：Vue 3 的 defineProps(['value']) 只声明名字，"
+        }
+      }
+    },
+    "VUE3-7.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppInput.vue",
+        "starters/vue3-project-exercises/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppInput.vue",
+          "note": "这里引用了 defineProps 的类型声明（仅 TS 可用）：写法是"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppInput.vue",
+          "note": "— defineProps 的类型声明（仅 TS）会编译成等价的运行时声明；本项目是纯 JS，用对象写法"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 type/validator 运行时校验：Vue 3 的类型声明有 TS 类型推导，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：给 type prop 加 validator，只允许 HTML 支持的输入类型，非法值在开发环境给出警告"
+        }
+      }
+    },
+    "VUE3-7.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppInput.vue",
+        "starters/vue3-project-exercises/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppInput.vue",
+          "note": "这里实现了「props 是只读的」：输入事件发生时，我们不写"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：把原生 input / keydown 事件翻译成语义事件，保持 props 只读"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 watch props + 只读原则：Vue 3 的 props 是只读代理，直接赋值会警告；"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：遵守“props 只读”，把“修改一行”做成不可变更新，再通过 change 事件交回父级"
+        }
+      }
+    },
+    "VUE3-7.1.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppButton.vue",
+        "starters/vue3-project-exercises/src/components/AppButton.vue",
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project-exercises/src/components/AppPanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppButton.vue",
+          "note": "这里实现了 props 的默认值与必填："
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppButton.vue",
+          "note": "// 目标：为 AppButton 的 props 补全类型、默认值，并理解 required 与「对象默认值要写成函数」"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppPanel.vue",
+          "note": "Vue 2 对应写法是 default / required / validator：Vue 3 的 defineProps 用类型或"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppPanel.vue",
+          "note": "// 目标：为 tone 补默认值与 validator，理解 required 与 validator 的作用范围"
+        }
+      }
+    },
+    "VUE3-7.2.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/KeyValueEditor.vue",
+        "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project-exercises/src/components/AppButton.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/KeyValueEditor.vue",
+          "note": "这里实现了自定义事件是什么：子组件不拥有数据，用户改一行时"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：实现自定义事件的「上报」侧：子组件不拥有数据，改完把整份新数组交回父组件"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppButton.vue",
+          "note": "Vue 2 对应写法是 this.$emit('pressed', payload)：Vue 3 用 defineEmits 声明事件，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppButton.vue",
+          "note": "// 目标：点击按钮时通过 $emit 把自定义事件 pressed 发给父组件，并带上原生事件对象"
+        }
+      }
+    },
+    "VUE3-7.2.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppInput.vue",
+        "starters/vue3-project-exercises/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppInput.vue",
+          "note": "这里实现了 defineEmits 的写法：可以传事件名数组，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：用对象写法声明 update:modelValue 与 enter，并给每个事件加运行时校验函数"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/KeyValueEditor.vue",
+          "note": "Vue 2 对应写法是 this.$emit('change', rows) + model 选项：Vue 3 的 defineEmits"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：用 this.$emit('change', rows) 把新数组交回父级，事件名与 model.event 保持一致"
+        }
+      }
+    },
+    "VUE3-7.2.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/EnvironmentsView.vue",
+        "starters/vue3-project-exercises/src/views/EnvironmentsView.vue",
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project-exercises/src/components/AppButton.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/EnvironmentsView.vue",
+          "note": "这里实现了事件名的大小写规则：子组件 KeyValueEditor 在 emits 里声明的是"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/EnvironmentsView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/EnvironmentsView.vue",
+          "note": "目标：让 KeyValueEditor 的变量改动真正回传（事件名大小写正确）"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppButton.vue",
+          "note": "Vue 2 对应写法是“$emit 用 kebab-case、父级 v-on 也用 kebab-case”：Vue 3 的"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppButton.vue",
+          "note": "事件命名：Vue 2 的 $emit 与父级 v-on 都推荐 kebab-case；DOM 模板会把属性名转小写，"
+        }
+      }
+    },
+    "VUE3-7.3.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/KeyValueEditor.vue",
+        "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/KeyValueEditor.vue",
+          "note": "这里实现了 v-model 在组件上展开成什么："
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "// 目标：把「组件上的 v-model」还原成 modelValue prop + update:modelValue 事件"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 value/input + model 选项：Vue 3 的 v-model 展开成"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "Vue 2 对应写法是 value/input + model 选项：Vue 3 的 v-model 展开成"
+        }
+      }
+    },
+    "VUE3-7.3.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/ResponsePanel.vue",
+        "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ResponsePanel.vue",
+          "note": "这里实现了多个 v-model 与自定义 v-model 名："
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+          "note": "— 多个 v-model：`:tab` + `@update:tab`、`:wrap` + `@update:wrap` 各自成组，同一组件可有多组双向绑定。"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/KeyValueEditor.vue",
+          "note": "Vue 2 对应写法是 model 选项：Vue 3 通过 v-model:rows=\"draft.headers\"（参数化 v-model）"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/KeyValueEditor.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/KeyValueEditor.vue",
+          "note": "Vue 2 对应写法是 model 选项：Vue 3 通过 v-model:rows=\"draft.headers\"（参数化 v-model）"
+        }
+      }
+    },
+    "VUE3-7.3.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/EmptyState.vue",
+        "starters/vue3-project-exercises/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/EmptyState.vue",
+          "note": "这里实现了 $attrs 是什么：父组件写在 <EmptyState> 上的"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppInput.vue",
+          "note": "// 目标：让「没在 props 里声明的属性」（autofocus、aria-label、inputmode、@keyup.enter）落到内部 <input> 上"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppButton.vue",
+          "note": "Vue 2 对应写法是 this.$attrs：Vue 3 的 $attrs 是“未声明为 props 的属性与监听器”的"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "目标：把父级写在 <AppInput> 上的非 prop 属性（maxlength、data-*、aria-*、autofocus）透传给内部 input"
+        }
+      }
+    },
+    "VUE3-7.3.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/EmptyState.vue",
+        "starters/vue3-project-exercises/src/components/EmptyState.vue",
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project-exercises/src/components/AppPanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/EmptyState.vue",
+          "note": "这里实现了「$attrs 为什么不是响应式」：$attrs 是父组件每次渲染时"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/EmptyState.vue",
+          "note": "— $attrs 是每次渲染重建的普通对象快照，只在模板里透传，不能当响应式状态用"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppPanel.vue",
+          "note": "Vue 2 对应写法是“在模板里用 $attrs，不要缓存到 data”：Vue 3 的 attrs 对象不是"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppPanel.vue",
+          "note": "// 目标：用 inheritAttrs: false + v-bind=\"$attrs\" 把父级透传属性只落在根元素上，并说明 $attrs 不是响应式对象"
+        }
+      }
+    },
+    "VUE3-7.3.5": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppButton.vue",
+        "starters/vue3-project-exercises/src/components/AppButton.vue",
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project-exercises/src/components/AppInput.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppButton.vue",
+          "note": "这里实现了 inheritAttrs 与 v-bind=\"$attrs\"：脚本里用 defineOptions"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppButton.vue",
+          "note": "目标：关闭 inheritAttrs 后用 v-bind=\"$attrs\" 手动透传未声明的属性"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppButton.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppButton.vue",
+          "note": "Vue 2 对应写法是 inheritAttrs: false + v-bind=\"$attrs\"：Vue 3 的组件默认把“非 prop 属性”"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppInput.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppInput.vue",
+          "note": "Vue 2 用 inheritAttrs: false + v-bind=\"$attrs\" 手动控制“非 prop 属性”落点；"
+        }
+      }
+    },
+    "VUE3-7.4.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/App.vue",
+        "starters/vue3-project-exercises/src/App.vue",
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project-exercises/src/components/AppShell.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/App.vue"
+          ],
+          "primary": "starters/vue3-project/src/App.vue",
+          "note": "这里实现了 provide/inject 的边界：只有当「后代需要、但中间层不关心」时才用 provide"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/App.vue",
+          "note": "// 目标：用 provide 向下提供「应用元信息」，让深层组件 AppShell 不必逐层 props 传递"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppShell.vue",
+          "note": "Vue 2 对应写法是 inject: { name: { from, default } }：Vue 3 的 inject 只有在"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppShell.vue",
+          "note": "// 目标：用 inject 读取 App.vue 通过 provide 下发的 appMeta 与 themeState，理解“跨层级只读上下文”的边界"
+        }
+      }
+    },
+    "VUE3-7.4.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/App.vue",
+        "starters/vue3-project-exercises/src/App.vue",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/views/DashboardView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/App.vue"
+          ],
+          "primary": "starters/vue3-project/src/App.vue",
+          "note": "这里实现了 provide 保持响应式的关键：提供的必须是 ref 或 reactive 对象本身。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/App.vue",
+          "note": "// 目标：provide 时传入 reactive/ref 本身，保证后代拿到的仍是一个响应式对象"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/DashboardView.vue",
+          "note": "Vue 2 对应写法是 provide 一个“响应式对象本身”：Vue 3 的 provide(key, reactiveObj) 之后，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/DashboardView.vue",
+          "note": "// 目标：用 inject 接收 App 提供的 **响应式对象本身**（themeState），在仪表盘展示当前主题"
+        }
+      }
+    },
+    "VUE3-7.4.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/DashboardView.vue",
+        "starters/vue3-project-exercises/src/views/DashboardView.vue",
+        "starters/vue2-project/src/components/ToastHost.vue",
+        "starters/vue2-project-exercises/src/components/ToastHost.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/DashboardView.vue",
+          "note": "这里实现了 mitt 事件总线：runner 在任意页面发完请求都会"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/DashboardView.vue",
+          "note": "// 目标：用 mitt 事件总线接收「请求已发送」的跨页面广播"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/ToastHost.vue",
+          "note": "Vue 2 对应写法是 new Vue() 作为事件总线：Vue 3 的实例缺少 $on/$off，社区常用 mitt"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/ToastHost.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/ToastHost.vue",
+          "note": "// 目标：用 Vue 2 实例事件做全局事件总线，订阅 toastBus 的 toast 事件"
+        }
+      }
+    },
+    "VUE3-7.4.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/RequestDetailView.vue",
+        "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/RequestDetailView.vue",
+          "note": "这里演示模板 ref 的正确姿势：父组件只调用子组件用 defineExpose"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/RequestDetailView.vue",
+          "note": "目标：用模板 ref 拿到子组件实例，并且只调用它 defineExpose 出来的公开方法"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/RequestDetailView.vue",
+          "note": "Vue 2 对应写法是“优先本地 methods + 自定义事件，别跨层调父组件”：Vue 3 的"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/RequestDetailView.vue",
+          "note": "// 目标：实现组件内路由守卫 beforeRouteLeave：有未保存草稿时先确认，取消则停在当前页"
+        }
+      }
+    },
+    "VUE3-8.1.1": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/AppShell.vue",
+        "starters/vue3-project-exercises/src/components/AppShell.vue",
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project-exercises/src/components/AppPanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppShell.vue",
+          "note": "这里实现了插槽是什么：AppShell 只提供布局与导航，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppShell.vue",
+          "note": "— 默认插槽：AppShell 只提供布局，页面由 App.vue 塞进 <slot />，插槽内容在父作用域编译"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppPanel.vue",
+          "note": "Vue 2 对应写法相同：默认插槽内容在“父组件”作用域编译。Vue 3 与 Vue 2 都遵循"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppPanel.vue",
+          "note": "默认插槽内容在“父组件”作用域编译：子组件 <slot> 只是占位，"
+        }
+      }
+    },
+    "VUE3-8.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppPanel.vue",
+        "starters/vue3-project-exercises/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project-exercises/src/components/AppPanel.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppPanel.vue",
+          "note": "这里实现了具名插槽：header / actions / footer 三个插入点各有 name。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppPanel.vue",
+          "note": "目标：给面板加上具名插槽 header，并保留标题兜底"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppPanel.vue",
+          "note": "Vue 2 对应写法是 this.$slots：Vue 3 组合式 API 用 useSlots() 拿到插槽对象，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppPanel.vue",
+          "note": "目标：补一个具名插槽 actions，让页面把“刷新 / 新建 / 清空”按钮放进面板头部右侧"
+        }
+      }
+    },
+    "VUE3-8.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/ResponsePanel.vue",
+        "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/ResponsePanel.vue",
+          "note": "这里实现了作用域插槽：meta 插槽把子组件内部算好的 result/duration/size"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/ResponsePanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/ResponsePanel.vue",
+          "note": "目标：用作用域插槽把子组件内部算好的 result / duration / size 交给父组件"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project/src/views/RequestDetailView.vue",
+          "note": "Vue 2 对应写法是作用域插槽 #title=\"{ fallback, desc }\"：Vue 3 默认插槽可以"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/views/RequestDetailView.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/views/RequestDetailView.vue",
+          "note": "目标：用作用域插槽自定义面板标题，同时复用子组件暴露的 fallback/desc"
+        }
+      }
+    },
+    "VUE3-8.1.4": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppPanel.vue",
+        "starters/vue3-project-exercises/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue",
+        "starters/vue2-project-exercises/src/components/EmptyState.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppPanel.vue",
+          "note": "这里实现了 $slots 判断插槽是否存在：父组件没写 <template #footer> 时"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppPanel.vue",
+          "note": "目标：用 $slots 判断插槽是否存在，没传 actions 时不渲染空的操作区"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/EmptyState.vue",
+          "note": "Vue 2 对应写法是 this.$slots.default：Vue 3 的 useSlots() 返回插槽对象（在模板里也可用"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/EmptyState.vue",
+          "note": "// 目标：用 this.$slots 判断父级是否传入默认插槽，并据此调整内边距"
+        }
+      }
+    },
+    "VUE3-9.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project-exercises/README.md",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里实现了自定义 hooks：useRequestRunner 是普通函数，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/README.md",
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/README.md",
+          "note": "` 之后固定跟五段：目标、输入、输出、验收、提示；"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/toastMixin.js",
+          "note": "Vue 2 对应写法是 mixin + 事件总线（或 Vue.observable）：Vue 3 的“自定义 hook”"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/toastMixin.js",
+          "note": "// 目标：用 mixin 封装“任意组件都能提示”的可复用逻辑（Vue 3 对应自定义 hook）"
+        }
+      }
+    },
+    "VUE3-9.1.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/composables/useRequestRunner.js",
+        "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useRequestRunner.js",
+          "note": "这里说明了 hooks 的调用时机：本函数注册了 onUnmounted，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useRequestRunner.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useRequestRunner.js",
+          "note": "hooks 的调用时机：本函数注册了 onUnmounted，必须在组件 setup 的同步阶段调用"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/toastMixin.js",
+          "note": "Vue 2 对应写法是“mixin 方法可在任意时机调用”：Vue 3 的 hook 必须在 setup 中"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/toastMixin.js",
+          "note": "调用时机：mixin 方法可在任意时机调用，不依赖 setup 栈。"
+        }
+      }
+    },
+    "VUE3-9.1.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/composables/useToast.js",
+        "starters/vue3-project-exercises/src/composables/useToast.js",
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project-exercises/src/store/modules/history.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useToast.js",
+          "note": "这里实现了 hook 的清理责任：定时器在 hook 内部创建、在 hook 内部清理。"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useToast.js",
+          "note": "// 目标：hook 内部自己登记定时器、自己清理，使用方只看到 push / dismiss"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/toastMixin.js",
+          "note": "Vue 2 对应写法是“谁订阅谁退订”：Vue 3 的 hook 里用 onUnmounted 清理自己注册的"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/store/modules/history.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/store/modules/history.js",
+          "note": "// 目标：把“写历史”当成有清理责任的资源处理——追加时存快照、超过上限就截断、清空时不留下旧引用"
+        }
+      }
+    },
+    "VUE3-9.1.4": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/composables/useToast.js",
+        "starters/vue3-project-exercises/src/composables/useToast.js",
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project/src/composables/useToast.js",
+          "note": "这里实现了 hooks 与 mixin 的差别：useToast 用普通函数 + 显式返回值"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/composables/useToast.js"
+          ],
+          "primary": "starters/vue3-project-exercises/src/composables/useToast.js",
+          "note": "— hooks 与 mixin 的差别：普通函数 + 显式返回值，依赖与产出都写在签名上，不做隐式合并"
+        },
+        "vue2Ref": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project/src/mixins/toastMixin.js",
+          "note": "Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/mixins/toastMixin.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/mixins/toastMixin.js",
+          "note": "Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由"
+        }
+      }
+    },
+    "VUE3-10.1.1": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/views/NotFoundView.vue",
+        "starters/vue3-project-exercises/src/views/SettingsDataView.vue",
+        "starters/vue2-project/src/filters/format.js",
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project-exercises/src/filters/format.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/views/NotFoundView.vue"
+          ],
+          "primary": "starters/vue3-project/src/views/NotFoundView.vue",
+          "note": "这里实现了模板插值的语义：模板里的 {{ path }} 输出的是「文本」而不是 HTML，"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/src/views/SettingsDataView.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/views/SettingsDataView.vue",
+          "note": "目标：用双大括号把「本地存储占用」的表达式结果输出到页面上"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/filters/format.js",
+            "starters/vue2-project/src/views/DashboardView.vue"
+          ],
+          "primary": "starters/vue2-project/src/filters/format.js",
+          "note": "模板插值：Vue 2 支持 `{{ at | formatTime }}` 这种管道过滤器语法，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/filters/format.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/filters/format.js",
+          "note": "// 目标：用 Vue.filter 注册截断过滤器，并在模板里以 `{{ url | truncate(64) }}` 使用"
+        }
+      }
+    },
+    "VUE3-10.1.2": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/components/AppShell.vue",
+        "starters/vue3-project-exercises/src/components/AppShell.vue",
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project-exercises/src/components/AppShell.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppShell.vue",
+          "note": "这里实现了 v-bind 与 v-on：`:to`/`:class` 是 v-bind 简写，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppShell.vue",
+          "note": "— 模板里 v-bind 简写（:to / :class）与 v-on 简写（@click）的对应"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/AppShell.vue",
+          "note": "v-bind 与 v-on：这里 :to 是 v-bind:to 的简写，:class 是 v-bind:class 的简写，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/AppShell.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/AppShell.vue",
+          "note": "目标：用对象语法一次性绑定多个属性与事件：v-bind=\"environmentButtonProps\" v-on=\"environmentButtonEvents\""
+        }
+      }
+    },
+    "VUE3-10.2.1": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/App.vue",
+        "starters/vue3-project-exercises/src/App.vue",
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project-exercises/src/App.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/App.vue"
+          ],
+          "primary": "starters/vue3-project/src/App.vue",
+          "note": "这里实现了单文件组件的三块结构：<script setup> 负责逻辑，<template> 负责结构，"
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/App.vue",
+          "note": "— 单文件组件由 script / template / style 三块组成，Vite 的 vue 插件在编译时拼成一个组件对象"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/App.vue"
+          ],
+          "primary": "starters/vue2-project/src/App.vue",
+          "note": "单文件组件三块：template 描述视图、script 描述逻辑、style 描述样式（本项目样式统一放在"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/App.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/App.vue",
+          "note": "单文件组件三块：template 描述视图、script 描述逻辑、style 描述样式（本项目样式统一放在"
+        }
+      }
+    },
+    "VUE3-10.2.2": {
+      "level": "implemented",
+      "refs": [
+        "starters/vue3-project/src/components/AppPanel.vue",
+        "starters/vue3-project-exercises/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue",
+        "starters/vue2-project-exercises/src/components/EmptyState.vue"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project/src/components/AppPanel.vue",
+          "note": "这里实现了 scoped 样式（见文件末尾的 <style scoped>）："
+        },
+        "vue3Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue3-project-exercises/src/components/AppPanel.vue"
+          ],
+          "primary": "starters/vue3-project-exercises/src/components/AppPanel.vue",
+          "note": "— scoped 样式：见文件末尾 <style scoped>，选择器会被加上 data-v 属性，不会漏到别的组件"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue2-project/src/components/EmptyState.vue",
+          "note": "scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，"
+        },
+        "vue2Ex": {
+          "level": "referenced",
+          "refs": [
+            "starters/vue2-project-exercises/src/components/EmptyState.vue"
+          ],
+          "primary": "starters/vue2-project-exercises/src/components/EmptyState.vue",
+          "note": "scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，"
+        }
+      }
+    },
+    "VUE3-10.2.3": {
+      "level": "exercised",
+      "refs": [
+        "starters/vue3-project/src/main.js",
+        "starters/vue3-project-exercises/docs/stages.md",
+        "starters/vue3-project-exercises/src/router/index.js",
+        "starters/vue2-project/index.html",
+        "starters/vue2-project/vite.config.js",
+        "starters/vue2-project-exercises/src/router/index.js"
+      ],
+      "projects": {
+        "vue3Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue3-project/src/main.js"
+          ],
+          "primary": "starters/vue3-project/src/main.js",
+          "note": "这里实现了 Vite 项目入口的装配：浏览器先加载 index.html，它用"
+        },
+        "vue3Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue3-project-exercises/docs/stages.md",
+            "starters/vue3-project-exercises/src/router/index.js"
+          ],
+          "primary": "starters/vue3-project-exercises/docs/stages.md",
+          "note": "`；`@card` VUE3-1.2.1、VUE3-1.2.2、VUE3-1.2.3、VUE3-10.2.1。"
+        },
+        "vue2Ref": {
+          "level": "implemented",
+          "refs": [
+            "starters/vue2-project/index.html",
+            "starters/vue2-project/vite.config.js"
+          ],
+          "primary": "starters/vue2-project/index.html",
+          "note": "这里是 Vite 的 HTML 入口：#app 是根实例的挂载点，"
+        },
+        "vue2Ex": {
+          "level": "exercised",
+          "refs": [
+            "starters/vue2-project-exercises/src/router/index.js"
+          ],
+          "primary": "starters/vue2-project-exercises/src/router/index.js",
+          "note": "// 目标：补齐路由骨架——history 模式、详情页懒加载、`*` 404、beforeEach 写标题、afterEach 滚动与 data-route"
+        }
+      }
+    }
+  }
+}

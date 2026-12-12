@@ -1,12 +1,43 @@
 <!doctype html>
+<!--
+  本文件教什么：
+    1. Vite 项目的真正入口是 HTML，不是 JS：浏览器先拿到这份 HTML，再加载模块脚本。
+    2. 挂载点 `<div id="app">` 与 `src/main.js` 里 `createApp(App).mount('#app')` 的对应关系。
+    3. `<script type="module">` 的意义：浏览器按 ES 模块加载，Vite 才能在开发期做按需编译。
+  API / 语法最小用法：
+    ```html
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    ```
+    URL 以 `/` 开头是相对 Vite 的项目根目录，不是相对当前 HTML 文件。
+ 在数据流里起什么作用：
+    整条链路的第 0 环：HTML → main.js（创建应用、装 router/pinia）→ App.vue（根组件）
+    → 路由视图。这里只提供一个空的挂载节点和一点点首屏兜底文案。
+  常见错误：
+    1. 把 `<script src="./src/main.js">` 写成非 module → 浏览器不认识 import。
+    2. 忘记 `id="app"` 或名字与 `mount()` 参数不一致 → 页面空白且没有报错。
+    3. 把 `index.html` 放进 `src/` → Vite 找不到入口，构建报 Could not resolve entry module。
+    4. 在 HTML 里直接写业务数据 → 与 Vue 的状态流脱节，刷新即丢。
+  相关文件：
+    vite.config.js（配置入口）、src/main.js（真正的应用启动代码）、src/App.vue（根组件）。
+  阅读顺序：
+    package.json → vite.config.js → index.html → src/main.js → src/App.vue。
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>API 调试台 · Vue 3 练习版</title>
+    <meta name="description" content="Vue 3 API 调试台 · 参考版：集合管理、请求编辑、真实 HTTP 发送与历史回放" />
+    <title>Vue 3 API 调试台 · 参考版</title>
+    <!-- 主题属性由 settings store 的 watchEffect 写入，先给一个默认值避免首屏闪白。 -->
   </head>
   <body>
-    <div id="app"></div>
+    <!-- 唯一的挂载点：main.js 里 mount('#app') 会接管这个节点内部。 -->
+    <div id="app">
+      <!-- 首屏兜底：JS 包还没下载完时用户看到的是这句提示，而不是白屏。 -->
+      <noscript>本项目需要启用 JavaScript 才能运行。</noscript>
+    </div>
+    <!-- type="module" 是 Vite 开发期按需编译与生产期代码分割的前提。 -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

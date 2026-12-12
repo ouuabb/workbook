@@ -1,0 +1,22 @@
+{
+  "name": "vue2-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vue 2 API 调试台 · 参考版：选项式 API + Vue Router 3 + Vuex 3 + Vite 5",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/vite-run.mjs dev",
+    "build": "node scripts/vite-run.mjs build",
+    "preview": "vite preview",
+    "check:coverage": "node scripts/check-coverage.mjs"
+  },
+  "dependencies": {
+    "vue": "2.7.16",
+    "vue-router": "3.6.5",
+    "vuex": "3.6.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "2.3.3",
+    "vite": "5.4.11"
+  }
+}

@@ -1,105 +1,110 @@
-# Vue 单点练习册
+# Vue 教学实验室
 
-一个纯静态的 Vue 练习教程：**52 个单点、四次结课练习**。每个知识点只讲一件事，配一段带注释的完整示例，再给一份只留 TODO 的练习模板；学习者复制模板，只写关键部分。
+本仓库提供三块内容，互相独立、可分别使用：
 
-不需要登录，也没有后端。页面负责讲解和代码，真正的练习在本地 starter 里完成。
+1. **Vue 知识卡片（79 张）**：发布在 zx 知识库，按原子知识点拆分，每张卡有概念、最小示例、边界与常见错误、项目落点、自测题。
+2. **四套 API 调试台教学项目**：Vue 3 参考版 / 练习版、Vue 2 参考版 / 练习版；同一个多页面场景，四种技术组合。
+3. **原有静态课程站**：52 个单点课程与四门结课练习，构建为 `site/`。
 
-## 本地运行
+## Vue Router / Pinia 专项卡
+
+- 线上容器：`Vue Router 与 Pinia 专项卡`（公开，12 张卡 + 1 张索引）。
+- 本地源文件：`content/cards/router-pinia/`（catalog、rids、cards、index）。
+- 不并入 79 张 Vue3 核心卡，不改变四套项目的 79/79 覆盖基线。
+- 专项练习：`starters/vue3-project-exercises/docs/router-pinia-stages.md`。
+
+## 知识卡片
+
+卡片类型是 `knowledge-card`（不是 note）：编号校验、版本生成、公开页渲染都只对这个类型生效。目录与内容在 `content/cards/`：
+
+- `catalog.json`：79 张卡的编号、标题、来源旧笔记、一句话概念、项目落点。
+- `cards/*.md`：卡片正文源文件，固定五段结构。
+- `rids.json`：编号 → zx 资源 rid。
+- `coverage.json`：每张卡在四套项目里的覆盖等级与位置。
+- `index.md`、`coverage-note.md`：发布到 zx 的总索引与覆盖表。
+
+线上位置：
+
+- 公开容器：<https://cordis.234.wiki/?c=211ab532-1c5a-4cb2-ab5e-8c84e605d39d>
+- 总索引（note）：<https://cordis.234.wiki/notes/15cea399-b58a-4dbc-94c9-8516df2406fd>
+- 项目覆盖表（note）：<https://cordis.234.wiki/notes/353b790c-4dc1-40d7-a15e-76e9df223051>
+
+编号采用三级卢曼编号（如 `VUE3-2.1.3`）：第一位是课程模块，第二位是子模块，第三位才是卡片。编号即身份，不可修改、不可重复。
+
+覆盖等级分四级：`referenced`（注释引用）< `demonstrated`（示例佐证）< `implemented`（真实实现）< `exercised`（有配套 TODO 练习）。所有 79 张卡至少在一个项目里有落点。
+
+### 发布与验收脚本
+
+```bash
+node scripts/merge-rids.mjs          # 合并代理回传的 pushed-g*.json → rids.json
+node scripts/scan-coverage.mjs       # 扫描四套项目的覆盖标记，更新 coverage.json
+node scripts/build-notes.mjs         # 生成索引与覆盖表 Markdown
+node scripts/publish-notes.mjs       # 发布/更新两条 note 并加入容器
+node scripts/sync-card-metadata.mjs  # 按 coverage.json 回填卡片 metadata
+node scripts/verify-members.mjs      # 核对容器成员
+node scripts/verify-published.mjs    # 核对 79 张卡的线上状态与 1.0 版本
+```
+
+凭据从 `~/.dsh/zx-notes/settings.json` 读取（`baseUrl` + `apiKey`），脚本只访问 zx 的 HTTP API。
+
+## 四套教学项目
+
+场景统一为「API 调试台」：纯前端、不登录、不接业务后台，数据存 localStorage，请求发往公开 API。
+
+| 目录 | 端口 | 技术栈 | 说明 |
+| --- | --- | --- | --- |
+| `starters/vue3-project` | 5175 | 组合式 API + Router 4 + Pinia | 参考版，注释比代码多 |
+| `starters/vue3-project-exercises` | 5176 | 同上 | 练习版，51 张卡留 TODO |
+| `starters/vue2-project` | 5177 | 选项式 API + Router 3 + Vuex 3 | 参考版 |
+| `starters/vue2-project-exercises` | 5178 | 同上 | 练习版，45 张卡留 TODO |
+
+共 10 条路由：工作台、集合列表、集合详情、请求详情、历史、环境变量、设置（常规/数据）、404 兜底。
+
+每套项目都带：
+
+- `docs/stages.md`：练习阶段目标、输入输出、验收标准（练习版为 10 阶段 TODO 路线）。
+- `docs/coverage.md`：本项目的逐卡落点表。
+- `scripts/check-coverage.mjs`：自检覆盖标记与 TODO 数量。
+- 参考版注释固定回答六个问题：这个文件教什么、对应 API 是什么、最小用法、在数据流里起什么作用、常见错误、相关文件与阅读顺序。
+
+```bash
+cd starters/vue3-project
+npm install      # 首次；本机沙箱需 --ignore-scripts，见 docs/project-spec.md
+npm run dev      # http://127.0.0.1:5175/
+npm run build
+npm run check:coverage
+```
+
+## 原有静态课程站
 
 ```bash
 npm run build   # 生成 site/
 npm run dev     # 构建并启动预览，http://127.0.0.1:4174/
 ```
 
-修改 `content/` 后重新执行 `npm run build`。
-
-## 课程
-
-| 课程 | 单点 | 结课练习 |
-| --- | --- | --- |
-| Vue 2 + Vuex 3 + Router 3 | 17 节 | 三页学习清单 |
-| Vue 3 核心（Composition API） | 19 节 | API 调试台（18 个知识点 + Router/Pinia） |
-| Vue Router 4 | 8 节 | 一条五页路由链 |
-| Pinia 4 | 8 节 | 一个能持久化的购物车 |
-
-四门课都按「基础 → 组合 → 动手练习」组织。Vue 3 只讲 Vue 3 本身；路由和状态管理各有独立路径，不混在 Vue 3 课里。
-
-每个知识点页面固定为：
-
-1. **一句话单点**：只解决一个问题。
-2. **概念**：必要的边界和判断依据。
-3. **完整示例**：代码来自原始练习或课程源码，中文注释保留。
-4. **练习模板**：非核心代码已给出，只留带 TODO 的关键部分；可一键复制。
-5. **自检 / 常见错误 / 参考答案**：做完再看答案。
-
-Vue 3 的 57 个原始练习文件另见站点「源码」页，所有注释按原样展示。它们包含拆分前的 Router/Pinia 示例，作为历史参考保留；当前主线以三门独立课程为准。
-
-### Vue 3 综合项目
-
-Vue 3 的结课练习是一个极简的多页面「API 调试台」：
-
-- 参考版下载：`starters/vue3-project-starter.zip`，或课程结课页的「下载参考版」。
-- 练习版下载：`starters/vue3-project-exercises-starter.zip`；源码 `starters/vue3-project-exercises/`，端口 `5176`。
-- 参考版源码：`starters/vue3-project/`，端口 `5175`。
-- 覆盖 18 个 Vue 3 核心知识点，并串起 Vue Router 与 Pinia 的核心用法。
-- 页面包括工作台、集合、请求详情、历史、环境和嵌套设置；不接后端，不做登录。
-- 请求直接发往公开 API，数据只保存在当前浏览器的 localStorage。
-- 练习版按 10 个阶段在文件内标 TODO，任务和验收见 `docs/stages.md`。
-- 第一遍照着参考版抄并跑通；第二遍再按阶段 TODO 重写，不要从零搭环境。
-
-## 两日冲刺
-
-- **Day 1**：Vue 2 的 17 个单点 + 结课练习。
-- **Day 2**：Vue 3 的 19 个单点 + 结课练习。
-- **加练**：Vue Router 与 Pinia 各约 3 小时，可以放在第三天，也可以按需插入。
-
-这是全职强度，约 10–13 小时/天。每天只有 6 小时时，按四天拆开更稳。
-
-## Starter
-
-课程首页可直接下载 `.zip`：
-
-```powershell
-Expand-Archive .\vue3-starter.zip -DestinationPath vue3
-cd vue3
-npm install
-npm run dev
-```
-
-ZIP 根目录直接是项目文件，不再套项目名文件夹；解压工具创建的同名目录就是唯一一层。
-
-- Vue 2：`http://127.0.0.1:5172/`
-- Vue 3：`http://127.0.0.1:5173/`
-- Vue 3 综合项目：`http://127.0.0.1:5175/`
-- Vue Router / Pinia：直接复用 Vue 3 starter，不再重复安装一套 Vite 项目。
-
-单文件示例放进 `src/views/Playground.vue`；多文件示例按页面标题补到 `src/` 对应目录。第一遍可以整页照着抄，跑通后再按 TODO 重写。
+课程内容在 `content/courses/`（Vue 2、Vue 3、Vue Router、Pinia 四门），生成器在 `scripts/`。
 
 ## 目录
 
 ```text
-content/courses/       课程数据和 Vue 3 原始源码
-  vue2/               17 个单点 + practice.js
-  vue3/               19 个单点 + practice.js + source/
-  vue-router/         8 个单点 + practice.js
-  pinia/              8 个单点 + practice.js
-scripts/               静态站生成器与预览服务
-assets/                样式与复制脚本
-starters/              本地 starter + API 调试台参考版/练习版
-site/                  生成产物
-.github/workflows/     Pages 自动发布
+content/
+  cards/            卡片目录、正文、rid、覆盖数据
+  courses/          静态课程站数据
+scripts/            构建、发布、验收脚本
+starters/
+  vue3-project/                 Vue 3 参考版
+  vue3-project-exercises/       Vue 3 练习版
+  vue2-project/                 Vue 2 参考版
+  vue2-project-exercises/       Vue 2 练习版
+docs/
+  project-spec.md   细设计：结构、注释规范、标记格式、阶段与验收
+site/               静态站生成产物
 ```
 
-## 加一门课
+## 与旧内容的关系
 
-1. 新建 `content/courses/<id>/course.js` 和 `lessons.js`。
-2. 需要多文件示例时加 `extras.js`；需要逐节练习模板时加 `practice.js`。
-3. 执行 `npm run build`。根索引、课程首页和知识点页会按数据生成。
-
-生成器只读接口，不需要改页面模板。
+旧 `vue` 容器（`5d2f35e1-e071-4021-8a5a-f59b6f5f2ae4`）里的 18 篇笔记是卡片的事实来源，但本次不修改、不删除、不做过渡结构；新容器与它平级。旧的 18 张粗卡也不再作为最终卡片集。
 
 ## GitHub Pages
 
-推送 `main` 后，`.github/workflows/pages.yml` 会构建 `site/` 并发布。首次使用需在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
-
-仓库：<https://github.com/ouuabb/workbook>
+推送 `main` 后，`.github/workflows/pages.yml` 会构建 `site/` 并发布。仓库：<https://github.com/ouuabb/workbook>

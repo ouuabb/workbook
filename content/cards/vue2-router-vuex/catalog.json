@@ -1,0 +1,80 @@
+{
+  "series": "vue2-router-vuex",
+  "containerId": "c34d31c3-09f9-439f-985d-fee8476e87eb",
+  "indexRid": "319cd274-3286-4b0a-847c-6ae93c179cdf",
+  "cards": [
+    {
+      "id": "VUE2-11.1.1",
+      "title": "Vue Router 3 安装与路由表",
+      "series": "router",
+      "file": "cards/VUE2-11.1.1.md"
+    },
+    {
+      "id": "VUE2-11.2.1",
+      "title": "Vue Router 3 动态路由与嵌套路由",
+      "series": "router",
+      "file": "cards/VUE2-11.2.1.md"
+    },
+    {
+      "id": "VUE2-11.3.1",
+      "title": "编程式导航与命名路由（Vue 2）",
+      "series": "router",
+      "file": "cards/VUE2-11.3.1.md"
+    },
+    {
+      "id": "VUE2-11.4.1",
+      "title": "Vue Router 3 三类守卫",
+      "series": "router",
+      "file": "cards/VUE2-11.4.1.md"
+    },
+    {
+      "id": "VUE2-11.5.1",
+      "title": "Vue Router 3 mode、meta、scroll 与 404",
+      "series": "router",
+      "file": "cards/VUE2-11.5.1.md"
+    },
+    {
+      "id": "VUE2-11.6.1",
+      "title": "Vue Router 3 传参 params/query/props",
+      "series": "router",
+      "file": "cards/VUE2-11.6.1.md"
+    },
+    {
+      "id": "VUE2-12.1.1",
+      "title": "Vuex 是什么",
+      "series": "vuex",
+      "file": "cards/VUE2-12.1.1.md"
+    },
+    {
+      "id": "VUE2-12.2.1",
+      "title": "Vuex state 与 mapState",
+      "series": "vuex",
+      "file": "cards/VUE2-12.2.1.md"
+    },
+    {
+      "id": "VUE2-12.3.1",
+      "title": "Vuex getters 与派生状态",
+      "series": "vuex",
+      "file": "cards/VUE2-12.3.1.md"
+    },
+    {
+      "id": "VUE2-12.4.1",
+      "title": "Vuex mutations 与 actions",
+      "series": "vuex",
+      "file": "cards/VUE2-12.4.1.md"
+    },
+    {
+      "id": "VUE2-12.5.1",
+      "title": "Vuex modules 与 namespaced",
+      "series": "vuex",
+      "file": "cards/VUE2-12.5.1.md"
+    },
+    {
+      "id": "VUE2-12.6.1",
+      "title": "组件里怎么用 Vuex",
+      "series": "vuex",
+      "file": "cards/VUE2-12.6.1.md"
+    }
+  ],
+  "indexCardRid": "319cd274-3286-4b0a-847c-6ae93c179cdf"
+}

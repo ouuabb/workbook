@@ -1,0 +1,560 @@
+{
+  "project": "vue3-project-exercises",
+  "generatedBy": "node scripts/check-coverage.mjs --write",
+  "total": 79,
+  "cards": {
+    "VUE3-1.1.1": [
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "setup 是组合式 API 的入口函数，创建阶段执行一次，负责建状态、注册生命周期、返回模板需要的东西"
+      }
+    ],
+    "VUE3-1.1.2": [
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "setup 排在 beforeCreate 之前：此时 this 与 DOM 都还没建立，不能用 $el/$refs/$emit"
+      }
+    ],
+    "VUE3-1.1.3": [
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "setup 里的 this 是 undefined：普通函数调用 + 模块严格模式，数据只能来自参数/组合式函数/自建状态"
+      }
+    ],
+    "VUE3-1.1.4": [
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "setup 的返回值键直接进入模板作用域（items/seq/dismiss…），ref 在模板里自动解包"
+      }
+    ],
+    "VUE3-1.2.1": [
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "script setup 的顶层声明自动暴露给模板，不需要写 setup() 也不需要 return"
+      }
+    ],
+    "VUE3-1.2.2": [
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "script setup 是编译期语法糖：不能写 export default（除 defineOptions）、没有 this；普通 setup 则要手写 return"
+      }
+    ],
+    "VUE3-1.2.3": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "card",
+        "note": "defineOptions 是编译期宏，用来在 script setup 里设置组件名与 inheritAttrs"
+      }
+    ],
+    "VUE3-2.1.1": [
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "card",
+        "note": "ref 的创建与使用：ref 适合基本类型或整体替换的对象，脚本里读要 .value。"
+      }
+    ],
+    "VUE3-2.1.2": [
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "card",
+        "note": "脚本里的 .value 规则：ref 是盒子，读写都要经过 .value。"
+      }
+    ],
+    "VUE3-2.1.3": [
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "card",
+        "note": "模板自动解包：模板里写 {{ draftName }} / v-model=\"draftName\" 不加 .value，脚本里仍必须写 .value。"
+      }
+    ],
+    "VUE3-2.1.4": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "todo",
+        "note": "目标：用 ref 承载对象草稿，让深层修改（params.push）与整体替换都能触发更新"
+      }
+    ],
+    "VUE3-2.1.5": [
+      {
+        "file": "src/stores/environments.js",
+        "kind": "todo",
+        "note": "目标：切换激活环境——同时改 activeId 与每个环境的 active 标记，让两份表示始终一致"
+      }
+    ],
+    "VUE3-2.2.1": [
+      {
+        "file": "src/stores/environments.js",
+        "kind": "todo",
+        "note": "目标：把 localStorage 里的环境快照恢复成 list 与 activeId（就地替换，不换数组对象）"
+      }
+    ],
+    "VUE3-2.2.2": [
+      {
+        "file": "src/stores/settings.js",
+        "kind": "todo",
+        "note": "目标：恢复设置快照，逐项兜底：合法值直接用，非法值回落到默认值"
+      }
+    ],
+    "VUE3-2.2.3": [
+      {
+        "file": "src/stores/collections.js",
+        "kind": "todo",
+        "note": "目标：集合的增 / 改 / 删：新增返回新对象、修改只 patch 白名单字段、删除用 splice 就地移除"
+      }
+    ],
+    "VUE3-2.2.4": [
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "card",
+        "note": "storeToRefs：解构 store 必须经过它，直接解构拿到的是会过期的快照。"
+      }
+    ],
+    "VUE3-2.2.5": [
+      {
+        "file": "src/stores/collections.js",
+        "kind": "todo",
+        "note": "目标：用一份外部数据整体替换集合列表，同时不丢响应式（导入 JSON、恢复快照都要走这里）"
+      }
+    ],
+    "VUE3-2.2.6": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "todo",
+        "note": "目标：用 shallowRef 承载 SendResult：只关心「换了一个新对象」，不对 body 字符串做深层代理"
+      }
+    ],
+    "VUE3-2.3.1": [
+      {
+        "file": "src/stores/history.js",
+        "kind": "todo",
+        "note": "目标：把 localStorage 里的历史快照恢复成 entries（整体替换 ref 的 .value，不逐条改）"
+      }
+    ],
+    "VUE3-2.3.2": [
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "todo",
+        "note": "目标：为 draft.name 建一个可写的 ref 视图，让 v-model 直接绑它，又不丢失与 draft 的连接"
+      }
+    ],
+    "VUE3-2.3.3": [
+      {
+        "file": "src/composables/useToast.js",
+        "kind": "card",
+        "note": "toRefs 把 reactive 拆成一组 ref：解构后仍与源对象连接，直接解构会丢响应式"
+      }
+    ],
+    "VUE3-2.3.4": [
+      {
+        "file": "src/stores/index.js",
+        "kind": "todo",
+        "note": "目标：实现「store 变化 → localStorage」的持久化插件，并在 store 创建时恢复快照"
+      }
+    ],
+    "VUE3-3.1.1": [
+      {
+        "file": "src/components/RequestMethodBadge.vue",
+        "kind": "card",
+        "note": "computed 是什么：`tone` 是完全由 props.method 派生的只读值，"
+      }
+    ],
+    "VUE3-3.1.2": [
+      {
+        "file": "src/stores/history.js",
+        "kind": "todo",
+        "note": "目标：用 computed 做「按方法 + 关键词过滤」，并享受它的缓存（重渲染不重新过滤）"
+      }
+    ],
+    "VUE3-3.1.3": [
+      {
+        "file": "src/views/HistoryView.vue",
+        "kind": "todo",
+        "note": "目标：重放一条历史：复用 runner 按记录的 method/url 再发一次，新记录写回历史"
+      }
+    ],
+    "VUE3-3.1.4": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "todo",
+        "note": "目标：用可写 computed 把输入框的「秒」与 store 里的「毫秒」双向换算"
+      }
+    ],
+    "VUE3-3.1.5": [
+      {
+        "file": "src/views/CollectionsView.vue",
+        "kind": "todo",
+        "note": "目标：新建集合：校验名称 → 调 store 的 createCollection → 清空草稿 → 跳转新集合详情"
+      }
+    ],
+    "VUE3-4.1.1": [
+      {
+        "file": "src/stores/history.js",
+        "kind": "todo",
+        "note": "目标：用 watch 监听「历史上限」这个外部 store 的值，变化时按新上限截断历史"
+      }
+    ],
+    "VUE3-4.1.2": [
+      {
+        "file": "src/views/HistoryView.vue",
+        "kind": "todo",
+        "note": "目标：用数组形式的 watch 源监听两个筛选条件，任一变化时收起展开行"
+      }
+    ],
+    "VUE3-4.1.3": [
+      {
+        "file": "src/views/EnvironmentsView.vue",
+        "kind": "todo",
+        "note": "目标：切换环境时用 watch 的 (next, prev) 两个参数提示「从 A 切到了 B」"
+      }
+    ],
+    "VUE3-4.1.4": [
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "todo",
+        "note": "目标：用 watch(collection, { immediate: true }) 让「首次进入」和「A 切到 B」复用同一段草稿同步"
+      }
+    ],
+    "VUE3-4.1.5": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "todo",
+        "note": "目标：监听草稿内部的字段修改（draft.value.url 这种），把 dirty 标记点亮"
+      }
+    ],
+    "VUE3-4.1.6": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "todo",
+        "note": "目标：源写成 getter 的 watch，只在切换到另一条请求时重建草稿"
+      }
+    ],
+    "VUE3-4.1.7": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "card",
+        "note": "watch 的 flush 时机：默认 'pre' 在组件重新渲染前执行，那一刻新响应还没进 DOM；"
+      }
+    ],
+    "VUE3-4.1.8": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "todo",
+        "note": "目标：把 watch 的返回值（stop 函数）保存下来并通过 hook 的 stop() 暴露出去"
+      }
+    ],
+    "VUE3-4.2.1": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "todo",
+        "note": "目标：用 watchEffect 自动收集「超时 / 历史上限 / 主题」三个依赖，任一变化就刷新 lastChangeAt"
+      }
+    ],
+    "VUE3-4.2.2": [
+      {
+        "file": "src/stores/settings.js",
+        "kind": "card",
+        "note": "watchEffect 与 watch 的区别：主题同步只需要「依赖变了就重跑」，"
+      }
+    ],
+    "VUE3-4.2.3": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "todo",
+        "note": "目标：用 watchEffect 维护 URL 预览：自动收集草稿字段与环境变量的依赖，并给「最后一次输入」做防抖"
+      }
+    ],
+    "VUE3-5.1.1": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "todo",
+        "note": "目标：页面加载时启动每秒刷新的时钟，理解「DOM 就绪之后才做副作用」"
+      }
+    ],
+    "VUE3-5.1.2": [
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "card",
+        "note": "onMounted：模板 ref 在挂载完成后才指向真实元素，setup 顶层读它还是 null。"
+      }
+    ],
+    "VUE3-5.1.3": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "todo",
+        "note": "目标：onUpdated 只在「换了一份新 result」时复位滚动条，并加守卫防止循环更新"
+      }
+    ],
+    "VUE3-5.1.4": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "todo",
+        "note": ",// 目标：组件卸载时做清理：取消在途请求，并广播 runner:disposed 事件,// 输入：当前 composable 实例的 controller、requestBus,// 输出：卸载后不再有请求回写已卸载组件；订阅方收到 runner:disposed,// 验收：发送中切走页面，控制台不出现「..."
+      }
+    ],
+    "VUE3-5.1.5": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "todo",
+        "note": "目标：卸载时清掉定时器，并理解组合式生命周期与选项式 mounted/destroyed 的对应"
+      }
+    ],
+    "VUE3-5.1.6": [
+      {
+        "file": "src/components/AppPanel.vue",
+        "kind": "card",
+        "note": "父子挂载顺序：父 beforeMount → 子 mounted → 父 mounted，卸载顺序相反"
+      }
+    ],
+    "VUE3-6.1.1": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "todo",
+        "note": "目标：用模板 ref 的函数形态收集每一行的键输入框，实现「按行号精确聚焦」"
+      }
+    ],
+    "VUE3-6.1.2": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "todo",
+        "note": "目标：为「每一行动态渲染的输入框」保存/清理 DOM 引用"
+      }
+    ],
+    "VUE3-6.1.3": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "todo",
+        "note": "目标：响应到达后通过模板 ref 调用子组件的公开方法 scrollToTop()，把响应面板滚回顶部"
+      }
+    ],
+    "VUE3-6.1.4": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "card",
+        "note": "defineExpose：父组件用 ref 拿到的组件实例只能访问这里列出的成员，内部状态默认封闭。"
+      }
+    ],
+    "VUE3-6.1.5": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "todo",
+        "note": "目标：新增一行后，等 DOM 真正渲染完成再聚焦到新行的键输入框"
+      }
+    ],
+    "VUE3-7.1.1": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "card",
+        "note": "props 是父组件传入的只读输入，子组件只读不写"
+      }
+    ],
+    "VUE3-7.1.2": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "todo",
+        "note": "目标：用对象写法声明 AppInput 的全部 props（类型、默认值、Boolean 简写）"
+      }
+    ],
+    "VUE3-7.1.3": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "card",
+        "note": "defineProps 的类型声明（仅 TS）会编译成等价的运行时声明；本项目是纯 JS，用对象写法"
+      }
+    ],
+    "VUE3-7.1.4": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "todo",
+        "note": "目标：把原生 input / keydown 事件翻译成语义事件，保持 props 只读"
+      }
+    ],
+    "VUE3-7.1.5": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "todo",
+        "note": "目标：为 AppButton 的 props 补全类型、默认值，并理解 required 与「对象默认值要写成函数」"
+      }
+    ],
+    "VUE3-7.2.1": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "todo",
+        "note": "目标：实现自定义事件的「上报」侧：子组件不拥有数据，改完把整份新数组交回父组件"
+      }
+    ],
+    "VUE3-7.2.2": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "todo",
+        "note": "目标：用对象写法声明 update:modelValue 与 enter，并给每个事件加运行时校验函数"
+      }
+    ],
+    "VUE3-7.2.3": [
+      {
+        "file": "src/views/EnvironmentsView.vue",
+        "kind": "todo",
+        "note": "目标：让 KeyValueEditor 的变量改动真正回传（事件名大小写正确）"
+      }
+    ],
+    "VUE3-7.3.1": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "todo",
+        "note": "目标：把「组件上的 v-model」还原成 modelValue prop + update:modelValue 事件"
+      }
+    ],
+    "VUE3-7.3.2": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "card",
+        "note": "多个 v-model：`:tab` + `@update:tab`、`:wrap` + `@update:wrap` 各自成组，同一组件可有多组双向绑定。"
+      }
+    ],
+    "VUE3-7.3.3": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "todo",
+        "note": "目标：让「没在 props 里声明的属性」（autofocus、aria-label、inputmode、@keyup.enter）落到内部 <input> 上"
+      }
+    ],
+    "VUE3-7.3.4": [
+      {
+        "file": "src/components/EmptyState.vue",
+        "kind": "card",
+        "note": "$attrs 是每次渲染重建的普通对象快照，只在模板里透传，不能当响应式状态用"
+      }
+    ],
+    "VUE3-7.3.5": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "todo",
+        "note": "目标：关闭 inheritAttrs 后用 v-bind=\"$attrs\" 手动透传未声明的属性"
+      }
+    ],
+    "VUE3-7.4.1": [
+      {
+        "file": "src/App.vue",
+        "kind": "todo",
+        "note": "目标：用 provide 向下提供「应用元信息」，让深层组件 AppShell 不必逐层 props 传递"
+      }
+    ],
+    "VUE3-7.4.2": [
+      {
+        "file": "src/App.vue",
+        "kind": "todo",
+        "note": "目标：provide 时传入 reactive/ref 本身，保证后代拿到的仍是一个响应式对象"
+      }
+    ],
+    "VUE3-7.4.3": [
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "todo",
+        "note": "目标：用 mitt 事件总线接收「请求已发送」的跨页面广播"
+      }
+    ],
+    "VUE3-7.4.4": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "todo",
+        "note": "目标：用模板 ref 拿到子组件实例，并且只调用它 defineExpose 出来的公开方法"
+      }
+    ],
+    "VUE3-8.1.1": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "card",
+        "note": "默认插槽：AppShell 只提供布局，页面由 App.vue 塞进 <slot />，插槽内容在父作用域编译"
+      }
+    ],
+    "VUE3-8.1.2": [
+      {
+        "file": "src/components/AppPanel.vue",
+        "kind": "todo",
+        "note": "目标：给面板加上具名插槽 header，并保留标题兜底"
+      }
+    ],
+    "VUE3-8.1.3": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "todo",
+        "note": "目标：用作用域插槽把子组件内部算好的 result / duration / size 交给父组件"
+      }
+    ],
+    "VUE3-8.1.4": [
+      {
+        "file": "src/components/AppPanel.vue",
+        "kind": "todo",
+        "note": "目标：用 $slots 判断插槽是否存在，没传 actions 时不渲染空的操作区"
+      }
+    ],
+    "VUE3-9.1.1": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "todo",
+        "note": "目标：用自定义 hooks 暴露的 send() 完成一次发送：拼 URL（含环境变量替换）→ fetch（带超时与取消）"
+      }
+    ],
+    "VUE3-9.1.2": [
+      {
+        "file": "src/composables/useRequestRunner.js",
+        "kind": "card",
+        "note": "hooks 的调用时机：本函数注册了 onUnmounted，必须在组件 setup 的同步阶段调用"
+      }
+    ],
+    "VUE3-9.1.3": [
+      {
+        "file": "src/composables/useToast.js",
+        "kind": "todo",
+        "note": "目标：hook 内部自己登记定时器、自己清理，使用方只看到 push / dismiss"
+      }
+    ],
+    "VUE3-9.1.4": [
+      {
+        "file": "src/composables/useToast.js",
+        "kind": "card",
+        "note": "hooks 与 mixin 的差别：普通函数 + 显式返回值，依赖与产出都写在签名上，不做隐式合并"
+      }
+    ],
+    "VUE3-10.1.1": [
+      {
+        "file": "src/views/SettingsDataView.vue",
+        "kind": "todo",
+        "note": "目标：用双大括号把「本地存储占用」的表达式结果输出到页面上"
+      }
+    ],
+    "VUE3-10.1.2": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "card",
+        "note": "模板里 v-bind 简写（:to / :class）与 v-on 简写（@click）的对应"
+      }
+    ],
+    "VUE3-10.2.1": [
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "单文件组件由 script / template / style 三块组成，Vite 的 vue 插件在编译时拼成一个组件对象"
+      }
+    ],
+    "VUE3-10.2.2": [
+      {
+        "file": "src/components/AppPanel.vue",
+        "kind": "card",
+        "note": "scoped 样式：见文件末尾 <style scoped>，选择器会被加上 data-v 属性，不会漏到别的组件"
+      }
+    ],
+    "VUE3-10.2.3": [
+      {
+        "file": "src/router/index.js",
+        "kind": "todo",
+        "note": "目标：装配单页应用的入口链路——懒加载路由表、全局守卫改标题、404 兜底都能工作"
+      }
+    ]
+  }
+}

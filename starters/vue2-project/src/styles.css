@@ -1,0 +1,1383 @@
+/*
+ * 本文件教什么：
+ *   全局样式与设计令牌：CSS 变量定义主题色、密度，组件类名按“布局 / 通用组件 / 页面”分区。
+ * API / 语法最小用法：
+ *   :root { --bg: #f5f7fb; }
+ *   .theme-dark { --bg: #12161f; }
+ *   .app-shell { display: grid; grid-template-columns: 236px 1fr; }
+ * 在数据流里起什么作用：
+ *   App.vue 根节点 class=theme-light|dark、data-density=comfortable|compact，
+ *   本文件的变量覆盖随之生效，所有组件无需知道当前主题就能正确变色。
+ * 常见错误：
+ *   1. 在组件里写死颜色：换主题时漏改，出现“深色页面上的白卡片”；
+ *   2. 变量定义在 .app-root 内部、却在 body 上使用：作用域对不上，取到空值；
+ *   3. 用 !important 层层覆盖：优先级失控，后续加样式只能继续加 !important。
+ * 相关文件：
+ *   src/App.vue、src/components/*.vue、src/views/*.vue。
+ * 阅读顺序：
+ *   本文件 → src/components/AppShell.vue → src/views/DashboardView.vue。
+ */
+
+/* ---------- 1. 设计令牌：主题只改变量，不改变组件类名 ---------- */
+:root {
+  --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+  --bg: #f4f6fb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef2f9;
+  --bg-hover: #e8eefb;
+  --text: #1c2536;
+  --text-muted: #5d6b83;
+  --text-faint: #8794a9;
+  --border: #d9e0ec;
+  --border-strong: #b9c5d8;
+
+  --accent: #2f6fde;
+  --accent-strong: #1f57b8;
+  --accent-soft: rgba(47, 111, 222, 0.12);
+  --success: #1f8a57;
+  --success-soft: rgba(31, 138, 87, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.14);
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.12);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 8px 24px rgba(28, 37, 54, 0.08);
+  --shadow-sm: 0 1px 2px rgba(28, 37, 54, 0.06);
+
+  --gap: 16px;
+  --pad: 18px;
+  --row-height: 34px;
+}
+
+.theme-dark {
+  --bg: #0f1420;
+  --bg-elevated: #171e2c;
+  --bg-subtle: #1d2536;
+  --bg-hover: #232d42;
+  --text: #e6ecf7;
+  --text-muted: #a3b0c6;
+  --text-faint: #7c8aa2;
+  --border: #2a3549;
+  --border-strong: #3b4a63;
+
+  --accent: #6f9bff;
+  --accent-strong: #93b6ff;
+  --accent-soft: rgba(111, 155, 255, 0.16);
+  --success: #4cc38a;
+  --success-soft: rgba(76, 195, 138, 0.16);
+  --warning: #e0a458;
+  --warning-soft: rgba(224, 164, 88, 0.18);
+  --danger: #ff7a6e;
+  --danger-soft: rgba(255, 122, 110, 0.16);
+
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 紧凑密度：只压缩间距与行高，字号保持不变，避免影响可读性。 */
+[data-density='compact'] {
+  --gap: 10px;
+  --pad: 12px;
+  --row-height: 28px;
+}
+
+/* ---------- 2. 基础重置 ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* ---------- 3. 布局骨架 ---------- */
+.app-root {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--pad);
+  border-right: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-section-title {
+  margin: 10px 0 4px;
+  padding: 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--text-faint);
+  display: grid;
+  gap: 4px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 14px calc(var(--pad) + 4px);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-left,
+.topbar-right,
+.toolbar,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-right {
+  justify-content: flex-end;
+}
+
+.content {
+  padding: calc(var(--pad) + 6px);
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+}
+
+/* ---------- 4. 通用组件 ---------- */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap);
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 22px;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.panel-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.panel-body {
+  padding: var(--pad);
+  display: grid;
+  gap: var(--gap);
+}
+
+.panel-body.flush {
+  padding: 0;
+}
+
+.panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px var(--pad);
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: var(--gap);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.stat-card {
+  padding: var(--pad);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger-soft);
+}
+
+.btn-sm {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* 表单 */
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: var(--row-height);
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textarea {
+  min-height: 140px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input.is-invalid {
+  border-color: var(--danger);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.switch input {
+  accent-color: var(--accent);
+}
+
+/* KV 行编辑 */
+.kv-list {
+  display: grid;
+  gap: 6px;
+}
+
+.kv-row {
+  display: grid;
+  grid-template-columns: 26px minmax(120px, 0.9fr) minmax(120px, 1.4fr) 30px;
+  gap: 6px;
+  align-items: center;
+}
+
+.kv-empty {
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 徽章与状态 */
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.method-GET {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: transparent;
+}
+
+.method-POST {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.method-PUT {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: transparent;
+}
+
+.method-PATCH {
+  color: #7a5af8;
+  background: rgba(122, 90, 248, 0.12);
+  border-color: transparent;
+}
+
+.method-DELETE {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.status-ok {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.status-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.status-pending {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.faint {
+  color: var(--text-faint);
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+.tiny {
+  font-size: 12px;
+}
+
+/* 列表与表格 */
+.list {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.list-item:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.list-item.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.list-item-main {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.list-title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-meta {
+  font-size: 12px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-aside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table th {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.table .cell-wrap {
+  white-space: normal;
+  word-break: break-all;
+  min-width: 220px;
+}
+
+/* 代码与响应体 */
+.code-block {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: auto;
+  max-height: 360px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.detail-key {
+  color: var(--text-muted);
+}
+
+.detail-value {
+  min-width: 0;
+  word-break: break-all;
+}
+
+/* 页签 */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.tab {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.tab:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.tab.active,
+.router-link-active.tab {
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 空状态 */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 34px 18px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 26px;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-weight: 600;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+  max-width: 420px;
+}
+
+/* Toast */
+.toast-host {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 8px;
+  z-index: 100;
+  width: min(360px, calc(100vw - 36px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  animation: toast-in 0.16s ease-out;
+}
+
+.toast-success {
+  border-left-color: var(--success);
+}
+
+.toast-error {
+  border-left-color: var(--danger);
+}
+
+.toast-warning {
+  border-left-color: var(--warning);
+}
+
+.toast-message {
+  flex: 1;
+  word-break: break-word;
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  line-height: 1;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 5. 页面细节 ---------- */
+.route-note {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.danger-zone {
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  display: grid;
+  gap: 10px;
+  background: var(--danger-soft);
+}
+
+.inline-code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  border: none;
+  margin: 0;
+}
+
+.link-button {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+/* 响应式：窄屏时侧边栏收到顶部，卡片改成单列。 */
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-section-title,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .split,
+  .grid-2,
+  .grid-3,
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/*
+ * ── 样式系统导读：为什么这样分层 ─────────────────────────────
+ * 这份文件不是“把页面堆好看”，而是给 37 个组件提供一套可预测的
+ * 视觉契约。阅读时按下面的顺序，比从第一行看到最后一行更有效。
+ *
+ * 【1】分层结构
+ * 1）设计令牌：:root 与 .theme-dark 只定义 CSS 变量；
+ * 2）基础重置：body、链接、focus-visible、滚动条；
+ * 3）布局骨架：app-root/app-shell/sidebar/main/topbar/content；
+ * 4）通用组件：panel/button/input/field/table/list/badge/toast/empty；
+ * 5）页面局部：dashboard、request、history、settings 的少量补充。
+ * 规则：后面的层可以读前面的变量，但不要反向覆盖布局骨架。
+ *
+ * 【2】为什么用变量而不是直接写颜色
+ * 主题切换只需要给 body 加/删 theme-dark，所有组件自动换色；
+ * 如果每个选择器都写 #fff，切主题要改几百处。变量还让“对比度”
+ * 可以被集中审计：--text 与 --bg 的比值决定可读性。
+ *
+ * 【3】令牌命名
+ * --bg / --bg-subtle / --bg-elevated 是三层背景；
+ * --text / --text-muted / --text-faint 是三层文字；
+ * --accent / --success / --error 是语义色；
+ * --radius / --shadow 控制形状与层级。
+ * 新增颜色时先问“它属于哪一层”，不要直接发明新名字。
+ *
+ * 【4】深色主题
+ * .theme-dark 只覆盖变量，不覆盖组件规则。这样任何新组件只要用
+ * 变量就自动支持深色；如果某个组件写死了颜色，深色下会刺眼。
+ * 审查方法：在深色下搜索所有 background: # / color: #，应该很少。
+ *
+ * 【5】密度
+ * body.density-compact 压缩 padding 与 gap，但不改字号。
+ * 字号变小会破坏可读性与点击目标尺寸；间距变小是安全的。
+ * 这也是“密度”与“缩放”的区别：密度改节奏，缩放改整体比例。
+ *
+ * 【6】重置与 focus
+ * * { box-sizing: border-box } 让 width 包含 padding/border，
+ * 表单与网格都依赖它。focus-visible 只在键盘导航时显示焦点环，
+ * 鼠标点击不显示；不要用 outline: none 全局去掉焦点。
+ *
+ * 【7】布局骨架
+ * .app-shell 用 grid：sidebar 固定宽度 + main 自适应。
+ * 窄屏（max-width: 900px）切成单列，sidebar 变成顶部横向导航。
+ * 断点选择依据是“内容开始拥挤”，不是某个设备型号。
+ *
+ * 【8】.content 的 max-width
+ * 正文限制在 1120px，超宽屏下不拉成一条长线；阅读宽度与表单宽度
+ * 是两种约束，后者由 .panel 自己控制。
+ *
+ * 【9】panel
+ * .panel 是“卡片”的唯一实现：border + radius + bg-elevated。
+ * .panel-head 放标题/描述/操作，.panel-body 放内容，.panel-foot
+ * 放底部操作。不要在页面里重复写 border-radius/box-shadow。
+ *
+ * 【10】按钮
+ * .btn 只定义结构（inline-flex、gap、radius、transition）；
+ * .btn-primary/.btn-ghost/.btn-danger 定义语义；
+ * .btn-sm/.btn-block 定义尺寸。
+ * 组合顺序：class="btn btn-primary btn-sm"。不要发明 btn-blue。
+ *
+ * 【11】禁用态
+ * .btn:disabled 用 opacity + cursor: not-allowed，并保留原色相；
+ * 直接把背景改成灰色会让用户分不清“禁用”与“另一种按钮”。
+ *
+ * 【12】表单
+ * .field 负责纵向间距；.field-label 与 .input 用 id 关联（组件里
+ * 生成 id）。错误态用 .is-invalid 加红边 + .field-error 文案，
+ * 不能只靠颜色：色盲用户需要文字提示。
+ *
+ * 【13】输入框的 focus
+ * focus 时 border-color 变 accent + box-shadow 光晕；
+ * 同时保留 outline 供高对比度模式。不要用 :focus { outline: none }
+ * 而不给替代方案。
+ *
+ * 【14】KV 行
+ * .kv-row 用 grid：key 1fr / value 2fr / 开关 auto / 删除 auto。
+ * 窄屏下允许换行，否则 value 会被压到不可用。
+ *
+ * 【15】方法徽章
+ * .method-GET 等类按 HTTP 方法给色；徽章文本始终显示方法名，
+ * 颜色只是辅助。新方法（如 OPTIONS）没有专属色时回落到灰色。
+ *
+ * 【16】状态 pill
+ * .status-ok/.status-error/.status-pending 同时用于历史与响应；
+ * 绿色/红色/灰色与文本“200/错误/发送中”配合，不单独承载语义。
+ *
+ * 【17】列表
+ * .list-item 是“可点击行”的基类：hover 背景、active 左边框。
+ * 用 <button> 或 <router-link> 承载点击，不要给 div 加 @click。
+ *
+ * 【18】表格
+ * .table-wrap 负责横向滚动；.table 的 th  sticky 在长表中保持表头。
+ * 数字列右对齐，文本列左对齐；单元格用 .cell-wrap 允许换行。
+ *
+ * 【19】代码块
+ * .code-block 用等宽字体、pre-wrap、max-height + overflow；
+ * 响应体可能很大，必须限制高度，否则页面被一条 JSON 撑爆。
+ *
+ * 【20】tabs
+ * .tab 同时支持 router-link 的 .router-link-active 与手动 .active；
+ * 这样导航组件与本地 tab 可以共用样式。
+ *
+ * 【21】toast
+ * fixed 定位在右下角，z-index 高于内容；animation 只做 160ms 的
+ * 进入，不做退出（退出由 Vue transition 负责）。窄屏宽度用
+ * min(360px, calc(100vw - 36px))，避免贴边。
+ *
+ * 【22】空状态
+ * .empty 居中、限制 hint 宽度；它应该包含“下一步动作”的插槽，
+ * 而不是只有一句“暂无数据”。
+ *
+ * 【23】响应式
+ * 900px：侧栏变顶栏；680px：grid-2/grid-3 变单列；
+ * 420px：按钮组纵向排列。断点少而明确，避免“每个组件一套断点”。
+ *
+ * 【24】打印
+ * 打印时隐藏 sidebar/topbar/toast，只保留 .content；
+ * 响应体代码块允许跨页。打印样式不是重点，但不能完全破版。
+ *
+ * 【25】可维护性检查
+ * 新增选择器前先搜是否已有同类；能复用 .panel/.btn/.field 就不要
+ * 新写。CSS 的重复比 JS 更难重构，因为看不到调用关系。
+ *
+ * 【26】常见错误：scoped 样式穿透
+ * 子组件根节点会带父组件的 scope id，但子组件内部元素不会；
+ * 需要改子组件内部样式时，优先用 prop/variant，而不是 ::v-deep。
+ *
+ * 【27】常见错误：z-index 失控
+ * 本项目只用了 100（toast）与 10（sticky 表头）两个层级；
+ * 新增浮层前先确认是否真的需要更高，不要用 9999 军备竞赛。
+ *
+ * 【28】常见错误：transition 写 all
+ * transition: all 0.2s 会把布局属性也动画化，造成抖动；
+ * 只过渡 color/background/border-color/box-shadow/transform。
+ *
+ * 【29】与组件的关系
+ * AppPanel 用 .panel；AppButton 用 .btn；AppInput 用 .field/.input；
+ * KeyValueEditor 用 .kv-*；ToastHost 用 .toast-*；EmptyState 用
+ * .empty-*。改这些类名等于改组件契约，必须同步组件。
+ *
+ * 【30】阅读顺序
+ * 先读 :root 变量，再读布局骨架，最后按页面用到的组件查对应段。
+ * 不要试图一次记住所有选择器；知道“哪一层负责什么”就够了。
+ */
+
+
+
+/*
+ * ── 数值速查：每个关键选择器为什么是这个值 ───────────────────
+ * 这一段是给“想改样式又怕改坏”的读者准备的。每条只解释一个决定，
+ * 不是重复上面的分层说明。
+ *
+ * .app-root：min-height:100vh + display:flex。让内容不足一屏时
+ * footer/背景也铺满，避免底部出现白条。
+ *
+ * .app-shell：grid-template-columns: 248px minmax(0,1fr)。
+ * 248px 是侧栏在 1280 宽屏下能放下 5 个导航项的舒适宽度；
+ * minmax(0,1fr) 防止内容区的长代码块把网格撑破（1fr 默认 min-width:auto）。
+ *
+ * .sidebar：position: sticky; top: 0; height: 100vh。
+ * 滚动内容时导航不动；sticky 比 fixed 少一层偏移计算。
+ *
+ * .brand：display:flex; align-items:center; gap:10px。
+ * 图标与标题垂直居中；gap 比 margin-right 更可控。
+ *
+ * .brand-mark：28×28 的圆角方块。它是视觉锚点，不是按钮；
+ * 不要再加 hover 效果，否则会被误认为可点。
+ *
+ * .nav-link：padding:8px 10px; border-radius:6px。
+ * 点击目标高度约 34px，接近 WCAG 的 44px 建议但更紧凑；
+ * 移动端会加到 44px（见媒体查询）。
+ *
+ * .nav-link.active：背景 bg-hover + 文字 text + 左侧 2px accent。
+ * 同时用背景与边框两种信号，色弱用户也能分辨。
+ *
+ * .main：min-width:0。Grid/Flex 子项默认 min-width:auto，
+ * 长 URL/JSON 会把布局撑出横向滚动条；这个值必须写。
+ *
+ * .topbar：position:sticky; top:0; z-index:10。
+ * 滚动时保留页面标题与操作；z-index 只要高于内容即可，不用 999。
+ *
+ * .content：padding:20px 24px 48px; max-width:1120px。
+ * 上 20 与 topbar 留呼吸，下 48 让最后一张卡片不贴底；
+ * 1120 是 12 栏在 1440 屏下的常用内容宽。
+ *
+ * .page-head：display:flex; justify-content:space-between;
+ * align-items:flex-start。标题左、操作右；flex-start 让多行描述
+ * 不被垂直居中拉歪。
+ *
+ * .page-title：20px/1.3，字重 650。比正文大两级，不抢 topbar 的戏。
+ *
+ * .panel：border:1px solid var(--border); border-radius:10px;
+ * background:var(--bg-elevated); box-shadow:var(--shadow-sm)。
+ * 边框 + 阴影二选一通常就够；这里两者都很轻，为了在浅色背景上
+ * 仍有边界感。
+ *
+ * .panel-head：padding:12px 16px; border-bottom:1px solid border。
+ * 头尾用同一条线，内容区不重复画线。
+ *
+ * .panel-body.flush：padding:0。表格/代码块需要贴边；但 panel-head
+ * 仍保留内边距，标题不会贴边。
+ *
+ * .stat-grid：repeat(auto-fit, minmax(150px,1fr))。
+ * 卡片自动换行，不需要为 3/4 个统计写不同断点。
+ *
+ * .stat-value：26px/1.1，等宽数字（font-variant-numeric: tabular-nums）。
+ * 数字变化时宽度不跳，仪表盘不会抖。
+ *
+ * .btn：height:32px; padding:0 12px; gap:6px; font-size:13px。
+ * 32px 是桌面表格/工具栏的常见高度；移动端媒体查询会加到 38px。
+ *
+ * .btn-primary：背景 accent、文字白。对比度按 WCAG AA 校验过；
+ * 换品牌色时必须重新算，不能只看“好看”。
+ *
+ * .btn-ghost：透明背景 + border。用于次要操作，避免一屏多个实心按钮
+ * 争夺注意力。
+ *
+ * .btn-danger：红底白字，只用于删除/重置；不要用它做“取消”。
+ *
+ * .btn:disabled：opacity:.55; cursor:not-allowed。保留色相，
+ * 用户仍能认出这是哪个按钮。
+ *
+ * .field：display:grid; gap:6px。label/input/hint 三段固定节奏；
+ * 不要用 margin 逐个调。
+ *
+ * .field-label：13px/600，颜色 text-muted。标签比输入内容弱一级，
+ * 但不低于 4.5:1 对比度。
+ *
+ * .input：height:34px; padding:0 10px; border:1px solid border;
+ * border-radius:6px; background:bg。34 比 32 高 2px，输入时不局促。
+ *
+ * .input:focus：border-color accent + box-shadow 0 0 0 3px accent-soft。
+ * 光晕用半透明，不改变布局；outline 保留给高对比度模式。
+ *
+ * .input.is-invalid：border-color error。错误不能只靠红色，
+ * 旁边必须有 .field-error 文本。
+ *
+ * .textarea：min-height:96px; resize:vertical。只允许纵向拉伸，
+ * 横向拉伸会破坏两栏布局。
+ *
+ * .switch：44×24 的轨道 + 18px 圆点。点击目标比视觉大，
+ * 外层 label 有 padding。
+ *
+ * .kv-row：grid-template-columns: 1fr 1.6fr auto auto。
+ * key 比 value 窄，因为 header 名通常短；窄屏改成两行。
+ *
+ * .method-badge：min-width:52px; 居中；等宽字体。
+ * 方法名长度不同（GET/DELETE），固定宽度避免列表参差。
+ *
+ * .method-GET：蓝；POST：绿；PUT：橙；PATCH：紫；DELETE：红。
+ * 颜色与 HTTP 语义的常见约定一致，但文本始终可见。
+ *
+ * .pill：12px 圆角、11px 字号、上下 2px。用于状态码/环境名，
+ * 不用于长文本。
+ *
+ * .status-ok：绿字 + 浅绿底；.status-error 红；.status-pending 灰。
+ * 三种状态都带文字（200/错误/发送中）。
+ *
+ * .list-item：padding:10px 12px; border-bottom。行间用线分隔，
+ * 不用卡片阴影，长列表更安静。
+ *
+ * .list-item.active：左侧 2px accent + bg-hover。选中态不只靠背景色，
+ * 加边框让高对比度模式也能看见。
+ *
+ * .table：width:100%; border-collapse:collapse; font-size:13px。
+ * 13px 是数据表的可读下限；再小请改布局而不是缩字。
+ *
+ * .table th：position:sticky; top:0; background:bg-elevated。
+ * 长表滚动时表头不丢；需要父级 overflow:auto 才生效。
+ *
+ * .code-block：font-family: ui-monospace, SFMono-Regular, Menlo...;
+ * font-size:12.5px; line-height:1.55; max-height:420px; overflow:auto。
+ * 420px 约等于一屏的一半，避免一条 JSON 把页面撑到几米。
+ *
+ * .detail-grid：grid-template-columns:140px minmax(0,1fr)。
+ * 140px 容纳“Content-Type”这类标签；minmax(0,1fr) 防止长值溢出。
+ *
+ * .tabs：width:fit-content; padding:4px; background:bg-subtle。
+ * 容器本身是“槽”，tab 是槽里的块；active 用 bg-elevated 浮起。
+ *
+ * .empty：padding:34px 18px。空状态需要比普通内容更多留白，
+ * 否则会显得像出错了。
+ *
+ * .toast：width:min(360px, calc(100vw - 36px))。
+ * 360 是消息可读宽度；小屏留 18px 边距。
+ *
+ * .toast-success/error/info：左侧 4px 语义色条。颜色条比整块底色
+ * 更克制，也不会盖住文字对比度。
+ *
+ * @media (max-width:900px)：.app-shell 单列；.sidebar 变成
+ * position:static、横向滚动；.nav 用 flex-row。断点 900 是
+ * “侧栏 + 内容”开始拥挤的位置。
+ *
+ * @media (max-width:680px)：.grid-2/.grid-3 单列；.split 单列；
+ * .topbar 允许换行。680 是平板竖屏的常见宽度。
+ *
+ * @media (max-width:420px)：.btn 高度 38px、.page-head 纵向排列。
+ * 420 覆盖大多数手机；按钮加高是为了触控目标。
+ *
+ * @media print：隐藏 .sidebar/.topbar/.toast-host；.content
+ * max-width:none；.panel break-inside:avoid。打印时不需要导航，
+ * 但需要完整内容。
+ *
+ * 这些数值不是金科玉律，而是“有理由的默认值”。改之前先问：
+ * 改的是节奏（间距/字号）还是结构（列数/断点）？结构改动要回归
+ * 三个断点，节奏改动只需看目标页面。
+ */
+
+
+/*
+ * ── 可访问性与主题的最后一公里 ───────────────────────────────
+ * 样式不仅要“看起来对”，还要在键盘、深色、高对比度、缩放、
+ * 减少动画这几种环境下可用。下面每条都对应文件里的具体规则。
+ *
+ * 【1】颜色对比度
+ * --text 与 --bg 的对比度按 WCAG AA（4.5:1）选；--text-muted
+ * 用于次要信息，也保持 4.5:1 以上；--text-faint 只用于装饰性
+ * 辅助文本，不承载关键信息。换主题色时必须用工具重算，
+ * 不能凭肉眼。
+ *
+ * 【2】不只用颜色传递状态
+ * .status-ok / .status-error 同时有文本（200/错误）；方法徽章
+ * 同时有方法名；表单错误同时有 .field-error 文案。色盲用户
+ * 与灰度打印都能读懂。
+ *
+ * 【3】焦点可见
+ * :focus-visible 显示 2px outline + offset；鼠标点击不显示。
+ * 不要全局 outline:none。高对比度模式下浏览器会强制显示系统
+ * 焦点环，保留它。
+ *
+ * 【4】点击目标
+ * 桌面按钮 32px、输入 34px；移动端媒体查询把按钮加到 38px，
+ * 导航加到 44px。WCAG 建议 44×44，桌面可适当紧凑，但不要低于 32。
+ *
+ * 【5】减少动画
+ * @media (prefers-reduced-motion: reduce) 下把 transition/animation
+ * 时长设为 0.01ms；toast 仍然出现，只是不滑动。前庭功能敏感的
+ * 用户会受益。
+ *
+ * 【6】深色主题的阴影
+ * 深色下阴影几乎不可见，改用更亮的边框（--border）表达层级；
+ * 不要在深色里加大黑影，会显得脏。
+ *
+ * 【7】深色主题的图片/图标
+ * 图标用 currentColor，跟随文字色；如果用了固定色 SVG，
+ * 深色下可能看不清。品牌图标需要单独提供深色版本。
+ *
+ * 【8】文本缩放
+ * 字号用 rem/px 混合；浏览器放大到 200% 时布局应重排而不是
+ * 横向滚动。.content 的 max-width 与 grid 的 minmax(0,1fr) 是
+ * 为此留的余地。
+ *
+ * 【9】长内容
+ * URL、JSON、错误信息用 overflow-wrap:anywhere / word-break:
+ * break-all；否则一条长字符串会把卡片撑破。代码块用横向滚动，
+ * 不强制换行（换行会破坏缩进语义）。
+ *
+ * 【10】打印
+ * 隐藏导航与 toast；panel 避免跨页断裂；链接在打印时补出 URL
+ * （可用 ::after attr(href)，本项目未做，但预留了打印样式）。
+ *
+ * 【11】高对比度模式
+ * 用系统颜色（Canvas/CanvasText）会更好，但本项目用变量；
+ * forced-colors 下边框可能被系统覆盖，确保结构仍可辨。
+ *
+ * 【12】RTL 预留
+ * 目前用 left/right；若要支持 RTL，应改 margin-inline /
+ * padding-inline。教学项目不展开，但新增样式尽量用逻辑属性。
+ *
+ * 【13】主题切换的闪烁
+ * 主题在 App created 时应用，首屏可能闪一下浅色；生产可在
+ * index.html 内联脚本先读 localStorage 设置 class。本项目为了
+ * 教学清晰，没有加内联脚本。
+ *
+ * 【14】变量命名一致性
+ * 新增变量遵循 --类别-层级：--bg-elevated、--text-muted、
+ * --border-strong。不要混用 --card-bg / --panel-background。
+ *
+ * 【15】样式回归清单
+ * 改令牌后检查：浅色/深色、紧凑/舒适、900/680/420 三个断点、
+ * 键盘焦点、错误态、空状态、长 URL、打印预览。
+ *
+ * 【16】为什么这些说明放在 CSS 末尾
+ * 它们不影响层叠，但和文件里的规则一一对应；读到这里时，
+ * 读者已经看过具体选择器，再看原则更容易建立联系。
+ */

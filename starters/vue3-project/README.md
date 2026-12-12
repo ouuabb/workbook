@@ -1,121 +1,118 @@
-# Vue 3 API 调试台（参考版）
+# Vue 3 API 调试台 · 参考版
 
-这是一个用于练习 Vue 3 核心知识点的综合项目。场景是一个极简的 API 调试台：编辑请求、发送请求、保存到集合、查看历史、切换环境。
+一个用来学 Vue 3 的「可运行教学项目」：界面是 Postman 的精简版（集合 / 请求 / 发送 / 历史 / 环境变量 / 设置），
+代码里用 `@impl VUE3-x.y.z` 标记把 `content/cards/catalog.json` 的 **79 个知识点**逐一钉在真实实现上。
 
-它不是产品级接口工具。默认只提供一个演示集合，数据保存在浏览器 `localStorage` 中，没有后端、登录和团队协作。
+- 技术栈：Vue **3.5.13**（组合式 API + `<script setup>`）、Vue Router **4.5.0**、Pinia **2.3.0**、
+  mitt **3.0.1**、Vite **5.4.11**、`@vitejs/plugin-vue` **5.2.1**
+- 没有 TypeScript、没有 UI 组件库、没有 CSS 框架、没有 axios（HTTP 层就是 `fetch` + `AbortController`）
+- 纯教学用途：数据存在浏览器 localStorage，发送请求打的是你自己填的 URL
 
-## 运行
+## 启动
 
 ```bash
-npm install
-npm run dev
+cd starters/vue3-project
+npm install --no-audit --no-fund --cache /d/work/code/zx/.npm-cache
+npm run dev          # 默认 5173；固定端口用 npm run dev -- --port 5175 --strictPort
+npm run build        # 产物在 dist/
+npm run preview
+node scripts/check-coverage.mjs   # 知识卡覆盖校验（缺卡非 0 退出）
 ```
 
-打开 http://127.0.0.1:5175/ 。
+> 如果 npm 缓存目录在 C 盘不可写，给 install 加 `--cache /d/work/code/zx/.npm-cache`。
+>
+> 本机沙箱限制（重要）：DSH 沙箱禁止 Node 启动**带 stdio 管道**的子进程（`spawn EPERM`），
+> 而 `vite` / `vite build` 会用 esbuild 子进程打包配置与依赖，所以直接调用 CLI 会挂。
+> 因此本项目的 `dev` / `build` / `preview` 三个 npm 脚本都改成了 Vite 的编程式 API：
+> `scripts/dev.mjs`、`scripts/build.mjs`、`scripts/preview.mjs`，配合
+> `scripts/preload.cjs`（屏蔽 Vite 启动时的 `net use` 探测）和
+> `scripts/vue-flags-plugin.mjs`（用纯 JS 替换 `__VUE_*` 与 `import.meta.env.*`，
+> 代替 esbuild 的 define）。另外 `.npmrc` 里写了 `ignore-scripts=true`，
+> 让 `npm install` 跳过依赖的安装脚本——esbuild 的二进制由平台包直接提供，
+> 跳过脚本不影响本项目的构建与运行。换一台正常机器时，这套脚本同样能用。
 
-建议第一次运行时选择默认的 JSONPlaceholder 环境，直接发送自带的 `GET /posts/1`。
+## 页面清单
 
-## 页面
+| 路由 | 页面 | 职责 |
+| --- | --- | --- |
+| `/` | 工作台 `DashboardView` | 概览统计、快捷发送、最近历史、mitt 事件广播演示 |
+| `/collections` | 集合列表 `CollectionsView` | 新建 / 删除集合，进入详情 |
+| `/collections/:collectionId` | 集合详情 `CollectionDetailView` | 编辑集合名/描述/Base URL，管理请求列表（增删） |
+| `/collections/:collectionId/requests/:requestId` | 请求详情 `RequestDetailView` | 编辑请求、发送、取消、查看响应头/响应体、写入历史 |
+| `/history` | 历史 `HistoryView` | 按方法/关键词过滤、查看统计、重放、清空 |
+| `/environments` | 环境 `EnvironmentsView` | 切换当前环境、增删环境、编辑变量、查看插值预览 |
+| `/settings` | 设置 `SettingsView` | 父路由外壳，重定向到 `/settings/general` |
+| `/settings/general` | 常规设置 `SettingsGeneralView` | 主题、密度、超时、历史上限、恢复默认 |
+| `/settings/data` | 数据管理 `SettingsDataView` | 导出 JSON、导入 JSON、查看占用、重置全部数据 |
+| `/:pathMatch(.*)*` | 404 `NotFoundView` | 兜底路由，展示不存在的路径并返回 |
 
-| 路径 | 内容 |
-| --- | --- |
-| `/` | 工作台：请求编辑、发送、响应 |
-| `/collections` | 集合列表 |
-| `/collections/:id` | 集合详情 |
-| `/collections/:id/requests/:requestId` | 请求编辑 |
-| `/history` | 请求历史 |
-| `/environments` | 环境变量 |
-| `/settings/general` | 显示与超时设置 |
-| `/settings/data` | 本地数据重置 |
-| 其他 | 404 |
+路由守卫会校验 `:collectionId` / `:requestId` 是否存在：手改地址进入不存在的资源时，
+重定向回 `/collections?missing=...`，而不是渲染空白页。
 
-## 知识点地图
+「发送真实 HTTP 请求」的链路：`RequestDetailView` → `useRequestRunner` → `api/http.js` →
+`fetch`；超时由 `AbortController` + `setTimeout` 实现，变量 `{{baseUrl}}` / `{{变量名}}` 在发送前替换，
+取消按钮调用 `runner.cancel()` 立即中断请求。
 
-| 知识点 | 位置 |
-| --- | --- |
-| setup / `<script setup>` | 所有页面和组件 |
-| ref | `HomeView.vue` 的 URL 输入、计时器、响应；`useRequestRunner.js` |
-| reactive | `HomeView.vue` 的请求草稿；`RequestDetailView.vue` 的编辑草稿 |
-| ref 与 reactive 对比 | `HomeView.vue`、`RequestDetailView.vue` 注释 |
-| toRef / toRefs | `HomeView.vue` 的 `toRefs(draft)`；`CollectionDetailView.vue` 的 `toRef(props, 'collectionId')` |
-| computed | `HomeView.vue` 的 actualUrl/responseText；`CollectionsView.vue` 的 filtered |
-| watch | `HomeView.vue` 的 replay；`CollectionsView.vue` 的 query 同步 |
-| watchEffect | `HomeView.vue` 的页面标题 |
-| 生命周期 | `useRequestRunner.js` 的 `onUnmounted`；`ToastHost.vue` 的订阅清理 |
-| 模板 ref / 组件 ref | `AppInput.vue` 的 `defineExpose`；`HomeView.vue` 的 `urlInput` |
-| props | `AppPanel.vue`、`KeyValueEditor.vue`、`RequestList.vue`、`ResponsePanel.vue` |
-| composable | `useRequestRunner.js`、`useToast.js` |
-| props / emits | `KeyValueEditor.vue`、`RequestList.vue` |
-| mitt | `utils/emitter.js`、`useToast.js`、`ToastHost.vue` |
-| v-model / $attrs | `AppInput.vue` |
-| $refs / $parent | `OptionsApiLab.vue`、`OptionsApiChild.vue` |
-| provide / inject | `App.vue` 提供 `appSettings`，`ResponsePanel.vue` 注入 |
-| 插槽 | `AppPanel.vue` 的 header/actions/footer；`RequestList.vue` 的作用域插槽 |
-| Router 动态参数 | `/collections/:collectionId/requests/:requestId` |
-| Router 嵌套路由 | `/settings` 下的 general/data |
-| Router query | 集合搜索、历史方法筛选 |
-| 编程式导航 | 保存请求、历史重放、删除后跳转 |
-| 路由懒加载 | `src/stages/09-router/index.js` 的动态 import |
-| 全局守卫 | 校验请求是否存在、设置页面标题 |
-| 路由独享守卫 | 集合详情前的 `beforeEnter` |
-| 组件内守卫 | `RequestDetailView.vue` 的 `onBeforeRouteLeave` |
-| meta / scrollBehavior / 404 | `src/stages/09-router/index.js` |
-| Pinia Options Store | `settings`、`environments` |
-| Pinia Setup Store | `collections`、`history` |
-| getters / actions | 各 store |
-| storeToRefs | 各页面 |
-| $patch | 设置页恢复默认、重置数据 |
-| $subscribe | `src/stages/08-pinia/pinia.js` 的持久化插件 |
-| Pinia 插件 | `src/stages/08-pinia/pinia.js` |
-| 跨 store | 删除集合时清理历史 |
-| localStorage | `src/stages/08-pinia/pinia.js` |
+## 覆盖说明
 
-## 代码阅读顺序
+- 79 个编号全部有 `@impl` 标记，`node scripts/check-coverage.mjs` 输出 `79 / 79`；
+- 标记格式：`// @impl VUE3-4.1.4 这里实现了 watch 的 immediate`，**必须在同一行（或下一行）写明实现了什么**；
+- `docs/coverage.json` 采用规格第 5 节的形状：
 
-1. `src/stages/01-shell/`：入口、应用外壳、全局样式。
-2. `src/stages/02-workbench/`：请求草稿、发送、响应。
-3. `src/stages/03-collections/` 和 `04-detail/`：集合、请求详情。
-4. `src/stages/05-history/` 和 `06-environments/`：历史、环境变量。
-5. `src/stages/07-feedback/` 和 `08-pinia/`：通知、Pinia 专项、设置、持久化。
-6. `src/stages/09-router/index.js`：页面和守卫。
-7. 每个阶段先读同目录的 `README.md`。
+```json
+{
+  "project": "vue3-project",
+  "generatedBy": "node scripts/check-coverage.mjs --write",
+  "total": 79,
+  "cards": {
+    "VUE3-2.1": [{ "file": "src/stores/settings.js", "kind": "impl", "note": "这里实现了……" }]
+  }
+}
+```
 
-## 知识点解释
+- `kind` 只允许 `impl|demo|card|todo`；参考版不允许 `todo`，脚本发现即报错；
+- 同一文件里同一编号只写一次；编号必须存在于目录中，拼错会报「未知编号」；
+- 重新生成映射：`node scripts/check-coverage.mjs --write`。
 
-### 请求草稿为什么用 reactive
+`docs/reading-order.md` 给出了从入口到 404 的 40 步阅读顺序，以及「编号 → 文件」速查表。
 
-`draft` 是一组会一起变化的字段，用 `reactive` 少写 `.value`。但整体替换会断开视图，所以修改用 `Object.assign`，不要写 `draft = reactive(...)`。
+## 目录结构
 
-### 为什么还要 ref
+```
+vue3-project/
+  package.json  vite.config.js  index.html  README.md  .npmrc
+  docs/reading-order.md  docs/coverage.json
+  scripts/check-coverage.mjs  scripts/build.mjs  scripts/dev.mjs
+  scripts/preview.mjs  scripts/preload.cjs  scripts/vue-flags-plugin.mjs
+  src/main.js  src/App.vue  src/styles.css
+  src/router/index.js
+  src/api/http.js
+  src/data/seed.js
+  src/utils/{id,format,storage}.js
+  src/stores/{index,collections,environments,history,settings}.js
+  src/composables/{useToast,useRequestRunner}.js
+  src/components/{AppShell,AppPanel,AppButton,AppInput,KeyValueEditor,
+                  RequestMethodBadge,ResponsePanel,ToastHost,EmptyState}.vue
+  src/views/{Dashboard,Collections,CollectionDetail,RequestDetail,History,
+             Environments,Settings,SettingsGeneral,SettingsData,NotFound}View.vue
+```
 
-响应、加载状态、计时器、输入框引用都是单个值，用 `ref` 更直接。`ref` 在模板里自动解包，在脚本里要写 `.value`。
+## 数据与已知限制
 
-### `toRefs` 在这里做什么
+- 持久化：`localStorage`，统一前缀 `vue3-console:`，写入由 `stores/index.js` 里的 Pinia 插件完成；
+  想从头开始用「设置 → 数据 → 重置全部数据」，或清掉该前缀的键。
+- 历史记录只保存「请求名 + 方法 + 最终 URL + 状态 + 耗时」，用于重放时重新向该 URL 发一次；
+  完整的请求头/响应体不落盘，避免 localStorage 被大响应撑爆。
+- 主题/密度通过 `document.documentElement` 的 `data-theme` / `data-density` 切换，刷新后由 store 恢复。
+- 页面里的 `https://httpbin.org/*` 只是演示地址，需要外网；内网环境请换成本地可访问的接口。
+- 跨域由浏览器决定，Vite dev server 没有配置代理，接口返回 CORS 错误属于预期行为。
 
-`toRefs(draft)` 把 `method`、`url` 等字段变成独立 ref。这样组件和逻辑可以只关心某个字段，而不用把整个大对象传下去。
+## 验收
 
-### watch 和 watchEffect 的分工
-
-`watch` 监听明确的来源，适合“重放参数变化后重新载入”这种有明确触发条件的逻辑。`watchEffect` 自动收集依赖，适合“页面标题跟着当前请求变化”这种副作用。
-
-### 为什么用 Pinia 插件持久化
-
-持久化不是每个 store 自己写一遍 `localStorage`，而是注册一个 Pinia 插件，在 store 创建时恢复数据，在 `$subscribe` 里统一写回。
-
-### 路由守卫分别在哪
-
-- 全局 `beforeEach`：检查请求 id 是否存在，设置标题。
-- 路由独享 `beforeEnter`：进入集合详情前检查集合。
-- 组件内 `onBeforeRouteLeave`：编辑页有未保存修改时确认离开。
-
-### `$refs` / `$parent` 为什么只有一小块
-
-这两个是 Options API 的旧写法。项目主线用组合式 API，但设置页保留一个最小对照，方便理解它们和模板 ref、provide/inject 的差别。不要把 `$parent` 用到业务主流程里。
-
-## 练习建议
-
-1. 先跑通默认请求。
-2. 新建一个集合，保存请求，再从集合详情进入编辑。
-3. 修改 URL 里的 `{{baseUrl}}`，去环境页换地址。
-4. 制造一次超时或断网，观察错误和取消。
-5. 看 `docs/coverage.md`，对照每个知识点找到代码。
+```bash
+npm run build
+node scripts/check-coverage.mjs
+# 起 dev 后逐条验证（都应 200）：
+# / /collections /collections/demo /collections/demo/requests/demo /history
+# /environments /settings /settings/general /settings/data /definitely-not-found
+```

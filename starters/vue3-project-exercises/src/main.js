@@ -1,38 +1,45 @@
+/**
+ * src/main.js —— 应用入口
+ *
+ * 1. 本文件教什么
+ *    一个 Vue 应用从 HTML 到页面的完整启动链路：
+ *    index.html 里的 <script type="module" src="/src/main.js"> → createApp(App) →
+ *    安装插件（pinia、router）→ mount('#app')。
+ * 2. 这些 API 的最小用法
+ *    createApp(App).use(pinia).use(router).mount('#app')
+ * 3. 本文件在数据流里起什么作用
+ *    它是所有全局单例的装配处：pinia 必须在 router 之前安装（路由守卫里会取 store），
+ *    router 必须在 mount 之前安装（首屏才能按 URL 渲染正确页面）。
+ * 4. 常见错误
+ *    - 先 use(router) 再 use(pinia)：守卫里调用 useXxxStore() 会因为 activePinia 为空而报错。
+ *    - 忘记 import './styles.css'：所有 CSS 变量和布局都丢失，页面变成裸 HTML。
+ *    - 在 main.js 里写业务逻辑：入口只做装配，业务都在 view/store 里。
+ * 5. 相关文件
+ *    ../index.html（真正的入口文件）、./App.vue、./router/index.js、./stores/index.js、./styles.css
+ * 6. 阅读顺序
+ *    先看 index.html 的 script 标签，再回来从上往下读这 10 行装配代码。
+ */
 import { createApp } from 'vue'
-import { pinia } from './stages/08-pinia/pinia.js'
-import router from './stages/09-router/index.js'
-import App from './stages/01-shell/App.vue'
+import App from './App.vue'
+import router from './router'
+import { pinia } from './stores'
 import './styles.css'
 
-// 注意顺序：先安装 Pinia，再安装 Router。
-// 路由守卫里会读取 store，如果反过来，首次导航时 active pinia 还不存在。
+/**
+ * 入口装配（对应卡片 10.2.3）：这里实现了 Vite 项目入口的装配：浏览器先加载 index.html，它用
+ * <script type="module" src="/src/main.js"> 把 ESM 交给 Vite；Vite 开发期按需编译、构建期
+ * 打包成静态资源。createApp(App) 创建应用实例，use() 依次装上 pinia 与 router，
+ * 最后 mount('#app') 把组件树渲染进 index.html 里的 <div id="app">。
+ */
 const app = createApp(App)
+
+// 顺序不能反：路由守卫里要用 store。
 app.use(pinia)
 app.use(router)
-app.mount('#app')
 
-/*
- * 练习指导 · 阶段 01（启动顺序）
- *
- * 本文件练什么：把一份 Vue 应用从 createApp 到挂载拆成 4 步，理解每步装了什么。
- * 输入：App 根组件、pinia 实例、router 实例；输出：挂到 #app 上的应用。
- *
- * 这 4 步各自的职责：
- *   1. createApp(App)：创建应用实例，此时还没挂载，模板不会渲染；
- *   2. app.use(pinia)：安装 Pinia，之后任何 useXxxStore() 才能拿到 active pinia；
- *   3. app.use(router)：安装路由，会触发一次初始导航，守卫在这一步之后开始跑；
- *   4. app.mount('#app')：把根组件渲染进 index.html 的 #app。
- *
- * 验收：
- *   - npm run dev 后打开 http://127.0.0.1:5176/，能看到导航和“请求工作台”页头；
- *   - 控制台没有 “getActivePinia was called with no active Pinia”；
- *   - 刷新 /settings/general，页面仍能渲染（History 模式回退由 Vite 处理）。
- *
- * 常见错误：
- *   - 把 app.use(router) 写在 app.use(pinia) 前面：首次导航时 beforeEach 里 useCollectionsStore() 报错；
- *   - 忘了 app.mount，页面全白但控制台无报错；
- *   - 在 main.js 里 import 某个 store 并在模块顶层调用 useXxxStore()（此时 pinia 还没安装）。
- *
- * 参考版：starters/vue3-project/src/main.js
- * 本阶段不改这里，只要能口述顺序和原因。
- */
+// 开发期把 app 挂到 window 上，方便在控制台里手动检查 store（生产构建会没有这一步）。
+if (import.meta.env.DEV) {
+  window.__APP__ = app
+}
+
+app.mount('#app')

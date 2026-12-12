@@ -1,21 +1,23 @@
 {
-  "name": "vue3-api-console",
+  "name": "vue3-project",
   "private": true,
   "version": "1.0.0",
+  "description": "Vue 3 API 调试台 · 参考版（Vue 3.5 组合式 API + Vue Router 4 + Pinia + Vite 5）",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview --port 4175 --strictPort"
+    "dev": "node --require ./scripts/preload.cjs scripts/dev.mjs",
+    "build": "node --require ./scripts/preload.cjs scripts/build.mjs",
+    "preview": "node --require ./scripts/preload.cjs scripts/preview.mjs",
+    "check:coverage": "node scripts/check-coverage.mjs"
   },
   "dependencies": {
-    "mitt": "^3.0.1",
-    "pinia": "^4.1.0",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "mitt": "3.0.1",
+    "pinia": "2.3.0",
+    "vue": "3.5.13",
+    "vue-router": "4.5.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "vite": "^5.4.11"
+    "@vitejs/plugin-vue": "5.2.1",
+    "vite": "5.4.11"
   }
 }

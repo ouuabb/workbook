@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+  * 本文件教什么：
+  *   Vite 项目的 HTML 入口：它不写任何业务逻辑，只负责提供 #app 挂载点和 module 脚本。
+  * API / 语法最小用法：
+  *   <div id="app"></div>
+  *   <script type="module" src="/src/main.js"></script>
+  * 在数据流里起什么作用：
+  *   浏览器先拿到这份 HTML，再执行 module 脚本；src/main.js 创建 Vue 根实例后
+  *   用 $mount('#app') 把这个空 div 替换成整个应用。
+  * 常见错误：
+  *   1. 在 Vue 2 的 index.html 里写 import 语句（普通 script 不支持 module 语法）；
+  *   2. 忘了 type="module"，浏览器按传统脚本执行，import 直接报语法错误；
+  *   3. 挂载点 id 写成 app 之外的名字，$mount('#app') 找不到元素，页面空白。
+  * 相关文件：
+  *   vite.config.js、src/main.js、src/App.vue。
+  * 阅读顺序：
+  *   index.html → src/main.js → src/App.vue。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vue 2 API 调试台：集合、请求、历史、环境变量与设置的完整教学示例" />
+    <!-- 标题只是首屏占位，路由的 beforeEach 会按 meta.title 覆盖它。 -->
+    <title>Vue 2 API 调试台</title>
+  </head>
+  <body>
+    <!-- 入口说明： 这里是 Vite 的 HTML 入口：#app 是根实例的挂载点，
+         /src/main.js 是 module 脚本入口，Vite 会顺着它建立整个模块图。 -->
+    <div id="app"></div>
+    <noscript>本项目是纯前端单页应用，需要启用 JavaScript 才能运行。</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

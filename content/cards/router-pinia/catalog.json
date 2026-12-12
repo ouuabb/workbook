@@ -1,0 +1,80 @@
+{
+  "series": "router-pinia",
+  "containerId": "57222c21-a491-48ae-a11e-71edce16ce96",
+  "indexRid": "9c7dd0de-8a1f-485f-afe5-99b9ff063039",
+  "cards": [
+    {
+      "id": "VUE3-11.1.1",
+      "title": "安装 Vue Router 与路由表",
+      "series": "router",
+      "file": "cards/VUE3-11.1.1.md"
+    },
+    {
+      "id": "VUE3-11.2.1",
+      "title": "动态路由与嵌套路由",
+      "series": "router",
+      "file": "cards/VUE3-11.2.1.md"
+    },
+    {
+      "id": "VUE3-11.3.1",
+      "title": "编程式导航与懒加载",
+      "series": "router",
+      "file": "cards/VUE3-11.3.1.md"
+    },
+    {
+      "id": "VUE3-11.4.1",
+      "title": "三类路由守卫",
+      "series": "router",
+      "file": "cards/VUE3-11.4.1.md"
+    },
+    {
+      "id": "VUE3-11.5.1",
+      "title": "meta、scrollBehavior 与 404",
+      "series": "router",
+      "file": "cards/VUE3-11.5.1.md"
+    },
+    {
+      "id": "VUE3-11.6.1",
+      "title": "路由传参：params、query、props",
+      "series": "router",
+      "file": "cards/VUE3-11.6.1.md"
+    },
+    {
+      "id": "VUE3-12.1.1",
+      "title": "Pinia 是什么",
+      "series": "pinia",
+      "file": "cards/VUE3-12.1.1.md"
+    },
+    {
+      "id": "VUE3-12.2.1",
+      "title": "Setup Store 怎么写",
+      "series": "pinia",
+      "file": "cards/VUE3-12.2.1.md"
+    },
+    {
+      "id": "VUE3-12.3.1",
+      "title": "Options Store 怎么写",
+      "series": "pinia",
+      "file": "cards/VUE3-12.3.1.md"
+    },
+    {
+      "id": "VUE3-12.4.1",
+      "title": "state、getters、actions 与 storeToRefs",
+      "series": "pinia",
+      "file": "cards/VUE3-12.4.1.md"
+    },
+    {
+      "id": "VUE3-12.5.1",
+      "title": "$patch 与 $subscribe",
+      "series": "pinia",
+      "file": "cards/VUE3-12.5.1.md"
+    },
+    {
+      "id": "VUE3-12.6.1",
+      "title": "Pinia 插件与跨 store",
+      "series": "pinia",
+      "file": "cards/VUE3-12.6.1.md"
+    }
+  ],
+  "indexCardRid": "60b79657-4712-4d0f-ae1c-516a07aac33b"
+}

@@ -3,3 +3,4 @@ site/
 .npm-cache/
 *.log
 .DS_Store
+starters/*/dist/

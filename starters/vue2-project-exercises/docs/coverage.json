@@ -1,0 +1,451 @@
+{
+  "project": "vue2-project-exercises",
+  "totals": {
+    "cards": 79,
+    "todo": 45,
+    "card": 34,
+    "stages": 10
+  },
+  "cards": {
+    "VUE3-1.1.1": {
+      "kind": "card",
+      "title": "setup 是什么",
+      "file": "src/main.js"
+    },
+    "VUE3-1.1.2": {
+      "kind": "card",
+      "title": "setup 的执行时机",
+      "file": "src/main.js"
+    },
+    "VUE3-1.1.3": {
+      "kind": "card",
+      "title": "setup 里的 this 为什么是 undefined",
+      "file": "src/main.js"
+    },
+    "VUE3-1.1.4": {
+      "kind": "card",
+      "title": "setup 的返回值如何暴露给模板",
+      "file": "src/main.js"
+    },
+    "VUE3-1.2.1": {
+      "kind": "card",
+      "title": "script setup 是什么",
+      "file": "src/App.vue"
+    },
+    "VUE3-1.2.2": {
+      "kind": "card",
+      "title": "script setup 与 setup 的区别",
+      "file": "src/App.vue"
+    },
+    "VUE3-1.2.3": {
+      "kind": "card",
+      "title": "script setup 的组件名与 defineOptions",
+      "file": "src/App.vue"
+    },
+    "VUE3-2.1.1": {
+      "kind": "card",
+      "title": "ref 是什么",
+      "file": "src/store/modules/settings.js"
+    },
+    "VUE3-2.1.2": {
+      "kind": "card",
+      "title": "ref 的 .value 规则",
+      "file": "src/store/modules/history.js"
+    },
+    "VUE3-2.1.3": {
+      "kind": "card",
+      "title": "ref 在模板里自动解包",
+      "file": "src/views/DashboardView.vue"
+    },
+    "VUE3-2.1.4": {
+      "kind": "card",
+      "title": "ref 放对象时内部发生什么",
+      "file": "src/store/modules/collections.js"
+    },
+    "VUE3-2.1.5": {
+      "kind": "card",
+      "title": "ref 在 reactive 里自动解包",
+      "file": "src/store/modules/environments.js"
+    },
+    "VUE3-2.2.1": {
+      "kind": "card",
+      "title": "reactive 是什么",
+      "file": "src/store/modules/collections.js"
+    },
+    "VUE3-2.2.2": {
+      "kind": "card",
+      "title": "reactive 只能接收对象",
+      "file": "src/store/modules/settings.js"
+    },
+    "VUE3-2.2.3": {
+      "kind": "card",
+      "title": "reactive 的深层代理",
+      "file": "src/components/KeyValueEditor.vue"
+    },
+    "VUE3-2.2.4": {
+      "kind": "card",
+      "title": "reactive 解构为什么丢响应式",
+      "file": "src/views/DashboardView.vue"
+    },
+    "VUE3-2.2.5": {
+      "kind": "todo",
+      "title": "reactive 整体替换为什么丢响应式",
+      "file": "src/views/CollectionsView.vue",
+      "stage": 3
+    },
+    "VUE3-2.2.6": {
+      "kind": "todo",
+      "title": "shallowRef 与 shallowReactive 的边界",
+      "file": "src/utils/storage.js",
+      "stage": 2
+    },
+    "VUE3-2.3.1": {
+      "kind": "card",
+      "title": "ref 与 reactive 怎么选",
+      "file": "src/mixins/requestRunner.js"
+    },
+    "VUE3-2.3.2": {
+      "kind": "card",
+      "title": "toRef 是什么",
+      "file": "src/store/index.js"
+    },
+    "VUE3-2.3.3": {
+      "kind": "card",
+      "title": "toRefs 是什么",
+      "file": "src/store/index.js"
+    },
+    "VUE3-2.3.4": {
+      "kind": "todo",
+      "title": "响应式丢失怎么排查",
+      "file": "src/store/modules/collections.js",
+      "stage": 3
+    },
+    "VUE3-3.1.1": {
+      "kind": "todo",
+      "title": "computed 是什么",
+      "file": "src/store/index.js",
+      "stage": 2
+    },
+    "VUE3-3.1.2": {
+      "kind": "todo",
+      "title": "computed 的缓存",
+      "file": "src/components/ResponsePanel.vue",
+      "stage": 2
+    },
+    "VUE3-3.1.3": {
+      "kind": "todo",
+      "title": "computed 与 method 的区别",
+      "file": "src/views/HistoryView.vue",
+      "stage": 6
+    },
+    "VUE3-3.1.4": {
+      "kind": "todo",
+      "title": "可写 computed 的 get 与 set",
+      "file": "src/views/SettingsGeneralView.vue",
+      "stage": 10
+    },
+    "VUE3-3.1.5": {
+      "kind": "todo",
+      "title": "computed 的依赖追踪边界",
+      "file": "src/store/modules/environments.js",
+      "stage": 7
+    },
+    "VUE3-4.1.1": {
+      "kind": "todo",
+      "title": "watch 是什么",
+      "file": "src/views/RequestDetailView.vue",
+      "stage": 4
+    },
+    "VUE3-4.1.2": {
+      "kind": "todo",
+      "title": "watch 的四种源",
+      "file": "src/views/EnvironmentsView.vue",
+      "stage": 7
+    },
+    "VUE3-4.1.3": {
+      "kind": "todo",
+      "title": "watch 的 new 与 old",
+      "file": "src/views/SettingsGeneralView.vue",
+      "stage": 10
+    },
+    "VUE3-4.1.4": {
+      "kind": "todo",
+      "title": "watch 的 immediate",
+      "file": "src/views/SettingsGeneralView.vue",
+      "stage": 10
+    },
+    "VUE3-4.1.5": {
+      "kind": "todo",
+      "title": "watch 的 deep",
+      "file": "src/views/EnvironmentsView.vue",
+      "stage": 7
+    },
+    "VUE3-4.1.6": {
+      "kind": "card",
+      "title": "watch 监听对象属性",
+      "file": "src/views/RequestDetailView.vue"
+    },
+    "VUE3-4.1.7": {
+      "kind": "card",
+      "title": "watch 的 flush 时机",
+      "file": "src/views/SettingsGeneralView.vue"
+    },
+    "VUE3-4.1.8": {
+      "kind": "todo",
+      "title": "watch 的 stop 与自动停止",
+      "file": "src/store/plugins/persist.js",
+      "stage": 2
+    },
+    "VUE3-4.2.1": {
+      "kind": "card",
+      "title": "watchEffect 是什么",
+      "file": "src/mixins/requestRunner.js"
+    },
+    "VUE3-4.2.2": {
+      "kind": "card",
+      "title": "watchEffect 与 watch 的区别",
+      "file": "src/mixins/requestRunner.js"
+    },
+    "VUE3-4.2.3": {
+      "kind": "todo",
+      "title": "watchEffect 的清理函数",
+      "file": "src/mixins/requestRunner.js",
+      "stage": 5
+    },
+    "VUE3-5.1.1": {
+      "kind": "todo",
+      "title": "生命周期钩子是什么",
+      "file": "src/App.vue",
+      "stage": 9
+    },
+    "VUE3-5.1.2": {
+      "kind": "todo",
+      "title": "onMounted",
+      "file": "src/components/AppShell.vue",
+      "stage": 1
+    },
+    "VUE3-5.1.3": {
+      "kind": "todo",
+      "title": "onUpdated",
+      "file": "src/components/ResponsePanel.vue",
+      "stage": 5
+    },
+    "VUE3-5.1.4": {
+      "kind": "todo",
+      "title": "onUnmounted 与清理",
+      "file": "src/components/ToastHost.vue",
+      "stage": 5
+    },
+    "VUE3-5.1.5": {
+      "kind": "todo",
+      "title": "组合式生命周期与选项式的对应",
+      "file": "src/mixins/requestRunner.js",
+      "stage": 9
+    },
+    "VUE3-5.1.6": {
+      "kind": "todo",
+      "title": "父子组件挂载顺序",
+      "file": "src/views/CollectionDetailView.vue",
+      "stage": 9
+    },
+    "VUE3-6.1.1": {
+      "kind": "todo",
+      "title": "模板 ref 是什么",
+      "file": "src/views/SettingsDataView.vue",
+      "stage": 10
+    },
+    "VUE3-6.1.2": {
+      "kind": "card",
+      "title": "模板 ref 获取 DOM",
+      "file": "src/views/SettingsDataView.vue"
+    },
+    "VUE3-6.1.3": {
+      "kind": "todo",
+      "title": "模板 ref 获取组件实例",
+      "file": "src/views/DashboardView.vue",
+      "stage": 9
+    },
+    "VUE3-6.1.4": {
+      "kind": "todo",
+      "title": "defineExpose 与组件封装边界",
+      "file": "src/components/AppInput.vue",
+      "stage": 9
+    },
+    "VUE3-6.1.5": {
+      "kind": "todo",
+      "title": "nextTick 是什么",
+      "file": "src/components/ResponsePanel.vue",
+      "stage": 6
+    },
+    "VUE3-7.1.1": {
+      "kind": "todo",
+      "title": "props 是什么",
+      "file": "src/components/AppPanel.vue",
+      "stage": 7
+    },
+    "VUE3-7.1.2": {
+      "kind": "card",
+      "title": "defineProps 的运行时声明",
+      "file": "src/components/AppInput.vue"
+    },
+    "VUE3-7.1.3": {
+      "kind": "todo",
+      "title": "defineProps 的类型声明",
+      "file": "src/components/AppInput.vue",
+      "stage": 4
+    },
+    "VUE3-7.1.4": {
+      "kind": "todo",
+      "title": "props 是只读的",
+      "file": "src/components/KeyValueEditor.vue",
+      "stage": 4
+    },
+    "VUE3-7.1.5": {
+      "kind": "todo",
+      "title": "props 的默认值与必填",
+      "file": "src/components/AppPanel.vue",
+      "stage": 7
+    },
+    "VUE3-7.2.1": {
+      "kind": "todo",
+      "title": "自定义事件是什么",
+      "file": "src/components/AppButton.vue",
+      "stage": 8
+    },
+    "VUE3-7.2.2": {
+      "kind": "todo",
+      "title": "defineEmits 的写法",
+      "file": "src/components/KeyValueEditor.vue",
+      "stage": 4
+    },
+    "VUE3-7.2.3": {
+      "kind": "card",
+      "title": "事件名与 v-on 的大小写",
+      "file": "src/components/AppButton.vue"
+    },
+    "VUE3-7.3.1": {
+      "kind": "card",
+      "title": "v-model 在组件上展开成什么",
+      "file": "src/components/AppInput.vue"
+    },
+    "VUE3-7.3.2": {
+      "kind": "card",
+      "title": "多个 v-model 与自定义 v-model 名",
+      "file": "src/components/KeyValueEditor.vue"
+    },
+    "VUE3-7.3.3": {
+      "kind": "todo",
+      "title": "$attrs 是什么",
+      "file": "src/components/AppInput.vue",
+      "stage": 7
+    },
+    "VUE3-7.3.4": {
+      "kind": "todo",
+      "title": "$attrs 为什么不是响应式",
+      "file": "src/components/AppPanel.vue",
+      "stage": 7
+    },
+    "VUE3-7.3.5": {
+      "kind": "card",
+      "title": "inheritAttrs 与 v-bind=\"$attrs\"",
+      "file": "src/components/AppInput.vue"
+    },
+    "VUE3-7.4.1": {
+      "kind": "todo",
+      "title": "provide/inject 的边界",
+      "file": "src/components/AppShell.vue",
+      "stage": 8
+    },
+    "VUE3-7.4.2": {
+      "kind": "todo",
+      "title": "provide 的值如何保持响应式",
+      "file": "src/views/DashboardView.vue",
+      "stage": 8
+    },
+    "VUE3-7.4.3": {
+      "kind": "todo",
+      "title": "mitt 事件总线",
+      "file": "src/components/ToastHost.vue",
+      "stage": 8
+    },
+    "VUE3-7.4.4": {
+      "kind": "todo",
+      "title": "$refs 与 $parent 为什么不推荐",
+      "file": "src/views/RequestDetailView.vue",
+      "stage": 4
+    },
+    "VUE3-8.1.1": {
+      "kind": "card",
+      "title": "插槽是什么",
+      "file": "src/components/AppPanel.vue"
+    },
+    "VUE3-8.1.2": {
+      "kind": "todo",
+      "title": "具名插槽",
+      "file": "src/components/AppPanel.vue",
+      "stage": 8
+    },
+    "VUE3-8.1.3": {
+      "kind": "todo",
+      "title": "作用域插槽",
+      "file": "src/views/RequestDetailView.vue",
+      "stage": 8
+    },
+    "VUE3-8.1.4": {
+      "kind": "todo",
+      "title": "$slots 判断插槽是否存在",
+      "file": "src/components/EmptyState.vue",
+      "stage": 8
+    },
+    "VUE3-9.1.1": {
+      "kind": "todo",
+      "title": "自定义 hooks 是什么",
+      "file": "src/mixins/toastMixin.js",
+      "stage": 9
+    },
+    "VUE3-9.1.2": {
+      "kind": "card",
+      "title": "hooks 的调用时机",
+      "file": "src/mixins/toastMixin.js"
+    },
+    "VUE3-9.1.3": {
+      "kind": "todo",
+      "title": "hooks 的清理责任",
+      "file": "src/store/modules/history.js",
+      "stage": 6
+    },
+    "VUE3-9.1.4": {
+      "kind": "card",
+      "title": "hooks 与 mixin 的区别",
+      "file": "src/mixins/toastMixin.js"
+    },
+    "VUE3-10.1.1": {
+      "kind": "todo",
+      "title": "模板插值",
+      "file": "src/filters/format.js",
+      "stage": 10
+    },
+    "VUE3-10.1.2": {
+      "kind": "todo",
+      "title": "v-bind 与 v-on",
+      "file": "src/components/AppShell.vue",
+      "stage": 1
+    },
+    "VUE3-10.2.1": {
+      "kind": "card",
+      "title": "单文件组件的三块",
+      "file": "src/App.vue"
+    },
+    "VUE3-10.2.2": {
+      "kind": "card",
+      "title": "scoped 样式",
+      "file": "src/components/EmptyState.vue"
+    },
+    "VUE3-10.2.3": {
+      "kind": "todo",
+      "title": "Vite 项目入口",
+      "file": "src/router/index.js",
+      "stage": 1
+    }
+  }
+}
