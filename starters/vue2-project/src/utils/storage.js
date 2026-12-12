@@ -87,7 +87,7 @@ export function listKeys(prefix = STORAGE_PREFIX) {
 }
 
 /**
- * @card VUE3-2.2.6 Vue 2 对应写法是 Object.freeze：shallowRef 只代理第一层，深层修改不触发更新；
+ * @card VUE2-2.4 Vue 2 对应写法是 Object.freeze：shallowRef 只代理第一层，深层修改不触发更新；
  * Vue 2 里把“只读常量”交给 Object.freeze 后，Vue 的 defineProperty 也会跳过它，省掉递归遍历。
  * 下面这段种子快照就是这种用法：它只用于比较/导出，不需要响应式。
  */

@@ -75,7 +75,7 @@ export default {
   },
 
   created() {
-    // TODO [阶段 8 · 组件通信] @todo VUE3-7.4.3
+    // TODO [阶段 8 · 组件通信] @todo VUE2-7.3
     // 目标：用 Vue 2 实例事件做全局事件总线，订阅 toastBus 的 toast 事件
     // 输入：任意地方 toastBus.$emit('toast', { message, type, duration })
     // 输出：created 里 toastBus.$on('toast', this.pushToast)；必须传具名方法引用，退订才能匹配
@@ -84,7 +84,7 @@ export default {
     // 占位：没有订阅，所有 toast 都不会显示。
   },
 
-  // TODO [阶段 5 · 发送与响应] @todo VUE3-5.1.4
+  // TODO [阶段 5 · 发送与响应] @todo VUE2-5.4
   // 目标：在 beforeDestroy 里清理副作用：退订事件总线 + 清除所有自动关闭定时器
   // 输入：组件即将销毁；this.timers 里存着每条 toast 的 setTimeout id
   // 输出：toastBus.$off('toast', this.pushToast)；Object.keys(this.timers) 逐个 clearTimeout 并清空
@@ -158,3 +158,7 @@ export default {
   position: absolute;
 }
 </style>
+
+<!--
+  @card VUE2-9.4 插件不必全局：也可以写成 mixin/组件库；Vue 2 的 Vue.use 只调用插件的 install，不自动注册组件。
+-->

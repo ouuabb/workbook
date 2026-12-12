@@ -11,7 +11,7 @@
         <p v-if="desc" class="panel-desc">{{ desc }}</p>
       </div>
       <div class="row">
-        <!-- TODO [阶段 8 · 组件通信] @todo VUE3-8.1.2
+        <!-- TODO [阶段 8 · 组件通信] @todo VUE2-8.2
              目标：补一个具名插槽 actions，让页面把“刷新 / 新建 / 清空”按钮放进面板头部右侧
              输入：父级 <template #actions>…</template> 的内容
              输出：<slot name="actions"></slot> 渲染在 .row 容器里；父级没传时不渲染空容器
@@ -22,7 +22,6 @@
     </header>
 
     <!-- 默认插槽：面板主体内容。flush 时去掉内边距，适合直接放表格/列表。 -->
-    <!-- @card VUE3-8.1.1 默认插槽内容在“父组件”作用域编译：子组件 <slot> 只是占位，
          插槽里的 {{ message }} 读的是父组件 data，子组件 data 读不到；需要子组件数据时用作用域插槽向上传。
          Vue 2 对应写法完全相同：默认插槽内容属于父作用域，子组件用 this.$slots.default 判断是否传入。 -->
     <div class="panel-body" :class="{ flush: flush }">
@@ -62,7 +61,7 @@ export default {
   name: 'AppPanel',
 
   props: {
-    // TODO [阶段 7 · 环境变量] @todo VUE3-7.1.1
+    // TODO [阶段 7 · 环境变量] @todo VUE2-4.1
     // 目标：补全 title/desc/flush 三个 props 的类型与默认值，让面板头部按配置渲染
     // 输入：父级 <AppPanel title="最近 50 条" desc="只保留 50 条" flush>
     // 输出：title/desc 为 String 默认 ''，flush 为 Boolean 默认 false；父级不传时同样稳定
@@ -74,7 +73,7 @@ export default {
       default: ''
     },
 
-    // TODO [阶段 7 · 环境变量] @todo VUE3-7.1.5
+    // TODO [阶段 7 · 环境变量] @todo VUE2-4.3
     // 目标：为 tone 补默认值与 validator，理解 required 与 validator 的作用范围
     // 输入：父级 tone="default" | "accent" | "danger" | 其他值
     // 输出：不传时 tone='default'；非法值保留原值但开发环境给出警告
@@ -87,7 +86,7 @@ export default {
   },
 
   computed: {
-    // TODO [阶段 7 · 环境变量] @todo VUE3-7.3.4
+    // TODO [阶段 7 · 环境变量] @todo VUE2-4.7
     // 目标：用 inheritAttrs: false + v-bind="$attrs" 把父级透传属性只落在根元素上，并说明 $attrs 不是响应式对象
     // 输入：父级 <AppPanel data-test="history" aria-label="历史面板" class="mt">
     // 输出：data-*/aria-* 出现在根 section 上；class/style 仍自动合并；不产生多余的包裹节点

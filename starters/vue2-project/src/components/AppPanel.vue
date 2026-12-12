@@ -17,7 +17,7 @@
     </header>
 
     <!-- 默认插槽：面板主体内容。flush 时去掉内边距，适合直接放表格/列表。 -->
-    <!-- @impl VUE3-8.1.1 Vue 2 对应写法相同：默认插槽内容在“父组件”作用域编译。Vue 3 与 Vue 2 都遵循
+    <!-- @impl VUE2-8.1 Vue 2 对应写法相同：默认插槽内容在“父组件”作用域编译。Vue 3 与 Vue 2 都遵循
          这条规则——子组件 <slot> 只是占位，插槽里的 {{ message }} 读的是父组件 data，子组件 data 读不到。
          需要子组件数据时，用作用域插槽把值“向上传”（见本文件 title 插槽的 :fallback/:desc）。 -->
     <div class="panel-body" :class="{ flush: flush }">
@@ -25,7 +25,7 @@
     </div>
 
     <!-- 具名插槽 footer：只有父级真的传了内容才渲染，避免空底栏。 -->
-    <!-- @impl VUE3-8.1.2 Vue 2 对应写法是 this.$slots：Vue 3 组合式 API 用 useSlots() 拿到插槽对象，
+    <!-- @impl VUE2-8.2 Vue 2 对应写法是 this.$slots：Vue 3 组合式 API 用 useSlots() 拿到插槽对象，
          选项式仍可用 this.$slots；Vue 2 的 this.$slots.footer 在渲染时是 VNode 数组，空插槽为 undefined。
          注意 $slots 不是响应式的“插槽有无”缓存，用它做 v-if 判断在动态增删插槽时仍会随父级重渲染更新。 -->
     <footer v-if="$slots.footer" class="panel-foot">
@@ -60,7 +60,7 @@ export default {
   name: 'AppPanel',
 
   props: {
-    // @impl VUE3-7.1.1 Vue 2 对应写法是 props 选项 + 模板直接使用：Vue 3 的 props 由 defineProps 声明，
+    // @impl VUE2-4.1 Vue 2 对应写法是 props 选项 + 模板直接使用：Vue 3 的 props 由 defineProps 声明，
     // 在模板中可直接写 title；Vue 2 在 props 里声明后同样直接使用，无需 this.props.title。
     // 两者的 props 都是单向数据流：父级更新会流入子级，子级不能反写。
     title: {
@@ -80,7 +80,7 @@ export default {
       default: false
     },
 
-    // @impl VUE3-7.1.5 Vue 2 对应写法是 default / required / validator：Vue 3 的 defineProps 用类型或
+    // @impl VUE2-4.3 Vue 2 对应写法是 default / required / validator：Vue 3 的 defineProps 用类型或
     // withDefaults 提供默认值、required 标记必填；Vue 2 在 props 对象里写同样的三个字段。
     // 注意：required 只在开发环境警告，不会抛错；默认值对 Object/Array 必须用函数返回，
     // 否则多个实例共享同一个数组。本文件的 tone 就是演示默认值与校验器的组合。
@@ -92,7 +92,7 @@ export default {
   },
 
   computed: {
-    // @impl VUE3-7.3.4 Vue 2 对应写法是“在模板里用 $attrs，不要缓存到 data”：Vue 3 的 attrs 对象不是
+    // @impl VUE2-4.7 Vue 2 对应写法是“在模板里用 $attrs，不要缓存到 data”：Vue 3 的 attrs 对象不是
     // 响应式的，但 useAttrs() 每次渲染返回最新值；Vue 2 的 this.$attrs 同样是普通对象，
     // 赋值给 data 之后就不再更新。因此本组件在模板里直接 v-bind="$attrs"，
     // 每次渲染都重新求值，父级新增的 aria-label / data-* 才能及时透传。

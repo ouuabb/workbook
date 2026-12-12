@@ -99,7 +99,7 @@ export default {
   // 关闭默认继承，让 $attrs 落到 input 而不是外层 label。
   inheritAttrs: false,
 
-  // @card VUE3-7.3.1 Vue 2 对应写法是 value/input + model 选项：Vue 3 的 v-model 展开成
+  // @card VUE2-4.6 Vue 2 对应写法是 value/input + model 选项：Vue 3 的 v-model 展开成
   // :modelValue + @update:modelValue；Vue 2 默认展开成 :value + @input。本组件的 model 选项
   // 写的就是默认值（prop: 'value', event: 'input'），作用是把契约显式化，读者不必猜。
   // 与 Vue 3 的区别只在这两个名字，数据流方向完全一致。
@@ -109,7 +109,7 @@ export default {
   },
 
   props: {
-    // @card VUE3-7.1.2 Vue 2 对应写法是 props 选项里的运行时声明：Vue 3 的 defineProps(['value']) 只声明名字，
+    // @card VUE2-4.2 Vue 2 对应写法是 props 选项里的运行时声明：Vue 3 的 defineProps(['value']) 只声明名字，
     // 运行时类型靠参数类型（需编译器）或对象写法；Vue 2 没有编译宏，props 对象本身就是运行时声明，
     // 类型检查发生在开发环境渲染时，不满足会打印警告（不会阻断渲染）。
     value: {
@@ -123,7 +123,7 @@ export default {
       default: '输入'
     },
 
-    // @card VUE3-7.1.3 Vue 2 对应写法是 type/validator 运行时校验：Vue 3 的类型声明有 TS 类型推导，
+    // @card VUE2-4.2 Vue 2 对应写法是 type/validator 运行时校验：Vue 3 的类型声明有 TS 类型推导，
     // 更早发现问题；Vue 2 的 type 只校验“构造器”，例如 type: Number 传 '3' 会在控制台警告。
     // 本组件把 type 用于 <input type>，因此用 validator 限制合法 HTML 类型，
     // 数值字段请由父级自行 Number() 转换。
@@ -189,7 +189,7 @@ export default {
   },
 
   watch: {
-    // @impl VUE3-7.1.4 Vue 2 对应写法是 watch props + 只读原则：Vue 3 的 props 是只读代理，直接赋值会警告；
+    // @impl VUE2-4.2 Vue 2 对应写法是 watch props + 只读原则：Vue 3 的 props 是只读代理，直接赋值会警告；
     // Vue 2 的 props 也是只读的，但 JavaScript 对象本身可写，误改不会立即报错，只会打印警告，
     // 所以需要自觉：子组件若要“编辑一份 prop”，必须像这里一样建局部副本。
     value(nextValue) {
@@ -209,7 +209,7 @@ export default {
       this.$emit('input', nextValue)
     },
 
-    // @card VUE3-6.1.4 Vue 2 对应写法是 this.$refs.input.focus()：Vue 3 的 <script setup> 组件默认封闭，
+    // @card VUE2-6.2 Vue 2 对应写法是 this.$refs.input.focus()：Vue 3 的 <script setup> 组件默认封闭，
     // 父级拿到的组件实例只能访问 defineExpose 暴露的方法；Vue 2 没有 defineExpose，父级通过
     // $refs 拿到完整组件实例，可以直接调用 focus() 或读取任意 data。能力更大，也更容易耦合，
     // 因此只暴露一个语义化方法，父级不要直接操作 $refs.xxx.$el。
@@ -284,4 +284,10 @@ export default {
  * 4）disabled 时不可输入且不 emit。
 
  */
+
+// @card VUE2-1.5 v-model 与表单控件
+// Vue 2 对应写法：`v-model` 在表单元素上是语法糖：文本用 `:value` + `@input`，复选框用 `:checked` + `@change`，下拉用 `:value` + `@change`。
+
+// @card VUE2-1.7 自定义指令
+// Vue 2 对应写法：Vue 2 指令用 `Vue.directive(name, options)` 全局注册，或组件 `directives: { name: options }` 局部注册。
 </script>

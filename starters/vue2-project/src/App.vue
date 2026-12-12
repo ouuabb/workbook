@@ -1,6 +1,6 @@
 <template>
   <!--
-    @impl VUE3-10.2.1 单文件组件三块：template 描述视图、script 描述逻辑、style 描述样式（本项目样式统一放在
+    @impl VUE2-10.1 单文件组件三块：template 描述视图、script 描述逻辑、style 描述样式（本项目样式统一放在
     src/styles.css，所以这里没有 style 块，但仍是 SFC）。Vue 3 与 Vue 2 的 SFC 结构一致，
     区别在于 script 里写组合式 API 还是选项式 API。
   -->
@@ -35,16 +35,16 @@ import { mapState } from 'vuex'
 import AppShell from '@/components/AppShell.vue'
 import ToastHost from '@/components/ToastHost.vue'
 
-// @card VUE3-1.2.1 Vue 2 对应写法是 <script> + export default {}：Vue 3 的 <script setup> 是一种编译期语法糖，
+// @card VUE2-10.1 Vue 2 对应写法是 <script> + export default {}：Vue 3 的 <script setup> 是一种编译期语法糖，
 // 顶层变量/函数自动暴露给模板，组件自动注册；Vue 2 没有这个糖，必须写普通 <script>，
 // 显式 export default 选项对象，并在 components 里注册子组件。两者都是 SFC，只是 script 的写法不同。
 export default {
-  // @card VUE3-1.2.3 Vue 2 对应写法是 name 选项：Vue 3 的 defineOptions({ name: 'App' }) 用于在 script setup 中
+  // @card VUE2-4.10 Vue 2 对应写法是 name 选项：Vue 3 的 defineOptions({ name: 'App' }) 用于在 script setup 中
   // 声明组件名；Vue 2 直接在选项里写 name，它会影响：1) Vue Devtools 中的组件树名称；
   // 2) 递归组件（组件模板里引用自身）的解析；3) keep-alive 的 include/exclude 匹配。
   name: 'App',
 
-  // @card VUE3-1.2.2 Vue 2 对应写法是 components 选项 + 选项式暴露：<script setup> 是编译期语法糖，
+  // @card VUE2-4.10 Vue 2 对应写法是 components 选项 + 选项式暴露：<script setup> 是编译期语法糖，
   // 顶层 import 的组件自动注册、顶层绑定自动暴露给模板，不需要 return；普通 <script> 里 Vue 2
   // 必须显式写 components: { AppShell, ToastHost }，data/computed/methods 则靠选项声明自动暴露。
   // 少了 components 注册，模板里的 <AppShell> 会被当成未知元素，控制台警告 "Unknown custom element"。
@@ -53,7 +53,7 @@ export default {
     ToastHost
   },
 
-  // @impl VUE3-5.1.1 Vue 2 对应写法是选项式生命周期钩子：Vue 3 的组合式钩子是 onBeforeMount/onMounted/
+  // @impl VUE2-5.1 Vue 2 对应写法是选项式生命周期钩子：Vue 3 的组合式钩子是 onBeforeMount/onMounted/
   // onBeforeUpdate/onUpdated/onBeforeUnmount/onUnmounted；Vue 2 的八个钩子是
   // beforeCreate（data 未初始化）→ created（data/methods 可用，DOM 未生成）→ beforeMount → mounted（DOM 可用）
   // → beforeUpdate → updated → beforeDestroy → destroyed。本文件只用 created 做一次只读初始化，
@@ -131,4 +131,7 @@ export default {
  * 4）toast 不被内容区裁剪。
 
  */
+
+// @card VUE2-7.4 inject 的默认值、命名冲突与调试
+// Vue 2 对应写法：`inject` 的完整写法是 `{ 本地名: { from: '提供名', default: 值或工厂函数 } }`，简写为数组时本地名与提供名相同。
 </script>

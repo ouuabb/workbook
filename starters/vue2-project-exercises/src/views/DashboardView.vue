@@ -14,7 +14,7 @@
     </div>
 
     <!-- 统计卡：数据全部来自 computed，模板只负责摆放。
-         补充 VUE3-10.1.1 模板插值：{{ stat.value }} 由渲染函数在每次依赖变化时重新求值；
+         补充 VUE2-1.1 模板插值：{{ stat.value }} 由渲染函数在每次依赖变化时重新求值；
          Vue 2 与 Vue 3 的 mustache 语法一致，区别只在 Vue 3 的 ref 会自动解包。 -->
 
     <!-- 例外提示：本页用了 `{{ entry.at | formatTime }}` 这类过滤器，属于 Vue 2 独有语法；
@@ -198,7 +198,7 @@ export default {
 
   mixins: [toastMixin],
 
-  // TODO [阶段 8 · 组件通信] @todo VUE3-7.4.2
+  // TODO [阶段 8 · 组件通信] @todo VUE2-7.1
   // 目标：用 inject 接收 App 提供的 **响应式对象本身**（themeState），在仪表盘展示当前主题
   // 输入：祖先组件 App.vue 的 provide() 返回 { themeState: this.$store.state.settings }
   // 输出：this.themeState 指向同一对象；切换主题时“当前主题”文字实时更新
@@ -219,7 +219,7 @@ export default {
   },
 
   computed: {
-    // @card VUE3-2.2.4 Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，
+    // @card VUE2-2.1 Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，
     // 基本类型字段变成普通值，失去响应式；Vue 2 的对应陷阱是把 this.$store.state.collections 缓存到 data
     // 或局部变量——store 之后整体替换数组时，缓存仍指向旧数组。mapState/mapGetters 每次求值都重新读取，
     // 等价于 Vue 3 里对每个字段分别使用 computed 或 toRefs。
@@ -239,7 +239,7 @@ export default {
       return Math.round((success / this.entries.length) * 100)
     },
 
-    // 补充 VUE3-3.1.1 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(() => ...) 是基于依赖的派生状态，
+    // 补充 VUE2-3.1 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(() => ...) 是基于依赖的派生状态，
     // Vue 2 的 computed 语义完全相同：只读、缓存、依赖变化才重新求值。本 computed 把四张统计卡
     // 整理成数组，模板用 v-for 渲染，新增指标只改这里。
     stats() {
@@ -251,7 +251,7 @@ export default {
       ]
     },
 
-    // @card VUE3-2.1.3 Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，
+    // @card VUE2-2.1 Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，
     // 写 {{ theme }} 而不是 {{ theme.value }}；Vue 2 的响应式属性本来就没有 .value 外壳，
     // 模板里同样直接写 {{ injectedTheme }}。本 computed 读取注入对象，模板无需任何解包语法。
     injectedTheme() {
@@ -259,7 +259,7 @@ export default {
     }
   },
 
-  // TODO [阶段 9 · 生命周期与清理] @todo VUE3-6.1.3
+  // TODO [阶段 9 · 生命周期与清理] @todo VUE2-6.2
   // 目标：在 mounted 里通过 this.$refs.recentPanel 读取子组件实例，拿到它的 $el 与内部行数
   // 输入：模板 `<AppPanel ref="recentPanel">`；子组件已挂载完成
   // 输出：this.panelRefInfo 写入 “AppPanel 实例可用，内部列表 N 行”；ref 为空时给出提示字符串

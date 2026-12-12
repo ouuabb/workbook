@@ -289,7 +289,7 @@ export default {
       })
     },
 
-    // 补充 VUE3-2.3.4 Vue 2 对应写法同样是“保存 id，不保存对象快照”：Vue 3 里把 reactive 对象
+    // 补充 VUE2-2.2 Vue 2 对应写法同样是“保存 id，不保存对象快照”：Vue 3 里把 reactive 对象
     // 塞进 ref 或解构后缓存都会丢响应式；Vue 2 里把 store 数组元素存进 data 虽仍是响应式对象，
     // 但历史被清空后它就成了一条脱离 store 的“幽灵记录”。selectedId 是原始值，selected 每次从
     // store 重新查找——排查响应式丢失时，先看“是否缓存了对象引用”，再看“是否解构了响应式源”。
@@ -335,7 +335,7 @@ export default {
       this.selectedId = entry.id
     },
 
-    // TODO [阶段 6 · 历史与重放] @todo VUE3-3.1.3
+    // TODO [阶段 6 · 历史与重放] @todo VUE2-3.3
     // 目标：实现与 successRate computed 算法相同的 method，亲自对比“缓存”与“每次重算”
     // 输入：this.count、this.successCount（来自 mapGetters）
     // 输出：0–100 的整数百分比；count 为 0 时返回 0

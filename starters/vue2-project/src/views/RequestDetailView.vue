@@ -15,7 +15,7 @@
       </div>
 
       <div class="toolbar" v-if="request">
-        <!-- @impl VUE3-7.4.4 Vue 2 对应写法是“优先本地 methods + 自定义事件，别跨层调父组件”：Vue 3 的
+        <!-- @impl VUE2-7.2 Vue 2 对应写法是“优先本地 methods + 自定义事件，别跨层调父组件”：Vue 3 的
              $parent/$refs 依然存在，但和 Vue 2 一样依赖组件层级，父组件改名/加中间层就会断。这里“还原/保存”
              都调本组件 methods，发送交给 AppButton 的 @pressed；若用 this.$parent.saveDraft()，请求详情页
              就无法脱离当前父子结构复用。$refs 只用于“语义化命令”（如 focus），不用于读写对方状态。 -->
@@ -46,7 +46,7 @@
             title="请求配置"
             desc="修改只作用于草稿；点“保存请求”才写回集合，点“发送”用当前草稿。"
           >
-            <!-- @impl VUE3-8.1.3 Vue 2 对应写法是作用域插槽 #title="{ fallback, desc }"：Vue 3 默认插槽可以
+            <!-- @impl VUE2-8.3 Vue 2 对应写法是作用域插槽 #title="{ fallback, desc }"：Vue 3 默认插槽可以
                  直接读取子组件向上暴露的值，具名插槽也一样；Vue 2 的等价 API 是 slot-scope="props" 或
                  v-slot:title="{ fallback, desc }"。这里自定义标题，同时把子组件提供的默认标题当回退值用。 -->
             <template #title="{ fallback, desc }">
@@ -292,12 +292,12 @@ export default {
     }
   },
 
-  // @impl VUE3-4.1.1 Vue 2 对应写法是 watch 选项 / this.$watch：Vue 3 的 watch(source, cb) 显式声明
+  // @impl VUE2-3.6 Vue 2 对应写法是 watch 选项 / this.$watch：Vue 3 的 watch(source, cb) 显式声明
   // “监听哪个源、变化后执行什么副作用”；Vue 2 在 watch 选项里声明同名的路径/函数，回调同样收到新旧值。
   // 本组件被复用时（同一个请求详情页换 requestId），created 不会再次执行，只有 watcher 能感知参数变化，
   // 因此“重新载入草稿”这个副作用属于 watch，而不是 computed——computed 应保持纯函数。
   watch: {
-    // @impl VUE3-4.1.6 Vue 2 对应写法是字符串路径 watch：Vue 3 监听对象属性要写成 getter 源
+    // @impl VUE2-3.7 Vue 2 对应写法是字符串路径 watch：Vue 3 监听对象属性要写成 getter 源
     // `() => obj.a`，或 watch(reactiveObj, cb, { deep: true })；Vue 2 用点号路径
     // '$route.params.requestId' 精确监听嵌套字段，只有该字段变化才触发，比 deep 遍历整个 $route 更省。
     // 注意：路径字符串只在字段存在时有效；对象整体被替换（$route 就是）时 watcher 仍然工作。
@@ -717,4 +717,7 @@ export default {
  * error 含“超时”、sending 恢复 false。
 
  */
+
+// @card VUE2-4.9 $refs 与 $parent/$children
+// Vue 2 对应写法：`ref="name"` 在原生元素上得到 DOM 节点，在组件上得到组件实例；通过 `this.$refs.name` 访问。
 </script>

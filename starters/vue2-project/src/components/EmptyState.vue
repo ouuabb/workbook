@@ -54,7 +54,7 @@ export default {
   },
 
   computed: {
-    // @impl VUE3-8.1.4 Vue 2 对应写法是 this.$slots.default：Vue 3 的 useSlots() 返回插槽对象（在模板里也可用
+    // @impl VUE2-8.1 Vue 2 对应写法是 this.$slots.default：Vue 3 的 useSlots() 返回插槽对象（在模板里也可用
     // $slots），Vue 2 的 $slots 是同样的“插槽名 → VNode 数组”映射。区别在于：
     // Vue 2 的 $slots 在渲染时读取最可靠，且没有 $slots.default 时值为 undefined；
     // Vue 3 的 slots 默认值是函数，判断方式通常是 Boolean(slots.default)。
@@ -99,7 +99,7 @@ export default {
 
 <style scoped>
 /*
- * @impl VUE3-10.2.2 scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，
+ * @impl VUE2-10.1 scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，
  * 并把选择器改写成 `.empty[data-v-xxx]`。区别在于 Vue 3 支持 :deep()/::v-deep 的新写法；
  * Vue 2.7 同时支持 ::v-deep 与 :deep()。本样式只作用于本组件的根元素，不会影响父级布局。
  */

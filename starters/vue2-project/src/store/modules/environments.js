@@ -33,7 +33,7 @@ export function createEnvironmentsState(persisted) {
   }
 }
 
-// @card VUE3-2.1.5 Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，
+// @card VUE2-2.1 Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，
 // 访问时不用 .value；Vue 2 没有这层包装，activeId 与 environments 都是普通属性，
 // 在 getter 里直接 currentState.environments 读取即可，不存在解包/不解包的差异。
 const state = createEnvironmentsState()

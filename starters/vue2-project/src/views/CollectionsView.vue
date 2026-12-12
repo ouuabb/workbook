@@ -277,7 +277,7 @@ export default {
       this.editingId = ''
     },
 
-    // @card VUE3-2.2.5 Vue 2 对应写法是“通过 mutation 替换整个数组，别缓存旧引用”：Vue 3 里
+    // @card VUE2-2.2 Vue 2 对应写法是“通过 mutation 替换整个数组，别缓存旧引用”：Vue 3 里
     // `let list = reactive([...]); list = [...]` 会让变量指向新对象，旧代理失去响应式；
     // Vue 2 里 state.collections = next 仍然响应式（setter 在属性上），真正的问题是
     // 组件把旧数组缓存到了 data——删除后仍渲染旧内容。因此本页删除走 action → REMOVE_COLLECTION，
@@ -417,4 +417,7 @@ export default {
  * requestById 也查不到；再断言历史仍保留 requestName 快照。
 
  */
+
+// @card VUE2-1.4 条件渲染、列表渲染与 key
+// Vue 2 对应写法：`v-if` 是真条件渲染，会销毁/重建组件与事件监听；`v-show` 只切换 `display`，初始渲染都会执行。
 </script>

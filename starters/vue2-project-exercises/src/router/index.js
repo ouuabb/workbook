@@ -132,7 +132,7 @@ const routes = [
   }
 ]
 
-// TODO [阶段 1 · 骨架与路由] @todo VUE3-10.2.3
+// TODO [阶段 1 · 骨架与路由] @todo VUE2-13.4
 // 目标：补齐路由骨架——history 模式、详情页懒加载、`*` 404、beforeEach 写标题、afterEach 滚动与 data-route
 // 输入：to/from、to.meta.title、to.name、下面已有的 routes 表
 // 输出：document.title = `${meta.title} · Vue 2 API 调试台`；documentElement 的 data-route 属性；window.scrollTo(0, 0)
@@ -220,3 +220,10 @@ router.onError((error) => {
  * 本项目按 v3 的 next 风格写，迁移时逐个改签名即可。
  */
 export default router
+
+/*
+ * 只读卡补充：
+ * @card VUE2-13.3 编程式导航：Vue 2 的 Vue Router 3 用 this.$router.push({ path, query }) 或 replace；query 会进入 $route.query。
+ * @card VUE2-13.5 路由守卫：Vue 2 配 Vue Router 3 的全局 beforeEach(to, from, next)、路由独享 beforeEnter、组件内 beforeRouteEnter 都靠 next 放行。
+ * @card VUE2-13.6 meta/scroll/404：Vue 2 的路由 meta 供守卫读取标题，scrollBehavior(to, from, savedPosition) 控制滚动，'*' 路由兜底 404。
+ */

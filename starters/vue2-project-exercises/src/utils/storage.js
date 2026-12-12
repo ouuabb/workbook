@@ -87,7 +87,7 @@ export function listKeys(prefix = STORAGE_PREFIX) {
 }
 
 /**
- * TODO [阶段 2 · 状态与持久化] @todo VUE3-2.2.6
+ * TODO [阶段 2 · 状态与持久化] @todo VUE2-2.4
  * 目标：用 Object.freeze 冻结“只读种子快照”，避免 Vue 递归把常量变成响应式
  * 输入：含四个模块空值的对象
  * 输出：Object.isFrozen(FROZEN_EMPTY_SNAPSHOT) === true；尝试改属性在非严格模式静默失败
@@ -110,3 +110,7 @@ export const FROZEN_EMPTY_SNAPSHOT = {
 export function clone(value) {
   return JSON.parse(JSON.stringify(value))
 }
+
+/*
+ * @card VUE2-1.7 自定义指令的典型用途是直接操作 DOM（聚焦、拖拽、权限显隐）；Vue 2 指令的 bind/inserted/update/unbind 与组件生命周期分离。
+ */

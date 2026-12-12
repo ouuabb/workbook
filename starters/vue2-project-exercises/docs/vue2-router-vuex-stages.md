@@ -12,7 +12,7 @@
 - `src/practice/vue2-router-vuex/router3.js`：6 个 Vue Router 3 填空
 - `src/practice/vue2-router-vuex/vuex.js`：6 个 Vuex 填空 + 持久化扩展
 
-这里的 TODO 不计入 79 张核心卡统计；写完后可以自己 import 到临时页面验证，或对照 `src/router/index.js`、`src/store/` 的完整实现。
+这里的 TODO 不计入 69 张核心卡统计；写完后可以自己 import 到临时页面验证，或对照 `src/router/index.js`、`src/store/` 的完整实现。
 
 ## 阶段 1：Vue Router 3 安装与路由表
 

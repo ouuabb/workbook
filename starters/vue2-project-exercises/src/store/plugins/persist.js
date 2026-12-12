@@ -46,7 +46,7 @@ export function hydrateState() {
  * subscribe 的回调签名是 (mutation, state)，mutation.type 形如 `collections/ADD_COLLECTION`。
  * 用 type 前缀判断属于哪个模块，避免为每个模块写一个插件。
  */
-// TODO [阶段 2 · 状态与持久化] @todo VUE3-4.1.8
+// TODO [阶段 2 · 状态与持久化] @todo VUE2-14.6
 // 目标：用 store.subscribe 监听 mutation，把对应模块写入 localStorage（前缀 vue2-console:），并返回停止订阅的函数
 // 输入：mutation.type（形如 `collections/ADD_COLLECTION`）、store.state、prefix、modules 名单
 // 输出：每个模块一个键 `vue2-console:collections|history|environments|settings`；函数返回值可取消订阅（Vuex 的 subscribe 返回 unsubscribe）

@@ -25,7 +25,7 @@ import {
 } from '@/api/http'
 import { createId } from '@/utils/id'
 
-// @card VUE3-2.3.1 Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，
+// @card VUE2-2.1 Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，
 // 对象/数组用 reactive，避免到处 .value；Vue 2 没有这个选择——组件 data() 私有状态与 Vuex/Vue.observable
 // 共享状态都直接接收普通值，深层对象自动递归响应式。本 mixin 的 sendingId/lastResult 只属于当前页面，
 // 所以放 data()；历史记录要跨页面共享，所以放 store。
@@ -110,14 +110,14 @@ export default {
   },
 
   beforeDestroy() {
-    // @card VUE3-5.1.5 Vue 2 对应写法是 beforeDestroy：Vue 3 的组合式生命周期是 onBeforeUnmount，
+    // @card VUE2-5.4 Vue 2 对应写法是 beforeDestroy：Vue 3 的组合式生命周期是 onBeforeUnmount，
     // 在组件卸载前调用，用来清理副作用；Vue 2 的对应钩子是 beforeDestroy（destroyed 之后引用已断开）。
     // 这里主动中断在途请求：继续发送没有意义，响应回来也无人接收，还可能触发对已销毁组件的赋值警告。
     this.cancelRequest()
   },
 
   methods: {
-    // @card VUE3-4.2.1 Vue 2 对应写法是“手动声明依赖 + this.$watch”：Vue 3 的 watchEffect 会自动收集
+    // @card VUE2-3.6 Vue 2 对应写法是“手动声明依赖 + this.$watch”：Vue 3 的 watchEffect 会自动收集
     // 回调里访问过的响应式依赖，依赖变化就重跑；Vue 2 没有这个机制，等价能力是 this.$watch('a.b', handler)
     // 或在 computed 里声明依赖。本方法刻意写成命令式函数——发送请求是“用户动作”，不该因状态变化自动重跑，
     // 否则用户改一个参数就会意外发请求。需要自动响应的地方（如最终 URL）用 computed 代替。
@@ -164,7 +164,7 @@ export default {
       this.sendingId = payload.localId || requestId || createId('send')
       this.lastResult = null
 
-      // @card VUE3-4.2.2 Vue 2 对应写法是 Promise.race + 手动计时器：Vue 3 的 watch 明确监听某个源并
+      // @card VUE2-5.5 Vue 2 对应写法是 Promise.race + 手动计时器：Vue 3 的 watch 明确监听某个源并
       // 提供 newValue/oldValue，watchEffect 只关心“重跑”；两者都不适合表达超时。超时本质是
       // “fetch 与定时器谁先结束”的竞速，用 Promise.race 表达最直接，Vue 2/3 都适用。
       let timerId = 0
@@ -218,7 +218,7 @@ export default {
           error: timedOut ? error.message : error && error.name === 'AbortError' ? '请求已取消' : (error && error.message) || '网络错误'
         }
       } finally {
-        // @card VUE3-4.2.3 Vue 2 对应写法是“在 finally/守卫里手动清理”：Vue 3 的 watchEffect 支持
+        // @card VUE2-5.5 Vue 2 对应写法是“在 finally/守卫里手动清理”：Vue 3 的 watchEffect 支持
         // onCleanup 回调，副作用重跑或停止时自动执行清理；Vue 2 没有这种自动机制，必须在 finally
         // 里清定时器、在 beforeDestroy 里 abort 请求。清理代码与副作用代码放在一起，才不容易漏。
         clearTimeout(this.activeTimer)
@@ -355,3 +355,9 @@ export default {
 
 
  */
+
+// @card VUE2-10.2 fetch、超时与 AbortController
+// Vue 2 对应写法：`fetch` 基于 Promise，网络错误才 reject；HTTP 4xx/5xx 仍 resolve，需要自己检查 `response.ok`。
+
+// @card VUE2-10.3 请求 mixin 与 URL 组装
+// Vue 2 对应写法：请求 mixin 把 `loading`、`result`、`error`、`send`、`cancel` 收敛到一处，视图只负责表单与展示。

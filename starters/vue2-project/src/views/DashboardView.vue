@@ -14,7 +14,7 @@
     </div>
 
     <!-- 统计卡：数据全部来自 computed，模板只负责摆放。
-         @impl VUE3-10.1.1 模板插值：{{ stat.value }} 由渲染函数在每次依赖变化时重新求值；
+         @impl VUE2-1.1 模板插值：{{ stat.value }} 由渲染函数在每次依赖变化时重新求值；
          Vue 2 与 Vue 3 的 mustache 语法一致，区别只在 Vue 3 的 ref 会自动解包。 -->
     <div class="stat-grid">
       <div v-for="stat in stats" :key="stat.label" class="stat-card">
@@ -195,7 +195,7 @@ export default {
 
   mixins: [toastMixin],
 
-  // @impl VUE3-7.4.2 Vue 2 对应写法是 provide 一个“响应式对象本身”：Vue 3 的 provide(key, reactiveObj) 之后，
+  // @impl VUE2-7.1 Vue 2 对应写法是 provide 一个“响应式对象本身”：Vue 3 的 provide(key, reactiveObj) 之后，
   // 注入方解构/读取仍能追踪依赖的诀窍是“传引用而不是传值”；Vue 2 同理——App.vue provide 的是
   // this.$store.state.settings 这个被 Vue 观测过的对象，本组件 inject 后读 themeState.theme，
   // 切换主题时会重新渲染。若 provide 写成 { theme: this.theme }，注入的只是一个普通字符串快照。
@@ -214,7 +214,7 @@ export default {
   },
 
   computed: {
-    // @card VUE3-2.2.4 Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，
+    // @card VUE2-2.1 Vue 2 对应写法是“不要从 this.$store.state 解构后长期持有”：Vue 3 的 reactive 对象解构后，
     // 基本类型字段变成普通值，失去响应式；Vue 2 的对应陷阱是把 this.$store.state.collections 缓存到 data
     // 或局部变量——store 之后整体替换数组时，缓存仍指向旧数组。mapState/mapGetters 每次求值都重新读取，
     // 等价于 Vue 3 里对每个字段分别使用 computed 或 toRefs。
@@ -234,7 +234,7 @@ export default {
       return Math.round((success / this.entries.length) * 100)
     },
 
-    // @impl VUE3-3.1.1 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(() => ...) 是基于依赖的派生状态，
+    // @impl VUE2-3.1 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(() => ...) 是基于依赖的派生状态，
     // Vue 2 的 computed 语义完全相同：只读、缓存、依赖变化才重新求值。本 computed 把四张统计卡
     // 整理成数组，模板用 v-for 渲染，新增指标只改这里。
     stats() {
@@ -246,7 +246,7 @@ export default {
       ]
     },
 
-    // @card VUE3-2.1.3 Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，
+    // @card VUE2-2.1 Vue 2 对应写法是“模板里直接写变量名”：Vue 3 的 ref 在模板中会自动解包，
     // 写 {{ theme }} 而不是 {{ theme.value }}；Vue 2 的响应式属性本来就没有 .value 外壳，
     // 模板里同样直接写 {{ injectedTheme }}。本 computed 读取注入对象，模板无需任何解包语法。
     injectedTheme() {
@@ -254,7 +254,7 @@ export default {
     }
   },
 
-  // @card VUE3-6.1.3 Vue 2 对应写法是 this.$refs.recentPanel：Vue 3 的模板 ref 指向组件实例，
+  // @card VUE2-6.2 Vue 2 对应写法是 this.$refs.recentPanel：Vue 3 的模板 ref 指向组件实例，
   // 但 <script setup> 组件默认封闭，需要 defineExpose 才能访问内部方法；Vue 2 的 $refs 指向完整
   // 组件实例，可以直接读它的 prop、调用它的方法、访问 $el。本钩子在 mounted 里读取，
   // 确保子组件已经挂载完成；在 created 里读会得到 undefined。

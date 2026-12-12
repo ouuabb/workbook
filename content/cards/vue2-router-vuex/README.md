@@ -30,4 +30,4 @@
 
 ## 练习
 
-练习说明见 `starters/vue2-project-exercises/docs/vue2-router-vuex-stages.md`。专项卡不进入 79 张主卡覆盖基线。
+练习说明见 `starters/vue2-project-exercises/docs/vue2-router-vuex-stages.md`。专项卡不进入 69 张 VUE2 主卡覆盖基线。

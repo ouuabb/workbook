@@ -55,7 +55,6 @@
       </AppPanel>
 
       <AppPanel title="导入" desc="替换仓库数据，操作前会二次确认">
-        <!-- @card VUE3-6.1.2 Vue 2 对应写法是模板 ref 字符串：Vue 3 里 const inputRef = ref(null) 再
              <input ref="inputRef">；Vue 2 写 <input ref="importFile">，脚本里用 this.$refs.importFile 取到
              原生 DOM（放在组件上则得到组件实例）。ref 在 mounted 之后才有值，created 里访问是 undefined。 -->
         <input
@@ -302,7 +301,7 @@ export default {
   },
 
   methods: {
-    // TODO [阶段 10 · 设置与数据] @todo VUE3-6.1.1
+    // TODO [阶段 10 · 设置与数据] @todo VUE2-6.1
     // 目标：用 this.$refs 拿到原生的文件输入并触发 click，理解模板 ref 的挂载时机
     // 输入：模板 `<input ref="importFile" type="file" hidden>`；用户点击“导入 JSON”
     // 输出：this.$refs.importFile.click() 打开文件选择框；ref 不存在时安全返回
@@ -485,3 +484,8 @@ export default {
   }
 }
 </script>
+
+<!--
+  @card VUE2-8.4 keep-alive 的 include/exclude 按组件 name 匹配，Vue 2 的组件必须有 name 才会被缓存；被缓存组件用 activated 代替 mounted 做刷新。
+  @card VUE2-8.5 过渡的 appear 让首次渲染也播放动画；Vue 2 的 v-if/v-show 切换都可被 transition 捕获。
+-->

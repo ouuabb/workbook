@@ -114,7 +114,6 @@ import { createId } from '@/utils/id'
 export default {
   name: 'KeyValueEditor',
 
-  // @card VUE3-7.3.2 Vue 2 对应写法是 model 选项：Vue 3 通过 v-model:rows="draft.headers"（参数化 v-model）
   // 支持多个具名 v-model；Vue 2 一个组件只能有一个 v-model，想换 prop/event 名必须写
   // model: { prop: 'rows', event: 'change' }。本组件的 v-model 因此展开为 :rows + @change，
   // 而不是默认的 :value + @input——这正是 model 选项存在的意义。
@@ -124,7 +123,6 @@ export default {
   },
 
   props: {
-    // @card VUE3-2.2.3 Vue 2 对应写法是“data() 的深层递归 getter/setter”：Vue 3 的 reactive(obj) 返回深层代理，
     // 嵌套对象/数组的读写都会被拦截；Vue 2 在组件初始化时递归遍历 data（以及 props 对象）的每一层，
     // 用 Object.defineProperty 逐个属性安装 getter/setter，数组则重写 push/splice 等方法。
     // 因此 row.key 的修改在 Vue 2 里也能触发更新；但跨组件直接改 prop 仍然违反单向数据流，
@@ -156,7 +154,7 @@ export default {
   },
 
   methods: {
-    // TODO [阶段 4 · 请求编辑与表单] @todo VUE3-7.1.4
+    // TODO [阶段 4 · 请求编辑与表单] @todo VUE2-4.4
     // 目标：遵守“props 只读”，把“修改一行”做成不可变更新，再通过 change 事件交回父级
     // 输入：index 行号；patch 形如 { key } / { value } / { enabled }
     // 输出：新数组 + 新行对象；父级 v-model 收到 @change(rows) 后替换自己的数组
@@ -187,7 +185,7 @@ export default {
       this.emitChange(nextRows)
     },
 
-    // TODO [阶段 4 · 请求编辑与表单] @todo VUE3-7.2.2
+    // TODO [阶段 4 · 请求编辑与表单] @todo VUE2-4.5
     // 目标：用 this.$emit('change', rows) 把新数组交回父级，事件名与 model.event 保持一致
     // 输入：rows（新的行数组，已由不可变更新生成）
     // 输出：父级 v-model/@change 收到数组并替换自己的数据；组件内不直接改父级 prop

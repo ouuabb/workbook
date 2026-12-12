@@ -12,7 +12,7 @@
 
       <nav class="nav" aria-label="主导航">
         <!--
-          @impl VUE3-10.1.2 v-bind 与 v-on：这里 :to 是 v-bind:to 的简写，:class 是 v-bind:class 的简写，
+          @impl VUE2-13.1 v-bind 与 v-on：这里 :to 是 v-bind:to 的简写，:class 是 v-bind:class 的简写，
           @click 是 v-on:click 的简写。Vue 2/3 的简写规则相同；区别只在“绑定对象/事件对象”写法，
           本页顶栏按钮用了完整的 v-bind="obj" 与 v-on="obj" 形式演示。
         -->
@@ -139,7 +139,7 @@ export default {
 
   mixins: [toastMixin],
 
-  // @impl VUE3-7.4.1 Vue 2 对应写法是 inject: { name: { from, default } }：Vue 3 的 inject 只有在
+  // @impl VUE2-7.3 Vue 2 对应写法是 inject: { name: { from, default } }：Vue 3 的 inject 只有在
   // provide 之后才建议使用，且默认值需要用函数返回；Vue 2 的 inject 同样只用于“跨越多层、形态稳定”
   // 的场景（主题、i18n、当前用户）。它不是全局状态，不应替代 Vuex：inject 的值来源不透明、
   // 无法在 Devtools 里追踪，且没有命名空间。本项目只用它传只读元信息与主题对象。
@@ -215,7 +215,7 @@ export default {
     }
   },
 
-  // @card VUE3-5.1.2 Vue 2 对应写法是 mounted：Vue 3 的 onMounted 在组件挂载完成后调用，此时可以访问
+  // @card VUE2-5.2 Vue 2 对应写法是 mounted：Vue 3 的 onMounted 在组件挂载完成后调用，此时可以访问
   // DOM、发起只在浏览器端执行的初始化；Vue 2 的 mounted 是同一时机。两者的共同约束：
   // 不要在这里发首屏数据请求（应由外部先准备好数据），也不要在 SSR 里访问 window。
   mounted() {
@@ -322,4 +322,10 @@ export default {
  * 4）tab 键应能依次聚焦导航链接。
 
  */
+
+// @card VUE2-1.2 v-bind 与 v-on 的属性/事件绑定
+// Vue 2 对应写法：`v-bind:attr="expr"`（简写 `:attr`）把表达式结果绑定到 HTML 属性或组件 prop；布尔属性按真值增删。
+
+// @card VUE2-1.3 class 与 style 绑定
+// Vue 2 对应写法：`:class` 的结果与静态 `class` 合并；值可以是字符串、对象（键为类名、值为真值）或数组。
 </script>

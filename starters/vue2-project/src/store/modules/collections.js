@@ -30,7 +30,7 @@ export function createCollectionsState(persisted) {
   return { collections }
 }
 
-// @card VUE3-2.1.4 Vue 2 对应写法是 data() 返回对象：Vue 2 里没有 ref，任何放进 data 的对象
+// @card VUE2-2.1 Vue 2 对应写法是 data() 返回对象：Vue 2 里没有 ref，任何放进 data 的对象
 // 都会被递归 defineProperty 变成响应式；集合数组本身是普通数组，直接放进 Vuex state 即可。
 // （Vue 3 的 ref 可以包住对象/数组，模板里自动解包；Vue 2 的等价入口就是 state/data。）
 const state = createCollectionsState()
@@ -69,7 +69,7 @@ export default {
   },
 
   mutations: {
-    // @card VUE3-2.2.1 Vue 2 对应写法是 Vue.observable(collection)：Vue 2 没有 reactive()；
+    // @card VUE2-2.1 Vue 2 对应写法是 Vue.observable(collection)：Vue 2 没有 reactive()；
     // 需要让普通对象变为响应式时用 Vue.observable，它返回同一对象的响应式版本（2.6+）。
     // Vuex 的 state 已经由 Store 构造时处理过，这里直接赋值即可。
     SET_COLLECTIONS(currentState, collections) {

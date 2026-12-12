@@ -1,567 +1,632 @@
 {
   "project": "vue2-project",
   "cards": {
-    "VUE3-1.1.1": [
+    "VUE2-1.1": [
       {
-        "file": "src/main.js",
-        "kind": "card",
-        "note": "setup 是什么"
-      }
-    ],
-    "VUE3-1.1.2": [
-      {
-        "file": "src/main.js",
-        "kind": "card",
-        "note": "setup 的执行时机"
-      }
-    ],
-    "VUE3-1.1.3": [
-      {
-        "file": "src/main.js",
-        "kind": "card",
-        "note": "setup 里的 this 为什么是 undefined"
-      }
-    ],
-    "VUE3-1.1.4": [
-      {
-        "file": "src/main.js",
-        "kind": "card",
-        "note": "setup 的返回值如何暴露给模板"
-      }
-    ],
-    "VUE3-1.2.1": [
-      {
-        "file": "src/App.vue",
-        "kind": "card",
-        "note": "script setup 是什么"
-      }
-    ],
-    "VUE3-1.2.2": [
-      {
-        "file": "src/App.vue",
-        "kind": "card",
-        "note": "script setup 与 setup 的区别"
-      }
-    ],
-    "VUE3-1.2.3": [
-      {
-        "file": "src/App.vue",
-        "kind": "card",
-        "note": "script setup 的组件名与 defineOptions"
-      }
-    ],
-    "VUE3-2.1.1": [
-      {
-        "file": "src/store/modules/settings.js",
-        "kind": "card",
-        "note": "ref 是什么"
-      }
-    ],
-    "VUE3-2.1.2": [
-      {
-        "file": "src/store/modules/history.js",
-        "kind": "card",
-        "note": "ref 的 .value 规则"
-      }
-    ],
-    "VUE3-2.1.3": [
+        "file": "src/filters/format.js",
+        "kind": "impl",
+        "note": "插值表达式与文本输出"
+      },
       {
         "file": "src/views/DashboardView.vue",
-        "kind": "card",
-        "note": "ref 在模板里自动解包"
+        "kind": "impl",
+        "note": "插值表达式与文本输出"
       }
     ],
-    "VUE3-2.1.4": [
+    "VUE2-1.2": [
       {
-        "file": "src/store/modules/collections.js",
+        "file": "src/components/AppShell.vue",
         "kind": "card",
-        "note": "ref 放对象时内部发生什么"
+        "note": "v-bind 与 v-on 的属性/事件绑定"
       }
     ],
-    "VUE3-2.1.5": [
+    "VUE2-1.3": [
       {
-        "file": "src/store/modules/environments.js",
+        "file": "src/components/AppShell.vue",
         "kind": "card",
-        "note": "ref 在 reactive 里自动解包"
+        "note": "class 与 style 绑定"
       }
     ],
-    "VUE3-2.2.1": [
-      {
-        "file": "src/store/modules/collections.js",
-        "kind": "card",
-        "note": "reactive 是什么"
-      }
-    ],
-    "VUE3-2.2.2": [
-      {
-        "file": "src/store/modules/settings.js",
-        "kind": "card",
-        "note": "reactive 只能接收对象"
-      }
-    ],
-    "VUE3-2.2.3": [
-      {
-        "file": "src/components/KeyValueEditor.vue",
-        "kind": "card",
-        "note": "reactive 的深层代理"
-      }
-    ],
-    "VUE3-2.2.4": [
-      {
-        "file": "src/views/DashboardView.vue",
-        "kind": "card",
-        "note": "reactive 解构为什么丢响应式"
-      }
-    ],
-    "VUE3-2.2.5": [
+    "VUE2-1.4": [
       {
         "file": "src/views/CollectionsView.vue",
         "kind": "card",
-        "note": "reactive 整体替换为什么丢响应式"
+        "note": "条件渲染、列表渲染与 key"
       }
     ],
-    "VUE3-2.2.6": [
+    "VUE2-1.5": [
       {
-        "file": "src/utils/storage.js",
+        "file": "src/components/AppInput.vue",
         "kind": "card",
-        "note": "shallowRef 与 shallowReactive 的边界"
+        "note": "v-model 与表单控件"
       }
     ],
-    "VUE3-2.3.1": [
+    "VUE2-1.6": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "card",
+        "note": "事件处理与修饰符"
+      }
+    ],
+    "VUE2-1.7": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "card",
+        "note": "自定义指令"
+      }
+    ],
+    "VUE2-2.1": [
+      {
+        "file": "src/main.js",
+        "kind": "card",
+        "note": "data 与响应式系统边界"
+      },
       {
         "file": "src/mixins/requestRunner.js",
         "kind": "card",
-        "note": "ref 与 reactive 怎么选"
-      }
-    ],
-    "VUE3-2.3.2": [
+        "note": "data 与响应式系统边界"
+      },
       {
-        "file": "src/store/index.js",
+        "file": "src/store/modules/collections.js",
         "kind": "card",
-        "note": "toRef 是什么"
-      }
-    ],
-    "VUE3-2.3.3": [
+        "note": "data 与响应式系统边界"
+      },
       {
-        "file": "src/store/index.js",
+        "file": "src/store/modules/environments.js",
         "kind": "card",
-        "note": "toRefs 是什么"
+        "note": "data 与响应式系统边界"
+      },
+      {
+        "file": "src/store/modules/history.js",
+        "kind": "card",
+        "note": "data 与响应式系统边界"
+      },
+      {
+        "file": "src/store/modules/settings.js",
+        "kind": "card",
+        "note": "data 与响应式系统边界"
+      },
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "card",
+        "note": "data 与响应式系统边界"
       }
     ],
-    "VUE3-2.3.4": [
+    "VUE2-2.2": [
+      {
+        "file": "src/views/CollectionsView.vue",
+        "kind": "card",
+        "note": "整体替换与不可变更新"
+      },
       {
         "file": "src/views/HistoryView.vue",
         "kind": "impl",
-        "note": "响应式丢失怎么排查"
+        "note": "整体替换与不可变更新"
       }
     ],
-    "VUE3-3.1.1": [
+    "VUE2-2.3": [
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "card",
+        "note": "数组与对象的变更检测"
+      }
+    ],
+    "VUE2-2.4": [
+      {
+        "file": "src/utils/storage.js",
+        "kind": "card",
+        "note": "Object.freeze 与不可变快照"
+      }
+    ],
+    "VUE2-3.1": [
       {
         "file": "src/views/DashboardView.vue",
         "kind": "impl",
         "note": "computed 是什么"
-      }
-    ],
-    "VUE3-3.1.2": [
-      {
-        "file": "src/components/ResponsePanel.vue",
-        "kind": "impl",
-        "note": "computed 的缓存"
-      }
-    ],
-    "VUE3-3.1.3": [
+      },
       {
         "file": "src/views/HistoryView.vue",
         "kind": "impl",
-        "note": "computed 与 method 的区别"
+        "note": "computed 是什么"
       }
     ],
-    "VUE3-3.1.4": [
-      {
-        "file": "src/views/SettingsGeneralView.vue",
-        "kind": "impl",
-        "note": "可写 computed 的 get 与 set"
-      }
-    ],
-    "VUE3-3.1.5": [
-      {
-        "file": "src/views/EnvironmentsView.vue",
-        "kind": "impl",
-        "note": "computed 的依赖追踪边界"
-      }
-    ],
-    "VUE3-4.1.1": [
-      {
-        "file": "src/views/RequestDetailView.vue",
-        "kind": "impl",
-        "note": "watch 是什么"
-      }
-    ],
-    "VUE3-4.1.2": [
-      {
-        "file": "src/views/EnvironmentsView.vue",
-        "kind": "impl",
-        "note": "watch 的四种源"
-      }
-    ],
-    "VUE3-4.1.3": [
-      {
-        "file": "src/views/SettingsGeneralView.vue",
-        "kind": "impl",
-        "note": "watch 的 new 与 old"
-      }
-    ],
-    "VUE3-4.1.4": [
-      {
-        "file": "src/views/SettingsGeneralView.vue",
-        "kind": "impl",
-        "note": "watch 的 immediate"
-      }
-    ],
-    "VUE3-4.1.5": [
-      {
-        "file": "src/views/SettingsGeneralView.vue",
-        "kind": "impl",
-        "note": "watch 的 deep"
-      }
-    ],
-    "VUE3-4.1.6": [
-      {
-        "file": "src/views/RequestDetailView.vue",
-        "kind": "impl",
-        "note": "watch 监听对象属性"
-      }
-    ],
-    "VUE3-4.1.7": [
-      {
-        "file": "src/views/SettingsGeneralView.vue",
-        "kind": "card",
-        "note": "watch 的 flush 时机"
-      }
-    ],
-    "VUE3-4.1.8": [
-      {
-        "file": "src/views/EnvironmentsView.vue",
-        "kind": "impl",
-        "note": "watch 的 stop 与自动停止"
-      }
-    ],
-    "VUE3-4.2.1": [
-      {
-        "file": "src/mixins/requestRunner.js",
-        "kind": "card",
-        "note": "watchEffect 是什么"
-      }
-    ],
-    "VUE3-4.2.2": [
-      {
-        "file": "src/mixins/requestRunner.js",
-        "kind": "card",
-        "note": "watchEffect 与 watch 的区别"
-      }
-    ],
-    "VUE3-4.2.3": [
-      {
-        "file": "src/mixins/requestRunner.js",
-        "kind": "card",
-        "note": "watchEffect 的清理函数"
-      }
-    ],
-    "VUE3-5.1.1": [
-      {
-        "file": "src/App.vue",
-        "kind": "impl",
-        "note": "生命周期钩子是什么"
-      }
-    ],
-    "VUE3-5.1.2": [
-      {
-        "file": "src/components/AppShell.vue",
-        "kind": "card",
-        "note": "onMounted"
-      }
-    ],
-    "VUE3-5.1.3": [
-      {
-        "file": "src/components/ResponsePanel.vue",
-        "kind": "card",
-        "note": "onUpdated"
-      }
-    ],
-    "VUE3-5.1.4": [
-      {
-        "file": "src/components/ToastHost.vue",
-        "kind": "card",
-        "note": "onUnmounted 与清理"
-      }
-    ],
-    "VUE3-5.1.5": [
-      {
-        "file": "src/mixins/requestRunner.js",
-        "kind": "card",
-        "note": "组合式生命周期与选项式的对应"
-      }
-    ],
-    "VUE3-5.1.6": [
-      {
-        "file": "src/views/CollectionDetailView.vue",
-        "kind": "impl",
-        "note": "父子组件挂载顺序"
-      }
-    ],
-    "VUE3-6.1.1": [
-      {
-        "file": "src/views/SettingsDataView.vue",
-        "kind": "card",
-        "note": "模板 ref 是什么"
-      }
-    ],
-    "VUE3-6.1.2": [
-      {
-        "file": "src/views/SettingsDataView.vue",
-        "kind": "card",
-        "note": "模板 ref 获取 DOM"
-      }
-    ],
-    "VUE3-6.1.3": [
-      {
-        "file": "src/views/DashboardView.vue",
-        "kind": "card",
-        "note": "模板 ref 获取组件实例"
-      }
-    ],
-    "VUE3-6.1.4": [
-      {
-        "file": "src/components/AppInput.vue",
-        "kind": "card",
-        "note": "defineExpose 与组件封装边界"
-      }
-    ],
-    "VUE3-6.1.5": [
+    "VUE2-3.2": [
       {
         "file": "src/components/ResponsePanel.vue",
         "kind": "impl",
-        "note": "nextTick 是什么"
+        "note": "computed 的缓存机制"
       }
     ],
-    "VUE3-7.1.1": [
+    "VUE2-3.3": [
+      {
+        "file": "src/views/HistoryView.vue",
+        "kind": "card",
+        "note": "computed 与 method 的取舍"
+      }
+    ],
+    "VUE2-3.4": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "impl",
+        "note": "可写 computed（getter/setter）"
+      }
+    ],
+    "VUE2-3.5": [
+      {
+        "file": "src/views/EnvironmentsView.vue",
+        "kind": "impl",
+        "note": "computed 的依赖边界与副作用"
+      }
+    ],
+    "VUE2-3.6": [
+      {
+        "file": "src/mixins/requestRunner.js",
+        "kind": "card",
+        "note": "watch 的基本用法"
+      },
+      {
+        "file": "src/views/EnvironmentsView.vue",
+        "kind": "impl",
+        "note": "watch 的基本用法"
+      },
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "impl",
+        "note": "watch 的基本用法"
+      },
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "card",
+        "note": "watch 的基本用法"
+      }
+    ],
+    "VUE2-3.7": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "impl",
+        "note": "watch 的监听源：路径、函数与数组"
+      },
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "impl",
+        "note": "watch 的监听源：路径、函数与数组"
+      }
+    ],
+    "VUE2-3.8": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "impl",
+        "note": "watch 的 deep 监听"
+      }
+    ],
+    "VUE2-3.9": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "impl",
+        "note": "watch 的 immediate 与初始化时序"
+      }
+    ],
+    "VUE2-3.10": [
+      {
+        "file": "src/views/SettingsGeneralView.vue",
+        "kind": "card",
+        "note": "watch 的新旧值、异步与批处理"
+      }
+    ],
+    "VUE2-4.1": [
       {
         "file": "src/components/AppPanel.vue",
         "kind": "impl",
-        "note": "props 是什么"
+        "note": "props 是什么与单向数据流"
       }
     ],
-    "VUE3-7.1.2": [
+    "VUE2-4.2": [
       {
         "file": "src/components/AppInput.vue",
         "kind": "card",
-        "note": "defineProps 的运行时声明"
-      }
-    ],
-    "VUE3-7.1.3": [
-      {
-        "file": "src/components/AppInput.vue",
-        "kind": "card",
-        "note": "defineProps 的类型声明"
-      }
-    ],
-    "VUE3-7.1.4": [
+        "note": "props 的声明、类型与校验"
+      },
       {
         "file": "src/components/AppInput.vue",
         "kind": "impl",
-        "note": "props 是只读的"
+        "note": "props 的声明、类型与校验"
       }
     ],
-    "VUE3-7.1.5": [
+    "VUE2-4.3": [
       {
         "file": "src/components/AppPanel.vue",
         "kind": "impl",
         "note": "props 的默认值与必填"
       }
     ],
-    "VUE3-7.2.1": [
-      {
-        "file": "src/components/AppButton.vue",
-        "kind": "impl",
-        "note": "自定义事件是什么"
-      }
-    ],
-    "VUE3-7.2.2": [
+    "VUE2-4.4": [
       {
         "file": "src/components/KeyValueEditor.vue",
         "kind": "card",
-        "note": "defineEmits 的写法"
+        "note": "prop 只读与子组件回传"
       }
     ],
-    "VUE3-7.2.3": [
+    "VUE2-4.5": [
       {
         "file": "src/components/AppButton.vue",
         "kind": "impl",
-        "note": "事件名与 v-on 的大小写"
+        "note": "自定义事件与 $emit"
+      },
+      {
+        "file": "src/components/KeyValueEditor.vue",
+        "kind": "card",
+        "note": "自定义事件与 $emit"
       }
     ],
-    "VUE3-7.3.1": [
+    "VUE2-4.6": [
+      {
+        "file": "src/components/AppButton.vue",
+        "kind": "impl",
+        "note": "组件上的 v-model"
+      },
       {
         "file": "src/components/AppInput.vue",
         "kind": "card",
-        "note": "v-model 在组件上展开成什么"
-      }
-    ],
-    "VUE3-7.3.2": [
+        "note": "组件上的 v-model"
+      },
       {
         "file": "src/components/KeyValueEditor.vue",
         "kind": "card",
-        "note": "多个 v-model 与自定义 v-model 名"
+        "note": "组件上的 v-model"
       }
     ],
-    "VUE3-7.3.3": [
-      {
-        "file": "src/components/AppButton.vue",
-        "kind": "impl",
-        "note": "$attrs 是什么"
-      }
-    ],
-    "VUE3-7.3.4": [
+    "VUE2-4.7": [
       {
         "file": "src/components/AppPanel.vue",
         "kind": "impl",
-        "note": "$attrs 为什么不是响应式"
+        "note": "$attrs 与透传属性"
       }
     ],
-    "VUE3-7.3.5": [
+    "VUE2-4.8": [
       {
         "file": "src/components/AppButton.vue",
         "kind": "impl",
-        "note": "inheritAttrs 与 v-bind=\"$attrs\""
+        "note": "inheritAttrs 与多根节点限制"
       }
     ],
-    "VUE3-7.4.1": [
+    "VUE2-4.9": [
+      {
+        "file": "src/views/RequestDetailView.vue",
+        "kind": "card",
+        "note": "$refs 与 $parent/$children"
+      }
+    ],
+    "VUE2-4.10": [
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "组件注册：全局组件与局部组件"
+      }
+    ],
+    "VUE2-5.1": [
+      {
+        "file": "src/App.vue",
+        "kind": "impl",
+        "note": "生命周期总览"
+      },
+      {
+        "file": "src/main.js",
+        "kind": "card",
+        "note": "生命周期总览"
+      }
+    ],
+    "VUE2-5.2": [
       {
         "file": "src/components/AppShell.vue",
-        "kind": "impl",
-        "note": "provide/inject 的边界"
+        "kind": "card",
+        "note": "mounted 与 DOM 就绪"
       }
     ],
-    "VUE3-7.4.2": [
+    "VUE2-5.3": [
       {
-        "file": "src/views/DashboardView.vue",
-        "kind": "impl",
-        "note": "provide 的值如何保持响应式"
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "card",
+        "note": "updated 与避免更新循环"
       }
     ],
-    "VUE3-7.4.3": [
+    "VUE2-5.4": [
       {
         "file": "src/components/ToastHost.vue",
         "kind": "card",
-        "note": "mitt 事件总线"
+        "note": "beforeDestroy 与资源清理"
+      },
+      {
+        "file": "src/mixins/requestRunner.js",
+        "kind": "card",
+        "note": "beforeDestroy 与资源清理"
+      },
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "impl",
+        "note": "beforeDestroy 与资源清理"
+      },
+      {
+        "file": "src/views/EnvironmentsView.vue",
+        "kind": "impl",
+        "note": "beforeDestroy 与资源清理"
       }
     ],
-    "VUE3-7.4.4": [
+    "VUE2-5.5": [
+      {
+        "file": "src/mixins/requestRunner.js",
+        "kind": "card",
+        "note": "取消请求与竞态处理"
+      }
+    ],
+    "VUE2-5.6": [
+      {
+        "file": "src/views/CollectionDetailView.vue",
+        "kind": "card",
+        "note": "父子组件的生命周期顺序"
+      }
+    ],
+    "VUE2-5.7": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "card",
+        "note": "$nextTick 与更新队列"
+      }
+    ],
+    "VUE2-6.1": [
+      {
+        "file": "src/views/SettingsDataView.vue",
+        "kind": "card",
+        "note": "ref 获取 DOM 节点"
+      }
+    ],
+    "VUE2-6.2": [
+      {
+        "file": "src/components/AppInput.vue",
+        "kind": "card",
+        "note": "ref 获取组件实例"
+      },
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "card",
+        "note": "ref 获取组件实例"
+      }
+    ],
+    "VUE2-6.3": [
+      {
+        "file": "src/components/ResponsePanel.vue",
+        "kind": "impl",
+        "note": "ref 的封装边界与替代方案"
+      }
+    ],
+    "VUE2-7.1": [
+      {
+        "file": "src/views/DashboardView.vue",
+        "kind": "impl",
+        "note": "provide / inject 跨层注入"
+      }
+    ],
+    "VUE2-7.2": [
       {
         "file": "src/views/RequestDetailView.vue",
         "kind": "impl",
-        "note": "$refs 与 $parent 为什么不推荐"
+        "note": "让 provide 的值保持响应式"
       }
     ],
-    "VUE3-8.1.1": [
+    "VUE2-7.3": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "impl",
+        "note": "事件总线（EventBus）"
+      },
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "事件总线（EventBus）"
+      }
+    ],
+    "VUE2-7.4": [
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "inject 的默认值、命名冲突与调试"
+      }
+    ],
+    "VUE2-8.1": [
       {
         "file": "src/components/AppPanel.vue",
         "kind": "impl",
-        "note": "插槽是什么"
+        "note": "插槽基础与后备内容"
+      },
+      {
+        "file": "src/components/EmptyState.vue",
+        "kind": "impl",
+        "note": "插槽基础与后备内容"
       }
     ],
-    "VUE3-8.1.2": [
+    "VUE2-8.2": [
       {
         "file": "src/components/AppPanel.vue",
         "kind": "impl",
         "note": "具名插槽"
       }
     ],
-    "VUE3-8.1.3": [
+    "VUE2-8.3": [
       {
         "file": "src/views/RequestDetailView.vue",
         "kind": "impl",
         "note": "作用域插槽"
       }
     ],
-    "VUE3-8.1.4": [
+    "VUE2-8.4": [
       {
-        "file": "src/components/EmptyState.vue",
-        "kind": "impl",
-        "note": "$slots 判断插槽是否存在"
+        "file": "src/views/SettingsView.vue",
+        "kind": "card",
+        "note": "动态组件与 keep-alive"
       }
     ],
-    "VUE3-9.1.1": [
+    "VUE2-8.5": [
+      {
+        "file": "src/components/ToastHost.vue",
+        "kind": "card",
+        "note": "过渡与动画"
+      }
+    ],
+    "VUE2-9.1": [
       {
         "file": "src/mixins/toastMixin.js",
         "kind": "card",
-        "note": "自定义 hooks 是什么"
+        "note": "混入 mixin 基础"
       }
     ],
-    "VUE3-9.1.2": [
+    "VUE2-9.2": [
       {
         "file": "src/mixins/toastMixin.js",
         "kind": "card",
-        "note": "hooks 的调用时机"
+        "note": "mixin 的合并规则"
       }
     ],
-    "VUE3-9.1.3": [
-      {
-        "file": "src/mixins/toastMixin.js",
-        "kind": "card",
-        "note": "hooks 的清理责任"
-      }
-    ],
-    "VUE3-9.1.4": [
-      {
-        "file": "src/mixins/toastMixin.js",
-        "kind": "card",
-        "note": "hooks 与 mixin 的区别"
-      }
-    ],
-    "VUE3-10.1.1": [
+    "VUE2-9.3": [
       {
         "file": "src/filters/format.js",
-        "kind": "impl",
-        "note": "模板插值"
-      },
-      {
-        "file": "src/views/DashboardView.vue",
-        "kind": "impl",
-        "note": "模板插值"
+        "kind": "card",
+        "note": "过滤器 filters"
       }
     ],
-    "VUE3-10.1.2": [
+    "VUE2-9.4": [
       {
-        "file": "src/components/AppShell.vue",
-        "kind": "impl",
-        "note": "v-bind 与 v-on"
+        "file": "src/main.js",
+        "kind": "card",
+        "note": "插件与 Vue.use"
       }
     ],
-    "VUE3-10.2.1": [
+    "VUE2-10.1": [
       {
         "file": "src/App.vue",
         "kind": "impl",
-        "note": "单文件组件的三块"
-      }
-    ],
-    "VUE3-10.2.2": [
+        "note": "Vue 2 项目入口与 SFC 构建"
+      },
+      {
+        "file": "src/App.vue",
+        "kind": "card",
+        "note": "Vue 2 项目入口与 SFC 构建"
+      },
       {
         "file": "src/components/EmptyState.vue",
         "kind": "impl",
-        "note": "scoped 样式"
+        "note": "Vue 2 项目入口与 SFC 构建"
+      },
+      {
+        "file": "src/main.js",
+        "kind": "card",
+        "note": "Vue 2 项目入口与 SFC 构建"
       }
     ],
-    "VUE3-10.2.3": [
+    "VUE2-10.2": [
+      {
+        "file": "src/mixins/requestRunner.js",
+        "kind": "card",
+        "note": "fetch、超时与 AbortController"
+      }
+    ],
+    "VUE2-10.3": [
+      {
+        "file": "src/mixins/requestRunner.js",
+        "kind": "card",
+        "note": "请求 mixin 与 URL 组装"
+      },
       {
         "file": "index.html",
         "kind": "impl",
-        "note": "Vite 项目入口"
+        "note": "请求 mixin 与 URL 组装"
       },
       {
         "file": "vite.config.js",
         "kind": "impl",
-        "note": "Vite 项目入口"
+        "note": "请求 mixin 与 URL 组装"
+      }
+    ],
+    "VUE2-13.1": [
+      {
+        "file": "src/components/AppShell.vue",
+        "kind": "impl",
+        "note": "Vue Router 3 安装、路由表与动态参数"
+      }
+    ],
+    "VUE2-13.2": [
+      {
+        "file": "src/router/index.js",
+        "kind": "card",
+        "note": "嵌套路由与子级 router-view"
+      }
+    ],
+    "VUE2-13.3": [
+      {
+        "file": "src/views/HistoryView.vue",
+        "kind": "card",
+        "note": "编程式导航与 query"
+      }
+    ],
+    "VUE2-13.4": [
+      {
+        "file": "src/router/index.js",
+        "kind": "card",
+        "note": "路由懒加载与代码分割"
+      }
+    ],
+    "VUE2-13.5": [
+      {
+        "file": "src/router/index.js",
+        "kind": "card",
+        "note": "路由守卫：全局、路由独享与组件内"
+      }
+    ],
+    "VUE2-13.6": [
+      {
+        "file": "src/router/index.js",
+        "kind": "card",
+        "note": "meta、滚动行为与 404 兜底"
+      }
+    ],
+    "VUE2-14.1": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex state 与 mapState"
+      }
+    ],
+    "VUE2-14.2": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex getters 与派生状态"
+      }
+    ],
+    "VUE2-14.3": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex mutations 与同步提交"
+      }
+    ],
+    "VUE2-14.4": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex actions 与异步流程"
+      }
+    ],
+    "VUE2-14.5": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex modules 与命名空间"
+      }
+    ],
+    "VUE2-14.6": [
+      {
+        "file": "src/store/index.js",
+        "kind": "card",
+        "note": "Vuex 插件与 localStorage 持久化"
       }
     ]
   }

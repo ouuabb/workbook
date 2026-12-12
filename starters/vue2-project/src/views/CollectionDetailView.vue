@@ -284,7 +284,7 @@ export default {
     this.loadDraft()
   },
 
-  // @impl VUE3-5.1.6 Vue 2 对应写法是 mounted / beforeDestroy：Vue 3 的父子挂载顺序同样是“子先父后”
+  // @impl VUE2-5.4 Vue 2 对应写法是 mounted / beforeDestroy：Vue 3 的父子挂载顺序同样是“子先父后”
   // （子 onMounted → 父 onMounted），卸载时“父先子后”。Vue 2 的 mounted 也一样：
   // 本页面 mounted 执行时，内部的 AppInput/RequestMethodBadge 已经挂载完成，可以安全读取 $refs；
   // 但本页面 created 时子组件尚未创建，不要在这里访问子组件。
@@ -524,4 +524,7 @@ export default {
  * 再看 saveCollection 与 request 的 CRUD，最后看模板两栏。
 
  */
+
+// @card VUE2-5.6 父子组件的生命周期顺序
+// Vue 2 对应写法：创建/挂载：父 `beforeCreate` → 父 `created` → 父 `beforeMount` → 子创建与挂载 → 子 `mounted` → 父 `mounted`。
 </script>

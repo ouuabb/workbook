@@ -1,0 +1,897 @@
+{
+  "schema": 2,
+  "prefix": "VUE2",
+  "numberingRule": "两级：系列.原子卡；每个编号全局唯一，旧 VUE2-11/12 粗卡保留在旧容器中不复用",
+  "sourceContainer": "bad6468f-0bbf-472a-bfac-2ba4678834d9",
+  "series": [
+    {
+      "no": 1,
+      "name": "模板与指令"
+    },
+    {
+      "no": 2,
+      "name": "响应式数据"
+    },
+    {
+      "no": 3,
+      "name": "computed 与 watch"
+    },
+    {
+      "no": 4,
+      "name": "组件通信"
+    },
+    {
+      "no": 5,
+      "name": "生命周期与清理"
+    },
+    {
+      "no": 6,
+      "name": "ref 与 DOM"
+    },
+    {
+      "no": 7,
+      "name": "跨层通信与事件总线"
+    },
+    {
+      "no": 8,
+      "name": "插槽、动态组件与过渡"
+    },
+    {
+      "no": 9,
+      "name": "复用与全局 API"
+    },
+    {
+      "no": 10,
+      "name": "工程入口与请求"
+    },
+    {
+      "no": 13,
+      "name": "Vue Router 3"
+    },
+    {
+      "no": 14,
+      "name": "Vuex"
+    }
+  ],
+  "cards": [
+    {
+      "id": "VUE2-1.1",
+      "title": "插值表达式与文本输出",
+      "series": 1,
+      "concept": "Vue 2 用双大括号 `{{ }}` 把**表达式**的结果渲染成文本，表达式里可以写三元、算术、字符串方法，不能写语句。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project/src/components/AppShell.vue"
+      ],
+      "source": "a736c961-f46b-43b4-b33d-faf116b5ff01"
+    },
+    {
+      "id": "VUE2-1.2",
+      "title": "v-bind 与 v-on 的属性/事件绑定",
+      "series": 1,
+      "concept": "`v-bind:attr=\"expr\"`（简写 `:attr`）把表达式结果绑定到 HTML 属性或组件 prop；布尔属性按真值增删。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project/src/components/AppButton.vue"
+      ],
+      "source": "44ae6cd5-bf59-43b5-8606-dc28f5ecb198"
+    },
+    {
+      "id": "VUE2-1.3",
+      "title": "class 与 style 绑定",
+      "series": 1,
+      "concept": "`:class` 的结果与静态 `class` 合并；值可以是字符串、对象（键为类名、值为真值）或数组。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project/src/App.vue"
+      ],
+      "source": "835a9dd8-cddc-4380-b277-41614fea838a"
+    },
+    {
+      "id": "VUE2-1.4",
+      "title": "条件渲染、列表渲染与 key",
+      "series": 1,
+      "concept": "`v-if` 是真条件渲染，会销毁/重建组件与事件监听；`v-show` 只切换 `display`，初始渲染都会执行。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/CollectionsView.vue",
+        "starters/vue2-project/src/views/HistoryView.vue",
+        "starters/vue2-project/src/components/EmptyState.vue"
+      ],
+      "source": "efa720d3-9d28-44ec-bd6f-c4c49bce71c7"
+    },
+    {
+      "id": "VUE2-1.5",
+      "title": "v-model 与表单控件",
+      "series": 1,
+      "concept": "`v-model` 在表单元素上是语法糖：文本用 `:value` + `@input`，复选框用 `:checked` + `@change`，下拉用 `:value` + `@change`。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue"
+      ],
+      "source": "9f80e3aa-00df-4e77-9881-7c32d2ebf7d5"
+    },
+    {
+      "id": "VUE2-1.6",
+      "title": "事件处理与修饰符",
+      "series": 1,
+      "concept": "`v-on` 的值可以是方法名、内联语句或内联方法调用；方法名写法会自动传入原生事件对象。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "71ae92ed-4b94-4831-bcc0-a4a0ed12f786"
+    },
+    {
+      "id": "VUE2-1.7",
+      "title": "自定义指令",
+      "series": 1,
+      "concept": "Vue 2 指令用 `Vue.directive(name, options)` 全局注册，或组件 `directives: { name: options }` 局部注册。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "b5cd36a0-7e8c-4883-aa1a-aaea282d73cc"
+    },
+    {
+      "id": "VUE2-2.1",
+      "title": "data 与响应式系统边界",
+      "series": 2,
+      "concept": "Vue 2 在实例初始化时用 `Object.defineProperty` 递归把 `data` 的已有属性转成 getter/setter，依赖收集发生在**读取**时。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/store/modules/settings.js",
+        "starters/vue2-project/src/utils/storage.js"
+      ],
+      "source": "156373bb-4254-4aae-9a2d-370c017e5762"
+    },
+    {
+      "id": "VUE2-2.2",
+      "title": "整体替换与不可变更新",
+      "series": 2,
+      "concept": "Vue 2 侦测不到「原地改对象/数组内部」，但一定能侦测到**引用替换**：`this.list = nextList`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/CollectionsView.vue",
+        "starters/vue2-project/src/store/modules/collections.js"
+      ],
+      "source": "d5320ff5-bd9d-41e4-8f83-0edfd7d81a12"
+    },
+    {
+      "id": "VUE2-2.3",
+      "title": "数组与对象的变更检测",
+      "series": 2,
+      "concept": "Vue 2 对数组的 7 个变更方法做了包裹：`push`、`pop`、`shift`、`unshift`、`splice`、`sort`、`reverse`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/store/modules/collections.js",
+        "starters/vue2-project/src/store/modules/history.js"
+      ],
+      "source": "bdc12601-5ca0-4ee7-96ef-bafadc9fe40f"
+    },
+    {
+      "id": "VUE2-2.4",
+      "title": "Object.freeze 与不可变快照",
+      "series": 2,
+      "concept": "`Object.freeze(obj)` 让对象不可新增/删除/修改属性；Vue 2 检测到冻结对象会**跳过**响应式转换以省开销。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/utils/storage.js",
+        "starters/vue2-project/src/store/plugins/persist.js"
+      ],
+      "source": "8bfbc026-5661-4187-a8d4-2ed56f3a21de"
+    },
+    {
+      "id": "VUE2-3.1",
+      "title": "computed 是什么",
+      "series": 3,
+      "concept": "`computed` 声明**由响应式数据推导**的值；模板里像普通属性一样访问，不带括号。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue"
+      ],
+      "source": "2820bc10-46bd-4e58-879d-6cb000dde9b6"
+    },
+    {
+      "id": "VUE2-3.2",
+      "title": "computed 的缓存机制",
+      "series": 3,
+      "concept": "computed 的 getter 第一次被读取时求值，并把结果缓存；之后读取直接返回缓存，直到依赖变化。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/views/DashboardView.vue"
+      ],
+      "source": "c5a3c2c2-aafc-44ad-905e-7e00395b8525"
+    },
+    {
+      "id": "VUE2-3.3",
+      "title": "computed 与 method 的取舍",
+      "series": 3,
+      "concept": "computed 有缓存、无参数、依赖响应式数据；method 每次调用都执行、可传参、无缓存。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/HistoryView.vue",
+        "starters/vue2-project/src/components/ResponsePanel.vue"
+      ],
+      "source": "75bef880-04a9-4132-9879-e44eae247b46"
+    },
+    {
+      "id": "VUE2-3.4",
+      "title": "可写 computed（getter/setter）",
+      "series": 3,
+      "concept": "computed 可以写成对象：`{ get() {...}, set(value) {...} }`，从而支持 `v-model` 双向绑定。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/store/modules/settings.js"
+      ],
+      "source": "e718555e-76e2-4d93-8714-d7d6c9cefa2e"
+    },
+    {
+      "id": "VUE2-3.5",
+      "title": "computed 的依赖边界与副作用",
+      "series": 3,
+      "concept": "computed 的依赖是 getter 执行时**实际读取**的响应式属性；条件分支里没读到的属性不会成为依赖。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/store/modules/environments.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "995f9734-4e09-46fc-afb5-89d80102a933"
+    },
+    {
+      "id": "VUE2-3.6",
+      "title": "watch 的基本用法",
+      "series": 3,
+      "concept": "`watch` 监听一个响应式来源，变化时执行回调 `handler(newValue, oldValue)`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/mixins/requestRunner.js"
+      ],
+      "source": "5628d1c7-40eb-4035-8a87-f1356c3a202a"
+    },
+    {
+      "id": "VUE2-3.7",
+      "title": "watch 的监听源：路径、函数与数组",
+      "series": 3,
+      "concept": "字符串路径：`'form.timeout'` 监听嵌套属性，等价于读取 `this.form.timeout`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/EnvironmentsView.vue",
+        "starters/vue2-project/src/store/modules/environments.js"
+      ],
+      "source": "0b37a9be-b852-4687-9cc4-1278318ea1e6"
+    },
+    {
+      "id": "VUE2-3.8",
+      "title": "watch 的 deep 监听",
+      "series": 3,
+      "concept": "`deep: true` 让 watcher 递归遍历对象/数组，任一嵌套属性变化都触发回调。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/EnvironmentsView.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue"
+      ],
+      "source": "edc155dc-126e-4d95-9d6f-107aabf79023"
+    },
+    {
+      "id": "VUE2-3.9",
+      "title": "watch 的 immediate 与初始化时序",
+      "series": 3,
+      "concept": "`immediate: true` 让 watcher 在创建时立刻以当前值执行一次 handler，`oldValue` 为 `undefined`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/store/index.js"
+      ],
+      "source": "2ab284a0-d974-4a0d-ae12-d941d2f7734f"
+    },
+    {
+      "id": "VUE2-3.10",
+      "title": "watch 的新旧值、异步与批处理",
+      "series": 3,
+      "concept": "同一轮事件循环里多次修改同一数据，watcher 回调默认只执行一次（Vue 2 的异步更新队列）。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/mixins/requestRunner.js"
+      ],
+      "source": "a3523555-4797-48c9-afc3-88b2e218df0e"
+    },
+    {
+      "id": "VUE2-4.1",
+      "title": "props 是什么与单向数据流",
+      "series": 4,
+      "concept": "props 是父组件传给子组件的**只读输入**；子组件通过 `props` 选项声明，模板里像 data 一样使用。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue"
+      ],
+      "source": "ef128e31-868f-4476-85d0-dac8f34e23c8"
+    },
+    {
+      "id": "VUE2-4.2",
+      "title": "props 的声明、类型与校验",
+      "series": 4,
+      "concept": "数组写法 `props: ['value', 'disabled']` 最简单，但没有类型与默认值；生产项目用对象写法。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/RequestMethodBadge.vue"
+      ],
+      "source": "587f2604-9ba0-40c8-bd30-3f0cba0bda30"
+    },
+    {
+      "id": "VUE2-4.3",
+      "title": "props 的默认值与必填",
+      "series": 4,
+      "concept": "`required: true` 表示父组件必须传；缺失时开发环境告警，但组件仍会渲染（值为 `undefined`）。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/AppButton.vue"
+      ],
+      "source": "f9adf0c7-7752-4ea3-804f-29e613169ed2"
+    },
+    {
+      "id": "VUE2-4.4",
+      "title": "prop 只读与子组件回传",
+      "series": 4,
+      "concept": "prop 只读是**约定 + 开发期警告**，不是运行时冻结；对象/数组内部仍可被修改。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/views/EnvironmentsView.vue"
+      ],
+      "source": "9d9ff2b9-11e3-421c-bd28-054ed7969db0"
+    },
+    {
+      "id": "VUE2-4.5",
+      "title": "自定义事件与 $emit",
+      "series": 4,
+      "concept": "子组件用 `this.$emit('event-name', payload)` 触发自定义事件；父组件用 `@event-name=\"handler\"` 监听。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppButton.vue",
+        "starters/vue2-project/src/components/ToastHost.vue"
+      ],
+      "source": "741432fb-e38e-47d9-96b9-f764bb9c5048"
+    },
+    {
+      "id": "VUE2-4.6",
+      "title": "组件上的 v-model",
+      "series": 4,
+      "concept": "组件 `v-model=\"x\"` 在 Vue 2 默认展开为 `:value=\"x\"` + `@input=\"x = $event\"`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/KeyValueEditor.vue",
+        "starters/vue2-project/src/components/AppInput.vue"
+      ],
+      "source": "2aeab453-c4b9-4b5c-b9c0-975895ae3ac4"
+    },
+    {
+      "id": "VUE2-4.7",
+      "title": "$attrs 与透传属性",
+      "series": 4,
+      "concept": "父组件传给子组件、但**没有声明为 prop** 的属性会进入 `this.$attrs`（Vue 2.4+）。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/AppButton.vue"
+      ],
+      "source": "f89d50a3-b1d8-4f74-9621-66fb857d5aaa"
+    },
+    {
+      "id": "VUE2-4.8",
+      "title": "inheritAttrs 与多根节点限制",
+      "series": 4,
+      "concept": "Vue 2 组件**必须只有一个根元素**；多根节点会编译/运行时报错（Vue 3 才支持 Fragment）。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue"
+      ],
+      "source": "9fb9b705-eadc-49ef-84f6-58cf229d7ffc"
+    },
+    {
+      "id": "VUE2-4.9",
+      "title": "$refs 与 $parent/$children",
+      "series": 4,
+      "concept": "`ref=\"name\"` 在原生元素上得到 DOM 节点，在组件上得到组件实例；通过 `this.$refs.name` 访问。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/components/AppInput.vue"
+      ],
+      "source": "fbeb7010-0f73-4b42-a9f8-6c0ce9fe83b4"
+    },
+    {
+      "id": "VUE2-4.10",
+      "title": "组件注册：全局组件与局部组件",
+      "series": 4,
+      "concept": "局部注册：在组件选项 `components: { AppShell, AppButton }` 中声明，只在该组件模板可用。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project/src/App.vue"
+      ],
+      "source": "e1cc63ef-35fd-47b1-9216-6283996122b7"
+    },
+    {
+      "id": "VUE2-5.1",
+      "title": "生命周期总览",
+      "series": 5,
+      "concept": "Vue 2 实例生命周期：`beforeCreate` → `created` → `beforeMount` → `mounted` → `beforeUpdate` → `updated` → `beforeDestroy` → `destroyed`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project/src/main.js"
+      ],
+      "source": "e06ff80c-f841-4fc4-b151-4075967c600c"
+    },
+    {
+      "id": "VUE2-5.2",
+      "title": "mounted 与 DOM 就绪",
+      "series": 5,
+      "concept": "`mounted` 在组件首次渲染的 DOM 插入父节点后调用；此时 `$el`、`$refs` 可用。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppShell.vue",
+        "starters/vue2-project/src/components/AppInput.vue"
+      ],
+      "source": "4deb0a93-4f16-4f61-bc63-709b61674bf3"
+    },
+    {
+      "id": "VUE2-5.3",
+      "title": "updated 与避免更新循环",
+      "series": 5,
+      "concept": "`beforeUpdate` 在数据变化后、虚拟 DOM 重新渲染前调用；`updated` 在重新渲染并打补丁后调用。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/components/ToastHost.vue"
+      ],
+      "source": "3e9f1b22-ec83-4173-b780-083821b68e10"
+    },
+    {
+      "id": "VUE2-5.4",
+      "title": "beforeDestroy 与资源清理",
+      "series": 5,
+      "concept": "`beforeDestroy` 在实例销毁前调用，此时 `this` 仍可用；适合清理定时器、事件监听、事件总线订阅、第三方实例。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/ToastHost.vue",
+        "starters/vue2-project/src/mixins/toastMixin.js"
+      ],
+      "source": "ed3776e6-05dd-475a-82fa-71000d7a638c"
+    },
+    {
+      "id": "VUE2-5.5",
+      "title": "取消请求与竞态处理",
+      "series": 5,
+      "concept": "`fetch` 用 `AbortController` 取消；`controller.abort()` 会让 promise 以 `AbortError` 拒绝。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "517dca85-7e18-4b57-8a42-c2a88ba21f18"
+    },
+    {
+      "id": "VUE2-5.6",
+      "title": "父子组件的生命周期顺序",
+      "series": 5,
+      "concept": "创建/挂载：父 `beforeCreate` → 父 `created` → 父 `beforeMount` → 子创建与挂载 → 子 `mounted` → 父 `mounted`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/CollectionDetailView.vue",
+        "starters/vue2-project/src/components/AppPanel.vue"
+      ],
+      "source": "6830fdac-8d51-4526-b665-94cc9c756ddd"
+    },
+    {
+      "id": "VUE2-5.7",
+      "title": "$nextTick 与更新队列",
+      "series": 5,
+      "concept": "Vue 2 的 DOM 更新是异步批处理的：数据变化后不会立刻改 DOM，而是把 watcher 推入队列，在微任务里 flush。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/ResponsePanel.vue",
+        "starters/vue2-project/src/components/AppInput.vue"
+      ],
+      "source": "803e6cfb-2b6e-4ece-9785-23cef41fa051"
+    },
+    {
+      "id": "VUE2-6.1",
+      "title": "ref 获取 DOM 节点",
+      "series": 6,
+      "concept": "在原生元素上写 `ref=\"name\"`，`this.$refs.name` 得到该 DOM 元素。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsDataView.vue",
+        "starters/vue2-project/src/components/AppInput.vue"
+      ],
+      "source": "0073ae68-f552-4b56-bcb6-ea30cfb1ae57"
+    },
+    {
+      "id": "VUE2-6.2",
+      "title": "ref 获取组件实例",
+      "series": 6,
+      "concept": "在组件标签上写 `ref=\"panel\"`，`this.$refs.panel` 得到子组件实例，可访问其 data、computed、methods。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project/src/components/ResponsePanel.vue"
+      ],
+      "source": "0eac969c-f24b-49fb-bea7-065269558135"
+    },
+    {
+      "id": "VUE2-6.3",
+      "title": "ref 的封装边界与替代方案",
+      "series": 6,
+      "concept": "ref 会穿透组件封装，让父组件依赖子组件内部结构；能用 props/events 表达的关系不要用 ref。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppInput.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue"
+      ],
+      "source": "3ce73de4-3ba5-4b21-b266-4b6271a46035"
+    },
+    {
+      "id": "VUE2-7.1",
+      "title": "provide / inject 跨层注入",
+      "series": 7,
+      "concept": "祖先组件用 `provide` 提供值，任意深度的后代用 `inject` 注入，跳过中间层 props。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/App.vue",
+        "starters/vue2-project/src/components/AppShell.vue"
+      ],
+      "source": "6ab2a3e5-d3ae-41e0-8100-7145fd9caa82"
+    },
+    {
+      "id": "VUE2-7.2",
+      "title": "让 provide 的值保持响应式",
+      "series": 7,
+      "concept": "Vue 2 的 `provide` 本身不会把普通值变成响应式；它只是把对象引用传给后代。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/DashboardView.vue",
+        "starters/vue2-project/src/App.vue"
+      ],
+      "source": "a944a9b0-1851-4a45-b7bc-369e27421223"
+    },
+    {
+      "id": "VUE2-7.3",
+      "title": "事件总线（EventBus）",
+      "series": 7,
+      "concept": "事件总线是一个空的 Vue 实例：`export const bus = new Vue()`，用 `$on`/`$emit`/`$off` 通信。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project/src/components/ToastHost.vue"
+      ],
+      "source": "90dd73dd-8bca-405b-9bfb-ba60a64f0d90"
+    },
+    {
+      "id": "VUE2-7.4",
+      "title": "inject 的默认值、命名冲突与调试",
+      "series": 7,
+      "concept": "`inject` 的完整写法是 `{ 本地名: { from: '提供名', default: 值或工厂函数 } }`，简写为数组时本地名与提供名相同。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project-exercises/src/components/AppShell.vue",
+        "starters/vue2-project/src/App.vue"
+      ],
+      "source": "76273cd7-f89b-478b-9108-bd50f51d2e23"
+    },
+    {
+      "id": "VUE2-8.1",
+      "title": "插槽基础与后备内容",
+      "series": 8,
+      "concept": "`<slot>` 是内容分发出口；父组件写在子组件标签内的内容会替换 `<slot>`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue"
+      ],
+      "source": "89157e63-9644-4921-9a7c-a99a54e1a324"
+    },
+    {
+      "id": "VUE2-8.2",
+      "title": "具名插槽",
+      "series": 8,
+      "concept": "子组件用 `<slot name=\"footer\">` 声明具名出口；没有 name 的是默认插槽。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/components/AppPanel.vue",
+        "starters/vue2-project/src/components/EmptyState.vue"
+      ],
+      "source": "f8e0bdfd-8d20-41de-9291-29b5a4c01fad"
+    },
+    {
+      "id": "VUE2-8.3",
+      "title": "作用域插槽",
+      "series": 8,
+      "concept": "子组件在 `<slot :row=\"row\" :index=\"index\">` 上把数据「传回」父组件，父组件用 `v-slot:default=\"slotProps\"` 接收。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/RequestDetailView.vue",
+        "starters/vue2-project/src/components/KeyValueEditor.vue"
+      ],
+      "source": "76d68ebf-0817-4cb6-9b28-0d129dbcbb10"
+    },
+    {
+      "id": "VUE2-8.4",
+      "title": "动态组件与 keep-alive",
+      "series": 8,
+      "concept": "`<component :is=\"currentView\">` 按变量切换组件；`is` 可以是组件名、组件选项对象或异步组件。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsView.vue",
+        "starters/vue2-project/src/router/index.js"
+      ],
+      "source": "fb467e75-0314-4d5c-bb0e-a3334b167dbd"
+    },
+    {
+      "id": "VUE2-8.5",
+      "title": "过渡与动画",
+      "series": 8,
+      "concept": "`<transition>` 包裹单个元素/组件，在 `v-if`、`v-show`、动态组件切换时应用进入/离开过渡。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/components/ToastHost.vue",
+        "starters/vue2-project/src/views/CollectionsView.vue"
+      ],
+      "source": "42c810b1-f7b8-4c38-b4fb-ee7a7292875a"
+    },
+    {
+      "id": "VUE2-9.1",
+      "title": "混入 mixin 基础",
+      "series": 9,
+      "concept": "`mixins: [mixin]` 把 mixin 的 data、methods、computed、生命周期合并进组件。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project/src/mixins/requestRunner.js"
+      ],
+      "source": "ad2a9f5a-1ed9-481a-a77f-cc5d16a4ee7d"
+    },
+    {
+      "id": "VUE2-9.2",
+      "title": "mixin 的合并规则",
+      "series": 9,
+      "concept": "data：递归合并，组件数据优先；同名键以组件为准。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/toastMixin.js",
+        "starters/vue2-project/src/mixins/requestRunner.js"
+      ],
+      "source": "843b16a1-2744-49b1-a2ce-7fe9dd90c0ac"
+    },
+    {
+      "id": "VUE2-9.3",
+      "title": "过滤器 filters",
+      "series": 9,
+      "concept": "Vue 2 支持 `{{ value | filterName }}` 与 `v-bind:attr=\"value | filterName\"`；过滤器可串联、可传参。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/filters/format.js",
+        "starters/vue2-project/src/views/HistoryView.vue"
+      ],
+      "source": "b8b9002c-00bb-4387-8439-31d6b8477fea"
+    },
+    {
+      "id": "VUE2-9.4",
+      "title": "插件与 Vue.use",
+      "series": 9,
+      "concept": "插件是一个对象/函数，暴露 `install(Vue, options)`；用 `Vue.use(plugin, options)` 安装。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project/src/filters/format.js"
+      ],
+      "source": "a961ee9d-475d-4b30-af81-d1b228f0379f"
+    },
+    {
+      "id": "VUE2-10.1",
+      "title": "Vue 2 项目入口与 SFC 构建",
+      "series": 10,
+      "concept": "Vue 2 入口：`import Vue from 'vue'` → 安装插件 → `new Vue({ render: h => h(App) }).$mount('#app')`。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project/vite.config.js",
+        "starters/vue2-project/package.json"
+      ],
+      "source": "93078807-4bb4-4758-a6dd-87043095e65e"
+    },
+    {
+      "id": "VUE2-10.2",
+      "title": "fetch、超时与 AbortController",
+      "series": 10,
+      "concept": "`fetch` 基于 Promise，网络错误才 reject；HTTP 4xx/5xx 仍 resolve，需要自己检查 `response.ok`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project/src/api/http.js"
+      ],
+      "source": "f1cde485-0d89-4950-b88c-6da918fba8c0"
+    },
+    {
+      "id": "VUE2-10.3",
+      "title": "请求 mixin 与 URL 组装",
+      "series": 10,
+      "concept": "请求 mixin 把 `loading`、`result`、`error`、`send`、`cancel` 收敛到一处，视图只负责表单与展示。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/mixins/requestRunner.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "6c6d1150-fc6e-4e4d-83a9-14c757bf2163"
+    },
+    {
+      "id": "VUE2-13.1",
+      "title": "Vue Router 3 安装、路由表与动态参数",
+      "series": 13,
+      "concept": "Vue Router 3 是 Vue 2 的官方路由：`Vue.use(VueRouter)` → `new VueRouter({ routes })` → 注入根实例。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/router/index.js",
+        "starters/vue2-project/src/main.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "3308244e-d2eb-4277-906c-40da5bdd401c"
+    },
+    {
+      "id": "VUE2-13.2",
+      "title": "嵌套路由与子级 router-view",
+      "series": 13,
+      "concept": "`children` 声明子路由，子路由的 `path` 不带前导 `/` 时相对父路径拼接。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/router/index.js",
+        "starters/vue2-project/src/views/SettingsView.vue"
+      ],
+      "source": "1dd4246c-5bc9-4db7-ba29-6348c5b80834"
+    },
+    {
+      "id": "VUE2-13.3",
+      "title": "编程式导航与 query",
+      "series": 13,
+      "concept": "`this.$router.push(location)` 新增历史记录；`replace` 替换当前记录；`go(n)` 前进/后退。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/NotFoundView.vue",
+        "starters/vue2-project/src/views/HistoryView.vue"
+      ],
+      "source": "845f4a5a-8ef0-4d75-b9c5-ea37d84020df",
+      "verification": "练习版 src/views/NotFoundView.vue 的 @card；this.$route.query 与 $router.push 均可用"
+    },
+    {
+      "id": "VUE2-13.4",
+      "title": "路由懒加载与代码分割",
+      "series": 13,
+      "concept": "路由组件用 `() => import('@/views/Xxx.vue')`，打包器把每个动态 import 拆成独立 chunk。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/router/index.js",
+        "starters/vue2-project/vite.config.js"
+      ],
+      "source": "45fb6237-fa07-4166-a5e0-56cf79b6e73d"
+    },
+    {
+      "id": "VUE2-13.5",
+      "title": "路由守卫：全局、路由独享与组件内",
+      "series": 13,
+      "concept": "全局：`beforeEach`、`beforeResolve`、`afterEach`；每个导航都会经过。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/router/index.js",
+        "starters/vue2-project/src/views/RequestDetailView.vue"
+      ],
+      "source": "439ca0c8-a5c2-48ce-9559-12002a5bba93"
+    },
+    {
+      "id": "VUE2-13.6",
+      "title": "meta、滚动行为与 404 兜底",
+      "series": 13,
+      "concept": "`meta` 是路由记录上的自定义元信息，守卫里通过 `to.meta` 读取（标题、鉴权、面包屑）。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/router/index.js",
+        "starters/vue2-project/src/views/NotFoundView.vue"
+      ],
+      "source": "52bf50d1-f514-4864-9e40-ec0b553aaa68"
+    },
+    {
+      "id": "VUE2-14.1",
+      "title": "Vuex state 与 mapState",
+      "series": 14,
+      "concept": "Vuex 是 Vue 2 的官方状态管理：单一状态树 `state`，组件通过 `this.$store.state` 读取。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/store/index.js"
+      ],
+      "source": "40a7b1f7-11a9-4083-88a4-23af12016dd9",
+      "verification": "练习版 src/store/index.js 的 @card；SettingsGeneralView 用 mapState('settings', [...]) 读取设置"
+    },
+    {
+      "id": "VUE2-14.2",
+      "title": "Vuex getters 与派生状态",
+      "series": 14,
+      "concept": "getters 是 store 的计算属性：`getters: { done: state => ... }`，结果按依赖缓存。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/store/index.js",
+        "starters/vue2-project/src/views/HistoryView.vue"
+      ],
+      "source": "a4b6ef59-4d3e-4354-9813-2b8081ecbb80"
+    },
+    {
+      "id": "VUE2-14.3",
+      "title": "Vuex mutations 与同步提交",
+      "series": 14,
+      "concept": "修改 state 的唯一合法入口是 mutation：`commit('TYPE', payload)`。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsDataView.vue",
+        "starters/vue2-project/src/store/modules/settings.js"
+      ],
+      "source": "50f0cc7e-3180-4594-9a01-c1fef9772185",
+      "verification": "练习版 src/store/modules/history.js 的 @todo；commit 后 devtools 可追踪"
+    },
+    {
+      "id": "VUE2-14.4",
+      "title": "Vuex actions 与异步流程",
+      "series": 14,
+      "concept": "action 处理异步：`actions: { load({ commit, state, dispatch, getters, rootState }, payload) {} }`。",
+      "coverage_level": "referenced",
+      "project_refs": [
+        "starters/vue2-project/src/views/SettingsGeneralView.vue",
+        "starters/vue2-project/src/store/modules/settings.js"
+      ],
+      "source": "d6dfc24d-9262-44bd-bce5-4840519d04df",
+      "verification": "练习版 src/store/index.js 的 @card；视图通过 dispatch 触发异步 action"
+    },
+    {
+      "id": "VUE2-14.5",
+      "title": "Vuex modules 与命名空间",
+      "series": 14,
+      "concept": "`modules: { settings, collections }` 把大 store 拆成模块；`namespaced: true` 后 commit/dispatch 要带模块前缀。",
+      "coverage_level": "implemented",
+      "project_refs": [
+        "starters/vue2-project/src/store/modules/settings.js",
+        "starters/vue2-project/src/store/index.js",
+        "starters/vue2-project/src/views/SettingsGeneralView.vue"
+      ],
+      "source": "846add5b-76de-4eba-a2d2-0288f6cb0824",
+      "verification": "练习版 src/store/index.js 的 @card；settings 模块 namespaced:true，调用带 settings/ 前缀"
+    },
+    {
+      "id": "VUE2-14.6",
+      "title": "Vuex 插件与 localStorage 持久化",
+      "series": 14,
+      "concept": "插件是函数：`store => { store.subscribe((mutation, state) => ...) }`，在 `plugins` 数组注册。",
+      "coverage_level": "exercised",
+      "project_refs": [
+        "starters/vue2-project/src/store/index.js",
+        "starters/vue2-project/src/store/plugins/persist.js",
+        "starters/vue2-project/src/utils/storage.js"
+      ],
+      "source": "29eb5f9f-cd31-4e00-b72f-4883c8b2b7a9"
+    }
+  ]
+}

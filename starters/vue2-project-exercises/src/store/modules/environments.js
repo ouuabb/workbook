@@ -33,7 +33,7 @@ export function createEnvironmentsState(persisted) {
   }
 }
 
-// @card VUE3-2.1.5 Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，
+// @card VUE2-2.1 Vue 2 对应写法是“直接引用 state 对象”：Vue 3 的 ref 嵌进 reactive 会自动解包，
 // 访问时不用 .value；Vue 2 没有这层包装，activeId 与 environments 都是普通属性，
 // 在 getter 里直接 currentState.environments 读取即可，不存在解包/不解包的差异。
 const state = createEnvironmentsState()
@@ -58,7 +58,7 @@ export default {
     }
   },
 
-  // TODO [阶段 7 · 环境变量] @todo VUE3-3.1.5
+  // TODO [阶段 7 · 环境变量] @todo VUE2-3.5
   // 目标：让“当前激活环境”成为可追踪的派生值——getter active 只依赖 activeId 与 environments，切换后所有读取方自动更新
   // 输入：SET_ACTIVE 的 id、state.activeId、state.environments、variables 数组
   // 输出：active 返回对应环境对象（不存在时 null）；activeLabel 形如「httpbin（2 个变量）」；SET_ACTIVE 同时同步每个环境的 active 镜像

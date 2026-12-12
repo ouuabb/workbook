@@ -44,7 +44,7 @@ export function createStore() {
     // 与 settings.theme 两处读写同一份数据。
     state: {},
 
-    // TODO [阶段 2 · 状态与持久化] @todo VUE3-3.1.1
+    // TODO [阶段 2 · 状态与持久化] @todo VUE2-14.2
     // 目标：用根 getters 把模块 getter 汇总成组件直接可用的只读视图（collectionCount/totalRequests/activeEnvironment…）
     // 输入：state（根 state 为空，字段都在命名空间模块里）、getters、persisted 快照
     // 输出：activeEnvironment、activeEnvironmentName、collectionCount、totalRequests、historyCount、settings
@@ -93,14 +93,19 @@ export function createStore() {
 // 应用只用一个 store 实例；命名导出供测试/重置使用。
 const store = createStore()
 
-// @card VUE3-2.3.2 Vue 2 对应写法是 mapGetters / 手写 computed：Vue 3 的 toRef(state, 'x') 把某个属性
 // 取成独立的 ref，原对象变化时 ref 同步；Vue 2 里等价的“单个属性引用”是 mapGetters：
 //   computed: { active: mapGetters(['activeEnvironment']).activeEnvironment }
 // 生成的是 computed getter，读取时永远取最新值，且不需要 .value。
 export default store
 
-// @card VUE3-2.3.3 Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)
+// @card VUE2-14.1 Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)
 // 把整个对象拆成一组 ref，解构后仍保持响应式；Vue 2 的对应物是
 //   computed: { ...mapState('settings', ['theme', 'density']) }
 // 展开后每个字段都是独立 computed，模板/JS 里直接写 this.theme。
 // 两者的共同点：解构本身会“断开”响应式，必须借助 mapXxx/toRefs 这类工具重新接上。
+
+/*
+ * 只读卡补充：
+ * @card VUE2-14.4 Vuex actions：Vue 2 里 action 收到 context（含 commit/dispatch/state），异步完成后 commit mutation；组件用 mapActions 或 dispatch。
+ * @card VUE2-14.5 Vuex modules：Vue 2 的 modules 默认共享根 state，namespaced:true 后 action/mutation/getter 都要带模块前缀。
+ */

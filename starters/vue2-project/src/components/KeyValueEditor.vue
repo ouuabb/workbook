@@ -114,7 +114,7 @@ import { createId } from '@/utils/id'
 export default {
   name: 'KeyValueEditor',
 
-  // @card VUE3-7.3.2 Vue 2 对应写法是 model 选项：Vue 3 通过 v-model:rows="draft.headers"（参数化 v-model）
+  // @card VUE2-4.6 Vue 2 对应写法是 model 选项：Vue 3 通过 v-model:rows="draft.headers"（参数化 v-model）
   // 支持多个具名 v-model；Vue 2 一个组件只能有一个 v-model，想换 prop/event 名必须写
   // model: { prop: 'rows', event: 'change' }。本组件的 v-model 因此展开为 :rows + @change，
   // 而不是默认的 :value + @input——这正是 model 选项存在的意义。
@@ -124,7 +124,7 @@ export default {
   },
 
   props: {
-    // @card VUE3-2.2.3 Vue 2 对应写法是“data() 的深层递归 getter/setter”：Vue 3 的 reactive(obj) 返回深层代理，
+    // @card VUE2-2.3 Vue 2 对应写法是“data() 的深层递归 getter/setter”：Vue 3 的 reactive(obj) 返回深层代理，
     // 嵌套对象/数组的读写都会被拦截；Vue 2 在组件初始化时递归遍历 data（以及 props 对象）的每一层，
     // 用 Object.defineProperty 逐个属性安装 getter/setter，数组则重写 push/splice 等方法。
     // 因此 row.key 的修改在 Vue 2 里也能触发更新；但跨组件直接改 prop 仍然违反单向数据流，
@@ -185,7 +185,7 @@ export default {
       this.emitChange(nextRows)
     },
 
-    // @card VUE3-7.2.2 Vue 2 对应写法是 this.$emit('change', rows) + model 选项：Vue 3 的 defineEmits
+    // @card VUE2-4.5 Vue 2 对应写法是 this.$emit('change', rows) + model 选项：Vue 3 的 defineEmits
     // 会声明事件名与负载类型，父级监听同名事件；Vue 2 没有声明步骤，$emit 的事件名必须与父级
     // v-on 完全一致（含大小写），建议统一用 kebab-case。这里事件名 change 由 model.event 指定。
     emitChange(rows) {
@@ -245,6 +245,9 @@ export default {
  * 4）空数组时显示空状态。
 
  */
+
+// @card VUE2-4.4 prop 只读与子组件回传
+// Vue 2 对应写法：prop 只读是**约定 + 开发期警告**，不是运行时冻结；对象/数组内部仍可被修改。
 </script>
 
 <style scoped>

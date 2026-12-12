@@ -44,7 +44,7 @@ export function createSettingsState(persisted) {
   }
 }
 
-// @card VUE3-2.1.1 Vue 2 对应写法是 data() 返回对象：Vue 3 的 ref 把值包成 { value }，需要 ref() 声明、
+// @card VUE2-2.1 Vue 2 对应写法是 data() 返回对象：Vue 3 的 ref 把值包成 { value }，需要 ref() 声明、
 // .value 读写；Vue 2 的响应式数据来自组件 data()（或 Vuex state），模板里直接写 theme，
 // 不需要也不存在 .value。本模块的 state.settings 就是 Vue 2 版本的“一个响应式对象”。
 const state = createSettingsState()
@@ -67,7 +67,7 @@ export default {
   },
 
   mutations: {
-    // @card VUE3-2.2.2 Vue 2 对应写法是 data() 必须返回对象：Vue 3 的 reactive 只能接收对象/数组，
+    // @card VUE2-2.1 Vue 2 对应写法是 data() 必须返回对象：Vue 3 的 reactive 只能接收对象/数组，
     // 传数字会警告并返回原值；Vue 2 的 data 同样要求“返回一个对象”，把每个字段作为对象的属性，
     // 所以 theme/density/timeoutMs/historyLimit 这些标量都挂在同一个 settings 对象上。
     SET_SETTINGS(currentState, patch) {

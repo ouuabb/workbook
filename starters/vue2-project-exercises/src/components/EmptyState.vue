@@ -54,7 +54,7 @@ export default {
   },
 
   computed: {
-    // TODO [阶段 8 · 组件通信] @todo VUE3-8.1.4
+    // TODO [阶段 8 · 组件通信] @todo VUE2-8.1
     // 目标：用 this.$slots 判断父级是否传入默认插槽，并据此调整内边距
     // 输入：父级是否在 <EmptyState> 内写了默认插槽内容
     // 输出：hasDefaultSlot 布尔值，模板根节点 class 出现 empty-with-slot
@@ -70,7 +70,7 @@ export default {
 
 <style scoped>
 /*
- * @card VUE3-10.2.2 scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，
+ * @card VUE2-10.1 scoped 样式：Vue 2 与 Vue 3 的 scoped 原理相同——编译时给元素加 data-v-xxx 属性，
  * 并把选择器改写成 `.empty[data-v-xxx]`。区别在于 Vue 3 支持 :deep()/::v-deep 的新写法；
  * Vue 2.7 同时支持 ::v-deep 与 :deep()。本样式只作用于本组件的根元素，不会影响父级布局。
  */

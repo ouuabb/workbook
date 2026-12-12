@@ -285,3 +285,15 @@ export default router
 
 
  */
+
+// @card VUE2-13.2 嵌套路由与子级 router-view
+// Vue 2 对应写法：`children` 声明子路由，子路由的 `path` 不带前导 `/` 时相对父路径拼接。
+
+// @card VUE2-13.4 路由懒加载与代码分割
+// Vue 2 对应写法：路由组件用 `() => import('@/views/Xxx.vue')`，打包器把每个动态 import 拆成独立 chunk。
+
+// @card VUE2-13.5 路由守卫：全局、路由独享与组件内
+// Vue 2 对应写法：全局：`beforeEach`、`beforeResolve`、`afterEach`；每个导航都会经过。
+
+// @card VUE2-13.6 meta、滚动行为与 404 兜底
+// Vue 2 对应写法：`meta` 是路由记录上的自定义元信息，守卫里通过 `to.meta` 读取（标题、鉴权、面包屑）。

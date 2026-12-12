@@ -256,7 +256,7 @@ export default {
       return this.active ? this.enabledCount(this.active) : 0
     },
 
-    // 补充 VUE3-3.1.5 Vue 2 对应写法是 computed 的依赖追踪边界：Vue 3 的 computed 只追踪 getter 里
+    // 补充 VUE2-3.5 Vue 2 对应写法是 computed 的依赖追踪边界：Vue 3 的 computed 只追踪 getter 里
     // 实际读取过的响应式属性，Vue 2 的 computed 也一样。这里只读 this.previewTemplate 与
     // this.form.variables，再调用纯函数 applyVariables 做字符串替换；没有 Date.now()/Math.random()
     // 之类非响应式输入，也没有写 store 的副作用——因此它可缓存、可预测，依赖不变就不会重算。
@@ -276,7 +276,7 @@ export default {
       this.startEdit(this.all[0])
     }
 
-    // TODO [阶段 7 · 环境变量] @todo VUE3-4.1.2
+    // TODO [阶段 7 · 环境变量] @todo VUE2-3.7
     // 目标：用 this.$watch 的“函数源”监听环境 id 列表，环境被删除时自动把表单切回新建
     // 输入：this.all（所有环境数组）、this.editingId
     // 输出：this.stopIdsWatch 保存 unwatch；id 列表变化且当前编辑项不存在时调用 startCreate()
@@ -286,7 +286,7 @@ export default {
     this.stopIdsWatch = null
   },
 
-  // TODO [阶段 7 · 环境变量] @todo VUE3-4.1.5
+  // TODO [阶段 7 · 环境变量] @todo VUE2-3.8
   // 目标：watch 选项 + deep:true 监听表单里的变量数组，用户改动后清掉旧的校验错误
   // 输入：this.form.variables（数组，元素是 { key, value, enabled }），深层的 key/value 变化
   // 输出：任何一行被编辑后 this.errors 清空；watch 回调只清错误，不再改写变量（避免自我循环）
@@ -296,7 +296,7 @@ export default {
   watch: {},
 
   beforeDestroy() {
-    // 补充 VUE3-4.1.8 Vue 2 对应写法是保存 $watch 返回的 unwatch 并在销毁前调用：Vue 3 的 watch
+    // 补充 VUE2-5.4 Vue 2 对应写法是保存 $watch 返回的 unwatch 并在销毁前调用：Vue 3 的 watch
     // 返回 stop 句柄，组件卸载时 effect scope 也会自动停止；Vue 2 的组件 watcher 同样会随实例销毁，
     // 但手动创建的 $watch 若在 beforeDestroy 之后仍可能被异步回调触发，显式 stop 才是确定性的清理。
     if (this.stopIdsWatch) {

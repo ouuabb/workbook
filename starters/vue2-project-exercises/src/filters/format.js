@@ -38,7 +38,7 @@ Vue.filter('formatBytes', formatBytes)
 // 状态码：0 表示没有响应，交给 formatStatus 统一转成“无响应”。
 Vue.filter('formatStatus', formatStatus)
 
-// TODO [阶段 10 · 设置与数据] @todo VUE3-10.1.1
+// TODO [阶段 10 · 设置与数据] @todo VUE2-9.3
 // 目标：用 Vue.filter 注册截断过滤器，并在模板里以 `{{ url | truncate(64) }}` 使用
 // 输入：任意字符串（URL、标题）与可选最大长度
 // 输出：注册成功的全局过滤器 truncate；模板管道输出省略号截断文本

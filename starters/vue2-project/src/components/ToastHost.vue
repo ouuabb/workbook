@@ -75,13 +75,13 @@ export default {
   },
 
   created() {
-    // @card VUE3-7.4.3 Vue 2 对应写法是 new Vue() 作为事件总线：Vue 3 的实例缺少 $on/$off，社区常用 mitt
+    // @card VUE2-7.3 Vue 2 对应写法是 new Vue() 作为事件总线：Vue 3 的实例缺少 $on/$off，社区常用 mitt
     // （200 字节的发布订阅库）替代；Vue 2 直接借用实例事件即可，本文件的 toastBus 就是这样一个空实例。
     // 订阅必须传具名方法引用，退订时才能精确移除同一个监听器。
     toastBus.$on('toast', this.pushToast)
   },
 
-  // @card VUE3-5.1.4 Vue 2 对应写法是 beforeDestroy + this.$off：Vue 3 的 onUnmounted 在组件卸载后执行，
+  // @card VUE2-5.4 Vue 2 对应写法是 beforeDestroy + this.$off：Vue 3 的 onUnmounted 在组件卸载后执行，
   // 适合释放副作用；Vue 2 的 beforeDestroy 在实例仍可用时执行，必须先退订再让实例销毁。
   // 清理清单：1) 事件总线监听；2) 所有自动关闭的定时器。
   // 不清理的后果：热更新后旧实例继续响应，用户会看到“同一条提示出现两次”。
@@ -187,6 +187,9 @@ export default {
  * 4）组件销毁后总线不应再有监听。
 
  */
+
+// @card VUE2-8.5 过渡与动画
+// Vue 2 对应写法：`<transition>` 包裹单个元素/组件，在 `v-if`、`v-show`、动态组件切换时应用进入/离开过渡。
 </script>
 
 <style scoped>

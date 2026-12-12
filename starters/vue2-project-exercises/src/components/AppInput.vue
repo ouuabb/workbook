@@ -6,7 +6,7 @@
       <span v-if="required" class="danger-text" aria-hidden="true">*</span>
     </span>
 
-    <!-- TODO [阶段 7 · 环境变量] @todo VUE3-7.3.3
+    <!-- TODO [阶段 7 · 环境变量] @todo VUE2-4.6
          目标：把父级写在 <AppInput> 上的非 prop 属性（maxlength、data-*、aria-*、autofocus）透传给内部 input
          输入：<AppInput v-model="form.name" data-test="name" maxlength="20" aria-label="名称">
          输出：真实 input 元素上出现这些属性；外层 label 不重复出现
@@ -103,12 +103,11 @@ export default {
   name: 'AppInput',
 
   // 关闭默认继承，让 $attrs 落到 input 而不是外层 label。
-  // @card VUE3-7.3.5 Vue 2 用 inheritAttrs: false + v-bind="$attrs" 手动控制“非 prop 属性”落点；
+  // @card VUE2-4.8 Vue 2 用 inheritAttrs: false + v-bind="$attrs" 手动控制“非 prop 属性”落点；
   // 父级监听的原生事件放在 this.$listeners（Vue 3 已把它并入 $attrs）。默认 inheritAttrs: true 时
   // 属性会自动落到根元素，本组件的根是 label，所以必须关掉再转发给内部 input。
   inheritAttrs: false,
 
-  // @card VUE3-7.3.1 Vue 2 对应写法是 value/input + model 选项：Vue 3 的 v-model 展开成
   // :modelValue + @update:modelValue；Vue 2 默认展开成 :value + @input。本组件的 model 选项
   // 写的就是默认值（prop: 'value', event: 'input'），作用是把契约显式化，读者不必猜。
   // 与 Vue 3 的区别只在这两个名字，数据流方向完全一致。
@@ -118,7 +117,6 @@ export default {
   },
 
   props: {
-    // @card VUE3-7.1.2 Vue 2 对应写法是 props 选项里的运行时声明：Vue 3 的 defineProps(['value']) 只声明名字，
     // 运行时类型靠参数类型（需编译器）或对象写法；Vue 2 没有编译宏，props 对象本身就是运行时声明，
     // 类型检查发生在开发环境渲染时，不满足会打印警告（不会阻断渲染）。
     value: {
@@ -132,7 +130,7 @@ export default {
       default: '输入'
     },
 
-    // TODO [阶段 4 · 请求编辑与表单] @todo VUE3-7.1.3
+    // TODO [阶段 4 · 请求编辑与表单] @todo VUE2-4.2
     // 目标：给 type prop 加 validator，只允许 HTML 支持的输入类型，非法值在开发环境给出警告
     // 输入：父级传 type="text|password|number|search|url|email"
     // 输出：validator 返回布尔；不合法时 Vue 打印 “Invalid prop: custom validator check failed”，但仍按传入值渲染
@@ -218,7 +216,7 @@ export default {
       this.$emit('input', nextValue)
     },
 
-    // TODO [阶段 9 · 生命周期与清理] @todo VUE3-6.1.4
+    // TODO [阶段 9 · 生命周期与清理] @todo VUE2-6.3
     // 目标：暴露语义化方法 focus()，父级通过组件 ref 调用，而不是直接摸内部 DOM
     // 输入：父级 `this.$refs.nameInput.focus()`；内部 `<input ref="input">`
     // 输出：this.$refs.input.focus() 生效；ref 缺失时安全返回

@@ -260,7 +260,7 @@ export default {
       }
     },
 
-    // @impl VUE3-3.1.4 Vue 2 对应写法是带 get/set 的 computed：Vue 3 的 computed({ get, set }) 返回
+    // @impl VUE2-3.4 Vue 2 对应写法是带 get/set 的 computed：Vue 3 的 computed({ get, set }) 返回
     // 可写 ref，模板里 v-model="timeoutModel" 直接读写；Vue 2 的 computed 也可以只写 get/set，
     // 读取走 getter、赋值走 setter。它让“草稿字段”成为唯一真相，父级不需要再写一个 @input 处理器。
     timeoutModel: {
@@ -296,14 +296,14 @@ export default {
     }
   },
 
-  // @impl VUE3-4.1.4 Vue 2 对应写法是 this.$watch 的 immediate：Vue 3 的 watch(source, cb, { immediate: true })
+  // @impl VUE2-3.9 Vue 2 对应写法是 this.$watch 的 immediate：Vue 3 的 watch(source, cb, { immediate: true })
   // 会先立即执行一次回调（newValue 有值、oldValue 为 undefined）；Vue 2 的 $watch 第三个参数同样支持
   // { immediate: true }。本页需要“页面打开时就把 store 值灌进草稿”，否则表单初始值会停在 data 的默认值。
-  // @impl VUE3-4.1.5 Vue 2 对应写法是 this.$watch 的 deep：Vue 3 对 reactive 对象默认隐式深层监听，
+  // @impl VUE2-3.7 Vue 2 对应写法是 this.$watch 的 deep：Vue 3 对 reactive 对象默认隐式深层监听，
   // 对 ref 包对象则要显式 deep: true；Vue 2 的 $watch 对对象必须显式 deep: true 才会遍历嵌套属性。
   // currentSettings 每次返回新对象，若不 deep 就只能监听引用变化——而 computed 每次依赖变都会产生新引用，
   // 反而会触发；deep 在这里保证比较的是“四个字段的内容”，语义更稳。
-  // @card VUE3-4.1.7 Vue 2 对应写法是“watcher 在 DOM 更新前执行”：Vue 3 的 flush: 'pre' 是默认值，
+  // @card VUE2-3.6 Vue 2 对应写法是“watcher 在 DOM 更新前执行”：Vue 3 的 flush: 'pre' 是默认值，
   // 回调在组件渲染前调用；Vue 2 的 watcher 默认也进入调度队列、在当前渲染周期之前执行。
   // 因此 syncDraft 只改数据、不读 DOM；若需要读到更新后的 DOM，应放到 this.$nextTick 里。
   created() {
@@ -324,7 +324,7 @@ export default {
   methods: {
     ...mapActions('settings', ['update', 'setTheme', 'setDensity', 'reset']),
 
-    // @impl VUE3-4.1.3 Vue 2 对应写法是 watcher 回调的 (newValue, oldValue)：Vue 3 的 watch 回调签名
+    // @impl VUE2-3.8 Vue 2 对应写法是 watcher 回调的 (newValue, oldValue)：Vue 3 的 watch 回调签名
     // 也是 (newValue, oldValue)，但只有源是单个 ref/getter 时才拿得到旧值；Vue 2 的 $watch 回调同样
     // 接收两个参数。本方法只使用 newValue 覆盖草稿，旧值可用于“脏检查/撤销”，不要把它当成响应式数据。
     syncDraft(value) {
@@ -503,4 +503,7 @@ export default {
  * -> watch -> save/reset -> 模板。
 
  */
+
+// @card VUE2-3.10 watch 的新旧值、异步与批处理
+// Vue 2 对应写法：同一轮事件循环里多次修改同一数据，watcher 回调默认只执行一次（Vue 2 的异步更新队列）。
 </script>

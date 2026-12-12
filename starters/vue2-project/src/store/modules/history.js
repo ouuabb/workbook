@@ -24,7 +24,7 @@ export function createHistoryState(persisted) {
   return { entries }
 }
 
-// @card VUE3-2.1.2 Vue 2 对应写法是 data() 里的普通属性：Vue 3 的 ref 需要 .value 才能读写，
+// @card VUE2-2.1 Vue 2 对应写法是 data() 里的普通属性：Vue 3 的 ref 需要 .value 才能读写，
 // Vue 2 的 state.entries 在 JS 里直接读写，在模板里也直接写 entries，没有 .value 这层壳。
 // 换句话说：Vue 2 的所有响应式数据都相当于“已自动解包”。
 const state = createHistoryState()

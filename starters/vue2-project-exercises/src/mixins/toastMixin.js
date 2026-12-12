@@ -31,11 +31,10 @@ export const toastBus = new Vue()
 // 本文件同时演示两者：toastMixin 提供 notify，toastBus 提供跨组件通道（实现见下方 TODO）。
 export const toastMixin = {
   methods: {
-    // @card VUE3-9.1.2 调用时机：mixin 方法可在任意时机调用，不依赖 setup 栈。
     // Vue 2 没有 setup 上下文，mixin 的 methods 直接挂在组件实例上，created/mounted/事件回调里都能调用；
     // Vue 3 的自定义 hook 必须先在 setup 里调用，才能拿到当前组件实例与生命周期。
     //
-    // TODO [阶段 9 · 生命周期与清理] @todo VUE3-9.1.1
+    // TODO [阶段 9 · 生命周期与清理] @todo VUE2-9.1
     // 目标：用 mixin 封装“任意组件都能提示”的可复用逻辑（Vue 3 对应自定义 hook）
     // 输入：notify(message, type, duration)
     // 输出：toastBus.$emit('toast', { id, message, type, duration })；空消息直接忽略
@@ -69,7 +68,7 @@ export const toastMixin = {
 // 调用 toastBus.$off('toast', handler) 并清掉定时器——清理责任跟着资源的创建者走（历史模块的截断见 TODO）。
 export default toastMixin
 
-// @card VUE3-9.1.4 Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由
+// @card VUE2-9.2 Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由
 // 调用方解构时决定；Vue 2 的 mixin 是“隐式合并”——data 合并、同名方法后者覆盖前者、生命周期
 // 钩子按 mixin→组件的顺序都执行。好处是使用成本低，坏处是来源不清晰、命名容易撞车，
 // 因此本项目的 mixin 只放与业务无关的通用能力（提示、请求执行），命名统一加 notify 前缀。

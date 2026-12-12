@@ -183,7 +183,7 @@ export default {
   },
 
   computed: {
-    // TODO [阶段 2 · 状态与持久化] @todo VUE3-3.1.2
+    // TODO [阶段 2 · 状态与持久化] @todo VUE2-3.2
     // 目标：把响应体格式化成带缩进的 JSON，并用 computed 的缓存避免重复格式化
     // 输入：props.result（可能是 null，或 { body, ... }）
     // 输出：字符串；result 为 null 时返回空串，body 不是 JSON 时原样返回
@@ -200,7 +200,7 @@ export default {
     result() {
       this.copied = false
 
-      // TODO [阶段 6 · 历史与重放] @todo VUE3-6.1.5
+      // TODO [阶段 6 · 历史与重放] @todo VUE2-5.7
       // 目标：结果更新后用 this.$nextTick 等 DOM 渲染完成，再把响应体滚动到顶部
       // 输入：props.result 变化；模板里 <pre ref="bodyPre">
       // 输出：bodyPre.scrollTop === 0；不报 $refs.bodyPre 为 undefined
@@ -210,7 +210,7 @@ export default {
     }
   },
 
-  // TODO [阶段 5 · 发送与响应] @todo VUE3-5.1.3
+  // TODO [阶段 5 · 发送与响应] @todo VUE2-5.3
   // 目标：在 updated 里测量渲染后的响应体高度并记录时间，理解“更新后读 DOM”的时机
   // 输入：this.$refs.bodyPre（渲染完成的 <pre>）、上一次高度 this.lastBodyHeight
   // 输出：高度变化时写 this.bodyHeight / this.renderedAt；高度相同不赋值，避免更新循环

@@ -83,13 +83,13 @@ export function createStore() {
 // 应用只用一个 store 实例；命名导出供测试/重置使用。
 const store = createStore()
 
-// @card VUE3-2.3.2 Vue 2 对应写法是 mapGetters / 手写 computed：Vue 3 的 toRef(state, 'x') 把某个属性
+// @card VUE2-14.2 Vue 2 对应写法是 mapGetters / 手写 computed：Vue 3 的 toRef(state, 'x') 把某个属性
 // 取成独立的 ref，原对象变化时 ref 同步；Vue 2 里等价的“单个属性引用”是 mapGetters：
 //   computed: { active: mapGetters(['activeEnvironment']).activeEnvironment }
 // 生成的是 computed getter，读取时永远取最新值，且不需要 .value。
 export default store
 
-// @card VUE3-2.3.3 Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)
+// @card VUE2-14.1 Vue 2 对应写法是 mapState/mapGetters 展开到 computed：Vue 3 的 toRefs(reactiveObj)
 // 把整个对象拆成一组 ref，解构后仍保持响应式；Vue 2 的对应物是
 //   computed: { ...mapState('settings', ['theme', 'density']) }
 // 展开后每个字段都是独立 computed，模板/JS 里直接写 this.theme。
@@ -138,3 +138,15 @@ export default store
 
 
  */
+
+// @card VUE2-14.3 Vuex mutations 与同步提交
+// Vue 2 对应写法：修改 state 的唯一合法入口是 mutation：`commit('TYPE', payload)`。
+
+// @card VUE2-14.4 Vuex actions 与异步流程
+// Vue 2 对应写法：action 处理异步：`actions: { load({ commit, state, dispatch, getters, rootState }, payload) {} }`。
+
+// @card VUE2-14.5 Vuex modules 与命名空间
+// Vue 2 对应写法：`modules: { requests, environment }` 把大 store 拆成模块；模块有独立 state/getters/mutations/actions。
+
+// @card VUE2-14.6 Vuex 插件与 localStorage 持久化
+// Vue 2 对应写法：插件是函数：`store => { store.subscribe((mutation, state) => ...) }`，在 `plugins` 数组注册。

@@ -33,7 +33,7 @@ import store from '@/store'
 // 生产环境提示：Vue 2.7 默认会在开发模式打印“development build”提示，构建时自动关闭。
 Vue.config.productionTip = false
 
-// @card VUE3-1.1.1 Vue 2 对应写法是“组件选项对象”：Vue 3 的 setup() 是组合式 API 的唯一入口，
+// @card VUE2-10.1 Vue 2 对应写法是“组件选项对象”：Vue 3 的 setup() 是组合式 API 的唯一入口，
 // 所有 ref/computed/watch 都在里面声明；Vue 2 没有 setup，逻辑分散在
 // data / computed / methods / watch / 生命周期钩子等选项里，本文件的 new Vue({...}) 就是根组件的选项对象。
 // 同一个“根组件”概念，只是组织方式从“一个函数”换成了“一组选项”。
@@ -41,18 +41,21 @@ const app = new Vue({
   router,
   store,
 
-  // @card VUE3-1.1.2 Vue 2 对应写法是 beforeCreate/created：Vue 3 的 setup 在 beforeCreate 之前、
   // 组件实例创建过程中同步执行一次；Vue 2 里最接近的时机是 beforeCreate（data 尚未初始化）
   // 与 created（data/computed/methods 已就绪，DOM 未挂载）。因此“初始化数据”放 data()，
   // “依赖 DOM 的初始化”放 mounted，而不是在构造阶段。
   //
-  // @card VUE3-1.1.3 Vue 2 对应写法是“this 指向组件实例”：Vue 3 的 setup 中 this 是 undefined，
   // 因为 setup 执行时实例尚未代理完成，直接访问 this.xxx 会报错；Vue 2 的所有选项方法都通过 this
   // 访问实例，本文件的根实例也一样，this.$store / this.$router 在 created 之后都可用。
   render: (h) => h(App)
 })
 
-// @card VUE3-1.1.4 Vue 2 对应写法是“把属性挂在 this 上”：Vue 3 的 setup 必须 return 一个对象，
+// @card VUE2-2.1 Vue 2 对应写法是“把属性挂在 this 上”：Vue 3 的 setup 必须 return 一个对象，
 // 模板才能访问其中的变量/函数；Vue 2 没有 return 约定，data() 的返回值、computed、methods
 // 会自动挂到实例并暴露给模板。换句话说，Vue 2 的“暴露”是声明即暴露，Vue 3 是显式 return。
 app.$mount('#app')
+
+/*
+ * @card VUE2-9.4 插件与 Vue.use：Vue 2 插件是带 install(Vue, options) 的对象或函数，Vue.use 保证同一插件只安装一次。
+ * 本文件的 Vue.use(Vuex) 与 new Vue({ store }) 就是插件把 $store 注入每个组件实例的过程。
+ */

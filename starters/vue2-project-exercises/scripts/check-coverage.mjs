@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
  * 本文件教什么：
- *   练习版覆盖校验：79 张卡必须全部出现在源码里；核心卡标 @todo（45–55 张），其余标 @card；
+ *   练习版覆盖校验：69 张卡必须全部出现在源码里；核心卡标 @todo（45 张），其余标 @card；
  *   @todo 的编号必须按注释里的“阶段 N”出现在 docs/stages.md 的同一阶段。
  * API / 语法最小用法：
- *   const matches = line.matchAll(/@(card|todo)\s+(VUE3-\d+\.\d+\.\d+)/g)
+ *   const matches = line.matchAll(/@(card|todo)\s+(VUE2-\d+\.\d+)/g)
  *   process.exitCode = failures.length > 0 ? 1 : 0
  * 在数据流里起什么作用：
  *   catalog（唯一真相）→ scanSource（源码标记与阶段）→ validate（对账 coverage.json 与 stages.md）
@@ -12,10 +12,10 @@
  * 常见错误：
  *   1. 只数 @todo 不看阶段：练习卡会跑到错误章节，学员按文档找不到文件；
  *   2. 允许 @impl / @demo：练习版只有“待实现”和“只读讲解”两种状态；
- *   3. 正则只写两级编号：VUE3-2.1.1 会被漏掉；
+ *   3. 正则只写两级编号：VUE2-2.1.1 会被漏掉；
  *   4. 把 @card 的“Vue 2 对应写法”说明删掉：机器仍能通过，但教学价值被破坏。
  * 相关文件：
- *   content/cards/catalog.json（79 卡目录）、docs/coverage.json（机器可读映射）、
+ *   content/cards/vue2-core/catalog.json（69 卡目录）、docs/coverage.json（机器可读映射）、
  *   docs/stages.md（十阶段练习手册）、src/**（真实标记所在）。
  */
 
@@ -25,17 +25,16 @@ import { fileURLToPath } from 'node:url'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const projectRoot = resolve(scriptDir, '..')
-const catalogPath = resolve(projectRoot, '../../content/cards/catalog.json')
+const catalogPath = resolve(projectRoot, '../../content/cards/vue2-core/catalog.json')
 const coveragePath = join(projectRoot, 'docs/coverage.json')
 const stagesPath = join(projectRoot, 'docs/stages.md')
 
 const PROJECT_NAME = 'vue2-project-exercises'
 const MIN_TODO = 45
-const MAX_TODO = 55
+const MAX_TODO = 45
 const ALLOWED_KINDS = new Set(['card', 'todo'])
 const SOURCE_EXTENSIONS = new Set(['.js', '.vue'])
-const MARKER_RE = /@(card|todo|impl|demo)\s+(VUE3-\d+\.\d+\.\d+)/g
-const TWO_LEVEL_RE = /@(?:card|todo|impl|demo)\s+(VUE3-\d+\.\d+)(?![.\d])/g
+const MARKER_RE = /@(card|todo|impl|demo)\s+(VUE2-\d+\.\d+)/g
 
 const failures = []
 const notes = []
@@ -112,9 +111,6 @@ function scanMarkers(files) {
         markers.get(id).push({ file: relFile, kind, line: index + 1, stage })
       }
 
-      for (const match of line.matchAll(TWO_LEVEL_RE)) {
-        fail(`${relFile}:${index + 1} 使用了两级编号 ${match[2]}，catalog 要求三级编号`)
-      }
     })
   }
   return markers
@@ -164,8 +160,8 @@ if (!catalog) {
 
 const catalogIds = catalog.cards.map((card) => card.id)
 const catalogTitles = new Map(catalog.cards.map((card) => [card.id, card.title]))
-if (catalogIds.length !== 79) {
-  fail(`catalog 卡片数应为 79，实际 ${catalogIds.length}`)
+if (catalogIds.length !== 69) {
+  fail(`catalog 卡片数应为 69，实际 ${catalogIds.length}`)
 }
 
 const coverage = readJson(coveragePath, 'docs/coverage.json')
@@ -194,7 +190,7 @@ for (const id of markers.keys()) {
   }
 }
 
-// ③ 分类：同一编号只要有一处 @todo 就算练习卡；统计必须落在 45–55。
+// ③ 分类：同一编号只要有一处 @todo 就算练习卡；统计必须落在 45。
 const classified = new Map()
 for (const [id, list] of markers) {
   if (!catalogTitles.has(id)) continue
@@ -297,7 +293,7 @@ if (existsSync(stagesPath)) {
 if (failures.length === 0) {
   const cardCount = catalogIds.length - todoIds.length
   console.log(
-    `✅ 覆盖校验通过：${catalogIds.length}/79 张卡；@todo ${todoIds.length} 张（要求 ${MIN_TODO}–${MAX_TODO}），@card ${cardCount} 张，阶段 10 个。`
+    `✅ 覆盖校验通过：${catalogIds.length}/69 张卡；@todo ${todoIds.length} 张（要求 ${MIN_TODO}–${MAX_TODO}），@card ${cardCount} 张，阶段 10 个。`
   )
   for (const message of notes) console.log(`   · ${message}`)
   process.exitCode = 0

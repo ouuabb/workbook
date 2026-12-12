@@ -183,7 +183,7 @@ export default {
   },
 
   computed: {
-    // @impl VUE3-3.1.2 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(ref) 与 Vue 2 的 computed 一样
+    // @impl VUE2-3.2 Vue 2 对应写法是 computed 选项：Vue 3 的 computed(ref) 与 Vue 2 的 computed 一样
     // 具有缓存——依赖不变时重复读取不会重新执行。缓存依赖“响应式依赖是否变化”，而不是“是否被调用”。
     // 本 computed 依赖 props.result.body，只有响应体变化时才重新 JSON.stringify。
     prettyBody() {
@@ -196,7 +196,7 @@ export default {
     result() {
       this.copied = false
 
-      // @impl VUE3-6.1.5 Vue 2 对应写法是 this.$nextTick(callback)：Vue 3 的 nextTick 返回 Promise，
+      // @impl VUE2-6.3 Vue 2 对应写法是 this.$nextTick(callback)：Vue 3 的 nextTick 返回 Promise，
       // 可 await；Vue 2 的 this.$nextTick 也支持回调与 Promise 两种用法（2.1+）。
       // 为什么必须等：数据变了不代表 DOM 已经渲染，$refs.bodyPre 仍是旧内容，
       // 在 nextTick 里读到的 scrollHeight/clientHeight 才是新结果。
@@ -209,7 +209,7 @@ export default {
     }
   },
 
-  // @card VUE3-5.1.3 Vue 2 对应写法是 updated：Vue 3 的 onUpdated 在组件因响应式数据变化重新渲染后调用；
+  // @card VUE2-5.3 Vue 2 对应写法是 updated：Vue 3 的 onUpdated 在组件因响应式数据变化重新渲染后调用；
   // Vue 2 的 updated 是同一时机。它会在每次更新后执行，适合“读取渲染后的 DOM 做测量”，
   // 不适合改业务状态——本文件只在高度真正变化时写入 data，避免无限更新。
   updated() {
@@ -310,4 +310,7 @@ export default {
  * 5）点击重试应 emit retry。
 
  */
+
+// @card VUE2-5.7 $nextTick 与更新队列
+// Vue 2 对应写法：Vue 2 的 DOM 更新是异步批处理的：数据变化后不会立刻改 DOM，而是把 watcher 推入队列，在微任务里 flush。
 </script>

@@ -1,9 +1,9 @@
 # Vue 2 API 调试台 · 练习版
 
-这是 [`../vue2-project`](../vue2-project)（参考版）的**练习版**：目录结构、10 个页面/路由、9 个组件、样式、Vuex 形状、API 与数据模型、种子数据全部保留，只把 79 张知识卡拆成两种状态：
+这是 [`../vue2-project`](../vue2-project)（参考版）的**练习版**：目录结构、10 个页面/路由、9 个组件、样式、Vuex 形状、API 与数据模型、种子数据全部保留，只把 69 张 VUE2 知识卡拆成两种状态：
 
 - **45 张核心卡**改成 `@todo`：注释里写明目标、输入、输出、验收与提示，源码里留可运行的占位实现；
-- **34 张背景卡**保持 `@card`：只读讲解，说明 Vue 3 写法与 Vue 2 的对应关系。
+- **24 张背景卡**保持 `@card`：只读讲解，说明 Vue 2 的选项式写法、边界与常见错误。
 
 练习时按 [`docs/stages.md`](docs/stages.md) 的十个阶段顺序做，每个 `@todo` 都在同阶段有验收 checklist。
 
@@ -17,13 +17,13 @@
 
 | 项目 | 参考版 `vue2-project` | 练习版 `vue2-project-exercises` |
 | --- | --- | --- |
-| 卡片状态 | 79 张全部实现，`@impl` / `@card` | 45 张 `@todo` + 34 张 `@card`，无 `@impl` / `@demo` |
+| 卡片状态 | 69 张 VUE2 卡全部引用，`@impl` / `@card` | 45 张 `@todo` + 24 张 `@card`，无 `@impl` / `@demo` |
 | 包名 | `vue2-console` | `vue2-console-exercises` |
 | 开发端口 | 5177 | **5178** |
-| 覆盖校验 | 79 卡、禁止 `@todo` | 79 卡、`@todo` 45–55、`@todo` 必须出现在 `docs/stages.md` 同阶段 |
+| 覆盖校验 | 69 卡、禁止 `@todo` | 69 卡、`@todo` 45 张、`@todo` 必须出现在 `docs/stages.md` 同阶段 |
 | 页面与样式 | 完整 | 完全保留，占位实现保证可构建、可打开 |
 
-两端共享同一份 `content/cards/catalog.json`、同一套目录结构和数据模型；练习版不新增依赖、不删页面/组件/样式、不改技术栈。
+两端共享同一份 `content/cards/vue2-core/catalog.json`、同一套目录结构和数据模型；练习版不新增依赖、不删页面/组件/样式、不改技术栈。
 
 ## 技术栈
 
@@ -49,7 +49,7 @@ npm run dev -- --port 5178 --strictPort
 
 ```bash
 npm run build            # 产物在 dist/
-npm run check:coverage   # 79 卡齐全、@todo 45–55、阶段一致才返回 0
+npm run check:coverage   # 69 卡齐全、@todo 45 张、阶段一致才返回 0
 ```
 
 ### 受限环境说明
@@ -126,9 +126,9 @@ vue2-project-exercises/
 ├─ docs/
 │  ├─ stages.md               # 十阶段练习手册（TODO ↔ 阶段 ↔ 验收）
 │  ├─ reading-order.md        # 建议阅读顺序与数据流
-│  └─ coverage.json           # 79 卡 → kind/stage/文件
+│  └─ coverage.json           # 69 卡 → kind/stage/文件
 ├─ scripts/
-│  ├─ check-coverage.mjs      # 覆盖校验：79 卡、todo 45–55、阶段一致
+│  ├─ check-coverage.mjs      # 覆盖校验：69 卡、todo 45、阶段一致
 │  └─ vite-run.mjs            # 受限环境启动器
 ├─ src/
 │  ├─ main.js  App.vue  styles.css
@@ -156,7 +156,7 @@ vue2-project-exercises/
 每张核心卡都是同一套五段式注释，外加可编译的占位实现：
 
 ```js
-// TODO [阶段 5 · 发送] @todo VUE3-4.2.3
+// TODO [阶段 5 · 发送] @todo VUE2-10.2
 // 目标：把一次请求真正发出去（拼 URL、过滤启用项、fetch + 超时）
 // 输入：collection、request、当前激活环境、timeoutMs
 // 输出：{ ok, status, statusText, durationMs, size, headers, body }
@@ -168,9 +168,9 @@ vue2-project-exercises/
 
 ## 知识卡覆盖
 
-- `content/cards/catalog.json` 的 **79 个编号全部出现**，每张卡只保留一处有效标记：`@todo` 45 张、`@card` 34 张，没有 `@impl` / `@demo`。
+- `content/cards/vue2-core/catalog.json` 的 **69 个编号全部出现**：`@todo` 45 张、`@card` 24 张，没有 `@impl` / `@demo`。
 - `@todo` 分布在 20 多个文件，覆盖路由、store、mixins、组件与视图；每张都在 `docs/stages.md` 的同阶段有中文说明与验收项。
-- `npm run check:coverage` 会校验：catalog 79 个编号齐全且无多余编号、源码标记与 `docs/coverage.json` 的 kind/文件/阶段一致、`@todo` 数量在 45–55、每个 `@todo` 出现在 `docs/stages.md` 对应阶段、`@card` 注释写明 Vue 2 对应写法、没有 `@impl` / `@demo`。
+- `npm run check:coverage` 会校验：catalog 69 个编号齐全且无多余编号、源码标记与 `docs/coverage.json` 的 kind/文件/阶段一致、`@todo` 恰为 45 张、每个 `@todo` 出现在 `docs/stages.md` 对应阶段、`@card` 注释写明 Vue 2 对应写法、没有 `@impl` / `@demo`。
 
 ## 已知边界
 

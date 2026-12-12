@@ -25,7 +25,7 @@ import {
 } from '@/api/http'
 import { createId } from '@/utils/id'
 
-// @card VUE3-2.3.1 Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，
+// @card VUE2-2.1 Vue 2 对应写法是“原始值放 data()、成组对象放 data() 的一个字段”：Vue 3 原始值用 ref，
 // 对象/数组用 reactive，避免到处 .value；Vue 2 没有这个选择——组件 data() 私有状态与 Vuex/Vue.observable
 // 共享状态都直接接收普通值，深层对象自动递归响应式。本 mixin 的 sendingId/lastResult 只属于当前页面，
 // 所以放 data()；历史记录要跨页面共享，所以放 store。
@@ -109,7 +109,7 @@ export default {
     }
   },
 
-  // TODO [阶段 9 · 生命周期与清理] @todo VUE3-5.1.5
+  // TODO [阶段 9 · 生命周期与清理] @todo VUE2-5.5
   // 目标：在 beforeDestroy 里中断在途请求并清掉超时定时器，避免已销毁组件再被赋值
   // 输入：组件即将销毁；this.activeController / this.activeTimer / this.sendingId
   // 输出：调用 this.cancelRequest()（内部 abort + clearTimeout + 清 sendingId）；之后不再有 setData
@@ -119,15 +119,13 @@ export default {
   beforeDestroy() {},
 
   methods: {
-    // @card VUE3-4.2.2 Vue 2 没有 watchEffect 的“自动收集依赖 + 自动清理”语义：Vue 3 的 watchEffect
   // 会在回调里自动收集访问过的响应式源，重跑前执行 onCleanup；Vue 2 只能显式写 $watch('a.b', handler)
   // 并保存 unwatch，在 beforeDestroy 手动调用。正因为如此，本 mixin 不把发送写成 watchEffect——
   // 参数变化就自动发请求会让用户困惑；清理责任落在 cancelRequest 与 beforeDestroy 上。
-  // @card VUE3-4.2.1 Vue 2 对应写法是“手动声明依赖 + this.$watch”：Vue 3 的 watchEffect 会自动收集
     // 回调里访问过的响应式依赖，依赖变化就重跑；Vue 2 没有这个机制，等价能力是 this.$watch('a.b', handler)
     // 或在 computed 里声明依赖。本方法刻意写成命令式函数——发送请求是“用户动作”，不该因状态变化自动重跑，
     // 否则用户改一个参数就会意外发请求。需要自动响应的地方（如最终 URL）用 computed 代替。
-    // TODO [阶段 5 · 发送与响应] @todo VUE3-4.2.3
+    // TODO [阶段 5 · 发送与响应] @todo VUE2-10.2
     // 目标：实现一次完整的发送——变量替换、查询串与请求头拼接、AbortController + 超时、耗时/大小统计、写历史
     // 输入：payload(url、collectionBaseUrl、method、params、headers、body、bodyType、requestId、requestName、collectionId)、环境变量、settings.timeoutMs
     // 输出：{ ok, status, statusText, durationMs, size, headers, body, error }，并 dispatch('history/record', { entry, limit })
@@ -183,3 +181,8 @@ export default {
     }
   }
 }
+
+/*
+ * @card VUE2-10.3 请求 mixin：Vue 2 用 mixins: [requestRunner] 把 sendRequest/cancelRequest 合并进组件，方法里的 this 指向组件实例。
+ * URL 由 resolveUrl + buildQueryString 组装，mixin 只依赖注入的 data/methods，不引入组合式 API。
+ */

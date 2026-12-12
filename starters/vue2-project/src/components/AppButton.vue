@@ -72,11 +72,11 @@
 export default {
   name: 'AppButton',
 
-  // @impl VUE3-7.3.3 Vue 2 对应写法是 this.$attrs：Vue 3 的 $attrs 是“未声明为 props 的属性与监听器”的
+  // @impl VUE2-4.6 Vue 2 对应写法是 this.$attrs：Vue 3 的 $attrs 是“未声明为 props 的属性与监听器”的
   // 只读对象，Vue 2 同样通过 this.$attrs 读取，模板里可 v-bind="$attrs" 整体透传。二者的差别只在
   // Vue 3 移除了 $listeners（监听器并入 $attrs），Vue 2 要从 this.$listeners 取 v-on。
   // 本组件把 $attrs 给 <button>，把 $listeners 里的 click/focus 等原生监听也继续透传。
-  // @impl VUE3-7.3.5 Vue 2 对应写法是 inheritAttrs: false + v-bind="$attrs"：Vue 3 的组件默认把“非 prop 属性”
+  // @impl VUE2-4.8 Vue 2 对应写法是 inheritAttrs: false + v-bind="$attrs"：Vue 3 的组件默认把“非 prop 属性”
   // 自动挂到根元素（fallthrough），可用 inheritAttrs: false 关闭并手动 v-bind="$attrs"；
   // Vue 2 的默认行为相同，选项名也一样。关闭自动继承的原因通常是：根元素不是真正该接收属性的元素
   // （例如根是 wrapper），或需要把属性分别转发到多个子元素（本组件把 attrs 给 button，
@@ -136,11 +136,11 @@ export default {
   },
 
   methods: {
-    // @impl VUE3-7.2.3 Vue 2 对应写法是“$emit 用 kebab-case、父级 v-on 也用 kebab-case”：Vue 3 的
+    // @impl VUE2-4.5 Vue 2 对应写法是“$emit 用 kebab-case、父级 v-on 也用 kebab-case”：Vue 3 的
     // defineEmits(['pressed']) 与 Vue 2 的 $emit('pressed') 在模板里都推荐写成 @pressed；如果事件名是
     // `update:modelValue` 这种带冒号的名字，Vue 2 模板写 @update:modelValue，Vue 3 写 @update:modelValue。
     // 注意 DOM 模板（index.html 里直接写）会把属性名转小写，所以多单词事件必须用 kebab-case。
-    // @impl VUE3-7.2.1 Vue 2 对应写法是 this.$emit('pressed', payload)：Vue 3 用 defineEmits 声明事件，
+    // @impl VUE2-4.5 Vue 2 对应写法是 this.$emit('pressed', payload)：Vue 3 用 defineEmits 声明事件，
     // 父级用 @pressed 接收；Vue 2 没有 emits 选项，直接 $emit 即可，父级写法完全一样。
     // 自定义事件不会冒泡成原生事件，父级的 @pressed 只在组件上有效；而 @click 会被 $listeners 透传到 button。
     handleClick(event) {
@@ -198,6 +198,9 @@ export default {
  * 4）type="submit" 在 form 内应提交。
 
  */
+
+// @card VUE2-1.6 事件处理与修饰符
+// Vue 2 对应写法：`v-on` 的值可以是方法名、内联语句或内联方法调用；方法名写法会自动传入原生事件对象。
 </script>
 
 <style scoped>

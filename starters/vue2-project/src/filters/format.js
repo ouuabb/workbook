@@ -27,7 +27,7 @@ import {
   truncate
 } from '@/utils/format'
 
-// @impl VUE3-10.1.1 模板插值：Vue 2 支持 `{{ at | formatTime }}` 这种管道过滤器语法，
+// @impl VUE2-1.1 模板插值：Vue 2 支持 `{{ at | formatTime }}` 这种管道过滤器语法，
 // 它本质上是“对插值表达式的结果再调用一次函数”。Vue 3 移除了过滤器，
 // 改用 `{{ formatTime(at) }}`（方法）或 `{{ formattedAt }}`（computed）。两种写法可读性接近，
 // 但 Vue 3 的选择让模板表达式更接近普通 JavaScript，也让工具链更容易做类型检查。
@@ -98,3 +98,6 @@ export default {
 
 
  */
+
+// @card VUE2-9.3 过滤器 filters
+// Vue 2 对应写法：Vue 2 支持 `{{ value | filterName }}` 与 `v-bind:attr="value | filterName"`；过滤器可串联、可传参。

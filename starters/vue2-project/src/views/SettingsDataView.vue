@@ -55,7 +55,7 @@
       </AppPanel>
 
       <AppPanel title="导入" desc="替换仓库数据，操作前会二次确认">
-        <!-- @card VUE3-6.1.2 Vue 2 对应写法是模板 ref 字符串：Vue 3 里 const inputRef = ref(null) 再
+        <!-- @card VUE2-6.1 Vue 2 对应写法是模板 ref 字符串：Vue 3 里 const inputRef = ref(null) 再
              <input ref="inputRef">；Vue 2 写 <input ref="importFile">，脚本里用 this.$refs.importFile 取到
              原生 DOM（放在组件上则得到组件实例）。ref 在 mounted 之后才有值，created 里访问是 undefined。 -->
         <input
@@ -302,7 +302,7 @@ export default {
   },
 
   methods: {
-    // @card VUE3-6.1.1 Vue 2 对应写法是 this.$refs：Vue 3 的模板 ref 在 setup 里声明 const el = ref(null)，
+    // @card VUE2-6.1 Vue 2 对应写法是 this.$refs：Vue 3 的模板 ref 在 setup 里声明 const el = ref(null)，
     // 挂载后 el.value 才是 DOM；Vue 2 用 this.$refs.importFile，挂载前是 undefined。
     // 这里只在用户点击后访问 ref（事件发生时一定已挂载），避免 created 里读到 undefined。
     pickFile() {

@@ -46,7 +46,7 @@ function replaceNodeEnv() {
 }
 
 export default defineConfig({
-  // @impl VUE3-10.2.3 这里印证“Vite 的入口是 index.html”：插件只负责把 .vue 编译成 JS，
+  // @impl VUE2-10.3 这里印证“Vite 的入口是 index.html”：插件只负责把 .vue 编译成 JS，
   // 真正的 HTML 入口由 Vite 在根目录找 index.html，再由其中 <script type="module"> 拉取 src/main.js。
   plugins: [replaceNodeEnv(), vue()],
 

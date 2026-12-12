@@ -260,7 +260,7 @@ export default {
       }
     },
 
-    // TODO [阶段 10 · 设置与数据] @todo VUE3-3.1.4
+    // TODO [阶段 10 · 设置与数据] @todo VUE2-3.4
     // 目标：把 timeoutModel 写成带 get/set 的可写 computed，让草稿字段成为表单的唯一真相
     // 输入：模板 v-model="timeoutModel"；用户输入的值（字符串）
     // 输出：get 返回 this.draft.timeoutMs；set 把原始字符串写回草稿，保存时再 Number()
@@ -293,7 +293,7 @@ export default {
     }
   },
 
-  // TODO [阶段 10 · 设置与数据] @todo VUE3-4.1.4
+  // TODO [阶段 10 · 设置与数据] @todo VUE2-3.9
   // 目标：用 this.$watch 的 immediate 在页面打开时就把 store 值灌进草稿
   // 输入：computed currentSettings（theme/density/timeoutMs/historyLimit）
   // 输出：this.stopSettingsWatch 保存 unwatch；回调 syncDraft 立即执行一次并把四个字段拷进 draft
@@ -313,11 +313,10 @@ export default {
   methods: {
     ...mapActions('settings', ['update', 'setTheme', 'setDensity', 'reset']),
 
-    // @card VUE3-4.1.7 Vue 2 对应写法是“watcher 在 DOM 更新前执行”：Vue 3 的 flush: 'pre' 是默认值，
     // 回调在组件渲染前调用；Vue 2 的 watcher 默认也进入调度队列、在当前渲染周期之前执行。
     // 因此 syncDraft 只改数据、不读 DOM；若需要读到更新后的 DOM，应放到 this.$nextTick 里。
 
-    // TODO [阶段 10 · 设置与数据] @todo VUE3-4.1.3
+    // TODO [阶段 10 · 设置与数据] @todo VUE2-3.10
     // 目标：实现 watcher 回调 syncDraft(newValue, oldValue)，用新值覆盖草稿并清空错误
     // 输入：新值（含 timeoutMs/historyLimit 的对象）、旧值（可用来做撤销/脏检查）
     // 输出：this.draft 被拷贝为普通对象；this.errors 清空；不与 store 共享引用

@@ -289,7 +289,7 @@ export default {
       })
     },
 
-    // @impl VUE3-2.3.4 Vue 2 对应写法同样是“保存 id，不保存对象快照”：Vue 3 里把 reactive 对象
+    // @impl VUE2-2.2 Vue 2 对应写法同样是“保存 id，不保存对象快照”：Vue 3 里把 reactive 对象
     // 塞进 ref 或解构后缓存都会丢响应式；Vue 2 里把 store 数组元素存进 data 虽仍是响应式对象，
     // 但历史被清空后它就成了一条脱离 store 的“幽灵记录”。selectedId 是原始值，selected 每次从
     // store 重新查找——排查响应式丢失时，先看“是否缓存了对象引用”，再看“是否解构了响应式源”。
@@ -301,7 +301,7 @@ export default {
       return this.count - this.successCount
     },
 
-    // @impl VUE3-3.1.3 Vue 2 对应写法是 computed 与 method 的分工：Vue 3 的 computed 有缓存，
+    // @impl VUE2-3.1 Vue 2 对应写法是 computed 与 method 的分工：Vue 3 的 computed 有缓存，
     // method 每次调用都执行；Vue 2 的 computed 同样缓存到依赖变化为止，methods 则每次调用重算。
     // 模板里用 {{ successRate }} 走缓存；下面的 successRateByMethod() 只在用户点“刷新”时调用，
     // 用来对照“每次调用都重新计算”的成本。两者都不该发请求或写 store。
@@ -521,4 +521,10 @@ export default {
  * 当前不提供，是为了保持“历史不可变”的简单语义。
 
  */
+
+// @card VUE2-3.3 computed 与 method 的取舍
+// Vue 2 对应写法：computed 有缓存、无参数、依赖响应式数据；method 每次调用都执行、可传参、无缓存。
+
+// @card VUE2-13.3 编程式导航与 query
+// Vue 2 对应写法：`this.$router.push(location)` 新增历史记录；`replace` 替换当前记录；`go(n)` 前进/后退。
 </script>

@@ -25,13 +25,13 @@ import { createId } from '@/utils/id'
 // 选择它而不是自己写发布订阅：Vue 2 的实例事件已经处理好 once、多监听者与移除逻辑。
 export const toastBus = new Vue()
 
-// @card VUE3-9.1.1 Vue 2 对应写法是 mixin + 事件总线（或 Vue.observable）：Vue 3 的“自定义 hook”
+// @card VUE2-9.1 Vue 2 对应写法是 mixin + 事件总线（或 Vue.observable）：Vue 3 的“自定义 hook”
 // 是一个普通函数，内部调用 ref/onMounted 等组合式 API，返回状态与方法；Vue 2 没有组合式 API，
 // 复用逻辑的惯用手段是 mixin（把 data/methods/生命周期合并进组件），跨组件通信则用实例事件总线。
 // 本文件同时演示两者：toastMixin 提供 notify，toastBus 提供跨组件通道。
 export const toastMixin = {
   methods: {
-    // @card VUE3-9.1.2 Vue 2 对应写法是“mixin 方法可在任意时机调用”：Vue 3 的 hook 必须在 setup 中
+    // @card VUE2-9.1 Vue 2 对应写法是“mixin 方法可在任意时机调用”：Vue 3 的 hook 必须在 setup 中
     // 同步调用，因为它依赖当前组件实例来注册 effect；Vue 2 的 mixin 方法对调用时机没有要求，
     // 事件回调、路由守卫、定时器里调用都行——它只依赖闭包里的 toastBus，不依赖调用栈。
     notify(message, type = 'info', duration = 2800) {
@@ -60,13 +60,13 @@ export const toastMixin = {
   }
 }
 
-// @card VUE3-9.1.3 Vue 2 对应写法是“谁订阅谁退订”：Vue 3 的 hook 里用 onUnmounted 清理自己注册的
+// @card VUE2-9.1 Vue 2 对应写法是“谁订阅谁退订”：Vue 3 的 hook 里用 onUnmounted 清理自己注册的
 // 副作用（监听器、定时器、连接）；Vue 2 没有 hook 的自动清理约定，责任在组件生命周期里显式完成。
 // 本文件只负责“发事件”，不注册任何监听，所以无需清理；订阅方 ToastHost 在 beforeDestroy 里
 // 调用 toastBus.$off('toast', handler) 并清掉定时器——清理责任跟着资源的创建者走。
 export default toastMixin
 
-// @card VUE3-9.1.4 Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由
+// @card VUE2-9.2 Vue 2 对应写法是 mixin：Vue 3 的 composable 通过显式 return 暴露 API，命名冲突由
 // 调用方解构时决定；Vue 2 的 mixin 是“隐式合并”——data 合并、同名方法后者覆盖前者、生命周期
 // 钩子按 mixin→组件的顺序都执行。好处是使用成本低，坏处是来源不清晰、命名容易撞车，
 // 因此本项目的 mixin 只放与业务无关的通用能力（提示、请求执行），命名统一加 notify 前缀。

@@ -44,7 +44,7 @@
           <span class="pill">{{ activeEnvironmentLabel }}</span>
         </div>
         <div class="topbar-right">
-          <!-- TODO [阶段 1 · 骨架与路由] @todo VUE3-10.1.2
+          <!-- TODO [阶段 1 · 骨架与路由] @todo VUE2-13.1
                目标：用对象语法一次性绑定多个属性与事件：v-bind="environmentButtonProps" v-on="environmentButtonEvents"
                输入：themeButtonProps / themeButtonEvents / environmentButtonProps / environmentButtonEvents 四个 computed
                输出：两个按钮分别能跳转环境页、切换主题，并带 title/aria-label/data-theme 属性
@@ -140,7 +140,7 @@ export default {
 
   mixins: [toastMixin],
 
-  // TODO [阶段 8 · 组件通信] @todo VUE3-7.4.1
+  // TODO [阶段 8 · 组件通信] @todo VUE2-7.4
   // 目标：用 inject 读取 App.vue 通过 provide 下发的 appMeta 与 themeState，理解“跨层级只读上下文”的边界
   // 输入：App.vue 的 provide() 返回值、inject 的 from 键名
   // 输出：this.appMeta = { project, title, edition }；this.themeState 与根组件是同一个响应式对象
@@ -210,7 +210,7 @@ export default {
     }
   },
 
-  // TODO [阶段 1 · 骨架与路由] @todo VUE3-5.1.2
+  // TODO [阶段 1 · 骨架与路由] @todo VUE2-5.2
   // 目标：在 mounted 里完成“只在浏览器端执行”的初始化，并在 beforeDestroy 里对称清理
   // 输入：组件已挂载（DOM 可访问）、document.body
   // 输出：shellReady = true；body 上出现 data-app-shell="ready"；销毁时该属性被移除
@@ -255,3 +255,7 @@ export default {
   }
 }
 </script>
+
+<!--
+  @card VUE2-3.1 computed 是什么：Vue 2 的 computed 是基于响应式依赖缓存的 getter，依赖不变时多次读取只算一次；模板里直接写属性名。
+-->

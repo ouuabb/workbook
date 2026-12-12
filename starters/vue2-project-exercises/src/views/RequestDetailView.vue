@@ -43,7 +43,7 @@
             title="请求配置"
             desc="修改只作用于草稿；点“保存请求”才写回集合，点“发送”用当前草稿。"
           >
-            <!-- TODO [阶段 8 · 组件通信] @todo VUE3-8.1.3
+            <!-- TODO [阶段 8 · 组件通信] @todo VUE2-8.3
                  目标：用作用域插槽自定义面板标题，同时复用子组件暴露的 fallback/desc
                  输入：AppPanel 的 title 插槽向上暴露 { fallback, desc }
                  输出：标题显示“默认标题（草稿）”并带 desc；不传插槽时回落到默认标题
@@ -289,7 +289,7 @@ export default {
     }
   },
 
-  // TODO [阶段 4 · 请求编辑与表单] @todo VUE3-4.1.1
+  // TODO [阶段 4 · 请求编辑与表单] @todo VUE2-3.6
   // 目标：用 watch 选项监听路由参数 requestId，在组件被复用时重新载入草稿
   // 输入：this.$route.params.requestId 变化（同一路由记录、只换参数，created 不会重跑）
   // 输出：watch 回调里调用 this.loadDraft()；切换请求后表单内容随之更新
@@ -297,7 +297,6 @@ export default {
   // 提示：Vue 3 的 watch(source, cb)；Vue 2 在 watch 选项里写同名 key，回调收到 (newValue, oldValue)
   // 占位：watcher 已移除，组件复用时表单停留在上一个请求的草稿。
   watch: {
-    // @card VUE3-4.1.6 Vue 2 对应写法是字符串路径 watch：Vue 3 监听对象属性要写成 getter 源
     // `() => obj.a`，或 watch(reactiveObj, cb, { deep: true })；Vue 2 用点号路径
     // '$route.params.requestId' 精确监听嵌套字段，只有该字段变化才触发，比 deep 遍历整个 $route 更省。
     // 注意：路径字符串只在字段存在时有效；对象整体被替换（$route 就是）时 watcher 仍然工作。
@@ -368,7 +367,7 @@ export default {
     })
   },
 
-  // TODO [阶段 4 · 请求编辑与表单] @todo VUE3-7.4.4
+  // TODO [阶段 4 · 请求编辑与表单] @todo VUE2-7.2
   // 目标：实现组件内路由守卫 beforeRouteLeave：有未保存草稿时先确认，取消则停在当前页
   // 输入：to/from/next；this.dirty（草稿与快照比较）
   // 输出：无修改直接 next()；有修改且用户取消时 next(false)；确认离开时发一条 warning toast 再 next()

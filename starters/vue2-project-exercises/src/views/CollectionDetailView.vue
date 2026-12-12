@@ -284,7 +284,7 @@ export default {
     this.loadDraft()
   },
 
-  // TODO [阶段 9 · 生命周期与清理] @todo VUE3-5.1.6
+  // TODO [阶段 9 · 生命周期与清理] @todo VUE2-5.6
   // 目标：用 mounted 标记页面“已挂载”，并理解父子组件挂载顺序
   // 输入：本页作为父组件，内部包含 AppInput、RequestMethodBadge、AppButton 等子组件
   // 输出：this.ready === true，模板显示“已挂载”状态；mounted 时子组件已挂载，可安全读取 $refs

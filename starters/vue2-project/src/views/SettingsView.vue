@@ -89,4 +89,7 @@ export default {
  * 阅读顺序：先看路由 children，再看本页 router-view。
 
  */
+
+// @card VUE2-8.4 动态组件与 keep-alive
+// Vue 2 对应写法：`<component :is="currentView">` 按变量切换组件；`is` 可以是组件名、组件选项对象或异步组件。
 </script>

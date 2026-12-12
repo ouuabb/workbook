@@ -2,7 +2,7 @@
 
 本仓库提供三块内容，互相独立、可分别使用：
 
-1. **Vue 知识卡片（79 张）**：发布在 zx 知识库，按原子知识点拆分，每张卡有概念、最小示例、边界与常见错误、项目落点、自测题。
+1. **Vue 知识卡片（Vue 3 79 张 + Vue 2 69 张）**：发布在 zx 知识库，按原子知识点拆分，每张卡有概念、最小示例、边界与常见错误、项目落点、自测题。
 2. **四套 API 调试台教学项目**：Vue 3 参考版 / 练习版、Vue 2 参考版 / 练习版；同一个多页面场景，四种技术组合。
 3. **静态课程站**：Vue 2 / Vue 3 两门知识讲解，加上四套完整项目下载，构建为 `site/`。只保留 Vue 2 / Vue 3 两条线，不再有 starter 和独立 Router/Pinia 课程 tab。
 
@@ -10,14 +10,20 @@
 
 - 线上容器：`Vue Router 与 Pinia 专项卡`（公开，12 张卡 + 1 张索引）。
 - 本地源文件：`content/cards/router-pinia/`（catalog、rids、cards、index）。
-- 不并入 79 张 Vue3 核心卡，不改变四套项目的 79/79 覆盖基线。
+- 不并入 79 张 Vue3 核心卡；Vue3 项目维持 79/79，Vue2 项目使用独立的 69 张 VUE2 卡（69/69）。
 - 专项练习：`starters/vue3-project-exercises/docs/router-pinia-stages.md`。
+
+## Vue 2 核心卡
+
+- 线上容器：`Vue 2 核心知识卡`（公开，69 张卡 + 索引卡 `VUE2-0`）。容器 rid `bad6468f-0bbf-472a-bfac-2ba4678834d9`，索引 rid `2fe14500-c7fb-44fa-b5a2-52a654f27490`。
+- 本地源文件：`content/cards/vue2-core/`（catalog、rids、cards、index）。
+- Vue2 参考版/练习版共享该 catalog；练习版 45 个 `@todo`、24 张只读 `@card`。
 
 ## 知识卡片
 
 卡片类型是 `knowledge-card`（不是 note）：编号校验、版本生成、公开页渲染都只对这个类型生效。目录与内容在 `content/cards/`：
 
-- `catalog.json`：79 张卡的编号、标题、来源旧笔记、一句话概念、项目落点。
+- `catalog.json`：Vue3 79 张卡的编号、标题、来源旧笔记、一句话概念、项目落点；Vue2 使用 `vue2-core/catalog.json`（69 张）。
 - `cards/*.md`：卡片正文源文件，固定五段结构。
 - `rids.json`：编号 → zx 资源 rid。
 - `coverage.json`：每张卡在四套项目里的覆盖等级与位置。
@@ -31,7 +37,7 @@
 
 编号采用三级卢曼编号（如 `VUE3-2.1.3`）：第一位是课程模块，第二位是子模块，第三位才是卡片。编号即身份，不可修改、不可重复。
 
-覆盖等级分四级：`referenced`（注释引用）< `demonstrated`（示例佐证）< `implemented`（真实实现）< `exercised`（有配套 TODO 练习）。所有 79 张卡至少在一个项目里有落点。
+覆盖等级分四级：`referenced`（注释引用）< `demonstrated`（示例佐证）< `implemented`（真实实现）< `exercised`（有配套 TODO 练习）。Vue3 79 张卡至少在一个项目里有落点；Vue2 69 张卡在两个 Vue2 项目中都有落点（练习版 45 张为 `@todo`）。
 
 ### 发布与验收脚本
 
@@ -42,7 +48,7 @@ node scripts/build-notes.mjs         # 生成索引与覆盖表 Markdown
 node scripts/publish-notes.mjs       # 发布/更新两条 note 并加入容器
 node scripts/sync-card-metadata.mjs  # 按 coverage.json 回填卡片 metadata
 node scripts/verify-members.mjs      # 核对容器成员
-node scripts/verify-published.mjs    # 核对 79 张卡的线上状态与 1.0 版本
+node scripts/verify-published.mjs    # 核对 Vue3 79 张卡的线上状态与 1.0 版本
 ```
 
 凭据从 `~/.dsh/zx-notes/settings.json` 读取（`baseUrl` + `apiKey`），脚本只访问 zx 的 HTTP API。

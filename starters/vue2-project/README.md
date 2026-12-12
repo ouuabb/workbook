@@ -1,6 +1,6 @@
 # Vue 2 API 调试台 · 参考版
 
-一个用 **Vue 2.7 选项式 API** 写成的接口调试工具：管理集合与请求、发送真实 HTTP 请求、保存并重放历史、切换环境变量，并把设置持久化到 `localStorage`。它同时是一份可运行的教学参考——79 张 Vue 3 知识卡全部落在真实代码上，每张 Vue 3 专属 API 都在注释里给出 Vue 2 的对应写法。
+一个用 **Vue 2.7 选项式 API** 写成的接口调试工具：管理集合与请求、发送真实 HTTP 请求、保存并重放历史、切换环境变量，并把设置持久化到 `localStorage`。它同时是一份可运行的教学参考——69 张 VUE2 知识卡全部落在真实代码上，每张卡都在注释里给出 Vue 2 选项式 API 的写法与边界。
 
 - 共享规格：[`../../docs/project-spec.md`](../../docs/project-spec.md)
 - 阅读路径：[`docs/reading-order.md`](docs/reading-order.md)
@@ -30,7 +30,7 @@ npm run dev -- --port 5177 --strictPort
 
 ```bash
 npm run build            # 产物在 dist/
-npm run check:coverage   # 79 张卡齐全、coverage.json 与源码一致才返回 0
+npm run check:coverage   # 69 张卡齐全、coverage.json 与源码一致才返回 0
 ```
 
 ### 受限环境说明
@@ -110,7 +110,7 @@ vue2-project/
 ├─ package.json  vite.config.js  index.html  README.md
 ├─ docs/
 │  ├─ reading-order.md        # 建议阅读顺序与数据流
-│  └─ coverage.json           # 79 卡 → 文件/kind/说明
+│  └─ coverage.json           # 69 卡 → 文件/kind/说明
 ├─ scripts/
 │  ├─ check-coverage.mjs      # 覆盖校验，缺卡非 0 退出
 │  └─ vite-run.mjs            # 受限环境启动器（规格外，见上文）
@@ -137,10 +137,10 @@ vue2-project/
 
 ## 知识卡覆盖
 
-- `content/cards/catalog.json` 中的 **79 个编号全部覆盖**，标记位置 81 处：`@impl` 38 处、`@demo` 0 处、`@card` 43 处（38 个 impl 位置分布在 36 个编号上，另有两个编号各有两个实现位置）。
-- 以 `@impl` 标记的编号对应本项目里真实可运行的实现；Vue 3 专属语法（`setup`/`script setup`、`ref`/`reactive`/`toRef`、`defineProps`/`defineEmits`、`modelValue`、组合式生命周期、`watchEffect`、`mitt`、composables 等）按规格用 `@card`，并在注释里写明 Vue 2 的对应写法。
-- 标记分散在 30 多个文件里，没有把编号堆到单个文件；同一文件同一编号只出现一次。
-- `node scripts/check-coverage.mjs` 会同时校验：catalog 全部编号存在、源码没有两级编号、`@card` 带“Vue 2”说明、参考版没有 `@todo`、`coverage.json` 的文件/kind 与源码一致。
+- `content/cards/vue2-core/catalog.json` 中的 **69 个编号全部覆盖**，标记位置 109 处：`@impl` 38 处、`@demo` 0 处、`@card` 71 处（同一文件同一编号可以有多处讲解，coverage.json 逐条记录）。
+- 以 `@impl` 标记的编号对应本项目里真实可运行的 Vue 2 实现；本项目按规格只写 Options API、Vuex 3、Vue Router 3，不使用 `setup`/`ref`/`reactive`/Pinia；`@card` 只用于“项目里未直接落地、但需要说明 Vue 2 对应写法”的编号。
+- 标记分散在 30 多个文件里，没有把编号堆到单个文件；旧三级卡合并成两级后，同一文件同一编号允许多处讲解，coverage.json 逐条记录。
+- `node scripts/check-coverage.mjs` 会同时校验：69 个编号全部存在、`@card` 带“Vue 2”说明、参考版没有 `@todo`、`coverage.json` 的文件/kind 与源码一致。
 
 ## 验证记录
 
@@ -148,7 +148,7 @@ vue2-project/
 - 路由冒烟：`/`、`/collections`、`/collections/demo`、`/collections/demo/requests/demo`、`/history`、`/environments`、`/settings`、`/settings/general`、`/settings/data`、`/definitely-not-found` 均返回 200。
 - 源码模块冒烟：33 个 `.vue` / `.js` 模块经 dev server 编译均返回 200。
 - Store/API 冒烟：集合与请求 CRUD、历史截断、环境切换、设置重置、URL 变量替换、查询串编码均通过断言。
-- `npm run check:coverage`：通过（79 张卡、81 个位置）。
+- `npm run check:coverage`：通过（69 张卡、109 个位置）。
 
 ## 已知边界
 

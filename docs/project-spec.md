@@ -117,7 +117,7 @@ vue2-project/                      # 或 vue2-project-exercises
 规则：
 1. 标记后必须跟一句「这里实现了/引用了什么」，不能只有编号。
 2. 同一文件同一编号只写一次，就近放在对应代码上方。
-3. 四个项目都必须覆盖 `content/cards/catalog.json` 中全部 79 个编号，缺一即验收失败。
+3. 四个项目都必须覆盖各自的卡片目录：Vue3 项目覆盖 `content/cards/catalog.json` 的 79 个编号，Vue2 项目覆盖 `content/cards/vue2-core/catalog.json` 的 69 个编号，缺一即验收失败。
 4. 参考版以 `@impl` 为主；Vue3 专属语法（ref、script setup、defineProps、defineEmits、v-model 展开等）在 Vue2 项目里只能用 `@card` 并写明「Vue 2 对应写法」；框架无关概念（props、插槽、生命周期阶段、SFC 三块、模板插值等）在 Vue2 里可用 `@impl`。
 5. 练习版核心卡用 `@todo`（建议 45–55 张），其余用 `@card`；每个 `@todo` 必须能在 `docs/stages.md` 找到所属阶段。
 6. 每个项目写 `docs/coverage.json`：

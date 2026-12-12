@@ -277,7 +277,7 @@ export default {
       this.editingId = ''
     },
 
-    // TODO [阶段 3 · 集合 CRUD] @todo VUE3-2.2.5
+    // TODO [阶段 3 · 集合 CRUD] @todo VUE2-2.2
     // 目标：删除走 action → mutation → 新数组，组件不缓存旧引用；并给出确认与提示
     // 输入：collection（含 id、name、requests）
     // 输出：window.confirm 确认后 dispatch('collections/deleteCollection', id)；toast 提示“集合已删除”
@@ -324,3 +324,7 @@ export default {
   }
 }
 </script>
+
+<!--
+  @card VUE2-4.9 $refs 也可以指向 DOM：模板 ref 在 mounted 后才可读，v-for 内的 ref 是数组；Vue 2 不保证数组顺序与数据顺序一致。
+-->

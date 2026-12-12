@@ -132,10 +132,9 @@ export default {
   },
 
   methods: {
-    // @card VUE3-7.2.3 事件命名：Vue 2 的 $emit 与父级 v-on 都推荐 kebab-case；DOM 模板会把属性名转小写，
     // 多单词事件必须用 kebab-case（如 @request-sent）。Vue 3 用 defineEmits 声明事件，父级写法相同。
     //
-    // TODO [阶段 8 · 组件通信] @todo VUE3-7.2.1
+    // TODO [阶段 8 · 组件通信] @todo VUE2-1.6
     // 目标：点击按钮时通过 $emit 把自定义事件 pressed 发给父组件，并带上原生事件对象
     // 输入：浏览器 click 事件；父级 <AppButton @pressed="save"> 监听
     // 输出：handleClick 触发一次 this.$emit('pressed', event)；禁用/加载中时不发出
@@ -167,3 +166,8 @@ export default {
   }
 }
 </style>
+
+<!--
+  @card VUE2-1.7 自定义指令：Vue 2 用 Vue.directive('focus', { inserted(el) { el.focus() } }) 注册，模板写 v-focus。
+  指令钩子绑定/更新的是原生 DOM，拿不到组件实例；需要组件能力时改用 ref（见 VUE2-6.2）。
+-->

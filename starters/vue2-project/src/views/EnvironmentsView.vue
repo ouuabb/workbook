@@ -256,7 +256,7 @@ export default {
       return this.active ? this.enabledCount(this.active) : 0
     },
 
-    // @impl VUE3-3.1.5 Vue 2 对应写法是 computed 的依赖追踪边界：Vue 3 的 computed 只追踪 getter 里
+    // @impl VUE2-3.5 Vue 2 对应写法是 computed 的依赖追踪边界：Vue 3 的 computed 只追踪 getter 里
     // 实际读取过的响应式属性，Vue 2 的 computed 也一样。这里只读 this.previewTemplate 与
     // this.form.variables，再调用纯函数 applyVariables 做字符串替换；没有 Date.now()/Math.random()
     // 之类非响应式输入，也没有写 store 的副作用——因此它可缓存、可预测，依赖不变就不会重算。
@@ -276,7 +276,7 @@ export default {
       this.startEdit(this.all[0])
     }
 
-    // @impl VUE3-4.1.2 Vue 2 对应写法是 this.$watch 的“函数源”：Vue 3 的 watch 源可以是 ref、
+    // @impl VUE2-3.6 Vue 2 对应写法是 this.$watch 的“函数源”：Vue 3 的 watch 源可以是 ref、
     // reactive 对象的 getter、getter 数组或 effect；Vue 2 的 $watch 只接受字符串路径或返回值的函数。
     // 这里用函数源监听“所有环境 id 拼成的字符串”，只关心增删/改名，不深层遍历 variables；
     // 代价是必须自己把 id 列表拼成可比较的原始值，否则函数每次返回新数组，watcher 永远认为变了。
@@ -291,7 +291,7 @@ export default {
   },
 
   beforeDestroy() {
-    // @impl VUE3-4.1.8 Vue 2 对应写法是保存 $watch 返回的 unwatch 并在销毁前调用：Vue 3 的 watch
+    // @impl VUE2-5.4 Vue 2 对应写法是保存 $watch 返回的 unwatch 并在销毁前调用：Vue 3 的 watch
     // 返回 stop 句柄，组件卸载时 effect scope 也会自动停止；Vue 2 的组件 watcher 同样会随实例销毁，
     // 但手动创建的 $watch 若在 beforeDestroy 之后仍可能被异步回调触发，显式 stop 才是确定性的清理。
     if (this.stopIdsWatch) {

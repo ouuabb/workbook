@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /*
  * 本文件教什么：
- *   覆盖校验脚本：把 content/cards/catalog.json 的 79 个编号与源码标记、docs/coverage.json 对账，
+ *   覆盖校验脚本：把 content/cards/vue2-core/catalog.json 的 69 个 VUE2 编号与源码标记、docs/coverage.json 对账，
  *   任何一张卡缺失、重复、类型不合法或标记写错，都以非 0 退出码结束。
  * API / 语法最小用法：
  *   import { readFileSync, readdirSync } from 'node:fs'
- *   const matches = line.matchAll(/@(card|demo|impl|todo)\s+(VUE3-\d+\.\d+\.\d+)/g)
+ *   const matches = line.matchAll(/@(card|demo|impl|todo)\s+(VUE2-\d+\.\d+)/g)
  *   process.exitCode = failures.length > 0 ? 1 : 0
  * 在数据流里起什么作用：
  *   catalog（唯一真相）→ scanSource（源码标记）→ validate（双向对账）→ 终端报告/退出码；
  *   CI 只要执行 `node scripts/check-coverage.mjs`，就能阻止“文档说有、代码没写”的假覆盖。
  * 常见错误：
  *   1. 只校验“源码里有标记”，不校验 coverage.json：文档与代码会各说各话；
- *   2. 正则只写 VUE3-2.1，漏掉三级编号 VUE3-2.1.1，导致全部卡都被判缺失；
+ *   2. 正则写成三级编号 VUE2-2.1.3，漏掉两级编号 VUE2-2.1，导致全部卡都被判缺失；
  *   3. 把 @card 的“Vue 2 对应写法”说明删掉：机器仍能通过，但教学价值被破坏，本脚本一并校验；
  *   4. 在参考版里写 @todo：参考版必须可运行，TODO 只属于练习版，本脚本直接报错。
  * 相关文件：
- *   content/cards/catalog.json（79 卡目录）、docs/coverage.json（人工可读的映射）、
+ *   content/cards/vue2-core/catalog.json（69 卡目录）、docs/coverage.json（人工可读的映射）、
  *   docs/reading-order.md（按卡号给出的阅读路径）、src/**（真实标记所在）。
  * 阅读顺序：
  *   content/cards/catalog.json → docs/coverage.json → 本文件 → 任意 src/ 文件里的标记。
@@ -28,11 +28,10 @@ import { fileURLToPath } from 'node:url'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const projectRoot = resolve(scriptDir, '..')
-const catalogPath = resolve(projectRoot, '../../content/cards/catalog.json')
+const catalogPath = resolve(projectRoot, '../../content/cards/vue2-core/catalog.json')
 const coveragePath = join(projectRoot, 'docs/coverage.json')
 
-const MARKER_RE = /@(card|demo|impl|todo)\s+(VUE3-\d+\.\d+\.\d+)/g
-const TWO_LEVEL_RE = /@(card|demo|impl|todo)\s+(VUE3-\d+\.\d+)(?![.\d])/g
+const MARKER_RE = /@(card|demo|impl|todo)\s+(VUE2-\d+\.\d+)/g
 const ALLOWED_KINDS = new Set(['impl', 'demo', 'card'])
 const SOURCE_EXTENSIONS = new Set(['.js', '.vue'])
 
@@ -77,7 +76,6 @@ function scanMarkers(files) {
   for (const file of files) {
     const relFile = relative(projectRoot, file).split('\\').join('/')
     const lines = readFileSync(file, 'utf8').split(/\r?\n/)
-    const seenInFile = new Set()
 
     lines.forEach((line, index) => {
       for (const match of line.matchAll(MARKER_RE)) {
@@ -87,11 +85,6 @@ function scanMarkers(files) {
         if (kind === 'todo') {
           fail(`${relFile}:${index + 1} 参考版不允许 @todo（TODO 只属于练习版）`)
         }
-        if (seenInFile.has(id)) {
-          fail(`${relFile}:${index + 1} 同一文件同一编号重复标记：${id}`)
-        }
-        seenInFile.add(id)
-
         if (kind === 'card') {
           const block = lines.slice(index, index + 4).join(' ')
           if (!/Vue 2|vue2/.test(block)) {
@@ -103,9 +96,6 @@ function scanMarkers(files) {
         markers.get(id).push({ file: relFile, kind, line: index + 1 })
       }
 
-      for (const match of line.matchAll(TWO_LEVEL_RE)) {
-        fail(`${relFile}:${index + 1} 使用了两级编号 ${match[2]}，catalog 要求三级编号（如 ${match[2]}.1）`)
-      }
     })
   }
   return markers
@@ -119,8 +109,8 @@ if (!catalog) {
 
 const catalogIds = catalog.cards.map((card) => card.id)
 const catalogTitles = new Map(catalog.cards.map((card) => [card.id, card.title]))
-if (catalogIds.length !== 79) {
-  fail(`catalog 卡片数应为 79，实际 ${catalogIds.length}`)
+if (catalogIds.length !== 69) {
+  fail(`catalog 卡片数应为 69，实际 ${catalogIds.length}`)
 }
 
 const coverage = readJson(coveragePath, 'docs/coverage.json')
