@@ -4,7 +4,7 @@ export const lessons = [
   {
     slug: 'template',
     chapter: '01',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '模板插值：把数据安全地放进页面',
     point: '双大括号输出文本，v-bind 绑定属性。v-html 把字符串当 HTML 解析，用户输入不能交给它。',
@@ -102,7 +102,7 @@ export default {
   {
     slug: 'directives',
     chapter: '02',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '指令与事件：让模板响应用户操作',
     point: '用 v-on 绑定事件。用 .prevent、.stop、.self、.once 控制事件传播与默认行为。',
@@ -213,7 +213,7 @@ export default {
   {
     slug: 'list',
     chapter: '03',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '列表渲染与 key：稳定身份决定 diff 质量',
     point: 'v-for 必须配稳定唯一的 key。key 表示节点身份，不用显示序号。',
@@ -312,7 +312,7 @@ export default {
   {
     slug: 'form',
     chapter: '04',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '表单 v-model：输入、选择与修饰符',
     point: 'v-model 按控件类型绑定 value 或 checked。用 .trim、.number、.lazy 控制写回时机与类型。',
@@ -424,7 +424,7 @@ export default {
   {
     slug: 'style',
     chapter: '05',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: 'Class 与 Style 绑定：把状态映射成样式',
     point: '用 :class 的对象或数组语法、:style 的对象语法，把状态映射成类名与内联样式。',
@@ -529,7 +529,7 @@ export default {
   {
     slug: 'reactivity',
     chapter: '06',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '响应式与 $set：Vue 2 的追踪边界',
     point: 'Vue 2 只追踪初始化时就存在的属性。新增、删除属性和数组索引赋值要用 $set、$delete 或变更方法。',
@@ -628,7 +628,7 @@ export default {
   {
     slug: 'computed',
     chapter: '07',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '计算属性：缓存、依赖与可写 getter',
     point: '计算属性（computed）依赖响应式数据做缓存，依赖不变就不重新求值。需要写回时用 get 与 set。',
@@ -735,7 +735,7 @@ export default {
   {
     slug: 'watch',
     chapter: '08',
-    phase: '基础篇',
+    phase: 'Options API 基础',
     day: 'Day 1',
     title: '侦听器：副作用、deep 与 immediate',
     point: '侦听器（watch）在某个值变化后执行副作用。deep 监听对象内部，immediate 立即跑一次。异步与清理要自己负责。',
@@ -1343,7 +1343,7 @@ export default {
   {
     slug: 'vuex-core',
     chapter: '14',
-    phase: '状态与路由',
+    phase: 'Vuex 3 与 Router 3',
     day: 'Day 2',
     title: 'Vuex 单向数据流：state/getters/mutations/actions',
     point: 'Vuex 把共享状态收进单一 store。组件读 state 与 getters。修改只能走 commit mutation，异步编排走 dispatch action。',
@@ -1431,7 +1431,7 @@ export default {
   {
     slug: 'vuex-modules',
     chapter: '15',
-    phase: '状态与路由',
+    phase: 'Vuex 3 与 Router 3',
     day: 'Day 2',
     title: 'Vuex modules 与插件：让 store 可扩展、可持久化',
     point: '用 namespaced module 按业务拆分 store。用 rootState 与 rootGetters 跨模块读取。用插件订阅 mutation 做持久化。',
@@ -1517,7 +1517,7 @@ export default {
   {
     slug: 'router-basics',
     chapter: '16',
-    phase: '状态与路由',
+    phase: 'Vuex 3 与 Router 3',
     day: 'Day 2',
     title: 'Router 3 基础：动态参数、嵌套、query 与懒加载',
     point: 'Router 3 用动态参数表达资源身份，用嵌套路由组织布局。用 query 保存可选筛选，用懒加载拆分首屏。',
@@ -1613,7 +1613,7 @@ export default {
   {
     slug: 'router-guards',
     chapter: '17',
-    phase: '状态与路由',
+    phase: 'Vuex 3 与 Router 3',
     day: 'Day 2',
     title: 'Router 3 守卫：全局、独享、组件内与鉴权链路',
     point: '导航守卫（navigation guard）分全局、路由独享与组件内三类，在导航各阶段做判断。用 meta 与 redirect 完成鉴权回跳。',

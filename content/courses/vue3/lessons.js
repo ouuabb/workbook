@@ -8,11 +8,13 @@ import { lessons as piniaLessons } from './pinia-lessons.js'
  * 课程顺序来自 inbox/Vue3/hello_vue3 的原始练习。
  * 代码直接读取 source/ 下的文件，注释原样保留；每节只替换一个知识点。
  */
+const withPhase = (list, prefix) => list.map((lesson) => ({ ...lesson, phase: `${prefix} · ${lesson.phase}` }))
+
 export const lessons = [
   {
     slug: 'setup-basics',
     chapter: '01',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'setup 与 data/methods 的边界',
     point: 'setup 在 beforeCreate 之前执行，没有 this；旧选项可以读 setup 的返回值，setup 不能读旧选项。',
@@ -41,7 +43,7 @@ export const lessons = [
   {
     slug: 'setup-sugar',
     chapter: '02',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'script setup 与组件命名',
     point: 'script setup 把顶层变量和函数自动暴露给模板；显式命名组件时，再加一个普通 script 或使用插件。',
@@ -70,7 +72,7 @@ export const lessons = [
   {
     slug: 'ref-basic',
     chapter: '03',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'ref 声明响应式数据',
     point: 'ref 把值装进带 .value 的盒子。脚本读写 .value，模板自动解包。',
@@ -99,7 +101,7 @@ export const lessons = [
   {
     slug: 'reactive',
     chapter: '04',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'reactive 与深层响应',
     point: 'reactive 只接收对象，返回 Proxy。对象、数组和嵌套属性都能被追踪。',
@@ -128,7 +130,7 @@ export const lessons = [
   {
     slug: 'ref-vs-reactive',
     chapter: '05',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'ref 与 reactive 的边界',
     point: 'ref 可包基本类型和对象；reactive 只包对象。reactive 重新赋值会丢响应，ref 整体替换仍可追踪。',
@@ -157,7 +159,7 @@ export const lessons = [
   {
     slug: 'torefs',
     chapter: '06',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'toRefs 与 toRef',
     point: '直接解构 reactive 会丢响应；toRefs 把每个属性变成 ref，toRef 只取一个属性。',
@@ -186,7 +188,7 @@ export const lessons = [
   {
     slug: 'computed',
     chapter: '07',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'computed 计算属性',
     point: 'computed 根据依赖自动计算并缓存；只读写法传函数，可写写法传 get/set。',
@@ -215,7 +217,7 @@ export const lessons = [
   {
     slug: 'watch',
     chapter: '08',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'watch 精确监听',
     point: 'watch 监听 ref、reactive、getter 或数组；回调拿到新旧值，返回函数可以停止监听。',
@@ -244,7 +246,7 @@ export const lessons = [
   {
     slug: 'watch-effect',
     chapter: '09',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: 'watchEffect 自动收集依赖',
     point: 'watchEffect 立即执行一次，自动收集回调里用到的响应式数据。',
@@ -273,7 +275,7 @@ export const lessons = [
   {
     slug: 'lifecycle',
     chapter: '10',
-    phase: '基础篇',
+    phase: 'Composition API 基础',
     day: 1,
     title: '生命周期钩子',
     point: 'setup 对应 beforeCreate 和 created；其余钩子用 onMounted、onUnmounted 等函数注册。',
@@ -560,6 +562,6 @@ export const lessons = [
       '作用域插槽忘记接收 slot 属性。父组件拿不到子组件回传的数据。'
     ]
   },
-  ...router4Lessons,
-  ...piniaLessons
+  ...withPhase(router4Lessons, 'Vue Router 4'),
+  ...withPhase(piniaLessons, 'Pinia')
 ]

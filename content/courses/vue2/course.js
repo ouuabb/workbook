@@ -7,7 +7,7 @@
 export default {
   id: 'vue2',
   order: 1,
-  title: 'Vue 2 练习册',
+  title: 'Vue 2：Options API 与 Vuex/Router 3',
   shortTitle: 'Vue 2',
   subtitle: 'Options API · Vuex 3 · Vue Router 3',
   description:

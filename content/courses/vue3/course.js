@@ -7,7 +7,7 @@
 export default {
   id: 'vue3',
   order: 2,
-  title: 'Vue 3 练习册',
+  title: 'Vue 3：Composition API 与 Pinia/Router 4',
   shortTitle: 'Vue 3',
   subtitle: 'Composition API · 响应式 · 组件通信',
   description:
