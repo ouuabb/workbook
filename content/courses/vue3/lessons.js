@@ -1,7 +1,7 @@
 import { readSource } from './source.js'
 
 /**
- * Vue 3 单点课程。
+ * Vue 3 知识讲解课程。
  *
  * 课程顺序来自 inbox/Vue3/hello_vue3 的原始练习。
  * 代码直接读取 source/ 下的文件，注释原样保留；每节只替换一个知识点。

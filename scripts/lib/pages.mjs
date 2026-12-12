@@ -1,11 +1,12 @@
-import path from 'node:path'
 import { escapeHtml, inline, groupByPhase, phaseLabel, durationLabel } from './shared.mjs'
 import { header, footer, pageShell } from './layout.mjs'
 
 function rootPage(courses) {
   const totalLessons = courses.reduce((sum, course) => sum + course.lessons.length, 0)
-  const starterCourses = courses.filter(
-    (course, index) => courses.findIndex((item) => item.starter?.path === course.starter?.path) === index
+  const projectLinks = courses.flatMap((course) =>
+    [course.projectStarter, course.exerciseStarter]
+      .filter(Boolean)
+      .map((project) => ({ ...project, course: course.shortTitle || course.title }))
   )
   const cards = courses
     .map(
@@ -21,17 +22,17 @@ function rootPage(courses) {
     .join('')
 
   return pageShell({
-    title: '单点练习册 · Vue 2 / Vue 3 / Router / Pinia 代码练习',
+    title: 'Vue 双栈练习册 · Vue 2 / Vue 3',
     description:
-      '把 Vue 2、Vue 3、Vue Router 与 Pinia 拆成单点练习：每节只讲一个概念，配完整带注释示例和一套可以照做的练习。',
+      'Vue 2 与 Vue 3 各一条学习路径：知识讲解、参考项目、练习项目。Router 与 Pinia 放在完整项目里练，不再单独拆课。',
     css: 'assets/site.css',
     js: 'assets/site.js',
     body: `${header(courses)}
 <main id="main">
   <section class="home-hero wrap">
-    <p class="eyebrow">CODE PRACTICE · ONE POINT AT A TIME</p>
-    <h1>把 Vue 拆成<br><em>一个一个点</em>来练。</h1>
-    <p class="hero-lead">${totalLessons} 个知识点，${courses.length} 条练习路径。每节只保留概念、完整示例代码和一套精简练习；第一遍照着抄、跑通，第二遍再关掉页面自己写。</p>
+    <p class="eyebrow">VUE 2 / VUE 3 · REFERENCE + EXERCISE</p>
+    <h1>两套 Vue，<br><em>各做一套完整项目</em>。</h1>
+    <p class="hero-lead">${courses.length} 条学习路径、${totalLessons} 个知识讲解。每门课先看概念和示例，再进参考项目照着抄，最后用练习项目按阶段自己写。</p>
     <div class="hero-actions">
       <a class="button button--primary" href="${courses[0].id}/index.html">从 ${escapeHtml(courses[0].shortTitle || courses[0].title)} 开始</a>
       <a class="button button--ghost" href="#courses">查看全部课程</a>
@@ -44,10 +45,10 @@ function rootPage(courses) {
         <p class="eyebrow">COURSES</p>
         <h2>选择一条练习路径</h2>
       </div>
-      <p class="section-note">Vue 3 只讲核心；Router 与 Pinia 各自独立，练完再用到项目里。</p>
+      <p class="section-note">只有 Vue 2 和 Vue 3 两条线；Router、Pinia、Vuex 都放进项目，不再单开 tab。</p>
     </div>
     <div class="course-grid">${cards}</div>
-    <p class="route-note"><strong>两日冲刺</strong>：Day 1 完成 Vue 2 的 ${courses.find((course) => course.id === 'vue2')?.lessons.length || 17} 个单点；Day 2 完成 Vue 3 的 ${courses.find((course) => course.id === 'vue3')?.lessons.length || 19} 个单点。Router 与 Pinia 各用约 3 小时单独练，不挤进两天主线。</p>
+    <p class="route-note"><strong>两日冲刺</strong>：Day 1 走 Vue 2 的知识讲解和参考项目；Day 2 走 Vue 3 的知识讲解和参考项目。练习项目按阶段继续，不在两天里硬塞完。</p>
   </section>
 
   <section class="section wrap" id="start">
@@ -58,22 +59,22 @@ function rootPage(courses) {
       </div>
       <ol class="method-list">
         <li><span>1</span><div><strong>读概念</strong><p>先看一句话和一段解释，知道这个点在解决什么。</p></div></li>
-        <li><span>2</span><div><strong>抄一遍示例</strong><p>把完整代码放进本地 starter，跑通，逐行读注释。</p></div></li>
+        <li><span>2</span><div><strong>抄一遍示例</strong><p>把完整代码放进参考项目，跑通，逐行读注释。</p></div></li>
         <li><span>3</span><div><strong>抄完再重写</strong><p>第一遍照着示例抄并跑通；第二遍再关掉页面，凭记忆写核心代码。</p></div></li>
       </ol>
     </div>
     <div class="starter-panel">
       <div>
-        <p class="eyebrow">LOCAL STARTER</p>
-        <h2>本地只开一个空项目。</h2>
-        <p>Vue 2 与 Vue 3 各有一个最小 starter。Router 和 Pinia 直接复用 Vue 3 starter，不再重复搭脚手架。</p>
+        <p class="eyebrow">PROJECTS</p>
+        <h2>每套技术栈，各一个完整项目。</h2>
+        <p>参考项目用来读和抄，练习项目按阶段自己写。Router、Pinia、Vuex 都在项目里，不再单独开项目。</p>
       </div>
       <div class="starter-links">
-        ${starterCourses
+        ${projectLinks
           .map(
-            (course) => `<a class="starter-link" href="${course.starter.path.replace(/^\.\.\//, '')}">
-          <span>${escapeHtml(course.starter.name)}</span>
-          <small>下载 .zip · 约 10 KB</small>
+            (project) => `<a class="starter-link" href="${project.path.replace('../', '')}">
+          <span>${escapeHtml(project.course)} · ${escapeHtml(project.name)}</span>
+          <small>下载 .zip</small>
         </a>`
           )
           .join('')}
@@ -87,6 +88,7 @@ ${footer(0)}`
 
 function coursePage(course, courses) {
   const project = course.projectStarter
+  const exercise = course.exerciseStarter
   const groups = groupByPhase(course.lessons)
   const lessons = groups
     .map(
@@ -117,7 +119,7 @@ function coursePage(course, courses) {
     .join('')
 
   return pageShell({
-    title: `${course.title} · 单点练习册`,
+    title: `${course.title} · Vue 双栈练习册`,
     description: course.description,
     css: '../assets/site.css',
     js: '../assets/site.js',
@@ -133,15 +135,16 @@ function coursePage(course, courses) {
       <div class="hero-actions">
         <a class="button button--primary" href="${course.start}.html">开始第 01 节</a>
         <a class="button button--ghost" href="practice.html">结课练习</a>
-        ${project ? `<a class="button button--ghost" href="${project.path}">下载综合项目</a>` : ''}
+        ${project ? `<a class="button button--ghost" href="${project.path}">下载参考项目</a>` : ''}
+        ${exercise ? `<a class="button button--ghost" href="${exercise.path}">下载练习项目</a>` : ''}
       </div>
     </div>
     <dl class="course-facts">
       <div><dt>知识点</dt><dd>${course.lessons.length} 个</dd></div>
       <div><dt>预计时间</dt><dd>${escapeHtml(course.time || '')}</dd></div>
       <div><dt>难度</dt><dd>${escapeHtml(course.level || '')}</dd></div>
-      <div><dt>本地项目</dt><dd><a href="${course.starter.path}">下载 starter</a></dd></div>
-      ${project ? `<div><dt>综合项目</dt><dd><a href="${project.path}">下载完整项目</a></dd></div>` : ''}
+      ${project ? `<div><dt>参考项目</dt><dd><a href="${project.path}">下载完整代码</a></dd></div>` : ''}
+      ${exercise ? `<div><dt>练习项目</dt><dd><a href="${exercise.path}">下载 TODO 版</a></dd></div>` : ''}
     </dl>
   </section>
 
@@ -163,17 +166,16 @@ function coursePage(course, courses) {
     <aside class="course-aside">
       <div class="aside-card">
         <p class="eyebrow">BEFORE YOU START</p>
-        <h3>本地准备</h3>
-        <p>下载 starter，安装依赖，把每节代码放进 <code>src/views/Playground.vue</code>。项目里的路由已经指到它。</p>
-        <a class="text-link" href="${course.starter.path}">下载 ${escapeHtml(course.starter.name)} <span aria-hidden="true">↓</span></a>
-        <pre class="mini-command"><code>Expand-Archive .\\${path.basename(course.starter.path)} -DestinationPath ${course.starter.dir || (course.id === 'vue2' ? 'vue2' : 'vue3')}
-cd ${course.starter.dir || (course.id === 'vue2' ? 'vue2' : 'vue3')}
-npm install
+        <h3>项目准备</h3>
+        <p>先下载参考项目，安装依赖并跑通；把每节示例抄进对应阶段文件。最后用练习项目按 TODO 重写。</p>
+        ${project ? `<a class="text-link" href="${project.path}">下载参考项目 <span aria-hidden="true">↓</span></a>` : ''}
+        ${exercise ? `<a class="text-link" href="${exercise.path}">下载练习项目 <span aria-hidden="true">↓</span></a>` : ''}
+        <pre class="mini-command"><code>npm install
 npm run dev</code></pre>
       </div>
       <div class="aside-card aside-card--muted">
         <p class="eyebrow">RULE</p>
-        <p>示例代码就是给你抄的。第一遍原样抄进 starter 跑通，第二遍再关掉页面自己写。</p>
+        <p>示例代码就是给你抄的。第一遍原样抄进参考项目跑通，第二遍再关掉页面自己写。</p>
       </div>
     </aside>
   </div>
@@ -352,7 +354,7 @@ function lessonPage(course, courses, lesson) {
         <p class="section-hint">${
           lesson.extras.length
             ? '这是多文件示例。先把主文件放进项目，再按下方标题补齐配套文件；所有路径都相对于项目 <code>src/</code>。'
-            : '先读注释，再抄进本地项目。单文件组件放进 <code>src/views/Playground.vue</code>；其他文件按代码标题放进对应目录。'
+            : '先读注释，再抄进参考项目。单文件组件放进对应阶段目录；其他文件按代码标题放进对应目录。'
         }</p>
         ${codeBlock(lesson.code, `code-${lesson.slug}`)}
         ${
@@ -430,7 +432,6 @@ function practicePage(course, courses) {
   const exerciseButton = exercise
     ? `<a class="button button--primary" href="${exercise.path}">下载练习版</a>`
     : ''
-  const starterButton = `<a class="button button--ghost" href="${course.starter.path}">下载单点 starter</a>`
   const projectAside = project
     ? `<div class="aside-card">
         <p class="eyebrow">REFERENCE</p>
@@ -464,7 +465,6 @@ function practicePage(course, courses) {
     <div class="hero-actions">
       ${exerciseButton}
       ${projectButton}
-      ${starterButton}
       <a class="button button--ghost" href="index.html">回到课程目录</a>
     </div>
   </section>
@@ -478,7 +478,7 @@ function practicePage(course, courses) {
       <section>
         <div class="section-label"><span>02</span><h2>怎么练</h2></div>
         <ol class="practice-steps practice-steps--large">
-          <li><span>1</span><div><strong>先照着抄</strong><p>${exercise ? '第一遍下载参考版，把当前阶段文件原样抄进练习版并跑通；第二遍再按 TODO 重写。' : project ? '解压综合项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行 starter，确认开发环境正常。'}</p></div></li>
+          <li><span>1</span><div><strong>先照着抄</strong><p>${exercise ? '第一遍下载参考项目，把当前阶段文件原样抄进练习版并跑通；第二遍再按 TODO 重写。' : project ? '解压参考项目，安装依赖，确认页面能新增、完成、筛选和切换主题。' : '先运行参考项目，确认开发环境正常。'}</p></div></li>
           <li><span>2</span><div><strong>抄完再重写</strong><p>第一遍照着参考实现抄并跑通；第二遍合上参考，按任务独立写一遍，再对照差异。</p></div></li>
           <li><span>3</span><div><strong>自己验收</strong><p>按下面的标准逐条走一遍，把不能解释的地方补回课程。</p></div></li>
         </ol>
@@ -495,15 +495,9 @@ function practicePage(course, courses) {
     <aside class="course-aside">
       ${exerciseAside}
       ${projectAside}
-      <div class="aside-card">
-        <p class="eyebrow">STARTER</p>
-        <h3>${escapeHtml(course.starter.name)}</h3>
-        <p>已经配好依赖和入口。把单点练习代码放进 <code>src/views/Playground.vue</code>，或按需新增文件。</p>
-        <a class="text-link" href="${course.starter.path}">下载 starter <span aria-hidden="true">↓</span></a>
-      </div>
       <div class="aside-card aside-card--muted">
         <p class="eyebrow">REMEMBER</p>
-        <p>结课练习不是作品集。它的唯一目标是让你把 ${course.lessons.length} 个单点连起来；做小、做通、能讲清楚。</p>
+        <p>结课练习不是作品集。它的唯一目标是让你把 ${course.lessons.length} 个知识讲解连起来；做小、做通、能讲清楚。</p>
       </div>
     </aside>
   </div>
@@ -512,80 +506,9 @@ ${footer(1)}`
   })
 }
 
-function sourcePage(courses, sources) {
-  const indexedSources = sources.map((file, index) => ({
-    ...file,
-    anchor: `source-file-${index}`
-  }))
-  const groups = []
-  for (const file of indexedSources) {
-    let group = groups.find((item) => item.title === file.group)
-    if (!group) {
-      group = { title: file.group, files: [] }
-      groups.push(group)
-    }
-    group.files.push(file)
-  }
-
-  const nav = groups
-    .map(
-      (group) =>
-        `<a href="#source-${encodeURIComponent(group.title)}">${escapeHtml(group.title)} <span>${group.files.length}</span></a>`
-    )
-    .join('')
-
-  const sections = groups
-    .map(
-      (group) => `<section class="source-group" id="source-${encodeURIComponent(group.title)}">
-      <div class="source-group-head">
-        <p class="eyebrow">ORIGINAL SOURCE</p>
-        <h2>${escapeHtml(group.title)}</h2>
-        <span>${group.files.length} 个文件</span>
-      </div>
-      ${group.files
-        .map(
-          (file) =>
-            `<div class="source-file" id="${file.anchor}">${codeBlock(file, `${file.anchor}-code`)}</div>`
-        )
-        .join('')}
-    </section>`
-    )
-    .join('')
-
-  return pageShell({
-    title: '重构前原始练习源码 · 单点练习册',
-    description: '重构前 Vue 3 原始练习的完整源码与注释；Router/Pinia 部分已拆成独立课程，这里仅作历史对照。',
-    css: 'assets/site.css',
-    js: 'assets/site.js',
-    depth: 0,
-    body: `${header(courses, '', 0, 'sources')}
-<main id="main">
-  <section class="source-hero wrap">
-    <p class="eyebrow">SOURCE APPENDIX</p>
-    <h1>重构前原始练习源码</h1>
-    <p class="hero-lead">${sources.length} 个文件，来自重构前的 Vue 3 练习。Router 与 Pinia 示例已经拆成独立课程，这里作为历史参考保留全部代码和注释，方便对照、搜索和复盘。</p>
-    <div class="source-nav">${nav}</div>
-  </section>
-  <div class="wrap source-layout">
-    <aside class="source-aside">
-      <p class="eyebrow">FILES</p>
-      <ol>${indexedSources
-        .map(
-          (file) =>
-            `<li><a href="#${file.anchor}">${escapeHtml(file.label)}</a></li>`
-        )
-        .join('')}</ol>
-    </aside>
-    <div class="source-main">${sections}</div>
-  </div>
-</main>
-${footer(0)}`
-  })
-}
-
 function notFoundPage(courses) {
   return pageShell({
-    title: '页面不存在 · 单点练习册',
+    title: '页面不存在 · Vue 双栈练习册',
     description: '这个页面不存在。',
     css: 'assets/site.css',
     js: 'assets/site.js',
@@ -607,6 +530,5 @@ export {
   coursePage,
   lessonPage,
   practicePage,
-  sourcePage,
   notFoundPage
 }

@@ -2,7 +2,6 @@ import { assetTag, escapeHtml, groupByPhase } from './shared.mjs'
 
 function header(courses, currentCourse = '', depth = 0, currentPage = '') {
   const home = depth ? '../index.html' : 'index.html'
-  const sources = depth ? '../sources.html' : 'sources.html'
   const courseLinks = courses
     .map((course) => {
       const href = depth ? `../${course.id}/index.html` : `${course.id}/index.html`
@@ -17,13 +16,10 @@ function header(courses, currentCourse = '', depth = 0, currentPage = '') {
   <div class="wrap header-inner">
     <a class="brand" href="${home}" aria-label="返回练习册首页">
       <span class="brand-mark">V</span>
-      <span class="brand-text"><strong>单点练习册</strong><small>一次只学一个点</small></span>
+      <span class="brand-text"><strong>Vue 双栈练习册</strong><small>参考项目 + 练习项目</small></span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       ${courseLinks}
-      <a class="site-nav-link${currentPage === 'sources' ? ' is-active' : ''}" href="${sources}"${
-        currentPage === 'sources' ? ' aria-current="page"' : ''
-      }>源码</a>
     </nav>
   </div>
 </header>`
@@ -31,11 +27,10 @@ function header(courses, currentCourse = '', depth = 0, currentPage = '') {
 
 function footer(depth = 0) {
   const home = depth ? '../index.html' : 'index.html'
-  const sources = depth ? '../sources.html' : 'sources.html'
   return `<footer class="site-footer">
   <div class="wrap footer-inner">
-    <p><a href="${home}">单点练习册</a> · 先理解概念，再亲手写一遍。</p>
-    <p><a href="${sources}">原始练习源码</a> · <a href="${home}#start">本地练习</a></p>
+    <p><a href="${home}">Vue 双栈练习册</a> · 每门课一套参考项目、一套练习项目。</p>
+    <p><a href="${home}#start">怎么练</a></p>
   </div>
 </footer>`
 }

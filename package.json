@@ -1,9 +1,9 @@
 {
-  "name": "vue-single-point-workbook",
+  "name": "vue-two-stack-workbook",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Vue 单点练习册：38 个知识点的静态教程站",
+  "description": "Vue 双栈练习册：Vue 2 / Vue 3 知识讲解与四套完整项目",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",

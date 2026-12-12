@@ -100,14 +100,14 @@ const makePractice = (lesson) => {
 
   return {
     title,
-    brief: `先把「${lesson.code.label}」原样抄进 starter 跑通，再改一行观察，最后合上页面复写关键段。`,
+    brief: `先把「${lesson.code.label}」原样抄进参考项目跑通，再改一行观察，最后合上页面复写关键段。`,
     steps: [
-      `把示例代码原样抄进 starter 的 src/views/Playground.vue${extraHint}，跑通，确认控制台没有报错。`,
+      `把示例代码原样抄进参考项目的对应阶段文件${extraHint}，跑通，确认控制台没有报错。`,
       '第一遍不用默写：逐行读注释，改一个变量或条件，观察页面变化，再改回来。',
       `按「${title}」做一个最小改动，再故意改坏一个边界，观察页面或控制台的变化并修回。`
     ],
     checks: [
-      `示例能跑通；改动后的行为与本节单点一致：${lesson.point}`,
+      `示例能跑通；改动后的行为与本节知识讲解一致：${lesson.point}`,
       '能解释代码里最关键的一行，而不是只背 API 名称。',
       '能说出至少一个常见错误，并解释它为什么会发生。'
     ],

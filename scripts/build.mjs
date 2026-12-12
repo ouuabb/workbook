@@ -1,10 +1,8 @@
 import { promises as fs } from 'node:fs'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
 import {
   root,
-  contentRoot,
   assetsRoot,
   styleRoot,
   styleParts,
@@ -17,17 +15,12 @@ import {
   coursePage,
   lessonPage,
   practicePage,
-  sourcePage,
   notFoundPage
 } from './lib/pages.mjs'
 import { writeZip } from './lib/zip.mjs'
 
 async function build() {
   const courses = await loadCourses()
-  const sourcesFile = path.join(contentRoot, 'vue3', 'sources.js')
-  const { sources = [] } = existsSync(sourcesFile)
-    ? await import(pathToFileURL(sourcesFile).href)
-    : { sources: [] }
   await fs.rm(siteRoot, { recursive: true, force: true })
   await fs.mkdir(siteRoot, { recursive: true })
 
@@ -45,18 +38,7 @@ async function build() {
         !/node_modules|\.npm-cache|[\\/]dist([\\/]|$)/.test(source)
     })
 
-    for (const course of courses) {
-      const starterDir = path.join(startersRoot, course.id)
-      if (!existsSync(starterDir)) continue
-      const archive = path.join(siteRoot, 'starters', `${course.id}-starter.zip`)
-      try {
-        await writeZip(starterDir, archive)
-      } catch (error) {
-        throw new Error(`打包 ${course.id} starter 失败: ${error.message}`)
-      }
-    }
-
-    // 综合项目与练习版独立于单点 starter，按目录去重后一起打包。
+    // 只打包参考项目与练习项目。
     const projectDirs = new Set([
       ...courses.map((course) => course.projectStarter?.dir).filter(Boolean),
       ...courses.map((course) => course.exerciseStarter?.dir).filter(Boolean)
@@ -75,7 +57,6 @@ async function build() {
   }
 
   await fs.writeFile(path.join(siteRoot, 'index.html'), rootPage(courses), 'utf8')
-  await fs.writeFile(path.join(siteRoot, 'sources.html'), sourcePage(courses, sources), 'utf8')
   await fs.writeFile(path.join(siteRoot, '404.html'), notFoundPage(courses), 'utf8')
   await fs.writeFile(path.join(siteRoot, '.nojekyll'), '', 'utf8')
 

@@ -1,27 +1,21 @@
 /**
  * Vue 3 核心课程元数据。
  *
- * Router 与 Pinia 已拆成两个独立课程，这里只保留 Vue 3 本身。
- * 综合练习把 Vue 3 核心、Vue Router、Pinia 串成一个 API 调试台。
+ * Vue Router 与 Pinia 通过知识卡和项目阶段练习，不再单独占课程 tab。
+ * 参考项目与练习项目把 Vue 3 核心、Vue Router、Pinia 串成一个 API 调试台。
  */
 export default {
   id: 'vue3',
   order: 2,
-  title: 'Vue 3 核心练习册',
+  title: 'Vue 3 练习册',
   shortTitle: 'Vue 3',
   subtitle: 'Composition API · 响应式 · 组件通信',
   description:
-    '19 个最小知识点，从 setup、ref、reactive 到组件通信、插槽、生命周期与 composables。只练 Vue 3 核心；Router 与 Pinia 各有独立路径，最后用一个 API 调试台综合起来。',
+    '19 个知识讲解，从 setup、ref、reactive 到组件通信、插槽、生命周期与 composables；Router 与 Pinia 放进参考项目和练习项目的真实页面里练。',
   level: '基础到进阶',
   time: '约 9 小时',
   accent: 'blue',
   start: 'setup-basics',
-  starter: {
-    name: 'Vue 3 starter',
-    path: '../starters/vue3-starter.zip',
-    dir: 'vue3',
-    command: 'npm install && npm run dev',
-  },
   projectStarter: {
     name: 'API 调试台 · 参考版',
     path: '../starters/vue3-project-starter.zip',
@@ -43,7 +37,7 @@ export default {
       '工作台支持方法、URL、params、headers、body、发送、取消、耗时和响应。',
       '集合支持新增、删除、保存请求；请求详情支持编辑、删除和未保存离开确认。',
       '历史支持记录、方法筛选、重放；环境支持切换和 {{baseUrl}} 替换。',
-      '设置页使用嵌套路由；提供 Options API 的 $refs / $parent 只读对照。',
+      '设置页使用嵌套路由；状态、路由和生命周期都放在 Composition API 里。',
       '页面和样式保持极简，不堆叠业务卡片；每个页面只承担一个主要任务。',
     ],
     checks: [

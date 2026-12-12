@@ -1,10 +1,10 @@
-# Vue 教学实验室
+# Vue 双栈练习册
 
 本仓库提供三块内容，互相独立、可分别使用：
 
 1. **Vue 知识卡片（79 张）**：发布在 zx 知识库，按原子知识点拆分，每张卡有概念、最小示例、边界与常见错误、项目落点、自测题。
 2. **四套 API 调试台教学项目**：Vue 3 参考版 / 练习版、Vue 2 参考版 / 练习版；同一个多页面场景，四种技术组合。
-3. **原有静态课程站**：52 个单点课程与四门结课练习，构建为 `site/`。
+3. **静态课程站**：Vue 2 / Vue 3 两门知识讲解，加上四套完整项目下载，构建为 `site/`。只保留 Vue 2 / Vue 3 两条线，不再有 starter 和独立 Router/Pinia 课程 tab。
 
 ## Vue Router / Pinia 专项卡
 
@@ -75,14 +75,14 @@ npm run build
 npm run check:coverage
 ```
 
-## 原有静态课程站
+## 静态课程站
 
 ```bash
 npm run build   # 生成 site/
 npm run dev     # 构建并启动预览，http://127.0.0.1:4174/
 ```
 
-课程内容在 `content/courses/`（Vue 2、Vue 3、Vue Router、Pinia 四门），生成器在 `scripts/`。
+课程内容在 `content/courses/`，只有 Vue 2 和 Vue 3 两门；每门课的知识讲解保留，Router/Pinia/Vuex 放进四套完整项目里练。生成器在 `scripts/`。
 
 ## 目录
 
