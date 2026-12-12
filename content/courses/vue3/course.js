@@ -11,9 +11,9 @@ export default {
   shortTitle: 'Vue 3',
   subtitle: 'Composition API · 响应式 · 组件通信',
   description:
-    '19 个知识讲解，从 setup、ref、reactive 到组件通信、插槽、生命周期与 composables；Router 与 Pinia 放进参考项目和练习项目的真实页面里练。',
+    '35 个知识讲解，从 setup、ref、reactive 到组件通信、插槽、生命周期与 composables；Router 与 Pinia 也作为课程内知识点讲清楚，再放进参考项目和练习项目里练。',
   level: '基础到进阶',
-  time: '约 9 小时',
+  time: '约 15 小时',
   accent: 'blue',
   start: 'setup-basics',
   projectStarter: {

@@ -1,4 +1,6 @@
 import { readSource } from './source.js'
+import { lessons as router4Lessons } from './router4-lessons.js'
+import { lessons as piniaLessons } from './pinia-lessons.js'
 
 /**
  * Vue 3 知识讲解课程。
@@ -557,5 +559,7 @@ export const lessons = [
       '在父组件里写 slot。slot 只能由子组件声明。',
       '作用域插槽忘记接收 slot 属性。父组件拿不到子组件回传的数据。'
     ]
-  }
+  },
+  ...router4Lessons,
+  ...piniaLessons
 ]
