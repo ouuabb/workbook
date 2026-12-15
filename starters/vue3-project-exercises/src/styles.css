@@ -57,13 +57,6 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }
 
-/* 紧凑密度的基础令牌：真正生效的完整覆盖在文件末尾，
- * 因为后面的 :root 会重声明 --gap / --radius。 */
-[data-density='compact'] {
-  --gap: 10px;
-  --radius: 9px;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -1094,7 +1087,6 @@ html[data-density='compact'] {
 }
 
 html[data-density='compact'] body {
-  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1126,11 +1118,6 @@ html[data-density='compact'] .page-head,
 html[data-density='compact'] .dashboard__head {
   margin-bottom: 16px;
   padding-bottom: 10px;
-}
-
-html[data-density='compact'] .page-head__title,
-html[data-density='compact'] .dashboard__title {
-  font-size: 26px !important;
 }
 
 html[data-density='compact'] .page-head__hint,

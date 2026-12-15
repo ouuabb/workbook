@@ -46,5 +46,9 @@ export default defineConfig({
     port: 5175,
     // 端口被占用时直接失败，而不是悄悄换端口导致验收脚本测不到。
     strictPort: true,
+    watch: {
+      // 编辑器原子保存时会先创建 .*.tmpdir 再替换文件；Windows 上监听这些临时目录会报 EBUSY，直接忽略。
+      ignored: ['**/.*.tmpdir/**', '**/.chrome-profile/**', '**/dist/**'],
+    },
   },
 })
