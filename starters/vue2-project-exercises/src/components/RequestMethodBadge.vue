@@ -1,6 +1,7 @@
 <template>
+  <span class="method-badge" :class="`method-${normalizedMethod}`">
   <!-- 纯展示标签：方法名大写显示，颜色由 method-XXX 类决定。 -->
-  <span class="method-badge" :class="`method-${normalizedMethod}`">{{ normalizedMethod }}</span>
+{{ normalizedMethod }}</span>
 </template>
 
 <script>

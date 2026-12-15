@@ -1,9 +1,4 @@
 <template>
-  <!--
-    根元素是 button。v-bind="$attrs" 把父级非 prop 属性（title、aria-*、data-*）透传到按钮，
-    v-on="$listeners" 把父级监听的原生事件（@focus、@mouseenter 等）也透传下去。
-    @click 是组件自己的处理，与透传的 click 监听会合并执行。
-  -->
   <button
     class="btn"
     :class="buttonClasses"
@@ -13,6 +8,12 @@
     v-on="$listeners"
     @click="handleClick"
   >
+  <!--
+    根元素是 button。v-bind="$attrs" 把父级非 prop 属性（title、aria-*、data-*）透传到按钮，
+    v-on="$listeners" 把父级监听的原生事件（@focus、@mouseenter 等）也透传下去。
+    @click 是组件自己的处理，与透传的 click 监听会合并执行。
+  -->
+
     <span v-if="loading" class="btn-spinner" aria-hidden="true">◌</span>
     <!-- 默认插槽：按钮文案由使用方决定，组件不关心具体文字。 -->
     <slot></slot>

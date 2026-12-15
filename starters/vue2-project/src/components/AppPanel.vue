@@ -1,6 +1,7 @@
 <template>
-  <!-- inheritAttrs 默认为 true：父级写在 <AppPanel> 上的 class/style 会合并到根元素。 -->
   <section class="panel" :class="`tone-${tone}`" v-bind="$attrs">
+  <!-- inheritAttrs 默认为 true：父级写在 <AppPanel> 上的 class/style 会合并到根元素。 -->
+
     <header v-if="hasHeader" class="panel-head">
       <div>
         <!-- 具名插槽 title：父级可以传纯文本，也可以传一段带徽章的 HTML；插槽同时把 title/desc

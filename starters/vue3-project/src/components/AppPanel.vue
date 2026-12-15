@@ -1,10 +1,11 @@
 <template>
+  <section class="app-panel" :class="`app-panel--${tone}`">
   <!--
     @impl VUE3-10.2.2 这里实现了 scoped 样式（见文件末尾的 <style scoped>）：
     编译时 Vue 会给本组件渲染出的元素加上 data-v-xxxxxx 属性，并把选择器改写成
     `.app-panel[data-v-xxxxxx]`，因此 .app-panel 里的标题样式不会漏到别的组件。
   -->
-  <section class="app-panel" :class="`app-panel--${tone}`">
+
     <header v-if="title || $slots.header" class="app-panel__head">
       <!--
         @impl VUE3-8.1.2 这里实现了具名插槽：header / actions / footer 三个插入点各有 name。

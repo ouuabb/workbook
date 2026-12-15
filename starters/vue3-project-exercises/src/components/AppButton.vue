@@ -1,4 +1,10 @@
 <template>
+  <button
+    class="app-button"
+    :class="[`app-button--${variant}`, `app-button--${size}`, { 'is-block': block, 'is-busy': busy }]"
+    :type="type"
+    :disabled="disabled || busy"
+  >
   <!--
     TODO [阶段 8 · 组件通信] @todo VUE3-7.3.5
     目标：关闭 inheritAttrs 后用 v-bind="$attrs" 手动透传未声明的属性
@@ -8,12 +14,7 @@
     提示：两步——defineOptions({ inheritAttrs: false }) + <button v-bind="$attrs">
     占位：没有关闭 inheritAttrs，也没写 v-bind="$attrs"，现在靠默认继承工作。
   -->
-  <button
-    class="app-button"
-    :class="[`app-button--${variant}`, `app-button--${size}`, { 'is-block': block, 'is-busy': busy }]"
-    :type="type"
-    :disabled="disabled || busy"
-  >
+
     <span v-if="busy" class="app-button__spinner" aria-hidden="true">◌</span>
     <slot>{{ label }}</slot>
   </button>

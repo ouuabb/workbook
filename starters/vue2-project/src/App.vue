@@ -1,10 +1,11 @@
 <template>
+  <div id="app-root" class="app-root" :class="themeClass" :data-density="density">
   <!--
     @impl VUE2-10.1 单文件组件三块：template 描述视图、script 描述逻辑、style 描述样式（本项目样式统一放在
     src/styles.css，所以这里没有 style 块，但仍是 SFC）。Vue 3 与 Vue 2 的 SFC 结构一致，
     区别在于 script 里写组合式 API 还是选项式 API。
   -->
-  <div id="app-root" class="app-root" :class="themeClass" :data-density="density">
+
     <!-- AppShell 负责“侧边栏 + 顶栏 + 内容区”的固定布局；ToastHost 是全局提示出口。 -->
     <AppShell />
     <ToastHost />

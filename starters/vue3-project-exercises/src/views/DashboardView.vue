@@ -269,6 +269,11 @@ const runner = useRequestRunner({
   preview: () => ({ url: quick.url, baseUrl: environments.active?.baseUrl ?? '', params: [] }),
 })
 
+// runner 是普通对象，它里面的 loading / error / urlPreview 仍然是 ref。
+// 普通对象不会自动解包，模板里直接写 runner.loading 会把整个 ref 当布尔值（恒为真），
+// 所以这里先解构到顶层：模板只对顶层 ref 自动解包，脚本中仍按 .value 使用。
+const { loading, error, urlPreview, staleReason } = runner
+
 const recent = computed(() => entries.value.slice(0, 5))
 
 // TODO [阶段 8 · 组件通信] @todo VUE3-7.4.3
@@ -346,15 +351,14 @@ async function sendQuick() {
             ref="quickInput"
             v-model="quick.url"
             placeholder="https://httpbin.org/get 或 /get"
-            @enter="sendQuick"
           />
-          <AppButton type="submit" :busy="runner.loading" :disabled="runner.loading">
-            {{ runner.loading ? '发送中' : '发送' }}
+          <AppButton type="submit" :busy="loading" :disabled="loading">
+            {{ loading ? '发送中' : '发送' }}
           </AppButton>
         </div>
-        <p class="quick__preview">实际请求：<code>{{ runner.urlPreview }}</code></p>
-        <p v-if="runner.staleReason" class="quick__stale">{{ runner.staleReason }}</p>
-        <p v-if="runner.error" class="quick__error">{{ runner.error }}</p>
+        <p class="quick__preview">实际请求：<code>{{ urlPreview }}</code></p>
+        <p v-if="staleReason" class="quick__stale">{{ staleReason }}</p>
+        <p v-if="error" class="quick__error">{{ error }}</p>
         <p v-if="lastBroadcast" class="quick__broadcast">
           最近一次广播：{{ lastBroadcast.method }} {{ truncate(lastBroadcast.url, 42) }}
           <span class="quick__broadcast-time">{{ lastBroadcast.durationMs }}ms</span>

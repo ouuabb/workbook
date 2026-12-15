@@ -786,3 +786,296 @@ textarea:focus {
 /* 1. 明暗两套主题都检查一遍。 */
 /* 2. 键盘 Tab 走一遍焦点顺序。 */
 /* 3. 缩放到 200% 看布局是否崩。 */
+
+/* ============================================================
+ * 极简布局覆盖（参考 zx v1）
+ * 目标：白底、黑字、细线、单栏内容，把视觉让给知识点。
+ * ============================================================ */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --surface-3: #efefef;
+  --text: #111111;
+  --muted: #767676;
+  --line: #eeeeee;
+  --primary: #111111;
+  --primary-soft: #f0f0f0;
+  --danger: #b42318;
+  --ok: #067647;
+  --warn: #b54708;
+  --radius: 6px;
+  --gap: 20px;
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+[data-theme='dark'] {
+  --bg: #111111;
+  --surface: #161616;
+  --surface-2: #1d1d1d;
+  --surface-3: #282828;
+  --text: #eeeeee;
+  --muted: #999999;
+  --line: #2b2b2b;
+  --primary: #eeeeee;
+  --primary-soft: #222222;
+  --danger: #f07373;
+  --ok: #4dd2a0;
+  --warn: #e2b45c;
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--text);
+}
+
+/* 应用壳：去掉侧栏，变成 v1 式的单栏页面。 */
+.app-shell {
+  display: block;
+  width: 100%;
+  max-width: 728px;
+  min-height: 100vh;
+  margin: 80px auto 160px;
+  padding: 0 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  width: auto;
+  height: auto;
+  margin: 0 0 18px;
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.app-shell__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.app-shell__brand-mark,
+.app-shell__brand small {
+  display: none;
+}
+
+.app-shell__brand strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.app-shell__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.app-shell__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.app-shell__link:hover {
+  color: var(--text);
+  background: transparent;
+}
+
+.app-shell__link.is-active {
+  color: var(--text);
+  font-weight: 500;
+  background: transparent;
+}
+
+.app-shell__link-icon {
+  display: none;
+}
+
+.app-shell__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.app-shell__foot-label,
+.app-shell__foot-hint,
+.app-shell__foot-meta {
+  display: none;
+}
+
+.app-shell__foot-value {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-shell__body {
+  display: block;
+  min-width: 0;
+}
+
+.app-shell__top {
+  display: flex;
+  align-items: center;
+  height: auto;
+  margin-bottom: 32px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.app-shell__toggle {
+  display: none;
+}
+
+.app-shell__crumb {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.app-shell__clock {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-shell__main {
+  min-height: 0;
+  padding: 0;
+  overflow: visible !important;
+}
+
+/* 页面标题和分隔线 */
+.page-head,
+.dashboard__head {
+  align-items: flex-end;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head__title,
+.dashboard__title {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.4 !important;
+}
+
+.page-head__hint,
+.dashboard__hint {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* 卡片和面板：只留细边框，不浮起来。 */
+.app-panel {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.collection-card,
+.stat-card {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.collection-list {
+  grid-template-columns: 1fr !important;
+}
+
+/* 按钮：v1 风格，小而平。 */
+.app-button {
+  height: 32px;
+  padding: 0 12px;
+  border-color: var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13px;
+}
+
+.app-button--primary {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.app-button--primary:hover:not(:disabled) {
+  background: var(--text);
+  opacity: 0.86;
+}
+
+.app-button--danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+/* 输入框与标签 */
+input,
+textarea,
+select {
+  border-radius: 8px;
+  border-color: var(--line);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--surface-2);
+}
+
+.tag,
+.method-badge {
+  border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    margin: 40px auto 80px;
+    padding: 0 16px;
+  }
+
+  .app-shell__brand {
+    width: 100%;
+  }
+
+  .app-shell__clock {
+    display: none;
+  }
+}

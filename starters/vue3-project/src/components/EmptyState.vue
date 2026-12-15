@@ -1,11 +1,12 @@
 <template>
+  <div class="empty-state">
   <!--
     @impl VUE3-7.3.3 这里实现了 $attrs 是什么：父组件写在 <EmptyState> 上的
     id、role、aria-label、class 等**没有被 props 声明**的属性，会收集到 $attrs 里，
     并在默认 inheritAttrs 行为下自动合并到下面这个根元素上。调用方因此可以像用原生
     元素一样给它加语义属性，而组件本身不必为每个属性都开一个 prop。
   -->
-  <div class="empty-state">
+
     <p class="empty-state__icon" aria-hidden="true">{{ icon }}</p>
     <p class="empty-state__title">{{ title }}</p>
     <p v-if="hint" class="empty-state__hint">{{ hint }}</p>

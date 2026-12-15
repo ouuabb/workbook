@@ -1,9 +1,4 @@
 <template>
-  <!--
-    @impl VUE3-7.3.5 这里实现了 inheritAttrs 与 v-bind="$attrs"：脚本里用 defineOptions
-    关闭了自动继承，所以父组件传下来的 title/aria-label/@click 等属性不会自己落到根元素，
-    必须在这里显式 `v-bind="$attrs"` 才能绑定到 <button> 上。
-  -->
   <button
     class="app-button"
     :class="[`app-button--${variant}`, `app-button--${size}`, { 'is-block': block, 'is-busy': busy }]"
@@ -11,6 +6,12 @@
     :disabled="disabled || busy"
     v-bind="$attrs"
   >
+  <!--
+    @impl VUE3-7.3.5 这里实现了 inheritAttrs 与 v-bind="$attrs"：脚本里用 defineOptions
+    关闭了自动继承，所以父组件传下来的 title/aria-label/@click 等属性不会自己落到根元素，
+    必须在这里显式 `v-bind="$attrs"` 才能绑定到 <button> 上。
+  -->
+
     <span v-if="busy" class="app-button__spinner" aria-hidden="true">◌</span>
     <slot>{{ label }}</slot>
   </button>

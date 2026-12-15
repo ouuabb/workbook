@@ -360,7 +360,7 @@ function removeRequest(requestId) {
         </label>
         <label class="field field--wide">
           <span class="field__label">描述</span>
-          <AppInput v-model="draft.description" placeholder="集合用途" @enter="saveInfo" />
+          <AppInput v-model="draft.description" placeholder="集合用途" />
         </label>
         <div class="form-grid__actions">
           <AppButton type="submit">保存</AppButton>
@@ -381,7 +381,7 @@ function removeRequest(requestId) {
         <select v-model="newRequest.method" class="add-request__method" aria-label="请求方法">
           <option v-for="method in METHODS" :key="method" :value="method">{{ method }}</option>
         </select>
-        <AppInput v-model="newRequest.url" placeholder="/users 或 https://api.example.com/users" @enter="addRequest" />
+        <AppInput v-model="newRequest.url" placeholder="/users 或 https://api.example.com/users" />
         <AppButton type="submit">添加</AppButton>
       </form>
 

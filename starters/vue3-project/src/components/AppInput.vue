@@ -1,8 +1,4 @@
 <template>
-  <!--
-    根元素就是原生 <input>，所以没有在 props 里声明的属性（autofocus、aria-label、inputmode、
-    @keyup.enter 监听器……）会由默认的 inheritAttrs 行为自动合并到这个元素上。
-  -->
   <input
     class="app-input"
     :class="{ 'is-invalid': invalid, 'app-input--mono': mono }"
@@ -18,6 +14,9 @@
 </template>
 
 <script setup>
+// 根元素就是原生 <input>，所以没有在 props 里声明的属性（autofocus、aria-label、inputmode、
+// @keyup.enter 监听器……）会由默认的 inheritAttrs 行为自动合并到这个元素上。
+// 根模板不要放同级注释：开发环境保留注释时会被当成多根 Fragment，父组件拿到的 $el 会是注释节点。
 /**
  * 本文件教什么：
  *   1. defineProps 的运行时声明：类型、默认值、Boolean 简写。

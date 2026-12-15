@@ -148,7 +148,7 @@ function remove(collectionId) {
         </label>
         <label class="field field--wide">
           <span class="field__label">描述</span>
-          <AppInput v-model="draft.description" placeholder="一句话说明这个集合" @enter="create" />
+          <AppInput v-model="draft.description" placeholder="一句话说明这个集合" />
         </label>
         <div class="form-grid__actions">
           <AppButton type="submit">创建</AppButton>

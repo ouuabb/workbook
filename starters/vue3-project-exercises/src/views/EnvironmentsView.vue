@@ -318,7 +318,7 @@ function renameEnvironment(id, event) {
       </div>
       <div class="page-head__actions">
         <form class="add-env" @submit.prevent="addEnvironment">
-          <AppInput v-model="newEnvName" placeholder="新环境名称" @enter="addEnvironment" />
+          <AppInput v-model="newEnvName" placeholder="新环境名称" />
           <AppButton type="submit" variant="ghost">新建环境</AppButton>
         </form>
       </div>
