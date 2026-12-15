@@ -79,3 +79,8 @@ export default {
 1. 为什么 abort 后还要校验请求序号？
 2. `AbortError` 应该展示给用户吗？
 3. controller 放 data 与放实例字段有何差别？
+
+## 官方文档
+
+- [MDN：AbortController](https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController)
+- [MDN：Fetch API](https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API)

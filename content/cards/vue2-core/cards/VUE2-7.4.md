@@ -71,3 +71,7 @@ export default {
 2. 祖先提供了 `null`，默认值会生效吗？
 3. 为什么对象默认值必须写成 `() => ({})`？
 4. 两个祖先都提供 `theme`，后代拿到哪一个？
+
+## 官方文档
+
+- [Vue 2 API：provide / inject](https://v2.cn.vuejs.org/v2/api/#provide-inject)

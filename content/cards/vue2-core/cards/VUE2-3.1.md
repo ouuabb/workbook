@@ -69,3 +69,7 @@ export default {
 1. computed 和普通函数在模板里使用时，调用方式有什么不同？
 2. 为什么 computed 里读 `Date.now()` 不会定时刷新？
 3. 一个 computed 依赖另一个 computed，缓存如何生效？
+
+## 官方文档
+
+- [Vue 2 指南：计算属性](https://v2.cn.vuejs.org/v2/guide/computed.html)

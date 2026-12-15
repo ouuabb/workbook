@@ -63,3 +63,8 @@ export default {
 1. `beforeUpdate` 时 DOM 是新的还是旧的？
 2. 为什么在 `updated` 里改数据容易死循环？
 3. 如何保证「只自动滚动一次」？
+
+## 官方文档
+
+- [Vue 2 API：updated](https://v2.cn.vuejs.org/v2/api/#updated)
+- [Vue 2 指南：实例与生命周期](https://v2.cn.vuejs.org/v2/guide/instance.html#%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%9B%BE%E7%A4%BA)

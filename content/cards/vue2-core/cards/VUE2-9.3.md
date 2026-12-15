@@ -59,6 +59,16 @@ Vue.filter('formatBytes', formatBytes)
 - `starters/vue2-project-exercises/src/filters/format.js:41` 的 10.1.1 练习：注册 `formatDuration` 全局过滤器并在响应面板使用。
 - `starters/vue2-project/src/views/HistoryView.vue` 用 `formatTime` 过滤器展示历史时间。
 
+## 补充：过滤器注册、管道与使用限制（VUE2-15.11 并入）
+
+- 注册：全局 `Vue.filter('formatTime', fn)`，局部 `filters: { formatTime: fn }`；组件局部过滤器优先于同名全局过滤器。过滤器函数签名是 `(value, ...args)`，第一个参数是管道左侧的值，后续参数是模板中传入的实参；过滤器函数里的 `this` 是 `undefined`（不是组件实例），需要访问组件数据时把数据作为参数传入或在 computed/method 中调用。
+- 管道：`{{ message | capitalize }}`、`{{ amount | currency('¥', 2) }}`、`{{ msg | filterA | filterB }}` 可链式，前一个过滤器的返回值作为后一个的 `value`。`v-bind:value="msg | format"`（2.1+）可用于属性绑定，`v-bind` 动态参数/`v-bind` 对象不能使用过滤器。
+- 使用场景限制：过滤器只能用在**双大括号插值**和 **`v-bind` 表达式**中（2.1+），不能用于 `v-model`、`v-on`、`v-if`/`v-for`、`v-show`、`v-text`/`v-html` 等指令表达式，也不能用于 `v-bind:[filter]` 动态参数或 `v-bind="obj"` 的对象值；在 `v-model` 上写 `v-model="msg | trim"` 是编译错误/无效写法。
+- 全局过滤器在 `Vue.filter` 重复注册同名时会覆盖；插件中注册过滤器时不要依赖“返回旧过滤器”的 getter 行为（`Vue.filter('x')` 仅取回已注册函数，未注册返回 `undefined`），也不要在业务中动态替换全局过滤器。
+- 过滤器与 computed/method 的取舍：过滤器适合“纯格式化、无状态、可复用”的展示转换（时间、金额、字节、状态文案），项目 `starters/vue2-project/src/filters/format.js` 通过 `Vue.filter` 注册 `formatTime`/`formatDateTime`/`formatDuration`/`formatBytes`/`formatStatus`/`truncate`；需要缓存、依赖多个响应式值或有副作用时用 computed。Vue 3 已移除过滤器，迁移时全部改写为 computed/method 或全局格式化函数，但 Vue 2 项目不应提前混用 Vue 3 的写法。
+
+官方链接：[Vue 2 指南：过滤器](https://v2.cn.vuejs.org/v2/guide/filters.html)、[Vue 2 API：Vue.filter](https://v2.cn.vuejs.org/v2/api/#Vue-filter)、[Vue 2 API：filters](https://v2.cn.vuejs.org/v2/api/#filters)。
+
 ## 自测
 
 1. 过滤器可以串联和传参吗？举一个例子。

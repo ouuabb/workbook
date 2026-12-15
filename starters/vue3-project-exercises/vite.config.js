@@ -8,7 +8,7 @@
  *   ```js
  *   import { defineConfig } from 'vite'
  *   import vue from '@vitejs/plugin-vue'
- *   export default defineConfig({ plugins: [vue()], server: { port: 5175 } })
+ *   export default defineConfig({ plugins: [vue()], server: { port: 5176 } })
  *   ```
  *   路径别名用 `resolve.alias` 配 `@`，这样深层目录不用写 `../../../`。
  * 在数据流里起什么作用：
@@ -20,7 +20,7 @@
  *      或 `.vue` 文件被当成 JS 解析。
  *   2. alias 用相对路径拼接（`'./src'`）→ 在其他工作目录启动时解析失败；
  *      这里用 `fileURLToPath(new URL('./src', import.meta.url))` 拿绝对路径。
- *   3. 端口被占用时不加 `strictPort` → Vite 会悄悄换到 5176，验收脚本 curl 落空。
+ *   3. 端口被占用时不加 `strictPort` → Vite 会悄悄换到 5177，验收脚本 curl 落空。
  *   4. 在 `defineConfig` 里写 Node 才有的变量名（如 `__dirname`）→ ESM 下未定义。
  * 相关文件：
  *   index.html（HTML 入口）、src/main.js（JS 入口）、package.json（依赖与脚本）。

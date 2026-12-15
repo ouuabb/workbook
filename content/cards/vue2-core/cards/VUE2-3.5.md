@@ -69,3 +69,8 @@ export default {
 1. 条件分支里没读到的属性会成为依赖吗？会带来什么问题？
 2. 为什么 computed 里读 `localStorage` 不会自动更新？
 3. computed 与 watch 在「副作用」上的分工是什么？
+
+## 官方文档
+
+- [Vue 2 指南：计算属性](https://v2.cn.vuejs.org/v2/guide/computed.html)
+- [Vue 2 API：computed](https://v2.cn.vuejs.org/v2/api/#computed)

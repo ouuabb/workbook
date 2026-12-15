@@ -29,7 +29,7 @@ function readFlag(name, fallback) {
   return fallback
 }
 
-const port = Number(readFlag('--port', process.env.PORT || 5173))
+const port = Number(readFlag('--port', process.env.PORT || 5175))
 const strictPort = argv.includes('--strictPort') || argv.includes('--strict-port')
 const host = readFlag('--host', '127.0.0.1')
 

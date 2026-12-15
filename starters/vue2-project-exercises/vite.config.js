@@ -61,7 +61,7 @@ export default defineConfig({
   server: {
     // 固定 127.0.0.1，避免 Windows 上默认 localhost 解析到 ::1 导致 curl 连不上。
     host: '127.0.0.1',
-    port: 5177,
+    port: 5178,
     watch: {
       // 编辑器保存文件时可能先建临时目录再原子替换；Windows 上 watch 这些临时文件会
       // 报 EBUSY 并终止 dev server，所以主动忽略它们（以及构建产物、浏览器临时目录）。

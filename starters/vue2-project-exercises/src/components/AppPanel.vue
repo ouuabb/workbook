@@ -22,7 +22,7 @@
       </div>
     </header>
 
-    <!-- 默认插槽：面板主体内容。flush 时去掉内边距，适合直接放表格/列表。 -->
+    <!-- 默认插槽：面板主体内容。flush 时去掉内边距，适合直接放表格/列表。
          插槽里的 {{ message }} 读的是父组件 data，子组件 data 读不到；需要子组件数据时用作用域插槽向上传。
          Vue 2 对应写法完全相同：默认插槽内容属于父作用域，子组件用 this.$slots.default 判断是否传入。 -->
     <div class="panel-body" :class="{ flush: flush }">

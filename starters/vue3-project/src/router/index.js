@@ -148,7 +148,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   /**
-   * 切页面后回到顶部；带 hash 的链接（例如 #/history?x）交给浏览器自己定位。
+   * 切页面后回到顶部；带 hash 的站内锚点（例如 /history#top）交给浏览器滚动；本项目用 Web History，`#` 是页内锚点而非路由前缀。
    * savedPosition 在浏览器前进/后退时不为 null，这时应该恢复历史位置而不是置顶。
    */
   scrollBehavior(to, from, savedPosition) {

@@ -10,7 +10,7 @@
         <span class="app-shell__brand-mark">◈</span>
         <span>
           <strong>API 调试台</strong>
-          <small>Vue 3 参考版</small>
+          <small>Vue 3 练习版</small>
         </span>
       </RouterLink>
 

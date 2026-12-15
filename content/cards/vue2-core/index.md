@@ -1,137 +1,73 @@
-# Vue 2 核心知识卡
+# Vue 2 核心知识卡索引
 
-容器内另有索引卡 `VUE2-0`（本文件同步维护），列出全部 69 张卡与 rid。
+本系列共 69 张知识卡，按编号顺序排列。
 
-> 独立系列，编号 `VUE2-系列.序号`，共 69 张。容器：`bad6468f-0bbf-472a-bfac-2ba4678834d9`（公开）。
-> 线上索引卡：`VUE2-0`，rid `2fe14500-c7fb-44fa-b5a2-52a654f27490`，当前版本 1.2，已加入容器且公开。
-> 公开页：<https://cordis.234.wiki/v1/cards/2fe14500-c7fb-44fa-b5a2-52a654f27490>；容器资源：<https://cordis.234.wiki/api/resources/bad6468f-0bbf-472a-bfac-2ba4678834d9>。
-> 覆盖 Vue 2 官方文档的核心：模板/指令/表单、响应式、computed/watch、组件通信、插槽、生命周期、ref、mixin、过滤器、provide/inject、过渡、Vuex、Vue Router 3 与项目工程化。
-
-## 1 模板与指令
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-1.1](cards/VUE2-1.1.md) | 插值表达式与文本输出 | implemented | starters/vue2-project/src/views/DashboardView.vue |
-| [VUE2-1.2](cards/VUE2-1.2.md) | v-bind 与 v-on 的属性/事件绑定 | referenced | starters/vue2-project/src/components/AppShell.vue |
-| [VUE2-1.3](cards/VUE2-1.3.md) | class 与 style 绑定 | referenced | starters/vue2-project/src/components/AppShell.vue |
-| [VUE2-1.4](cards/VUE2-1.4.md) | 条件渲染、列表渲染与 key | referenced | starters/vue2-project/src/views/CollectionsView.vue |
-| [VUE2-1.5](cards/VUE2-1.5.md) | v-model 与表单控件 | referenced | starters/vue2-project/src/components/AppInput.vue |
-| [VUE2-1.6](cards/VUE2-1.6.md) | 事件处理与修饰符 | exercised | starters/vue2-project/src/components/AppButton.vue |
-| [VUE2-1.7](cards/VUE2-1.7.md) | 自定义指令 | referenced | starters/vue2-project/src/components/AppInput.vue |
-
-## 2 响应式数据
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-2.1](cards/VUE2-2.1.md) | data 与响应式系统边界 | referenced | starters/vue2-project/src/store/modules/settings.js |
-| [VUE2-2.2](cards/VUE2-2.2.md) | 整体替换与不可变更新 | exercised | starters/vue2-project/src/views/CollectionsView.vue |
-| [VUE2-2.3](cards/VUE2-2.3.md) | 数组与对象的变更检测 | exercised | starters/vue2-project/src/store/modules/collections.js |
-| [VUE2-2.4](cards/VUE2-2.4.md) | Object.freeze 与不可变快照 | exercised | starters/vue2-project/src/utils/storage.js |
-
-## 3 computed 与 watch
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-3.1](cards/VUE2-3.1.md) | computed 是什么 | implemented | starters/vue2-project/src/views/DashboardView.vue |
-| [VUE2-3.2](cards/VUE2-3.2.md) | computed 的缓存机制 | exercised | starters/vue2-project/src/components/ResponsePanel.vue |
-| [VUE2-3.3](cards/VUE2-3.3.md) | computed 与 method 的取舍 | exercised | starters/vue2-project/src/views/HistoryView.vue |
-| [VUE2-3.4](cards/VUE2-3.4.md) | 可写 computed（getter/setter） | exercised | starters/vue2-project/src/views/SettingsGeneralView.vue |
-| [VUE2-3.5](cards/VUE2-3.5.md) | computed 的依赖边界与副作用 | exercised | starters/vue2-project/src/store/modules/environments.js |
-| [VUE2-3.6](cards/VUE2-3.6.md) | watch 的基本用法 | exercised | starters/vue2-project/src/views/RequestDetailView.vue |
-| [VUE2-3.7](cards/VUE2-3.7.md) | watch 的监听源：路径、函数与数组 | exercised | starters/vue2-project/src/views/EnvironmentsView.vue |
-| [VUE2-3.8](cards/VUE2-3.8.md) | watch 的 deep 监听 | exercised | starters/vue2-project/src/views/EnvironmentsView.vue |
-| [VUE2-3.9](cards/VUE2-3.9.md) | watch 的 immediate 与初始化时序 | exercised | starters/vue2-project/src/views/SettingsGeneralView.vue |
-| [VUE2-3.10](cards/VUE2-3.10.md) | watch 的新旧值、异步与批处理 | exercised | starters/vue2-project/src/views/SettingsGeneralView.vue |
-
-## 4 组件通信
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-4.1](cards/VUE2-4.1.md) | props 是什么与单向数据流 | exercised | starters/vue2-project/src/components/AppPanel.vue |
-| [VUE2-4.2](cards/VUE2-4.2.md) | props 的声明、类型与校验 | exercised | starters/vue2-project/src/components/AppInput.vue |
-| [VUE2-4.3](cards/VUE2-4.3.md) | props 的默认值与必填 | exercised | starters/vue2-project/src/components/AppPanel.vue |
-| [VUE2-4.4](cards/VUE2-4.4.md) | prop 只读与子组件回传 | exercised | starters/vue2-project/src/components/KeyValueEditor.vue |
-| [VUE2-4.5](cards/VUE2-4.5.md) | 自定义事件与 $emit | exercised | starters/vue2-project/src/components/AppButton.vue |
-| [VUE2-4.6](cards/VUE2-4.6.md) | 组件上的 v-model | exercised | starters/vue2-project/src/components/KeyValueEditor.vue |
-| [VUE2-4.7](cards/VUE2-4.7.md) | $attrs 与透传属性 | exercised | starters/vue2-project/src/components/AppInput.vue |
-| [VUE2-4.8](cards/VUE2-4.8.md) | inheritAttrs 与多根节点限制 | implemented | starters/vue2-project/src/components/AppPanel.vue |
-| [VUE2-4.9](cards/VUE2-4.9.md) | $refs 与 $parent/$children | referenced | starters/vue2-project/src/views/RequestDetailView.vue |
-| [VUE2-4.10](cards/VUE2-4.10.md) | 组件注册：全局组件与局部组件 | referenced | starters/vue2-project/src/main.js |
-
-## 5 生命周期与清理
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-5.1](cards/VUE2-5.1.md) | 生命周期总览 | exercised | starters/vue2-project/src/App.vue |
-| [VUE2-5.2](cards/VUE2-5.2.md) | mounted 与 DOM 就绪 | exercised | starters/vue2-project/src/components/AppShell.vue |
-| [VUE2-5.3](cards/VUE2-5.3.md) | updated 与避免更新循环 | exercised | starters/vue2-project/src/components/ResponsePanel.vue |
-| [VUE2-5.4](cards/VUE2-5.4.md) | beforeDestroy 与资源清理 | exercised | starters/vue2-project/src/components/ToastHost.vue |
-| [VUE2-5.5](cards/VUE2-5.5.md) | 取消请求与竞态处理 | exercised | starters/vue2-project/src/mixins/requestRunner.js |
-| [VUE2-5.6](cards/VUE2-5.6.md) | 父子组件的生命周期顺序 | exercised | starters/vue2-project/src/views/CollectionDetailView.vue |
-| [VUE2-5.7](cards/VUE2-5.7.md) | $nextTick 与更新队列 | exercised | starters/vue2-project/src/components/ResponsePanel.vue |
-
-## 6 ref 与 DOM
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-6.1](cards/VUE2-6.1.md) | ref 获取 DOM 节点 | exercised | starters/vue2-project/src/views/SettingsDataView.vue |
-| [VUE2-6.2](cards/VUE2-6.2.md) | ref 获取组件实例 | exercised | starters/vue2-project/src/views/DashboardView.vue |
-| [VUE2-6.3](cards/VUE2-6.3.md) | ref 的封装边界与替代方案 | exercised | starters/vue2-project/src/components/AppInput.vue |
-
-## 7 跨层通信与事件总线
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-7.1](cards/VUE2-7.1.md) | provide / inject 跨层注入 | exercised | starters/vue2-project/src/App.vue |
-| [VUE2-7.2](cards/VUE2-7.2.md) | 让 provide 的值保持响应式 | exercised | starters/vue2-project/src/views/DashboardView.vue |
-| [VUE2-7.3](cards/VUE2-7.3.md) | 事件总线（EventBus） | exercised | starters/vue2-project/src/mixins/toastMixin.js |
-| [VUE2-7.4](cards/VUE2-7.4.md) | inject 的默认值、命名冲突与调试 | exercised | starters/vue2-project-exercises/src/components/AppShell.vue |
-
-## 8 插槽、动态组件与过渡
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-8.1](cards/VUE2-8.1.md) | 插槽基础与后备内容 | exercised | starters/vue2-project/src/components/AppPanel.vue |
-| [VUE2-8.2](cards/VUE2-8.2.md) | 具名插槽 | exercised | starters/vue2-project/src/components/AppPanel.vue |
-| [VUE2-8.3](cards/VUE2-8.3.md) | 作用域插槽 | exercised | starters/vue2-project/src/views/RequestDetailView.vue |
-| [VUE2-8.4](cards/VUE2-8.4.md) | 动态组件与 keep-alive | referenced | starters/vue2-project/src/views/SettingsView.vue |
-| [VUE2-8.5](cards/VUE2-8.5.md) | 过渡与动画 | referenced | starters/vue2-project/src/components/ToastHost.vue |
-
-## 9 复用与全局 API
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-9.1](cards/VUE2-9.1.md) | 混入 mixin 基础 | exercised | starters/vue2-project/src/mixins/toastMixin.js |
-| [VUE2-9.2](cards/VUE2-9.2.md) | mixin 的合并规则 | referenced | starters/vue2-project/src/mixins/toastMixin.js |
-| [VUE2-9.3](cards/VUE2-9.3.md) | 过滤器 filters | exercised | starters/vue2-project/src/filters/format.js |
-| [VUE2-9.4](cards/VUE2-9.4.md) | 插件与 Vue.use | referenced | starters/vue2-project/src/main.js |
-
-## 10 工程入口与请求
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-10.1](cards/VUE2-10.1.md) | Vue 2 项目入口与 SFC 构建 | implemented | starters/vue2-project/src/main.js |
-| [VUE2-10.2](cards/VUE2-10.2.md) | fetch、超时与 AbortController | exercised | starters/vue2-project/src/mixins/requestRunner.js |
-| [VUE2-10.3](cards/VUE2-10.3.md) | 请求 mixin 与 URL 组装 | implemented | starters/vue2-project/src/mixins/requestRunner.js |
-
-## 13 Vue Router 3
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-13.1](cards/VUE2-13.1.md) | Vue Router 3 安装、路由表与动态参数 | exercised | starters/vue2-project/src/router/index.js |
-| [VUE2-13.2](cards/VUE2-13.2.md) | 嵌套路由与子级 router-view | referenced | starters/vue2-project/src/router/index.js |
-| [VUE2-13.3](cards/VUE2-13.3.md) | 编程式导航与 query | referenced | starters/vue2-project/src/views/NotFoundView.vue |
-| [VUE2-13.4](cards/VUE2-13.4.md) | 路由懒加载与代码分割 | exercised | starters/vue2-project/src/router/index.js |
-| [VUE2-13.5](cards/VUE2-13.5.md) | 路由守卫：全局、路由独享与组件内 | referenced | starters/vue2-project/src/router/index.js |
-| [VUE2-13.6](cards/VUE2-13.6.md) | meta、滚动行为与 404 兜底 | referenced | starters/vue2-project/src/router/index.js |
-
-## 14 Vuex
-
-| 编号 | 标题 | 覆盖级别 | 项目落点 |
-| --- | --- | --- | --- |
-| [VUE2-14.1](cards/VUE2-14.1.md) | Vuex state 与 mapState | referenced | starters/vue2-project/src/views/SettingsGeneralView.vue |
-| [VUE2-14.2](cards/VUE2-14.2.md) | Vuex getters 与派生状态 | exercised | starters/vue2-project/src/store/index.js |
-| [VUE2-14.3](cards/VUE2-14.3.md) | Vuex mutations 与同步提交 | exercised | starters/vue2-project/src/views/SettingsDataView.vue |
-| [VUE2-14.4](cards/VUE2-14.4.md) | Vuex actions 与异步流程 | referenced | starters/vue2-project/src/views/SettingsGeneralView.vue |
-| [VUE2-14.5](cards/VUE2-14.5.md) | Vuex modules 与命名空间 | implemented | starters/vue2-project/src/store/modules/settings.js |
-| [VUE2-14.6](cards/VUE2-14.6.md) | Vuex 插件与 localStorage 持久化 | exercised | starters/vue2-project/src/store/index.js |
+- [VUE2-1.1 插值表达式与文本输出](https://cordis.234.wiki/cards/a736c961-f46b-43b4-b33d-faf116b5ff01)
+- [VUE2-1.2 v-bind 与 v-on 的属性/事件绑定](https://cordis.234.wiki/cards/44ae6cd5-bf59-43b5-8606-dc28f5ecb198)
+- [VUE2-1.3 class 与 style 绑定](https://cordis.234.wiki/cards/835a9dd8-cddc-4380-b277-41614fea838a)
+- [VUE2-1.4 条件渲染、列表渲染与 key](https://cordis.234.wiki/cards/efa720d3-9d28-44ec-bd6f-c4c49bce71c7)
+- [VUE2-1.5 v-model 与表单控件](https://cordis.234.wiki/cards/9f80e3aa-00df-4e77-9881-7c32d2ebf7d5)
+- [VUE2-1.6 事件处理与修饰符](https://cordis.234.wiki/cards/71ae92ed-4b94-4831-bcc0-a4a0ed12f786)
+- [VUE2-1.7 自定义指令](https://cordis.234.wiki/cards/b5cd36a0-7e8c-4883-aa1a-aaea282d73cc)
+- [VUE2-2.1 data 与响应式系统边界](https://cordis.234.wiki/cards/156373bb-4254-4aae-9a2d-370c017e5762)
+- [VUE2-2.2 整体替换与不可变更新](https://cordis.234.wiki/cards/d5320ff5-bd9d-41e4-8f83-0edfd7d81a12)
+- [VUE2-2.3 数组与对象的变更检测](https://cordis.234.wiki/cards/bdc12601-5ca0-4ee7-96ef-bafadc9fe40f)
+- [VUE2-2.4 Object.freeze 与不可变快照](https://cordis.234.wiki/cards/8bfbc026-5661-4187-a8d4-2ed56f3a21de)
+- [VUE2-3.1 computed 是什么](https://cordis.234.wiki/cards/2820bc10-46bd-4e58-879d-6cb000dde9b6)
+- [VUE2-3.2 computed 的缓存机制](https://cordis.234.wiki/cards/c5a3c2c2-aafc-44ad-905e-7e00395b8525)
+- [VUE2-3.3 computed 与 method 的取舍](https://cordis.234.wiki/cards/75bef880-04a9-4132-9879-e44eae247b46)
+- [VUE2-3.4 可写 computed（getter/setter）](https://cordis.234.wiki/cards/e718555e-76e2-4d93-8714-d7d6c9cefa2e)
+- [VUE2-3.5 computed 的依赖边界与副作用](https://cordis.234.wiki/cards/995f9734-4e09-46fc-afb5-89d80102a933)
+- [VUE2-3.6 watch 的基本用法](https://cordis.234.wiki/cards/5628d1c7-40eb-4035-8a87-f1356c3a202a)
+- [VUE2-3.7 watch 的监听源：路径、函数与数组](https://cordis.234.wiki/cards/0b37a9be-b852-4687-9cc4-1278318ea1e6)
+- [VUE2-3.8 watch 的 deep 监听](https://cordis.234.wiki/cards/edc155dc-126e-4d95-9d6f-107aabf79023)
+- [VUE2-3.9 watch 的 immediate 与初始化时序](https://cordis.234.wiki/cards/2ab284a0-d974-4a0d-ae12-d941d2f7734f)
+- [VUE2-3.10 watch 的新旧值、异步与批处理](https://cordis.234.wiki/cards/a3523555-4797-48c9-afc3-88b2e218df0e)
+- [VUE2-4.1 props 是什么与单向数据流](https://cordis.234.wiki/cards/ef128e31-868f-4476-85d0-dac8f34e23c8)
+- [VUE2-4.2 props 的声明、类型与校验](https://cordis.234.wiki/cards/587f2604-9ba0-40c8-bd30-3f0cba0bda30)
+- [VUE2-4.3 props 的默认值与必填](https://cordis.234.wiki/cards/f9adf0c7-7752-4ea3-804f-29e613169ed2)
+- [VUE2-4.4 prop 只读与子组件回传](https://cordis.234.wiki/cards/9d9ff2b9-11e3-421c-bd28-054ed7969db0)
+- [VUE2-4.5 自定义事件与 $emit](https://cordis.234.wiki/cards/741432fb-e38e-47d9-96b9-f764bb9c5048)
+- [VUE2-4.6 组件上的 v-model](https://cordis.234.wiki/cards/2aeab453-c4b9-4b5c-b9c0-975895ae3ac4)
+- [VUE2-4.7 $attrs 与透传属性](https://cordis.234.wiki/cards/f89d50a3-b1d8-4f74-9621-66fb857d5aaa)
+- [VUE2-4.8 inheritAttrs 与多根节点限制](https://cordis.234.wiki/cards/9fb9b705-eadc-49ef-84f6-58cf229d7ffc)
+- [VUE2-4.9 $refs 与 $parent/$children](https://cordis.234.wiki/cards/fbeb7010-0f73-4b42-a9f8-6c0ce9fe83b4)
+- [VUE2-4.10 组件注册：全局组件与局部组件](https://cordis.234.wiki/cards/e1cc63ef-35fd-47b1-9216-6283996122b7)
+- [VUE2-5.1 生命周期总览](https://cordis.234.wiki/cards/e06ff80c-f841-4fc4-b151-4075967c600c)
+- [VUE2-5.2 mounted 与 DOM 就绪](https://cordis.234.wiki/cards/4deb0a93-4f16-4f61-bc63-709b61674bf3)
+- [VUE2-5.3 updated 与避免更新循环](https://cordis.234.wiki/cards/3e9f1b22-ec83-4173-b780-083821b68e10)
+- [VUE2-5.4 beforeDestroy 与资源清理](https://cordis.234.wiki/cards/ed3776e6-05dd-475a-82fa-71000d7a638c)
+- [VUE2-5.5 取消请求与竞态处理](https://cordis.234.wiki/cards/517dca85-7e18-4b57-8a42-c2a88ba21f18)
+- [VUE2-5.6 父子组件的生命周期顺序](https://cordis.234.wiki/cards/6830fdac-8d51-4526-b665-94cc9c756ddd)
+- [VUE2-5.7 $nextTick 与更新队列](https://cordis.234.wiki/cards/803e6cfb-2b6e-4ece-9785-23cef41fa051)
+- [VUE2-6.1 ref 获取 DOM 节点](https://cordis.234.wiki/cards/0073ae68-f552-4b56-bcb6-ea30cfb1ae57)
+- [VUE2-6.2 ref 获取组件实例](https://cordis.234.wiki/cards/0eac969c-f24b-49fb-bea7-065269558135)
+- [VUE2-6.3 ref 的封装边界与替代方案](https://cordis.234.wiki/cards/3ce73de4-3ba5-4b21-b266-4b6271a46035)
+- [VUE2-7.1 provide / inject 跨层注入](https://cordis.234.wiki/cards/6ab2a3e5-d3ae-41e0-8100-7145fd9caa82)
+- [VUE2-7.2 让 provide 的值保持响应式](https://cordis.234.wiki/cards/a944a9b0-1851-4a45-b7bc-369e27421223)
+- [VUE2-7.3 事件总线（EventBus）](https://cordis.234.wiki/cards/90dd73dd-8bca-405b-9bfb-ba60a64f0d90)
+- [VUE2-7.4 inject 的默认值、命名冲突与调试](https://cordis.234.wiki/cards/76273cd7-f89b-478b-9108-bd50f51d2e23)
+- [VUE2-8.1 插槽基础与后备内容](https://cordis.234.wiki/cards/89157e63-9644-4921-9a7c-a99a54e1a324)
+- [VUE2-8.2 具名插槽](https://cordis.234.wiki/cards/f8e0bdfd-8d20-41de-9291-29b5a4c01fad)
+- [VUE2-8.3 作用域插槽](https://cordis.234.wiki/cards/76d68ebf-0817-4cb6-9b28-0d129dbcbb10)
+- [VUE2-8.4 动态组件与 keep-alive](https://cordis.234.wiki/cards/fb467e75-0314-4d5c-bb0e-a3334b167dbd)
+- [VUE2-8.5 过渡与动画](https://cordis.234.wiki/cards/42c810b1-f7b8-4c38-b4fb-ee7a7292875a)
+- [VUE2-9.1 混入 mixin 基础](https://cordis.234.wiki/cards/ad2a9f5a-1ed9-481a-a77f-cc5d16a4ee7d)
+- [VUE2-9.2 mixin 的合并规则](https://cordis.234.wiki/cards/843b16a1-2744-49b1-a2ce-7fe9dd90c0ac)
+- [VUE2-9.3 过滤器 filters](https://cordis.234.wiki/cards/b8b9002c-00bb-4387-8439-31d6b8477fea)
+- [VUE2-9.4 插件与 Vue.use](https://cordis.234.wiki/cards/a961ee9d-475d-4b30-af81-d1b228f0379f)
+- [VUE2-10.1 Vue 2 项目入口与 SFC 构建](https://cordis.234.wiki/cards/93078807-4bb4-4758-a6dd-87043095e65e)
+- [VUE2-10.2 fetch、超时与 AbortController](https://cordis.234.wiki/cards/f1cde485-0d89-4950-b88c-6da918fba8c0)
+- [VUE2-10.3 请求 mixin 与 URL 组装](https://cordis.234.wiki/cards/6c6d1150-fc6e-4e4d-83a9-14c757bf2163)
+- [VUE2-13.1 Vue Router 3 安装、路由表与动态参数](https://cordis.234.wiki/cards/3308244e-d2eb-4277-906c-40da5bdd401c)
+- [VUE2-13.2 嵌套路由与子级 router-view](https://cordis.234.wiki/cards/1dd4246c-5bc9-4db7-ba29-6348c5b80834)
+- [VUE2-13.3 编程式导航与 query](https://cordis.234.wiki/cards/845f4a5a-8ef0-4d75-b9c5-ea37d84020df)
+- [VUE2-13.4 路由懒加载与代码分割](https://cordis.234.wiki/cards/45fb6237-fa07-4166-a5e0-56cf79b6e73d)
+- [VUE2-13.5 路由守卫：全局、路由独享与组件内](https://cordis.234.wiki/cards/439ca0c8-a5c2-48ce-9559-12002a5bba93)
+- [VUE2-13.6 meta、滚动行为与 404 兜底](https://cordis.234.wiki/cards/52bf50d1-f514-4864-9e40-ec0b553aaa68)
+- [VUE2-14.1 Vuex state 与 mapState](https://cordis.234.wiki/cards/40a7b1f7-11a9-4083-88a4-23af12016dd9)
+- [VUE2-14.2 Vuex getters 与派生状态](https://cordis.234.wiki/cards/a4b6ef59-4d3e-4354-9813-2b8081ecbb80)
+- [VUE2-14.3 Vuex mutations 与同步提交](https://cordis.234.wiki/cards/50f0cc7e-3180-4594-9a01-c1fef9772185)
+- [VUE2-14.4 Vuex actions 与异步流程](https://cordis.234.wiki/cards/d6dfc24d-9262-44bd-bce5-4840519d04df)
+- [VUE2-14.5 Vuex modules 与命名空间](https://cordis.234.wiki/cards/846add5b-76de-4eba-a2d2-0288f6cb0824)
+- [VUE2-14.6 Vuex 插件与 localStorage 持久化](https://cordis.234.wiki/cards/29eb5f9f-cd31-4e00-b72f-4883c8b2b7a9)

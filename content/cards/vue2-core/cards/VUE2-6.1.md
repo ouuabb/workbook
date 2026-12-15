@@ -69,3 +69,7 @@ export default {
 1. 为什么 `created` 里拿不到 DOM ref？
 2. `v-if` 为假时 ref 是什么？
 3. `$refs` 是响应式的吗？
+
+## 官方文档
+
+- [Vue 2 API：ref](https://v2.cn.vuejs.org/v2/api/#ref)

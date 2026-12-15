@@ -60,6 +60,17 @@ export default {
 - `starters/vue2-project-exercises/src/views/SettingsGeneralView.vue:320` 的 4.1.3 练习：watch 超时输入，在新旧值不同且合法时才提交。
 - `starters/vue2-project/src/mixins/requestRunner.js` 在 watch 回调里取消上一次请求，避免竞态。
 
+## 补充：新旧值、异步批处理与 watch 清理（VUE2-15.1 并入）
+
+- `newVal` 是本次刷新队列求值时的当前值，`oldVal` 是上一次回调触发时保存的值。同一事件循环内多次修改同一数据，只会在 nextTick 前触发一次 watch，回调拿到的是最后一次的新值；旧值仍是上次回调冻结下来的旧值，不是“每次赋值的中间值”。
+- 需要拿到每次赋值的中间变化时，Vue 2 没有公开的 `sync` 选项可用（内部选项不是稳定 API），应改为监听一个“事件/版本号”字段，或在赋值处直接处理；不要依赖 watch 回调的同步性。异步回调（`setTimeout`、Promise）内多次改数据也只合并一次刷新。
+- 监听对象/数组时 `newVal === oldVal`，watch 不会因为“重新赋值同一个对象引用”触发（除非赋值的是新对象）；内部变化触发时新旧值仍是同一引用，需要快照对比。监听基础类型则新旧值是各自的值。
+- 在 watch 回调里再次修改被监听的值可能形成循环；带异步请求的回调要防止竞态（后发先至），用请求序号或取消令牌丢弃过期结果，并在 `beforeDestroy` 中取消请求/定时器，避免已销毁组件 setState。
+- 手动创建的 `$watch` 必须在 `beforeDestroy` 中调用返回的 `unwatch`；`watch` 选项注册的 watcher 由 Vue 在 `$destroy` 时自动 teardown（`vm._watchers` 清理），不需要手动取消，但回调里发起的异步任务仍需自己取消。
+- 多个 watcher 的触发顺序按创建顺序（watch 选项按对象 key 注册顺序）；不要在 watcher A 的回调中假设 watcher B 还没执行，跨 watcher 的依赖用 computed 或显式调用统一入口。
+
+官方链接：[Vue 2 API：watch](https://v2.cn.vuejs.org/v2/api/#watch)、[Vue 2 指南：异步更新队列](https://v2.cn.vuejs.org/v2/guide/reactivity.html#%E5%BC%82%E6%AD%A5%E6%9B%B4%E6%96%B0%E9%98%9F%E5%88%97)。
+
 ## 自测
 
 1. 同一轮里连续改两次被监听值，watch 回调执行几次？

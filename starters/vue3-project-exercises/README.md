@@ -38,7 +38,7 @@ npm run check:coverage
 ## 十个阶段
 
 完整任务书在 **`docs/stages.md`**（每阶段都有目标、涉及文件、输入/输出、验收 checkbox、对应卡片编号）。
-Vue Router / Pinia 专项在 **`docs/router-pinia-stages.md`**，使用独立的 12 张专项卡。
+Vue Router / Pinia 专项在 **`docs/router-pinia-stages.md`**，使用独立的 31 张专项卡（Router 16 张 + Pinia 15 张）。
 速览：
 
 | 阶段 | 主题 | `@todo` | 涉及文件 | 一句话验收 |
@@ -75,7 +75,7 @@ done
 
 各阶段在浏览器里的验收点（详见 `docs/stages.md`）：
 
-- **阶段 1**：标题随导航变化；`#/collections/nope` 跳回并带 `missing`；`#/definitely-not-found` 显示 404。
+- **阶段 1**：标题随导航变化；`/collections/nope` 跳回并带 `missing`；`/definitely-not-found` 显示 404。
 - **阶段 2**：切主题 → 刷新仍在；localStorage 出现 `vue3-console:settings`；删键回种子；坏 JSON 不白屏。
 - **阶段 3**：新建集合 +1 并跳详情；改标题即时保存；增删请求两步确认后生效。
 - **阶段 4**：输入框不丢字；`type="password"` 透传；KV 行增删改；脏标记出现/消失。
@@ -101,8 +101,8 @@ done
 | `/settings/data` | 数据管理 | 导出、导入、占用、重置 |
 | `/:pathMatch(.*)*` | 404 `NotFoundView` | 兜底路由 |
 
-> 路由用 hash 模式（`createWebHashHistory`），所以上面 curl 的路径都返回 `index.html`（200），
-> 真正的页面渲染要在浏览器里看（`http://127.0.0.1:5176/#/history`）。
+> 路由用 history 模式（`createWebHistory`），开发服务器对 `/history` 等路径回退到 `index.html`（200）；
+> 生产部署时服务器也需要 fallback 到 `index.html`。真正的页面渲染要在浏览器里看（`http://127.0.0.1:5176/history`）。
 
 ## 留白说明
 

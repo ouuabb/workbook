@@ -68,3 +68,8 @@ export default {
 1. 为什么父组件不应访问子组件的内部 ref？
 2. 子组件要暴露能力时，推荐的 API 形态是什么？
 3. 列表中的组件 ref 会随增删发生什么变化？
+
+## 官方文档
+
+- [Vue 2 API：ref](https://v2.cn.vuejs.org/v2/api/#ref)
+- [Vue 2 指南：通过 Prop 向子组件传递数据](https://v2.cn.vuejs.org/v2/guide/components-props.html)

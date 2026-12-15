@@ -61,6 +61,17 @@ export default {
 - `starters/vue2-project/src/store/modules/settings.js` 的 state 在创建时就声明全部字段，避免运行期新增。
 - `starters/vue2-project/src/utils/storage.js` 反序列化后返回普通对象，调用方用整体替换写回 state。
 
+## 补充：Vue.set / Vue.delete / Vue.observable 签名与边界（VUE2-15.2 并入）
+
+- `Vue.set(target, key/propertyName, value)`：向响应式对象添加属性或向数组设置索引项，返回设置的值。`target` 可以是普通对象、数组或响应式对象，**不能是 Vue 实例**，也不能是 Vue 实例的根 `$data`（直接赋值 `vm.newKey = x` 不会触发更新，应在 `data()` 中预先声明）。
+- `Vue.delete(target, key)`（2.2+）：删除响应式对象的属性或数组索引，触发视图更新并返回 `undefined`；删除普通对象的属性则等同 `delete`。Vue 2 无法侦测 `delete obj.key` 和 `arr[index] = x`，必须用 `Vue.delete` / `Vue.set` 或 `splice`。
+- 实例方法 `this.$set(target, key, value)`、`this.$delete(target, key)` 是 `Vue.set`/`Vue.delete` 的别名，组件内优先用 `$set`/`$delete`。
+- 注意：`Vue.set(obj, 'a.b', 1)` 不会按路径设置，键名就是字面量 `'a.b'`；嵌套对象路径要先取到父对象，`Vue.set(this.obj, 'a', ...)` 中若 `a` 是对象，后续新增其属性仍需再次 `$set`。响应式数组的 `length` 不能通过 `Vue.set` 修改，用 `splice`。
+- 新增属性只在调用 `Vue.set` 之后才变成响应式（有 getter/setter）；`Object.freeze` 的对象、非响应式 `Object.assign` 出来的副本不会深度转换。对象本身是否被 `data` 返回并递归观察，决定 `Vue.set` 是否有效。
+- `Vue.observable(object)`（2.6+）返回一个响应式对象，Vue 2.7 中同样可用；用于在组件树外共享状态（如小型 store 模块），组件渲染读取其属性会自动收集依赖。它返回的就是传入对象本身（不是像 Vue 3 `reactive` 那样的代理），不要解构它，否则丢失响应式；Vue 3 项目改用 `reactive()`，Vue 2 项目不要混用。
+
+官方链接：[Vue 2 深入响应式原理](https://v2.cn.vuejs.org/v2/guide/reactivity.html)、[Vue 2 API：Vue.set](https://v2.cn.vuejs.org/v2/api/#Vue-set)、[Vue 2 API：Vue.delete](https://v2.cn.vuejs.org/v2/api/#Vue-delete)、[Vue 2 API：Vue.observable](https://v2.cn.vuejs.org/v2/api/#Vue-observable)。
+
 ## 自测
 
 1. 为什么 `this.form.timeout = 30000` 在 `created` 里可能不更新视图？

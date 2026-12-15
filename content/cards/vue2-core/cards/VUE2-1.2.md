@@ -66,6 +66,17 @@ export default {
 - `starters/vue2-project-exercises/src/components/AppShell.vue` 的 10.1.2 练习：给侧边栏链接绑定 `:to`、`:class` 与点击事件。
 - `starters/vue2-project/src/components/AppButton.vue` 用 `:disabled`、`@click` 实现按钮的加载态。
 
+## 补充：动态属性与 class/style 表达式（VUE2-15.3 并入）
+
+- 动态属性名：`:[attrName]="value"`、`@[eventName]="handler"`（2.6+）。参数表达式必须求值为字符串，`null` 会移除该绑定；in-DOM 模板中属性名大小写不敏感，需用小写 kebab-case，且不能含空格、引号、`>`。复杂参数先在 computed 中算成字符串。
+- 属性值边界：`null`、`undefined`、`false` 会移除普通属性（布尔属性按真假处理）；`true` 会输出布尔属性。不要用 `:disabled="'false'"` 这类字符串表达“未禁用”，它仍为真值。
+- `:class` 支持字符串、对象（键为类名、值为布尔）、数组（可嵌套对象/数组）；静态 `class` 与 `:class` 合并，组件根节点上的 class 也会合并到根元素。`:class="{ [activeClass]: isActive }"` 这类计算键不推荐，先在 computed 中产出对象。
+- `:style` 支持对象和数组（数组用于多值回退）；对象键用 camelCase 或带引号的 kebab-case，数值尺寸要自己补单位，如 `fontSize: size + 'px'`。`:style` 不能写语句。
+- `v-bind="obj"` 会把对象键展开为属性，`v-on="listeners"` 会展开为事件监听；展开对象的键必须合法，不要与静态属性重复依赖覆盖顺序。
+- `v-on` 传方法名时自动收到事件对象；内联调用要显式写 `$event`；组件自定义事件的 `$event` 是 `$emit` 的第一个参数，不是原生事件。
+
+官方链接：[Vue 2 Class 与 Style 绑定](https://v2.cn.vuejs.org/v2/guide/class-and-style.html)、[Vue 2 模板语法](https://v2.cn.vuejs.org/v2/guide/syntax.html)。
+
 ## 自测
 
 1. `:disabled="false"` 和 `disabled="false"` 渲染结果有什么不同？

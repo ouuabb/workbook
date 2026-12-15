@@ -57,3 +57,8 @@ export function attachMeta(state, { id, meta }) {
 1. 哪 7 个数组方法被 Vue 2 改写？`filter` 算吗？
 2. 给已有对象新增键，Vue 2 的正确写法是什么？
 3. 为什么根 state 上不能 `Vue.set` 新键？
+
+## 官方文档
+
+- [Vue 2 指南：深入响应式原理](https://v2.cn.vuejs.org/v2/guide/reactivity.html)
+- [Vue 2 指南：列表渲染（数组更新检测）](https://v2.cn.vuejs.org/v2/guide/list.html#%E6%95%B0%E7%BB%84%E6%9B%B4%E6%96%B0%E6%A3%80%E6%B5%8B)

@@ -1,6 +1,6 @@
 # 阅读顺序
 
-这份文档回答三个问题：**先读哪个文件、为什么是这个顺序、每张卡在哪里**。当前项目是练习版，共 69 张 VUE2 知识卡，编号形如 `VUE2-1.1`；卡片正文在 `content/cards/vue2-core/cards/`，目录在 `content/cards/vue2-core/catalog.json`。
+这份文档回答三个问题：**先读哪个文件、为什么是这个顺序、每张卡在哪里**。当前项目是练习版，共 69 张 VUE2 核心知识卡，编号形如 `VUE2-1.1`；卡片正文在 `content/cards/vue2-core/cards/`，目录在 `content/cards/vue2-core/catalog.json`。另有 24 张 `VUE2-11` / `VUE2-12` 路由与 Vuex 专项卡，不在这 69 张里，见 4.1。
 
 ## 0. 先跑起来，再读代码
 
@@ -98,6 +98,24 @@ npm run dev -- --port 5178 --strictPort
 
 | 家族 | 卡号 | 读什么 |
 | --- | --- | --- |
+| 1 模板与指令 | `VUE2-1.1`–`1.7` | 插值、`v-bind`/`v-on`、class/style、条件与列表渲染、`v-model`、事件修饰符、自定义指令 |
+| 2 响应式与更新边界 | `VUE2-2.1`–`2.4` | `data` 的响应式边界、整体替换、数组/对象变更检测、`Object.freeze` 快照 |
+| 3 计算属性与侦听器 | `VUE2-3.1`–`3.10` | computed 缓存与取舍、可写 computed、watch 的源/deep/immediate/新旧值与批处理 |
+| 4 组件与通信 | `VUE2-4.1`–`4.10` | props 与单向数据流、`$emit`、组件 `v-model`、`$attrs`/`$refs`、组件注册 |
+| 5 生命周期与清理 | `VUE2-5.1`–`5.7` | 各钩子时机、`beforeDestroy` 清理、取消请求与竞态、父子顺序、`$nextTick` |
+| 6 ref 与组件实例 | `VUE2-6.1`–`6.3` | DOM ref、组件 ref、封装边界与替代方案 |
+| 7 跨层通信 | `VUE2-7.1`–`7.4` | `provide`/`inject` 与响应式、事件总线、默认值与调试 |
+| 8 插槽、动态组件与过渡 | `VUE2-8.1`–`8.5` | 默认/具名/作用域插槽、动态组件与 `keep-alive`、过渡动画 |
+| 9 复用与扩展 | `VUE2-9.1`–`9.4` | mixin 与合并规则、filters、插件与 `Vue.use` |
+| 10 工程入口与请求 | `VUE2-10.1`–`10.3` | SFC 构建入口、fetch/超时/`AbortController`、请求 mixin 与 URL 组装 |
+| 13 Vue Router 3 | `VUE2-13.1`–`13.6` | 安装与路由表、嵌套路由、编程式导航、懒加载、守卫、meta/滚动/404 |
+| 14 Vuex 3 | `VUE2-14.1`–`14.6` | state/getters/mutations/actions、modules 与命名空间、插件与 localStorage 持久化 |
+
+### 4.1 专项卡另计：Vue Router 3 与 Vuex（24 张）
+
+`VUE2-11.1.1–11.6.2`（Vue Router 3，12 张）与 `VUE2-12.1.1–12.6.2`（Vuex，12 张）是独立的专项卡，编号与核心卡 `VUE2-13` / `VUE2-14` 不同，不进入 69 张核心卡覆盖基线，也不计入练习版的 45 个 `@todo`。核心卡讲通用知识点，专项卡落到本项目的具体 API 与改法；正文在 `content/cards/vue2-router-vuex/cards/`。
+
+专项练习与验收在 `docs/vue2-router-vuex-stages.md`，练习代码在 `src/practice/vue2-router-vuex/router3.js` 与 `vuex.js`，写完后对照参考版 `src/router/index.js`、`src/store/`。
 
 ## 5. 按文件找卡
 

@@ -80,3 +80,8 @@ export default {
 1. 可写 computed 的 setter 里为什么不能直接改 `this.$store.state`？
 2. 写出一个把字符串数字转成 number 再提交的 setter。
 3. 只写 getter 的 computed 被 `v-model` 绑定时会发生什么？
+
+## 官方文档
+
+- [Vue 2 指南：计算属性](https://v2.cn.vuejs.org/v2/guide/computed.html)
+- [Vue 2 API：computed](https://v2.cn.vuejs.org/v2/api/#computed)

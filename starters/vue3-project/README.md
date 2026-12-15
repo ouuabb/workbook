@@ -13,7 +13,7 @@
 ```bash
 cd starters/vue3-project
 npm install --no-audit --no-fund --cache /d/work/code/zx/.npm-cache
-npm run dev          # 默认 5173；固定端口用 npm run dev -- --port 5175 --strictPort
+npm run dev          # 默认 5175；固定端口用 npm run dev -- --port 5175 --strictPort
 npm run build        # 产物在 dist/
 npm run preview
 node scripts/check-coverage.mjs   # 知识卡覆盖校验（缺卡非 0 退出）

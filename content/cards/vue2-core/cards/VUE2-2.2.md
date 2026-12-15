@@ -66,3 +66,8 @@ export default {
 1. 为什么 `this.list.push(x)` 有时更新、有时不更新？
 2. 写出把 `state.items` 中 id 匹配项改名且不修改原数组的表达式。
 3. 浅拷贝的边界在哪里？嵌套数组怎么处理？
+
+## 官方文档
+
+- [Vue 2 指南：列表渲染（数组更新检测）](https://v2.cn.vuejs.org/v2/guide/list.html#%E6%95%B0%E7%BB%84%E6%9B%B4%E6%96%B0%E6%A3%80%E6%B5%8B)
+- [Vue 2 指南：深入响应式原理](https://v2.cn.vuejs.org/v2/guide/reactivity.html)

@@ -74,3 +74,7 @@ export default {
 1. mixin 与组件同名方法，谁生效？
 2. 生命周期钩子合并后执行顺序？
 3. 为什么不推荐业务代码用 `Vue.mixin()`？
+
+## 官方文档
+
+- [Vue 2 指南：混入](https://v2.cn.vuejs.org/v2/guide/mixins.html)

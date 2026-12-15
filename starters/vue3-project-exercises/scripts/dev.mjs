@@ -9,7 +9,7 @@
  *   关掉依赖预构建（noDiscovery），让 Vue / Vue Router / Pinia 这些本来就是
  *   ESM 的依赖直接被浏览器按原生模块加载。
  *
- * 支持参数：--port 5175 --strictPort --host 0.0.0.0
+ * 支持参数：--port 5176 --strictPort --host 0.0.0.0
  */
 
 import { fileURLToPath } from 'node:url'
@@ -29,7 +29,7 @@ function readFlag(name, fallback) {
   return fallback
 }
 
-const port = Number(readFlag('--port', process.env.PORT || 5173))
+const port = Number(readFlag('--port', process.env.PORT || 5176))
 const strictPort = argv.includes('--strictPort') || argv.includes('--strict-port')
 const host = readFlag('--host', '127.0.0.1')
 

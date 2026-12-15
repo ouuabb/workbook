@@ -82,3 +82,7 @@ export default {
 1. 文本输入的 `v-model` 展开成哪两个绑定？
 2. `.number` 修饰符在输入 `abc` 时得到什么？
 3. 复选框 `v-model` 绑定数组与布尔值的行为差异？
+
+## 官方文档
+
+- [Vue 2 指南：表单输入绑定](https://v2.cn.vuejs.org/v2/guide/forms.html)

@@ -81,3 +81,8 @@ export default {
 1. 子组件改对象 prop 的内部字段，Vue 2 会警告吗？
 2. 本地复制 prop 后，父组件重置数据，子组件如何同步？
 3. 为什么 `push` prop 数组是隐式双向绑定？
+
+## 官方文档
+
+- [Vue 2 指南：通过 Prop 向子组件传递数据](https://v2.cn.vuejs.org/v2/guide/components-props.html)
+- [Vue 2 指南：自定义事件（自定义组件的 v-model）](https://v2.cn.vuejs.org/v2/guide/components-custom-events.html#%E8%87%AA%E5%AE%9A%E4%B9%89%E7%BB%84%E4%BB%B6%E7%9A%84-v-model)

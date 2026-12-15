@@ -66,3 +66,7 @@ export default {
 1. 子组件为什么不能直接改 prop？
 2. 对象 prop 被原地修改时，Vue 2 会告警吗？为什么仍然不推荐？
 3. 模板里 prop 名的推荐写法是什么？
+
+## 官方文档
+
+- [Vue 2 指南：通过 Prop 向子组件传递数据](https://v2.cn.vuejs.org/v2/guide/components-props.html)

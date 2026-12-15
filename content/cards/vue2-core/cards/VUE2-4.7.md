@@ -64,6 +64,16 @@ export default {
 - `starters/vue2-project-exercises/src/components/AppInput.vue:9` 的 7.3.3 练习：把 `placeholder`、`autocomplete`、`maxlength` 透传到内部 input。
 - `starters/vue2-project/src/components/AppButton.vue` 把 `type`、`aria-*` 透传给原生 button。
 
+## 补充：$listeners 与 .native 透传边界（VUE2-15.4 并入）
+
+- `$listeners` 是组件实例属性，值为父作用域传入的所有监听器对象，**不包含 `.native` 修饰符的监听**（原生监听直接绑定在根元素上）；它在父组件重新渲染时保持响应式，可用于包装组件把所有事件透传给内部元素或子组件：`<div v-bind="$attrs" v-on="$listeners">`。
+- 正确透传姿势：包装组件声明 `inheritAttrs: false`（见 VUE2-4.8），把 `$attrs` 绑到内部真正的输入/按钮元素，把 `$listeners` 用 `v-on="$listeners"` 绑到同一元素（或按需拆分，避免把 `input` 监听同时绑到包装根元素和内部 input 造成重复触发）。子组件 `$emit` 的自定义事件会通过 `$listeners` 中的函数传回父级，`$emit` 仍由内部组件正常触发。
+- `.native` 监听器不进入 `$listeners`，因此 `v-on="$listeners"` 不能转发 `.native`；`@click.native` 绑在包装组件根元素上，若包装根节点是内部 `<input>` 的容器，原生 click 可能被父级容器捕获而不是 input。需要透明传递原生事件时，应让内部元素成为根节点，或用 `$attrs`/显式 prop 转发。
+- `$listeners` 是对象，键为事件名（原样，不转换大小写），值为函数或函数数组；不要直接修改 `$listeners`，它由父模板决定。模板里写 `@update:title` 时键名带冒号，`$listeners['update:title']` 可访问；在 in-DOM 模板中事件名仍会遇到 HTML 小写化问题。
+- 与 `$attrs` 一样，`$listeners` 不应被当作稳定业务数据依赖（如基于键名写条件逻辑）；它主要用于透明封装。Vue 3 中 `$listeners` 被移除并合并进 `$attrs`，Vue 2 项目仍需显式使用 `$listeners`。
+
+官方链接：[Vue 2 API：vm.$listeners](https://v2.cn.vuejs.org/v2/api/#vm-listeners)、[Vue 2 指南：自定义事件](https://v2.cn.vuejs.org/v2/guide/components-custom-events.html)。
+
 ## 自测
 
 1. `$attrs` 包含 `class` 和 `style` 吗？

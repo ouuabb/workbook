@@ -247,7 +247,10 @@ const { push: pushToast } = useToast()
 
 /**
  * @card VUE3-2.2.4 — storeToRefs：解构 store 必须经过它，直接解构拿到的是会过期的快照。
+ * 这里保留最小接线，否则工作台的 entries/stats 为 undefined，首屏渲染就会报错；
+ * 2.2.4 的练习重点在 storeToRefs 与直接解构的对照，而不是把页面改到打不开。
  */
+const { entries, stats } = storeToRefs(historyStore)
 
 /**
  * @card VUE3-2.1.1 — ref 的创建与使用：ref 适合基本类型或整体替换的对象，脚本里读要 .value。

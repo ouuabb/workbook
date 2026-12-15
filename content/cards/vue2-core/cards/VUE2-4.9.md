@@ -72,3 +72,8 @@ export default {
 1. 为什么 `created` 里拿不到 `$refs`？
 2. `v-if` 隐藏后 ref 还在吗？
 3. 为什么推荐用 props/events 而不是 `$parent`？
+
+## 官方文档
+
+- [Vue 2 指南：处理边界情况（访问子组件实例或子元素）](https://v2.cn.vuejs.org/v2/guide/components-edge-cases.html#%E8%AE%BF%E9%97%AE%E5%AD%90%E7%BB%84%E4%BB%B6%E5%AE%9E%E4%BE%8B%E6%88%96%E5%AD%90%E5%85%83%E7%B4%A0)
+- [Vue 2 API：ref](https://v2.cn.vuejs.org/v2/api/#ref)

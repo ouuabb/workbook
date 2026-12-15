@@ -65,3 +65,7 @@ export default {
 1. 数据变化后立刻读 DOM 为什么会得到旧值？
 2. `$nextTick()` 不传回调返回什么？
 3. `$nextTick` 会等待接口返回吗？
+
+## 官方文档
+
+- [Vue 2 API：Vue.nextTick](https://v2.cn.vuejs.org/v2/api/#Vue-nextTick)

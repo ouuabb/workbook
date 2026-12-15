@@ -67,3 +67,8 @@ export default {
 1. 父组件 `mounted` 时子组件挂载了吗？
 2. `mounted` 里能保证接口数据已渲染吗？
 3. SSR 下 `mounted` 会执行吗？
+
+## 官方文档
+
+- [Vue 2 API：mounted](https://v2.cn.vuejs.org/v2/api/#mounted)
+- [Vue 2 指南：实例与生命周期](https://v2.cn.vuejs.org/v2/guide/instance.html#%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E5%9B%BE%E7%A4%BA)

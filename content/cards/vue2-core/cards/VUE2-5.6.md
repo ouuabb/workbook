@@ -71,6 +71,17 @@ export default {
 - `starters/vue2-project-exercises/src/views/CollectionDetailView.vue:287` 的 5.1.6 练习：在父组件 `mounted` 里读取子面板的 `$el` 并打印生命周期顺序。
 - `starters/vue2-project/src/components/AppPanel.vue` 在 `mounted` 中注册滚动监听，父组件在 `mounted` 中初始化数据。
 
+## 补充：完整顺序、mixins 与 v-if 重建（VUE2-15.14 并入）
+
+- 首次挂载（父 P、子 C）：`P beforeCreate` → `P created` → `P beforeMount` → `C beforeCreate` → `C created` → `C beforeMount` → `C mounted` → `P mounted`。父 `mounted` 一定晚于所有子组件 `mounted`，但父 `mounted` 时子组件可能尚未完成异步子组件加载（Vue 2 不支持 async 组件在父 mounted 前等待）。
+- 更新（父数据变化引起子重渲染）：`P beforeUpdate` → `C beforeUpdate` → `C updated` → `P updated`。如果只是子组件自身数据变化，则只触发子的 `beforeUpdate`/`updated`，父不参与。`updated` 中改状态可能再次触发更新，必须有终止条件。
+- 销毁：`P beforeDestroy` → `C beforeDestroy` → `C destroyed` → `P destroyed`；`v-if` 为假、父组件销毁、路由组件切换（无 keep-alive）都会触发。`v-if` 为真重建时重新走完整创建/挂载顺序，子组件旧状态丢失。
+- mixin / extends 的顺序：`extends` 先于 `mixin`、`mixin` 先于组件自身；同名钩子会合并成数组并**全部执行**（不是覆盖），因此 mixin 的 `mounted` 先于组件 `mounted`。`data` 同名键以组件自身优先，`methods`/`computed`/`watch` 同名时后注册覆盖前者（Vue 2 实际为后者覆盖，组件自身优先于 mixin）；不要在 mixin 与组件中依赖同名钩子的执行细节做初始化顺序假设。
+- 生命周期钩子不要写成箭头函数（`this` 不对），也不要在 `beforeCreate` 中访问 data/computed；异步请求放 `created`，DOM 操作放 `mounted`，清理放 `beforeDestroy`。
+- 父子组件通过 props/events 通信，不要用 `$parent`/`$children` 假设生命周期顺序来取值；如需父组件等子组件就绪，用事件回调或显式方法调用（`$refs`）。
+
+官方链接：[Vue 2 指南：生命周期图示](https://v2.cn.vuejs.org/v2/guide/instance.html#%E5%AE%9E%E4%BE%8B%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E9%92%A9%E5%AD%90)、[Vue 2 指南：混入](https://v2.cn.vuejs.org/v2/guide/mixins.html)。
+
 ## 自测
 
 1. 父 `mounted` 时子组件处于什么状态？

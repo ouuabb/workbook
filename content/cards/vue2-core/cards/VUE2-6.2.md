@@ -81,3 +81,8 @@ export default {
 1. 组件 ref 与 DOM ref 分别得到什么？
 2. 为什么不建议用 ref 改子组件 data？
 3. `v-if` 包裹的组件 ref 何时可用？
+
+## 官方文档
+
+- [Vue 2 API：ref](https://v2.cn.vuejs.org/v2/api/#ref)
+- [Vue 2 指南：处理边界情况（访问子组件实例或子元素）](https://v2.cn.vuejs.org/v2/guide/components-edge-cases.html#%E8%AE%BF%E9%97%AE%E5%AD%90%E7%BB%84%E4%BB%B6%E5%AE%9E%E4%BE%8B%E6%88%96%E5%AD%90%E5%85%83%E7%B4%A0)

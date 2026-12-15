@@ -77,3 +77,8 @@ export default {
 1. 为什么 `provide() { return { theme: this.theme } }` 不响应？
 2. `Vue.observable` 与 Vuex 的取舍是什么？
 3. 后代直接改注入对象有什么风险？
+
+## 官方文档
+
+- [Vue 2 API：provide / inject](https://v2.cn.vuejs.org/v2/api/#provide-inject)
+- [Vue 2 指南：深入响应式原理](https://v2.cn.vuejs.org/v2/guide/reactivity.html)

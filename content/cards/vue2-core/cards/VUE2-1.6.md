@@ -75,3 +75,7 @@ export default {
 1. `@click.native` 与 `@click` 在组件上的区别？
 2. 为什么 `.passive` 和 `.prevent` 不能一起用？
 3. 写出「只在按回车且输入非空时提交」的模板写法。
+
+## 官方文档
+
+- [Vue 2 指南：事件处理](https://v2.cn.vuejs.org/v2/guide/events.html)

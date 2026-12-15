@@ -62,8 +62,30 @@ npm run dev -- --port 5176 --strictPort
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:5176/   # 200
 ```
 
-> 页面路由是 hash 模式（`createWebHashHistory`），所以 dev server 对 `/history` 这类路径同样返回 `index.html`，
-> curl 拿到的 200 说明「SPA 入口可达」；真正的页面渲染结果要到浏览器里看。
+> 页面路由是 history 模式（`createWebHistory(import.meta.env.BASE_URL)`），不是 hash 模式；
+> 开发服务器对 `/history` 这类路径会回退到 `index.html`，curl 拿到的 200 说明「SPA 入口可达」。
+> 真正的页面渲染结果要到浏览器里看；生产部署时服务器也要把未知路径 fallback 到 `index.html`。
+
+---
+
+## Router / Pinia 专项卡与主阶段的配合
+
+79 张 Vue3 核心卡（`content/cards/cards/`）覆盖项目主线的通用知识；Vue Router 4 与 Pinia 的 API 细节拆在 `content/cards/router-pinia/`（编号 `VUE3-11.x` / `VUE3-12.x`），它们**不改变**本文件的 51 个 TODO 与 79 卡覆盖基线，但练习者不能漏学。建议按下表与主阶段配合阅读，并在专项文档 `docs/router-pinia-stages.md` 完成 R1–R4 / P1–P4 的验收：
+
+| 主阶段 | 同时阅读的 Router/Pinia 专项卡 | 说明 |
+| --- | --- | --- |
+| 阶段 1 · 骨架与路由 | `VUE3-11.1.1`、`VUE3-11.1.2`、`VUE3-11.2.1`、`VUE3-11.2.2`、`VUE3-11.4.1`、`VUE3-11.4.2`、`VUE3-11.4.3`、`VUE3-11.5.1` | 路由表、懒加载、`to`/`from`/`next`、三层守卫与 404 是阶段 1 的直接依据 |
+| 阶段 2 · 状态与持久化 | `VUE3-12.1.1`、`VUE3-12.1.2`、`VUE3-12.2.1`、`VUE3-12.2.2`、`VUE3-12.3.1`、`VUE3-12.3.2`、`VUE3-12.5.1`、`VUE3-12.5.2`、`VUE3-12.5.3`、`VUE3-12.6.1`、`VUE3-12.6.2`、`VUE3-12.6.3` | store 初始化、`$patch`/`$reset`、`$subscribe({ detached: true })`、持久化插件 |
+| 阶段 3 · 集合 CRUD | `VUE3-12.4.1`、`VUE3-12.4.2`、`VUE3-12.4.3`、`VUE3-11.3.1`、`VUE3-11.3.2` | `storeToRefs`、getters/actions、命名路由跳转、`router.replace` |
+| 阶段 4 · 请求编辑与表单 | `VUE3-11.6.1`、`VUE3-11.6.2`、`VUE3-11.4.3`、`VUE3-11.2.3` | 路由复用、`useRoute` 字段、`onBeforeRouteUpdate`、命名视图 |
+| 阶段 5 · 发送与响应 | `VUE3-12.6.3`、`VUE3-11.5.2` | 跨 store 读取设置、与路由配合的页面级状态 |
+| 阶段 6 · 历史与重放 | `VUE3-11.6.3`、`VUE3-12.5.3` | 导航失败/回退、`$patch` 与快照恢复 |
+| 阶段 7 · 环境变量 | `VUE3-11.3.2`、`VUE3-11.5.2`、`VUE3-12.6.2` | `RouterLink`、meta/权限、插件只作用于当前 pinia |
+| 阶段 8 · 组件通信 | `VUE3-11.2.3`、`VUE3-12.6.3` | `RouterView` 插槽/命名视图、跨 store |
+| 阶段 9 · 生命周期与清理 | `VUE3-11.4.3`、`VUE3-12.5.2` | 组合式守卫/订阅在卸载时的清理 |
+| 阶段 10 · 设置与数据 | `VUE3-11.5.3`、`VUE3-12.5.2`、`VUE3-12.6.2` | 滚动行为、订阅边界、持久化与数据导入导出 |
+
+> 专项卡只阅读与专项练习，不要求把它们抄进本项目的源码标记；阶段验收仍以本文件每个阶段的「对应卡片」与 TODO 为准。
 
 ---
 
@@ -82,9 +104,9 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:5176/   # 200
 **验收清单**
 - [ ] `npm run build` 通过，`dist/index.html` 存在。
 - [ ] 依次点击顶栏 5 个导航，浏览器标题变成「集合 · Vue 3 API 调试台」这类格式。
-- [ ] 直接访问 `#/collections/nope`，被跳回 `#/collections?missing=nope`。
-- [ ] 访问 `#/collections/demo/requests/nope`，被跳回集合详情页并带 `missing` 参数。
-- [ ] 访问 `#/definitely-not-found`，展示 404 页面而不白屏。
+- [ ] 直接访问 `/collections/nope`，被跳回 `/collections?missing=nope`。
+- [ ] 访问 `/collections/demo/requests/nope`，被跳回集合详情页并带 `missing` 参数。
+- [ ] 访问 `/definitely-not-found`，展示 404 页面而不白屏。
 - [ ] 守卫里没有在模块顶层调用 `useCollectionsStore()`（否则 pinia 未安装会报错）。
 
 **对应卡片**：`@todo VUE3-10.2.3`；`@card` VUE3-1.2.1、VUE3-1.2.2、VUE3-1.2.3、VUE3-10.2.1。

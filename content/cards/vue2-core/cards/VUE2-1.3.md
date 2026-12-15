@@ -77,3 +77,7 @@ export default {
 1. `:class="{ active: isActive }"` 与 `:class="{ isActive }"` 的差别？
 2. `:style="[baseStyle, overrideStyle]"` 时谁覆盖谁？
 3. 静态 class 与动态 class 同时存在会怎样？
+
+## 官方文档
+
+- [Vue 2 指南：Class 与 Style 绑定](https://v2.cn.vuejs.org/v2/guide/class-and-style.html)

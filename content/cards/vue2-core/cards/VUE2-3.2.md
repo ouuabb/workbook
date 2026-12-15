@@ -82,3 +82,8 @@ export default {
 1. computed 依赖变化后，什么时候真正重算？
 2. 为什么「模板里用 3 次同一个 computed」只执行一次 getter？
 3. 怎样让一个含 `Date.now()` 的 computed 在点击按钮后刷新？
+
+## 官方文档
+
+- [Vue 2 指南：计算属性](https://v2.cn.vuejs.org/v2/guide/computed.html)
+- [Vue 2 API：computed](https://v2.cn.vuejs.org/v2/api/#computed)

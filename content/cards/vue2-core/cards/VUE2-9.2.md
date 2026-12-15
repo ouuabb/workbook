@@ -88,3 +88,7 @@ export default {
 1. 同名 data、同名方法、同名生命周期分别如何合并？
 2. 为什么 mixin 与组件的 watch 会都执行？
 3. 多个 mixin 的优先级顺序是什么？
+
+## 官方文档
+
+- [Vue 2 指南：混入](https://v2.cn.vuejs.org/v2/guide/mixins.html)

@@ -61,3 +61,8 @@ export default {
 1. 对象/数组 prop 的 `default` 为什么必须是函数？
 2. `type: Boolean` 不传值时得到什么？
 3. validator 失败会阻止组件渲染吗？
+
+## 官方文档
+
+- [Vue 2 指南：通过 Prop 向子组件传递数据](https://v2.cn.vuejs.org/v2/guide/components-props.html)
+- [Vue 2 API：props](https://v2.cn.vuejs.org/v2/api/#props)

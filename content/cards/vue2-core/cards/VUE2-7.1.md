@@ -72,3 +72,7 @@ export default {
 1. provide/inject 能跨多少层？
 2. 注入的普通对象是响应式的吗？
 3. inject 的默认值为什么也要用工厂函数？
+
+## 官方文档
+
+- [Vue 2 API：provide / inject](https://v2.cn.vuejs.org/v2/api/#provide-inject)

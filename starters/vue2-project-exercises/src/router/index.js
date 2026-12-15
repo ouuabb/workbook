@@ -103,6 +103,7 @@ const routes = [
     // 嵌套路由：父级只渲染设置页的页签容器，子级通过 <router-view> 渲染具体面板。
     // 子路由 path 不写前导斜杠，会拼成 /settings/general。
     path: '/settings',
+    name: 'settings',
     component: () => import('@/views/SettingsView.vue'),
     // 访问 /settings 时重定向到默认页签；redirect 支持字符串或命名路由对象。
     redirect: { name: 'settings-general' },

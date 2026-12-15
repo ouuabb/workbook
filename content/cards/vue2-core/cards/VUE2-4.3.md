@@ -59,3 +59,7 @@ export default {
 1. `required` 缺失时组件会拒绝渲染吗？
 2. 传 `null` 与不传，default 的行为一样吗？
 3. 为什么数组默认值必须用工厂函数？
+
+## 官方文档
+
+- [Vue 2 指南：通过 Prop 向子组件传递数据](https://v2.cn.vuejs.org/v2/guide/components-props.html)

@@ -62,6 +62,16 @@ export default {
 - `starters/vue2-project-exercises/src/views/SettingsGeneralView.vue:296` 的 4.1.4 练习：immediate 监听 store 中的主题，首次进入也同步到本地表单。
 - `starters/vue2-project/src/store/index.js` 在创建 store 时完成 state 初始化，保证 immediate 首次拿到的是最终初始值。
 
+## 补充：immediate 的初始化时序与空值保护（VUE2-15.1 并入）
+
+- `watch` 在 `initState` 阶段创建：先初始化 props/methods/data/computed，再创建 watchers；`immediate: true` 的回调在 watcher 创建时同步执行一次，位置在组件 `beforeCreate` 之后、`created` 之前（或最迟在 `created` 阶段视数据初始化顺序）。此时其他 data/computed 是否可用取决于字段初始化顺序，最稳妥的是把 immediate 回调用在“只有当前监听值就能工作”的逻辑上，不要依赖另一个未初始化的 data 或 `$refs`（此时还没有 DOM）。
+- `immediate` 回调的 `oldVal` 固定为 `undefined`，`newVal` 是初始化后的当前值；要区分“首次”与“后续”，可把初始化值先赋给另一个字段或用 `if (oldVal === undefined)`（但后续真正把值变成 `undefined` 时也会命中，需谨慎）。
+- immediate 在服务端渲染和客户端都会执行；若回调发请求，注意重复触发（immediate + 后续变更）和请求竞态，用序号/AbortController 或只在值变化时发送。immediate 回调内修改自身监听值可能引发再次触发，必须有终止条件。
+- 与 `created` 中的手动调用相比，`immediate: true` 的统一好处是“首屏 + 变化”共用同一个回调，避免两处逻辑漂移；代价是初始化时机更早、可依赖的上下文更少。初始加载不依赖当前值时可放 `created`/`mounted`，需要与变化共用逻辑时用 `immediate`。
+- 代码示例见 VUE2-3.6 的数组写法与 `currentSettings` 配置；项目 SettingsGeneralView.vue 用 `this.$watch('currentSettings', this.syncDraft, { deep: true, immediate: true })` 保证首次进入就同步草稿，并在 `beforeDestroy` 中调用返回的 `stop` 停止监听。
+
+官方链接：[Vue 2 API：watch](https://v2.cn.vuejs.org/v2/api/#watch)、[Vue 2 API：vm.$watch](https://v2.cn.vuejs.org/v2/api/#vm-watch)。
+
 ## 自测
 
 1. immediate 回调在哪个生命周期之前执行？

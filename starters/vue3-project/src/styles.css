@@ -57,7 +57,8 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }
 
-/* 紧凑密度：只改间距变量，组件不需要知道密度的存在 */
+/* 紧凑密度的基础令牌：真正生效的完整覆盖在文件末尾，
+ * 因为后面的 :root 会重声明 --gap / --radius。 */
 [data-density='compact'] {
   --gap: 10px;
   --radius: 9px;
@@ -498,7 +499,8 @@ textarea:focus {
 
 /* ------------------------------------------------------------
  * 三、紧凑密度
- * data-density='compact' 时整体缩小 --gap 与行高。
+ * data-density='compact' 时缩小页面留白、面板内边距、控件高度与正文行高，
+ * 具体规则集中在文件末尾的「密度覆盖」段（需排在 :root / 布局覆盖之后）。
  * 为什么用密度而不是缩放？缩放会让字号一起变小，
  * 密度只改间距，可读性不受影响。
  * ------------------------------------------------------------ */
@@ -1078,4 +1080,116 @@ select:focus {
   .app-shell__clock {
     display: none;
   }
+}
+
+/* ============================================================
+ * 密度覆盖：必须在所有主题/布局覆盖之后，否则会被后面的
+ * :root --gap / --radius 声明抵消（同权重、后者胜出）。
+ * 舒适：较大的页面留白、面板内边距、控件高度与正文行高；
+ * 紧凑：整体收紧这些间距，但不隐藏内容、不改变信息结构。
+ * ============================================================ */
+html[data-density='compact'] {
+  --gap: 12px;
+  --radius: 6px;
+}
+
+html[data-density='compact'] body {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html[data-density='compact'] .app-shell {
+  margin: 44px auto 90px;
+  padding: 0 20px;
+}
+
+html[data-density='compact'] .app-shell__nav {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  gap: 4px 14px;
+}
+
+html[data-density='compact'] .app-shell__links {
+  gap: 4px 14px;
+}
+
+html[data-density='compact'] .app-shell__top {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+html[data-density='compact'] .page {
+  padding-bottom: 20px;
+}
+
+html[data-density='compact'] .page-head,
+html[data-density='compact'] .dashboard__head {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+}
+
+html[data-density='compact'] .page-head__title,
+html[data-density='compact'] .dashboard__title {
+  font-size: 26px !important;
+}
+
+html[data-density='compact'] .page-head__hint,
+html[data-density='compact'] .dashboard__hint {
+  margin-top: 4px;
+}
+
+html[data-density='compact'] .app-button {
+  height: 28px;
+  padding: 0 10px;
+}
+
+html[data-density='compact'] .app-button--sm {
+  height: 24px;
+  padding: 0 8px;
+}
+
+html[data-density='compact'] input,
+html[data-density='compact'] textarea,
+html[data-density='compact'] select {
+  padding: 4px 8px;
+}
+
+html[data-density='compact'] .app-panel__head {
+  gap: 8px;
+  padding: 9px 12px;
+}
+
+html[data-density='compact'] .app-panel__body {
+  padding: 10px 12px;
+}
+
+html[data-density='compact'] .app-panel__foot {
+  padding: 8px 12px;
+}
+
+html[data-density='compact'] .empty-state {
+  gap: 4px;
+  padding: 18px 12px;
+}
+
+html[data-density='compact'] .settings-general {
+  gap: 10px;
+}
+
+html[data-density='compact'] .option-row {
+  gap: 10px;
+  padding: 5px 0;
+}
+
+
+html[data-density='compact'] .field-grid {
+  gap: 10px;
+}
+
+html[data-density='compact'] .strategy {
+  margin: 4px 0;
+}
+
+html[data-density='compact'] .actions {
+  gap: 6px;
 }

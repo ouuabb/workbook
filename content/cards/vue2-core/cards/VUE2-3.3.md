@@ -74,3 +74,8 @@ export default {
 1. 模板里 `{{ total }}` 与 `{{ total() }}` 分别对应什么？
 2. 一个需要参数的格式化函数，应该放 computed 还是 method？
 3. 为什么在 `v-for` 里调用 method 可能比 computed 更慢？
+
+## 官方文档
+
+- [Vue 2 指南：计算属性](https://v2.cn.vuejs.org/v2/guide/computed.html)
+- [Vue 2 API：computed](https://v2.cn.vuejs.org/v2/api/#computed)

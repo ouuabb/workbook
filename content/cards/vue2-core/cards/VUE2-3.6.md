@@ -65,6 +65,27 @@ export default {
 - `starters/vue2-project-exercises/src/views/RequestDetailView.vue:292` 的 4.1.1 练习：watch 路由参数 `requestId`，切换时重置表单并重新加载。
 - `starters/vue2-project/src/mixins/requestRunner.js` 用 watch 监听 URL/方法变化，标记当前结果过期。
 
+## 补充：watch 选项、handler 与注册形态（VUE2-15.1 并入）
+
+- 组件选项 `watch: { key: handler }` 中，`key` 是**表达式字符串**（如 `'form.name'`、`'list.length'`），`handler` 可以是函数、方法名字符串，或数组 `[fn1, fn2]`（按顺序执行，也可混用 `{ handler, deep, immediate }` 配置对象）：
+  ```js
+  watch: {
+    'form.name': 'onNameChange',                 // 方法名
+    requestId: [
+      'onIdChange',                              // 方法名
+      { handler(nv, ov) { /* ... */ }, immediate: true } // 配置对象
+    ],
+    currentSettings: { handler: 'syncDraft', deep: true, immediate: true }
+  }
+  ```
+- 回调签名 `handler(newVal, oldVal)`；回调中的 `this` 自动绑定到组件实例。**不要用箭头函数**定义 handler，否则 `this` 指向外层词法作用域，拿不到 `this.$set`、`this.fetch` 等。
+- `watch` 在实例初始化阶段注册（`initState`），早于 `created` 之后的用户逻辑；设置了 `immediate: true` 时，回调在初始化阶段立即执行一次，此时 `oldVal` 为 `undefined`（见 VUE2-3.9）。
+- `watch` 与 computed 的区别：computed 产出值、有缓存、适合纯派生；watch 不产出值，适合“数据变化后触发的副作用”（请求、写入 storage、重置草稿、校验）。能用 computed 表达的派生值不要用 watch 再赋一次值。
+- `watch` 键不要监听 `undefined` 不存在的路径（如 `'a.b'` 而 `a` 为 `null`）会报错；深层路径要确保父级存在，或在 `mounted` 后再注册 `$watch`。
+- `watch` 回调在变更后的异步刷新队列里触发（默认 `sync: false`），同一 tick 内多次修改只触发一次，拿到的是最终新值；内部 `sync` 选项不是公开 API，不要在业务中依赖同步回调。
+
+官方链接：[Vue 2 指南：侦听器](https://v2.cn.vuejs.org/v2/guide/computed.html#%E4%BE%A6%E5%90%AC%E5%99%A8)、[Vue 2 API：watch](https://v2.cn.vuejs.org/v2/api/#watch)。
+
 ## 自测
 
 1. watch 的值可以有哪些写法？

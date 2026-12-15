@@ -10,10 +10,28 @@
       "file": "cards/VUE3-11.1.1.md"
     },
     {
+      "id": "VUE3-11.1.2",
+      "title": "createRouter 与 history 模式",
+      "series": "router",
+      "file": "cards/VUE3-11.1.2.md"
+    },
+    {
       "id": "VUE3-11.2.1",
       "title": "动态路由与嵌套路由",
       "series": "router",
       "file": "cards/VUE3-11.2.1.md"
+    },
+    {
+      "id": "VUE3-11.2.2",
+      "title": "路由记录字段全解",
+      "series": "router",
+      "file": "cards/VUE3-11.2.2.md"
+    },
+    {
+      "id": "VUE3-11.2.3",
+      "title": "命名视图、RouterView 插槽与 meta 合并",
+      "series": "router",
+      "file": "cards/VUE3-11.2.3.md"
     },
     {
       "id": "VUE3-11.3.1",
@@ -22,10 +40,28 @@
       "file": "cards/VUE3-11.3.1.md"
     },
     {
+      "id": "VUE3-11.3.2",
+      "title": "RouterLink 与 RouterView 组件 API",
+      "series": "router",
+      "file": "cards/VUE3-11.3.2.md"
+    },
+    {
       "id": "VUE3-11.4.1",
       "title": "三类路由守卫",
       "series": "router",
       "file": "cards/VUE3-11.4.1.md"
+    },
+    {
+      "id": "VUE3-11.4.2",
+      "title": "守卫参数 to/from/next 全解",
+      "series": "router",
+      "file": "cards/VUE3-11.4.2.md"
+    },
+    {
+      "id": "VUE3-11.4.3",
+      "title": "组件内守卫与组合式守卫",
+      "series": "router",
+      "file": "cards/VUE3-11.4.3.md"
     },
     {
       "id": "VUE3-11.5.1",
@@ -34,10 +70,34 @@
       "file": "cards/VUE3-11.5.1.md"
     },
     {
+      "id": "VUE3-11.5.2",
+      "title": "路由 meta 与权限、动态路由",
+      "series": "router",
+      "file": "cards/VUE3-11.5.2.md"
+    },
+    {
+      "id": "VUE3-11.5.3",
+      "title": "scrollBehavior 细节",
+      "series": "router",
+      "file": "cards/VUE3-11.5.3.md"
+    },
+    {
       "id": "VUE3-11.6.1",
       "title": "路由传参：params、query、props",
       "series": "router",
       "file": "cards/VUE3-11.6.1.md"
+    },
+    {
+      "id": "VUE3-11.6.2",
+      "title": "路由对象（$router/$route、useRouter/useRoute、resolve）",
+      "series": "router",
+      "file": "cards/VUE3-11.6.2.md"
+    },
+    {
+      "id": "VUE3-11.6.3",
+      "title": "history 部署、base、404、重定向、alias 与导航失败回退",
+      "series": "router",
+      "file": "cards/VUE3-11.6.3.md"
     },
     {
       "id": "VUE3-12.1.1",
@@ -46,10 +106,22 @@
       "file": "cards/VUE3-12.1.1.md"
     },
     {
+      "id": "VUE3-12.1.2",
+      "title": "安装创建与初始化",
+      "series": "pinia",
+      "file": "cards/VUE3-12.1.2.md"
+    },
+    {
       "id": "VUE3-12.2.1",
       "title": "Setup Store 怎么写",
       "series": "pinia",
       "file": "cards/VUE3-12.2.1.md"
+    },
+    {
+      "id": "VUE3-12.2.2",
+      "title": "Setup Store 边界与 Options 对照",
+      "series": "pinia",
+      "file": "cards/VUE3-12.2.2.md"
     },
     {
       "id": "VUE3-12.3.1",
@@ -58,10 +130,28 @@
       "file": "cards/VUE3-12.3.1.md"
     },
     {
+      "id": "VUE3-12.3.2",
+      "title": "Options Store 的 this、state 重置与 action 互调",
+      "series": "pinia",
+      "file": "cards/VUE3-12.3.2.md"
+    },
+    {
       "id": "VUE3-12.4.1",
       "title": "state、getters、actions 与 storeToRefs",
       "series": "pinia",
       "file": "cards/VUE3-12.4.1.md"
+    },
+    {
+      "id": "VUE3-12.4.2",
+      "title": "getters 与 helpers",
+      "series": "pinia",
+      "file": "cards/VUE3-12.4.2.md"
+    },
+    {
+      "id": "VUE3-12.4.3",
+      "title": "storeToRefs 与响应式边界",
+      "series": "pinia",
+      "file": "cards/VUE3-12.4.3.md"
     },
     {
       "id": "VUE3-12.5.1",
@@ -70,10 +160,34 @@
       "file": "cards/VUE3-12.5.1.md"
     },
     {
+      "id": "VUE3-12.5.2",
+      "title": "$subscribe 与 $onAction",
+      "series": "pinia",
+      "file": "cards/VUE3-12.5.2.md"
+    },
+    {
+      "id": "VUE3-12.5.3",
+      "title": "$patch 与状态快照",
+      "series": "pinia",
+      "file": "cards/VUE3-12.5.3.md"
+    },
+    {
       "id": "VUE3-12.6.1",
       "title": "Pinia 插件与跨 store",
       "series": "pinia",
       "file": "cards/VUE3-12.6.1.md"
+    },
+    {
+      "id": "VUE3-12.6.2",
+      "title": "Pinia 插件详解",
+      "series": "pinia",
+      "file": "cards/VUE3-12.6.2.md"
+    },
+    {
+      "id": "VUE3-12.6.3",
+      "title": "跨 store、循环依赖与项目状态流",
+      "series": "pinia",
+      "file": "cards/VUE3-12.6.3.md"
     }
   ],
   "indexCardRid": "60b79657-4712-4d0f-ae1c-516a07aac33b"

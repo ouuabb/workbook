@@ -6,6 +6,12 @@
 
 > 读源码之前先跑起来：`npm install` → `npm run dev`，边点页面边对照代码，比啃代码快。
 
+## 专项阅读入口：Router 16 张 + Pinia 15 张
+
+79 张核心卡之外，Vue Router 4 / Pinia 还有 31 张专项卡（`VUE3-11.1.1–11.6.3` 共 16 张、`VUE3-12.1.1–12.6.3` 共 15 张），正文在 `content/cards/router-pinia/cards/`，不并入 79 卡覆盖基线。
+
+读完第八层与第四层后，按 `docs/router-pinia-stages.md` 的 R1–R4 / P1–P4 回看参考实现：R1–R4 对应 `src/router/index.js` 和两个详情视图，P1–P4 对应 `src/stores/` 与 `src/App.vue`。专项卡只解释 API 与边界，不需要改动源码里的 79 个 `@impl` 标记。
+
 ## 第一层：先看骨架，知道项目长什么样
 
 | 顺序 | 文件 | 先读它的理由 |

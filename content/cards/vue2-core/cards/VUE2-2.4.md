@@ -67,3 +67,8 @@ export function cloneSnapshot(snapshot) {
 1. Vue 2 为什么跳过冻结对象的响应式转换？
 2. 冻结对象嵌套里的数组还能 `push` 吗？
 3. 读取失败时返回同一个冻结空快照，调用方需要注意什么？
+
+## 官方文档
+
+- [Vue 2 API：Object.freeze](https://v2.cn.vuejs.org/v2/api/#Object-freeze)
+- [Vue 2 指南：深入响应式原理](https://v2.cn.vuejs.org/v2/guide/reactivity.html)
