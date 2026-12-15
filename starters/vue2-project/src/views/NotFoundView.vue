@@ -115,8 +115,8 @@ export default {
  * query: { from, reason } })。第二种会把原始路径带过来。
  *
  * 【2】query 的展示
- * from 显示用户原本想去的地址，reason 显示原因（collection-missing /
- * request-missing）。不要直接把 query 拼进 innerHTML，模板插值
+ * from 显示用户原本想去的地址，reason 显示原因（missing-collection /
+ * missing-request）。不要直接把 query 拼进 innerHTML，模板插值
  * 会转义，避免 XSS。
  *
  * 【3】返回按钮的策略
@@ -165,7 +165,7 @@ export default {
  * 定位。from 只用于展示，不要拿它做重定向（开放重定向风险）。
  *
  * Q3：reason 要不要暴露内部细节？
- * A：只暴露枚举（collection-missing/request-missing），不要放
+ * A：只暴露枚举（missing-collection/missing-request），不要放
  * 堆栈或 id 列表；避免信息泄露。
  *
  * Q4：返回上一页会不会回到另一个 404？

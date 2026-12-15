@@ -38,7 +38,7 @@ const RequestDetailView = () => import('@/views/RequestDetailView.vue')
 function requireCollection(to, from, next) {
   const collection = store.getters['collections/byId'](to.params.collectionId)
   if (!collection) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'collection' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-collection' } })
     return
   }
   next()
@@ -47,12 +47,12 @@ function requireCollection(to, from, next) {
 function requireRequest(to, from, next) {
   const collection = store.getters['collections/byId'](to.params.collectionId)
   if (!collection) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'collection' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-collection' } })
     return
   }
   const request = store.getters['collections/requestById'](to.params.collectionId, to.params.requestId)
   if (!request) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'request' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-request' } })
     return
   }
   next()

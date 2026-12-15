@@ -38,7 +38,7 @@ const RequestDetailView = () => import('@/views/RequestDetailView.vue')
 function requireCollection(to, from, next) {
   const collection = store.getters['collections/byId'](to.params.collectionId)
   if (!collection) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'collection' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-collection' } })
     return
   }
   next()
@@ -47,12 +47,12 @@ function requireCollection(to, from, next) {
 function requireRequest(to, from, next) {
   const collection = store.getters['collections/byId'](to.params.collectionId)
   if (!collection) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'collection' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-collection' } })
     return
   }
   const request = store.getters['collections/requestById'](to.params.collectionId, to.params.requestId)
   if (!request) {
-    next({ name: 'not-found', query: { from: to.fullPath, reason: 'request' } })
+    next({ name: 'not-found', query: { from: to.fullPath, reason: 'missing-request' } })
     return
   }
   next()
@@ -253,7 +253,7 @@ export default router
  * 【5】beforeEach
  * 设置标题、记录 from、对详情路由做存在性检查；不存在时
  * next({ name: 'not-found', query: { from: to.fullPath,
- * reason: 'collection-missing' } })。守卫必须保证每个分支都调用
+ * reason: 'missing-collection' } })。守卫必须保证每个分支都调用
  * next，否则导航挂起。
  *
  * 【6】beforeEnter
