@@ -21,7 +21,7 @@ verification: 练习版 AppButton.vue:138 的 @todo；点击按钮观察父组�
 ## 最小示例
 
 ```vue
-<!-- AppButton.vue -->
+<!-- MyButton.vue -->
 <template>
   <button :disabled="disabled || loading" @click="handleClick">
     <slot>{{ loading ? '处理中…' : '确定' }}</slot>
@@ -30,7 +30,7 @@ verification: 练习版 AppButton.vue:138 的 @todo；点击按钮观察父组�
 
 <script>
 export default {
-  name: 'AppButton',
+  name: 'MyButton',
   props: {
     disabled: { type: Boolean, default: false },
     loading: { type: Boolean, default: false }
@@ -39,7 +39,7 @@ export default {
     handleClick(event) {
       if (this.disabled || this.loading) return
       this.$emit('click', event)
-      this.$emit('action', { source: 'AppButton', at: Date.now() })
+      this.$emit('action', { source: 'MyButton', at: Date.now() })
     }
   }
 }
@@ -48,7 +48,7 @@ export default {
 
 ```vue
 <!-- 父组件 -->
-<AppButton :loading="sending" @click="send" @action="track" />
+<MyButton :loading="sending" @click="send" @action="track" />
 ```
 
 ## 边界与常见错误

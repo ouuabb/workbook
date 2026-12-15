@@ -1,7 +1,7 @@
 ## 概念
 具名插槽给子组件的多个内容出口分别命名：子组件用 `<slot name='header' />` 声明出口，父组件用 `<template #header>…</template>` 往对应出口填内容。没有名字的 `<slot />` 是默认插槽，一个组件只有一个。
 
-它解决的是内容分区问题。AppPanel 需要把标题区、操作区、主体、页脚拆成四个可替换区域；如果只用一个默认插槽，父组件只能整块替换，内部结构就被写死。
+它解决的是内容分区问题。MyPanel 需要把标题区、操作区、主体、页脚拆成四个可替换区域；如果只用一个默认插槽，父组件只能整块替换，内部结构就被写死。
 
 填充顺序与书写顺序无关：父组件写在前面的 `#footer` 仍然进页脚。子组件可以在插槽内放后备内容，父组件不填时显示后备。名字由子组件单方面决定，父组件拼错名字不会报错——那段内容会掉进默认插槽，或者直接不渲染。
 
@@ -9,7 +9,7 @@
 
 ## 最小示例
 ```vue
-<!-- src/components/PanelBox.vue -->
+<!-- ./MyPanelBox.vue -->
 <template>
   <section class='box'>
     <header v-if='title || $slots.header'>
@@ -23,7 +23,7 @@
 defineProps({ title: { type: String, default: '' } })
 </script>
 ```
-父组件：`<PanelBox title='请求详情'><template #header>…</template><template #footer>…</template>正文</PanelBox>`。
+父组件：`<MyPanelBox title='请求详情'><template #header>…</template><template #footer>…</template>正文</MyPanelBox>`。
 
 ## 边界与常见错误
 - 忘记用 `<template #header>` 包裹，直接把内容写在组件标签里：内容全部进默认插槽，具名出口为空，且没有警告。

@@ -27,7 +27,7 @@ function onInput(event) {
 </template>
 ```
 
-父级 `<AppInput v-model='name' />`，输入时 name 自动更新。
+父级 `<MyInput v-model='name' />`，输入时 name 自动更新。
 
 ## 边界与常见错误
 

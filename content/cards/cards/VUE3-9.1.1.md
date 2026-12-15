@@ -1,9 +1,9 @@
 ## 概念
-组合式函数（composable）是以 `use` 开头的普通函数，内部组合 `ref`、`computed`、`watch` 和生命周期钩子，返回状态与操作。它不产生 DOM，不是组件，也没有模板；`useRequestRunner` 返回 `loading`、`error`、`result` 和 `send`、`cancel`，页面只负责把它接到界面上。
+组合式函数（composable）是以 `use` 开头的普通函数，内部组合 `ref`、`computed`、`watch` 和生命周期钩子，返回状态与操作。它不产生 DOM，不是组件，也没有模板；`useAsyncData` 返回 `loading`、`error`、`result` 和 `send`、`cancel`，页面只负责把它接到界面上。
 
 与普通工具函数的边界看是否依赖响应式系统或组件实例。纯输入输出的格式化、拼接仍写成普通函数；一旦要创建响应式状态、注册生命周期、读取 `inject` 或路由上下文，就写成 composable，才能跟随组件创建与销毁。
 
-composable 可组合：一个组合式函数内部可以调用另一个。`useToast` 被 `ToastHost` 和多个页面同时调用，共享同一份队列；`useRequestRunner` 内部持有请求状态，同时用 `requestBus` 广播事件。共享还是隔离，取决于状态建在模块顶层还是函数体内。
+composable 可组合：一个组合式函数内部可以调用另一个。`useNotifications` 被 `NotificationList` 和多个页面同时调用，共享同一份队列；`useAsyncData` 内部持有请求状态，同时用 `eventBus` 广播事件。共享还是隔离，取决于状态建在模块顶层还是函数体内。
 
 命名与参数约定：`useXxx` 让 lint 与读者一眼识别；参数用对象便于扩展，返回值用对象便于按需解构。函数体应当只做组合，把具体业务细节交给调用方传入的选项。
 
@@ -28,7 +28,7 @@ const { count, double, inc } = useCounter(2)
   <button type='button' @click='inc'>{{ count }} / {{ double }}</button>
 </template>
 ```
-实际项目把 `useCounter` 放到 `src/composables/useCounter.js` 并 `export`，组件里只留 import 与调用。
+实际项目把 `useCounter` 放到 `./useCounter.js` 并 `export`，组件里只留 import 与调用。
 
 ## 边界与常见错误
 - 把 composable 当普通函数在事件回调里调用：每次都新建一份 `ref` 与监听，状态不共享，还会重复注册副作用。

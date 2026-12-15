@@ -22,7 +22,7 @@ verification: 练习版 ResponsePanel.vue:203 的 @todo；修改结果后 $nextT
 
 ```js
 export default {
-  name: 'ResponsePanel',
+  name: 'ResultPanel',
   data() {
     return { result: null, expanded: false }
   },

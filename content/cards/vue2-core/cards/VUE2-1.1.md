@@ -34,7 +34,7 @@ verification: 对照 Vue 2 官方文档「模板语法 → 插值」，在 Dashb
 
 <script>
 export default {
-  name: 'CollectionSummary',
+  name: 'SummaryPanel',
   props: {
     collection: { type: Object, required: true },
     requests: { type: Array, default: () => [] }
@@ -49,7 +49,7 @@ export default {
 ## 边界与常见错误
 
 - `{{ }}` 写进属性会原样输出：`<a href="{{ url }}">` 在 Vue 2 里无效，应写 `:href="url"`。
-- `v-html` 会执行字符串里的标签，用户输入直接渲染就是 XSS；项目里只对可信的静态片段使用。
+- `v-html` 会执行字符串里的标签，用户输入直接渲染就是 XSS；实际使用时只对可信的静态片段使用。
 - 表达式只能是**单个表达式**：`{{ if (ok) '是' }}` 会编译失败，改用三元或 computed。
 - `undefined`、`null` 插值会渲染为空字符串；对象直接插值会得到 `[object Object]`，应取具体字段。
 

@@ -9,7 +9,7 @@
 
 ## 最小示例
 ```vue
-<!-- src/components/CardBox.vue -->
+<!-- ./MyCardBox.vue -->
 <script setup>
 import { useSlots } from 'vue'
 const slots = useSlots()

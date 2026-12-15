@@ -33,7 +33,7 @@ function increment() {
 ## 边界与常见错误
 
 - 在 `<script setup>` 里写 `export default`：编译报错 ``<script setup> cannot contain ES module exports.``，需要组件名等选项时改用 `defineOptions`。
-- 模板里用了 `<AppButton>` 却忘记 `import`：控制台报 `[Vue warn]: Failed to resolve component: AppButton`；自动注册只针对已经导入的组件。
+- 模板里用了 `<MyButton>` 却忘记 `import`：控制台报 `[Vue warn]: Failed to resolve component: MyButton`；自动注册只针对已经导入的组件。
 - 顶层写 `let count = 0` 并直接自增：模板不更新，因为 `script setup` 不会把普通变量变成响应式；要显式使用 `ref` 或 `reactive`。
 - 顶层使用 `await` 却没有 `<Suspense>`：组件变成异步 setup，控制台警告 `setup function returned a promise, but no <Suspense> boundary...`，页面不渲染。
 - 以为顶层变量默认能被父组件通过模板 ref 访问：`script setup` 组件默认关闭，需要 `defineExpose` 显式导出。

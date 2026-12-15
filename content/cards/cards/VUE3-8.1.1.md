@@ -11,7 +11,7 @@
 ## 最小示例
 
 ```vue
-<!-- src/components/InfoCard.vue -->
+<!-- ./MyInfoCard.vue -->
 <template>
   <section class='info-card'>
     <h2>{{ title }}</h2>
@@ -29,13 +29,13 @@ defineProps({
 </script>
 
 <!-- 父组件用法：
-<InfoCard title='构建状态'><p>最近一次构建成功。</p></InfoCard>
+<MyInfoCard title='构建状态'><p>最近一次构建成功。</p></MyInfoCard>
 -->
 ```
 
 ## 边界与常见错误
 
-- 在插槽里直接读子组件变量：`<InfoCard><p>{{ draft }}</p></InfoCard>` 中的 draft 在父作用域解析，子组件的 draft 读不到，只会得到 undefined 与渲染警告；要传数据就改用作用域插槽。
+- 在插槽里直接读子组件变量：`<MyInfoCard><p>{{ draft }}</p></MyInfoCard>` 中的 draft 在父作用域解析，子组件的 draft 读不到，只会得到 undefined 与渲染警告；要传数据就改用作用域插槽。
 - 把默认插槽写成 `<slot name='default'>`：父级不写 `<template #default>` 时内容插不进去；默认出口用无 name 的 `<slot />`。
 - 用 `v-if` 判断插槽有没有内容：`<slot v-if='...'>` 判断的是表达式，不是插槽；应在子组件用 `v-if='$slots.default'` 包住外壳。
 - 以为插槽内容受子组件的 scoped 样式约束：插槽内容带父组件的 data-v 属性，子组件的 `.info-card p` 匹配不到，需要 `:slotted(p)` 或全局样式。

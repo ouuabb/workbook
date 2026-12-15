@@ -28,7 +28,7 @@ defineProps({
 </template>
 ```
 
-父级写 `<AppPanel title='历史' :rows='items' />`，不传 `tone` 时得到 default。
+父级写 `<MyPanel title='历史' :rows='items' />`，不传 `tone` 时得到 default。
 
 ## 边界与常见错误
 

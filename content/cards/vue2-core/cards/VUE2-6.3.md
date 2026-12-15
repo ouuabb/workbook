@@ -21,14 +21,14 @@ verification: 练习版 AppInput.vue:221 的 @todo；父组件调用 focus 而�
 ## 最小示例
 
 ```vue
-<!-- AppInput.vue：只暴露语义化方法 -->
+<!-- MyInput.vue：只暴露语义化方法 -->
 <template>
   <input ref="input" :value="value" @input="$emit('input', $event.target.value)" />
 </template>
 
 <script>
 export default {
-  name: 'AppInput',
+  name: 'MyInput',
   props: { value: { type: [String, Number], default: '' } },
   methods: {
     focus() {

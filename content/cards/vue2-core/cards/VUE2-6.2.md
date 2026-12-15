@@ -23,17 +23,17 @@ verification: 练习版 DashboardView.vue:262 的 @todo；父组件通过 $refs 
 ```vue
 <template>
   <div>
-    <ResponsePanel ref="panel" :result="result" />
+    <ResultPanel ref="panel" :result="result" />
     <button @click="refreshResult">刷新结果</button>
   </div>
 </template>
 
 <script>
-import ResponsePanel from '@/components/ResponsePanel.vue'
+import ResultPanel from '@/components/ResultPanel.vue'
 
 export default {
   name: 'Dashboard',
-  components: { ResponsePanel },
+  components: { ResultPanel },
   data() {
     return { result: null }
   },
@@ -50,9 +50,9 @@ export default {
 ```
 
 ```js
-// ResponsePanel.vue 暴露命令式方法
+// ResultPanel.vue 暴露命令式方法
 export default {
-  name: 'ResponsePanel',
+  name: 'ResultPanel',
   methods: {
     refresh() {
       this.$emit('refresh')

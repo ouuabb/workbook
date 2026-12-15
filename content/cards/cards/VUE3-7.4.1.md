@@ -13,7 +13,7 @@ key 建议用 `Symbol`，避免字符串重名。注入时可以给默认值，�
 ```vue
 <script setup>
 import { provide, reactive } from 'vue'
-import AppShell from './components/AppShell.vue'
+import MyLayout from './components/MyLayout.vue'
 
 const appMeta = reactive({
   name: 'Vue 3 API 调试台',
@@ -23,7 +23,7 @@ provide('appMeta', appMeta)
 </script>
 
 <template>
-  <AppShell />
+  <MyLayout />
 </template>
 ```
 

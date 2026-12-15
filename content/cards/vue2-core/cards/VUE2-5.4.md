@@ -22,7 +22,7 @@ verification: 练习版 ToastHost.vue:87 的 @todo；路由切换后确认定时
 
 ```js
 export default {
-  name: 'ToastHost',
+  name: 'NotificationList',
   data() {
     return { toasts: [], timer: null }
   },

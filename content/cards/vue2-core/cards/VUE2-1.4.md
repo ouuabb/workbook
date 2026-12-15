@@ -24,8 +24,8 @@ verification: 在 CollectionsView 的 v-for 列表上临时删除 :key，观察�
 ```vue
 <template>
   <section>
-    <AppButton v-if="loading" disabled>加载中…</AppButton>
-    <EmptyState v-else-if="!requests.length" title="还没有请求" />
+    <MyButton v-if="loading" disabled>加载中…</MyButton>
+    <EmptyPlaceholder v-else-if="!requests.length" title="还没有请求" />
     <ul v-else class="request-list">
       <li v-for="(request, index) in requests" :key="request.id">
         <span>{{ index + 1 }}. {{ request.method }}</span>
@@ -37,12 +37,12 @@ verification: 在 CollectionsView 的 v-for 列表上临时删除 :key，观察�
 </template>
 
 <script>
-import AppButton from '@/components/AppButton.vue'
-import EmptyState from '@/components/EmptyState.vue'
+import MyButton from '@/components/MyButton.vue'
+import EmptyPlaceholder from '@/components/EmptyPlaceholder.vue'
 
 export default {
   name: 'RequestList',
-  components: { AppButton, EmptyState },
+  components: { MyButton, EmptyPlaceholder },
   props: { requests: { type: Array, required: true }, loading: Boolean },
   methods: {
     remove(id) {

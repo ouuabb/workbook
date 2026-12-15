@@ -21,7 +21,7 @@ verification: 练习版 KeyValueEditor.vue:159 的 @todo；编辑键值后由父
 ## 最小示例
 
 ```vue
-<!-- KeyValueEditor.vue -->
+<!-- KeyValueFields.vue -->
 <template>
   <div>
     <div v-for="(row, index) in localRows" :key="row.key">
@@ -35,7 +35,7 @@ verification: 练习版 KeyValueEditor.vue:159 的 @todo；编辑键值后由父
 
 <script>
 export default {
-  name: 'KeyValueEditor',
+  name: 'KeyValueFields',
   props: {
     value: { type: Array, default: () => [] }
   },

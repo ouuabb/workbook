@@ -22,7 +22,7 @@ verification: 练习版 AppShell.vue:213 的 @todo；mounted 后读取 $el 宽�
 
 ```js
 export default {
-  name: 'AppShell',
+  name: 'MyLayout',
   data() {
     return { sidebarWidth: 0, ticking: false }
   },

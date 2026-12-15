@@ -5,7 +5,7 @@ composable 一旦创建副作用，就由它自己负责清理：定时器、事
 
 清理要幂等：`clearTimeout` 对已触发的定时器无害，但计时器 Map、`AbortController` 的引用要同时删除或置空；否则重复调用会重复清理，或旧请求的回调在新请求之后才到达。
 
-`useToast` 是共享队列：`dismiss` 先 `clearTimeout` 再从 Map 删除，`clear` 遍历所有 id；`useRequestRunner` 的 `onUnmounted` 调用 `stop()`，同时取消进行中的请求，两者都把清理封装在 hook 内部。
+`useNotifications` 是共享队列：`dismiss` 先 `clearTimeout` 再从 Map 删除，`clear` 遍历所有 id；`useAsyncData` 的 `onUnmounted` 调用 `stop()`，同时取消进行中的请求，两者都把清理封装在 hook 内部。
 
 ## 最小示例
 ```vue
@@ -49,7 +49,7 @@ export default {
 ## 自测
 1. composable 里注册的 window 监听应该由谁清理？
 2. 为什么清理函数要保证幂等？
-3. `useToast` 的 `dismiss` 为什么要同时清 timer 和删 Map 记录？
+3. `useNotifications` 的 `dismiss` 为什么要同时清 timer 和删 Map 记录？
 
 <details>
 <summary>参考答案</summary>

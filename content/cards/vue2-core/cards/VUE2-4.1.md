@@ -23,12 +23,12 @@ verification: 练习版 AppPanel.vue:65 的 @todo；子组件修改 prop 时观�
 ```vue
 <!-- 父组件 -->
 <template>
-  <AppPanel title="请求详情" :collapsed="panelCollapsed" @toggle="panelCollapsed = !panelCollapsed">
+  <MyPanel title="请求详情" :collapsed="panelCollapsed" @toggle="panelCollapsed = !panelCollapsed">
     <p>{{ request.url }}</p>
-  </AppPanel>
+  </MyPanel>
 </template>
 
-<!-- 子组件 AppPanel.vue -->
+<!-- 子组件 MyPanel.vue -->
 <template>
   <section class="panel">
     <header @click="$emit('toggle')">
@@ -40,7 +40,7 @@ verification: 练习版 AppPanel.vue:65 的 @todo；子组件修改 prop 时观�
 
 <script>
 export default {
-  name: 'AppPanel',
+  name: 'MyPanel',
   props: {
     title: { type: String, required: true },
     collapsed: { type: Boolean, default: false }

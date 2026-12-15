@@ -44,9 +44,9 @@ export default {
 ```
 
 ```js
-// 子组件 AppPanel
+// 子组件 MyPanel
 export default {
-  name: 'AppPanel',
+  name: 'MyPanel',
   mounted() {
     console.log('child mounted')
   },

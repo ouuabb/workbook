@@ -21,7 +21,7 @@ verification: 练习版 KeyValueEditor.vue:190 的 @todo；父组件 v-model 双
 ## 最小示例
 
 ```vue
-<!-- AppInput.vue -->
+<!-- MyInput.vue -->
 <template>
   <input
     :value="value"
@@ -34,7 +34,7 @@ verification: 练习版 KeyValueEditor.vue:190 的 @todo；父组件 v-model 双
 
 <script>
 export default {
-  name: 'AppInput',
+  name: 'MyInput',
   props: {
     value: { type: [String, Number], default: '' },
     type: { type: String, default: 'text' },
@@ -46,9 +46,9 @@ export default {
 
 ```vue
 <!-- 父组件 -->
-<AppInput v-model="form.name" />
+<MyInput v-model="form.name" />
 <!-- 等价于 -->
-<AppInput :value="form.name" @input="form.name = $event" />
+<MyInput :value="form.name" @input="form.name = $event" />
 ```
 
 ```js

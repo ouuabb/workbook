@@ -1,10 +1,10 @@
 ## 概念
 
-`<script setup>` 没有 `export default` 对象，组件名不能再写成 `name` 选项。编译器默认用文件名推断：`AppButton.vue` 推断为 `AppButton`，`index.vue` 则取目录名或退化成 `Index`。这个名字会出现在 DevTools 组件树、递归自引用、`<KeepAlive>` 的 `include`/`exclude` 以及警告信息里。
+`<script setup>` 没有 `export default` 对象，组件名不能再写成 `name` 选项。编译器默认用文件名推断：`MyButton.vue` 推断为 `MyButton`，`index.vue` 则取目录名或退化成 `Index`。这个名字会出现在 DevTools 组件树、递归自引用、`<KeepAlive>` 的 `include`/`exclude` 以及警告信息里。
 
 Vue 3.3 起提供 `defineOptions` 宏，用来在 `<script setup>` 中声明组件选项，最常用的就是 `name` 和 `inheritAttrs`。它是编译期宏：不需要 import，不会出现在运行时代码里，也不能在普通函数中调用；一个组件写一次即可。
 
-组件名不等于路由名，也不等于模板里的标签名。模板中的 `<AppButton>` 由 `import` 的变量决定；`name` 只影响调试、递归和缓存匹配。把 `name` 当成全局注册名，是另一类常见误解。
+组件名不等于路由名，也不等于模板里的标签名。模板中的 `<MyButton>` 由 `import` 的变量决定；`name` 只影响调试、递归和缓存匹配。把 `name` 当成全局注册名，是另一类常见误解。
 
 ## 最小示例
 

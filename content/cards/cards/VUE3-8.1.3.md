@@ -1,7 +1,7 @@
 ## 概念
 作用域插槽让子组件把内部数据带出去：子组件在出口上绑定属性 `<slot name='meta' :duration='duration' />`，父组件用 `#meta='{ duration }'` 接收。插槽内容的编译作用域仍是父组件，但数据由子组件提供。
 
-它解决子组件知道数据、父组件决定长什么样的问题。ResponsePanel 知道状态码、耗时、响应体大小，只有父级知道该不该显示、用什么措辞；作用域插槽把两者接起来，而不必把展示逻辑塞进子组件。
+它解决子组件知道数据、父组件决定长什么样的问题。ResultPanel 知道状态码、耗时、响应体大小，只有父级知道该不该显示、用什么措辞；作用域插槽把两者接起来，而不必把展示逻辑塞进子组件。
 
 作用域插槽可以是默认插槽，也可以具名；一个插槽能传任意多个 prop，父级按需解构，没解构的字段忽略即可。父级也可以只写 `#meta='props'`，再用 `props.duration` 访问。
 
@@ -9,7 +9,7 @@
 
 ## 最小示例
 ```vue
-<!-- src/components/ResultMeta.vue -->
+<!-- ./MyResultMeta.vue -->
 <template>
   <div class='meta'>
     <slot name='meta' :count='items.length' :loading='loading'>
@@ -23,7 +23,7 @@ const items = ref([])
 const loading = ref(false)
 </script>
 ```
-父组件：`<ResultMeta><template #meta='{ count, loading }'>{{ loading ? '…' : count + ' 条' }}</template></ResultMeta>`。
+父组件：`<MyResultMeta><template #meta='{ count, loading }'>{{ loading ? '…' : count + ' 条' }}</template></MyResultMeta>`。
 
 ## 边界与常见错误
 - 解构名字写错：`#meta='{ duraton }'` 得到 undefined，不报错；先用 `#meta='props'` 输出确认字段名。

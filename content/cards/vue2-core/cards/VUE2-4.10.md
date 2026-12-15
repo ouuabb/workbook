@@ -13,9 +13,9 @@ verification: 练习版 src/App.vue:47 的 @card 注释；AppShell 通过局部 
 
 ## 概念
 
-- 局部注册：在组件选项 `components: { AppShell, AppButton }` 中声明，只在该组件模板可用。
-- 全局注册：`Vue.component('app-button', AppButton)`，必须在 `new Vue` 之前，之后所有组件都能用。
-- 组件名推荐 PascalCase（`AppButton`），DOM 模板里用 kebab-case（`<app-button>`），SFC 模板两种都支持。
+- 局部注册：在组件选项 `components: { MyLayout, MyButton }` 中声明，只在该组件模板可用。
+- 全局注册：`Vue.component('app-button', MyButton)`，必须在 `new Vue` 之前，之后所有组件都能用。
+- 组件名推荐 PascalCase（`MyButton`），DOM 模板里用 kebab-case（`<app-button>`），SFC 模板两种都支持。
 - 全局注册的组件会进入最终包，无法被 tree-shaking 剔除；业务组件优先局部注册。
 
 ## 最小示例
@@ -24,9 +24,9 @@ verification: 练习版 src/App.vue:47 的 @card 注释；AppShell 通过局部 
 // src/main.js
 import Vue from 'vue'
 import App from './App.vue'
-import AppButton from '@/components/AppButton.vue'
+import MyButton from '@/components/MyButton.vue'
 
-Vue.component('app-button', AppButton)
+Vue.component('app-button', MyButton)
 
 new Vue({
   render: h => h(App)
@@ -44,12 +44,12 @@ new Vue({
 </template>
 
 <script>
-import AppShell from '@/components/AppShell.vue'
-import AppButton from '@/components/AppButton.vue'
+import MyLayout from '@/components/MyLayout.vue'
+import MyButton from '@/components/MyButton.vue'
 
 export default {
   name: 'App',
-  components: { AppShell, AppButton }
+  components: { MyLayout, MyButton }
 }
 </script>
 ```
@@ -65,7 +65,7 @@ export default {
 ## 边界与常见错误
 
 - 全局组件注册晚于 `new Vue` 时，根组件首次渲染找不到标签，控制台报 Unknown custom element。
-- 局部注册的键名决定模板标签名；注册 `AppButton` 后写 `<AppButton>` 或 `<app-button>` 都可以，写错拼写不会报编译错误。
+- 局部注册的键名决定模板标签名；注册 `MyButton` 后写 `<MyButton>` 或 `<app-button>` 都可以，写错拼写不会报编译错误。
 - 递归组件依赖 `name` 选项；没有 `name` 时模板里无法引用自身。
 - 全局组件与局部组件同名时局部优先；排查「样式/行为不对」先看是否注册了同名全局组件。
 

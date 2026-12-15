@@ -21,7 +21,7 @@ verification: 对照 Vue 2「插槽」文档；在 AppPanel 不传内容时观�
 ## 最小示例
 
 ```vue
-<!-- AppPanel.vue -->
+<!-- MyPanel.vue -->
 <template>
   <section class="panel">
     <header class="panel__header">{{ title }}</header>
@@ -35,7 +35,7 @@ verification: 对照 Vue 2「插槽」文档；在 AppPanel 不传内容时观�
 
 <script>
 export default {
-  name: 'AppPanel',
+  name: 'MyPanel',
   props: { title: { type: String, default: '' } }
 }
 </script>
@@ -43,9 +43,9 @@ export default {
 
 ```vue
 <!-- 父组件 -->
-<AppPanel title="请求详情">
+<MyPanel title="请求详情">
   <p>{{ request.url }}</p>
-</AppPanel>
+</MyPanel>
 ```
 
 ## 边界与常见错误

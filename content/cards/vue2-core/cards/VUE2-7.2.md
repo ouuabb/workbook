@@ -62,7 +62,7 @@ export default {
 
 ## 边界与常见错误
 
-- `Vue.observable` 是 Vue 2.6+ 的 API；本项目 2.7 可用，老项目需降级为 `new Vue({ data })`。
+- `Vue.observable` 是 Vue 2.6+ 的 API；Vue 2.6+ 可用，老项目需降级为 `new Vue({ data })`。
 - 直接 `provide() { return { theme: this.theme } }` 传的是快照，后续变化不会同步。
 - 注入对象被后代直接修改会污染所有消费者；提供修改函数（setTheme）更可控。
 - `Vue.observable` 对象不要放进 `data` 再返回，否则会被重复观察。

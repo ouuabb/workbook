@@ -22,7 +22,7 @@ verification: 练习版 AppPanel.vue:77 的 @todo；不传 title 时观察 requi
 
 ```js
 export default {
-  name: 'AppPanel',
+  name: 'MyPanel',
   props: {
     title: { type: String, required: true },
     subtitle: { type: String, default: '' },

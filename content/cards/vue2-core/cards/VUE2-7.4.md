@@ -34,7 +34,7 @@ export default {
 ```
 
 ```js
-// AppShell.vue：改名 + 默认值
+// MyLayout.vue：改名 + 默认值
 export default {
   inject: {
     appMeta: {

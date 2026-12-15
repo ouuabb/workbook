@@ -13,7 +13,7 @@ Vue 3 更推荐模板 ref：在 `<script setup>` 里声明 `const panelRef = ref
 ```vue
 <script setup>
 import { ref } from 'vue'
-import ResponsePanel from './ResponsePanel.vue'
+import ResultPanel from './ResultPanel.vue'
 
 const panelRef = ref(null)
 function scrollToTop() {
@@ -23,7 +23,7 @@ function scrollToTop() {
 
 <template>
   <button type='button' @click='scrollToTop'>回顶部</button>
-  <ResponsePanel ref='panelRef' />
+  <ResultPanel ref='panelRef' />
 </template>
 ```
 

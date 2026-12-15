@@ -21,7 +21,7 @@ verification: 练习版 RequestDetailView.vue:46 的 @todo；父组件通过作�
 ## 最小示例
 
 ```vue
-<!-- KeyValueEditor.vue：把 row 暴露给父组件 -->
+<!-- KeyValueFields.vue：把 row 暴露给父组件 -->
 <template>
   <div class="kv">
     <div v-for="(row, index) in value" :key="index" class="kv__row">
@@ -35,7 +35,7 @@ verification: 练习版 RequestDetailView.vue:46 的 @todo；父组件通过作�
 
 <script>
 export default {
-  name: 'KeyValueEditor',
+  name: 'KeyValueFields',
   props: { value: { type: Array, default: () => [] } },
   methods: {
     update(index, field, next) {
@@ -49,13 +49,13 @@ export default {
 
 ```vue
 <!-- 父组件：自定义行渲染 -->
-<KeyValueEditor :value="headers" @input="headers = $event">
+<KeyValueFields :value="headers" @input="headers = $event">
   <template v-slot="{ row, index }">
     <span>{{ index + 1 }}</span>
     <input v-model="row.key" />
     <input v-model="row.value" />
   </template>
-</KeyValueEditor>
+</KeyValueFields>
 ```
 
 ## 边界与常见错误

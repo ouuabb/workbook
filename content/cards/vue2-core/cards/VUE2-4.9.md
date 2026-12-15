@@ -23,18 +23,18 @@ verification: 练习版 RequestDetailView.vue:371 的 @todo；保存后通过 $r
 ```vue
 <template>
   <div>
-    <AppInput ref="urlInput" v-model="draftUrl" label="请求 URL" />
+    <MyInput ref="urlInput" v-model="draftUrl" label="请求 URL" />
     <button @click="focusUrl">聚焦 URL</button>
     <button @click="save">保存</button>
   </div>
 </template>
 
 <script>
-import AppInput from '@/components/AppInput.vue'
+import MyInput from '@/components/MyInput.vue'
 
 export default {
   name: 'RequestEditor',
-  components: { AppInput },
+  components: { MyInput },
   data() {
     return { draftUrl: '' }
   },

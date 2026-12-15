@@ -21,7 +21,7 @@ verification: 练习版 AppInput.vue:9 的 @todo；给组件传 placeholder/auto
 ## 最小示例
 
 ```vue
-<!-- AppInput.vue -->
+<!-- MyInput.vue -->
 <template>
   <label class="field">
     <span v-if="label">{{ label }}</span>
@@ -37,7 +37,7 @@ verification: 练习版 AppInput.vue:9 的 @todo；给组件传 placeholder/auto
 
 <script>
 export default {
-  name: 'AppInput',
+  name: 'MyInput',
   inheritAttrs: false,
   props: {
     value: { type: [String, Number], default: '' },
@@ -49,13 +49,13 @@ export default {
 
 ```vue
 <!-- 使用：placeholder/autocomplete 不在 props 中，仍会落到 input -->
-<AppInput v-model="keyword" label="搜索" placeholder="输入 URL" autocomplete="off" />
+<MyInput v-model="keyword" label="搜索" placeholder="输入 URL" autocomplete="off" />
 ```
 
 ## 边界与常见错误
 
 - `inheritAttrs: false` 只影响「自动加到根元素」，不会阻止 `$attrs` 存在；不手动绑定就彻底丢失。
-- `$attrs` 在 Vue 2.4 之前不存在；老项目要用 `inheritAttrs` 需要确认版本（本项目为 2.7）。
+- `$attrs` 在 Vue 2.4 之前不存在；老项目要用 `inheritAttrs` 需要确认版本（示例使用 Vue 2.7）。
 - `v-bind="$attrs"` 与显式 `:value` 同时存在时，显式绑定顺序决定覆盖关系；把 `v-bind` 放前面更安全。
 - `$listeners` 包含自定义事件监听，如果把内部 `@input` 与 `v-on="$listeners"` 混用，可能触发两次。
 

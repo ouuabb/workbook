@@ -22,7 +22,7 @@ verification: 练习版 AppInput.vue:135 的 @todo；传入错误类型时观察
 
 ```js
 export default {
-  name: 'AppInput',
+  name: 'MyInput',
   props: {
     value: { type: [String, Number], default: '' },
     label: { type: String, default: '' },

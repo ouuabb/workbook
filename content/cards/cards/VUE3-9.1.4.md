@@ -3,17 +3,17 @@ mixin 是选项对象的隐式合并：组件的 data、methods、生命周期�
 
 来源可追踪是最大差别。mixin 的 `notify` 从哪来、被谁覆盖，只能翻 `mixins` 数组；composable 在文件顶部 import，跳转、重命名、删依赖都能被编辑器追踪，打包也能按使用摇树。
 
-冲突处理相反：mixin 同名 data/method 后者覆盖前者，生命周期则按 mixin 到组件的顺序全部执行；composable 由调用方重命名解构（`const { push: toast } = useToast()`），冲突在命名处就暴露。
+冲突处理相反：mixin 同名 data/method 后者覆盖前者，生命周期则按 mixin 到组件的顺序全部执行；composable 由调用方重命名解构（`const { push: toast } = useNotifications()`），冲突在命名处就暴露。
 
 Vue 3 仍支持 mixin，但官方建议新代码用组合式函数。迁移时把 mixin 的 `this.xxx` 改成显式参数或返回值，把 `beforeDestroy` 退订改成 `onUnmounted`，把 `this.$slots` 改成 `useSlots()`。
 
 ## 最小示例
 ```vue
 <script setup>
-import { useToast } from '@/composables/useToast'
+import { useNotifications } from '@/composables/useNotifications'
 
-const { push: notify } = useToast()
-const { push: toast } = useToast()
+const { push: notify } = useNotifications()
+const { push: toast } = useNotifications()
 
 function save() {
   notify('已保存', 'success')
@@ -55,7 +55,7 @@ function copy() {
 <summary>参考答案</summary>
 
 1. mixin 由 `mixins` 数组隐式合并，同名覆盖难追踪；composable 由 import 与解构显式接入，跳转与重命名可追踪。
-2. 解构时重命名，例如 `const { push: toast } = useToast()`，或只解构需要的字段。
+2. 解构时重命名，例如 `const { push: toast } = useNotifications()`，或只解构需要的字段。
 3. mixin 的生命周期随选项合并自动执行；composable 在函数体内调用 `onMounted`/`onUnmounted` 显式注册，并且只在 setup 同步阶段有效。
 
 </details>

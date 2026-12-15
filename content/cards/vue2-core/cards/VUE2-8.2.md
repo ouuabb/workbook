@@ -21,7 +21,7 @@ verification: 练习版 AppPanel.vue:14 的 @todo；父组件分别填充 header
 ## 最小示例
 
 ```vue
-<!-- AppPanel.vue -->
+<!-- MyPanel.vue -->
 <template>
   <section class="panel">
     <header class="panel__header">
@@ -36,7 +36,7 @@ verification: 练习版 AppPanel.vue:14 的 @todo；父组件分别填充 header
 
 <script>
 export default {
-  name: 'AppPanel',
+  name: 'MyPanel',
   props: { title: { type: String, default: '' } }
 }
 </script>
@@ -44,15 +44,15 @@ export default {
 
 ```vue
 <!-- 父组件 -->
-<AppPanel title="环境变量">
+<MyPanel title="环境变量">
   <template v-slot:header>
     <h3>环境变量</h3>
   </template>
   <p>共 {{ variables.length }} 项</p>
   <template v-slot:footer>
-    <AppButton @click="save">保存</AppButton>
+    <MyButton @click="save">保存</MyButton>
   </template>
-</AppPanel>
+</MyPanel>
 ```
 
 ## 边界与常见错误

@@ -22,7 +22,7 @@ verification: 练习版 ResponsePanel.vue:213 的 @todo；滚动到底部后不�
 
 ```js
 export default {
-  name: 'ResponsePanel',
+  name: 'ResultPanel',
   props: {
     result: { type: Object, default: null }
   },
