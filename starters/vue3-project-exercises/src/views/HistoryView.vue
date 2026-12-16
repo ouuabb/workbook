@@ -1,4 +1,5 @@
 <script setup>
+// [专项卡] 先读专项卡 VUE3-11.6.3、VUE3-12.5.3。
 /**
  * HistoryView.vue —— 历史记录页
  *

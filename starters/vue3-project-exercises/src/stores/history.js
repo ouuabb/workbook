@@ -61,7 +61,7 @@ import { useSettingsStore } from '@/stores/settings'
 // 历史列表的硬上限，避免用户把 historyLimit 改成极大值后把 localStorage 撑爆。
 const HARD_LIMIT = 500
 
-// [Pinia 专项 P1/P3] 先读 VUE3-12.1.1、VUE3-12.3.1、VUE3-12.4.1、VUE3-12.5.1。
+// [Pinia 专项] 先读专项卡 VUE3-12.1.1、VUE3-12.1.2、VUE3-12.2.1、VUE3-12.2.2、VUE3-12.3.1、VUE3-12.3.2、VUE3-12.5.1、VUE3-12.5.2、VUE3-12.5.3、VUE3-12.6.1、VUE3-12.6.2、VUE3-12.6.3。
 // 参考版已把 history 改成 Options Store；练习版保留 setup 写法。
 // 本专项要求你把它改成 state/getters/actions 的 Options Store，
 // 并用 $patch 重写 clear/resetFilters/hydrate；不要动 79 张核心卡的 @todo 编号。

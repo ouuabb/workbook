@@ -29,6 +29,7 @@ import ToastHost from '@/components/ToastHost.vue'
 // @card VUE3-10.2.1 — 单文件组件由 script / template / style 三块组成，Vite 的 vue 插件在编译时拼成一个组件对象
 // @card VUE3-1.2.1 — script setup 的顶层声明自动暴露给模板，不需要写 setup() 也不需要 return
 // @card VUE3-1.2.2 — script setup 是编译期语法糖：不能写 export default（除 defineOptions）、没有 this；普通 setup 则要手写 return
+// [专项卡] 先读专项卡 VUE3-11.2.3、VUE3-12.6.3。
 // ---------------------------------------------------------------------------
 
 // TODO [阶段 8 · 组件通信] @todo VUE3-7.4.1

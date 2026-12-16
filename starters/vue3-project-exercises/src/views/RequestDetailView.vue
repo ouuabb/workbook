@@ -316,7 +316,8 @@
 
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-// [Router 专项 R3] TODO：补 onBeforeRouteLeave，未保存草稿时拦截离开。
+// [Router 专项] 先读专项卡 VUE3-11.6.1、VUE3-11.6.2、VUE3-11.4.3、VUE3-11.2.3。
+// TODO：补 onBeforeRouteLeave，未保存草稿时拦截离开。
 // 参考版实现可看 src/views/RequestDetailView.vue；验收见 docs/router-pinia-stages.md。
 import AppButton from '@/components/AppButton.vue'
 import AppInput from '@/components/AppInput.vue'

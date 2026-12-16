@@ -29,6 +29,7 @@
  *   api/http.js → composables/useRequestRunner.js → components/ResponsePanel.vue
  *   → views/RequestDetailView.vue。
  */
+// [专项卡] 先读专项卡 VUE3-12.6.3、VUE3-11.5.2。
 // ────────────────────────────────────────────────────────────
 // 发送器组合函数说明
 // 把「发一次请求」的所有状态与副作用收在一个函数里，页面只调用它

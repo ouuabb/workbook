@@ -158,7 +158,7 @@ const router = createRouter({
   },
 })
 
-// [Router 专项 R1/R3] 先读专项卡 VUE3-11.1.1、VUE3-11.2.1、VUE3-11.4.1。
+// [Router 专项] 先读专项卡 VUE3-11.1.1、VUE3-11.1.2、VUE3-11.2.1、VUE3-11.2.2、VUE3-11.4.1、VUE3-11.4.2、VUE3-11.4.3、VUE3-11.5.1。
 // 本路由表已经给出静态、动态、嵌套、404；你要补的是：
 // 1. 集合详情、请求详情的 beforeEnter；
 // 2. router.afterEach 写 data-route；

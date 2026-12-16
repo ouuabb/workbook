@@ -1,4 +1,5 @@
 <script setup>
+// [专项卡] 先读专项卡 VUE3-11.3.2、VUE3-11.5.2、VUE3-12.6.2。
 /**
  * EnvironmentsView.vue —— 环境与变量页
  *

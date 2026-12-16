@@ -1,4 +1,5 @@
 <script setup>
+// [专项卡] 先读专项卡 VUE3-11.5.3、VUE3-12.5.2、VUE3-12.6.2。
 /**
  * SettingsGeneralView.vue —— 通用设置（外观 + 请求策略）
  *
