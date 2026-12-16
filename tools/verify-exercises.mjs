@@ -49,6 +49,99 @@ async function listCodeFiles(dir) {
   return result
 }
 
+function extractSection(text, heading) {
+  const start = text.indexOf(`## ${heading}`)
+  if (start === -1) return null
+  const bodyStart = start + `## ${heading}`.length
+  const rest = text.slice(bodyStart)
+  const lineEnd = rest.indexOf('\n')
+  if (lineEnd === -1) return ''
+  const afterHeading = rest.slice(lineEnd + 1)
+  const nextHeading = afterHeading.search(/^##\s/m)
+  return (nextHeading === -1 ? afterHeading : afterHeading.slice(0, nextHeading)).trim()
+}
+
+function parseAcceptanceItems(section) {
+  if (section === null) return []
+  const lines = section.split(/\r?\n/)
+  const items = []
+  for (let index = 0; index < lines.length; index += 1) {
+    const match = lines[index].match(/^- \[([BCU])(\d+)\] (.+)$/)
+    if (!match) continue
+    let keyPoint = ''
+    if (match[1] === 'U') {
+      const pointMatch = (lines[index + 1] ?? '').match(/^\s+- 关键点：(.+)$/)
+      keyPoint = pointMatch ? pointMatch[1].trim() : ''
+    }
+    items.push({ kind: match[1], id: match[2], text: match[3].trim(), keyPoint })
+  }
+  return items
+}
+
+async function checkAcceptance(entry, label) {
+  const relative = `acceptance/${entry.track}/${entry.slug}.md`
+  const acceptancePath = path.join(repoRoot, relative)
+  if (!(await exists(acceptancePath))) {
+    errors.push(`${label}：缺少验收单 ${relative}`)
+    return
+  }
+  const text = await readFile(acceptancePath, 'utf8')
+  check(text.startsWith(`# 验收单：${entry.slug}\n`), `${label}：验收单标题应为 # 验收单：${entry.slug}`)
+  check(
+    text.includes(`- 练习：\`${entry.track}/stages/${entry.stage}/${entry.slug}\``),
+    `${label}：验收单的“练习”路径不正确`,
+  )
+  check(
+    text.includes(`- 知识卡：${entry.cardNumber} ${entry.cardTitle}`),
+    `${label}：验收单的“知识卡”与本条清单不一致`,
+  )
+  check(/- 验收版本：[1-9]\d*/.test(text), `${label}：验收单必须写正整数“验收版本”`)
+
+  const mustSection = extractSection(text, '必过项')
+  const understandingSection = extractSection(text, '理解题')
+  const skippedSection = extractSection(text, '不检查')
+  check(mustSection !== null, `${label}：验收单缺少“## 必过项”`)
+  check(understandingSection !== null, `${label}：验收单缺少“## 理解题”`)
+  check(skippedSection !== null, `${label}：验收单缺少“## 不检查”`)
+
+  const mustItems = parseAcceptanceItems(mustSection)
+  const bItems = mustItems.filter((item) => item.kind === 'B')
+  const cItems = mustItems.filter((item) => item.kind === 'C')
+  const uItems = parseAcceptanceItems(understandingSection).filter((item) => item.kind === 'U')
+  check(bItems.length >= 2, `${label}：验收单至少要有两条 [B] 必过项`)
+  check(cItems.length >= 1, `${label}：验收单至少要有 1 条 [C] 约束`)
+  check(uItems.length >= 2, `${label}：验收单至少要有两条 [U] 理解题`)
+
+  const ids = new Set()
+  for (const item of [...bItems, ...cItems, ...uItems]) {
+    check(!ids.has(`${item.kind}${item.id}`), `${label}：验收单编号重复：[${item.kind}${item.id}]`)
+    ids.add(`${item.kind}${item.id}`)
+    check(item.text.length > 0, `${label}：验收单 [${item.kind}${item.id}] 内容为空`)
+  }
+  for (const item of uItems) {
+    check(item.keyPoint !== '', `${label}：验收单 [U${item.id}] 下一行缺少“关键点：”`)
+  }
+  const skippedLines = skippedSection === null
+    ? []
+    : skippedSection.split(/\r?\n/).filter((line) => /^- .+/.test(line))
+  check(skippedLines.length >= 1, `${label}：验收单“## 不检查”至少要有一条`)
+}
+
+async function listAcceptanceDocs(dir) {
+  const result = []
+  if (!(await exists(dir))) return result
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      result.push(...(await listAcceptanceDocs(fullPath)))
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      result.push(fullPath)
+    }
+  }
+  return result
+}
+
 async function checkRelativeImports(exerciseDir, label) {
   for (const file of await listCodeFiles(exerciseDir)) {
     const text = await readFile(file, 'utf8')
@@ -109,6 +202,7 @@ if (cardsFile) {
 const seenRid = new Map()
 const seenSlug = new Map()
 const activeEntries = []
+const activeAcceptanceKeys = new Set()
 
 for (const entry of manifest.exercises) {
   const label = `${entry.cardNumber ?? '?'} ${entry.cardTitle ?? entry.slug ?? '?'}`
@@ -133,6 +227,7 @@ for (const entry of manifest.exercises) {
 
   if (entry.status !== 'active') continue
   activeEntries.push(entry)
+  activeAcceptanceKeys.add(`${entry.track}/${entry.slug}`)
 
   if (activeEntries.filter((item) => item.cardRid === entry.cardRid).length > 1) {
     errors.push(`${label}：同一张知识卡存在多个 active 练习`)
@@ -168,6 +263,7 @@ for (const entry of manifest.exercises) {
     }
   }
 
+  await checkAcceptance(entry, label)
   await checkRelativeImports(exerciseDir, label)
 
   if (cards) {
@@ -195,6 +291,19 @@ for (const entry of manifest.exercises) {
       check(!content.includes('starters/'), `${label}：卡片正文仍残留旧 starters 项目路径`)
       check(JSON.stringify(metadata).includes(exerciseUrl), `${label}：卡片 metadata 缺少本练习地址`)
     }
+  }
+}
+
+for (const file of await listAcceptanceDocs(path.join(repoRoot, 'acceptance'))) {
+  const relative = toPosix(path.relative(repoRoot, file))
+  if (relative === 'acceptance/README.md' || relative === 'acceptance/_template.md') continue
+  const parts = relative.split('/')
+  if (parts.length !== 3) {
+    errors.push(`验收单路径不合法：${relative}（应为 acceptance/<track>/<slug>.md）`)
+    continue
+  }
+  if (!activeAcceptanceKeys.has(`${parts[1]}/${parts[2].replace(/\.md$/, '')}`)) {
+    errors.push(`验收单没有对应的 active 练习：${relative}`)
   }
 }
 

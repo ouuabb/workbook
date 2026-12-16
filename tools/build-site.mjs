@@ -7,6 +7,7 @@ import AdmZip from 'adm-zip'
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const siteRoot = path.join(repoRoot, 'site')
 const downloadsRoot = path.join(siteRoot, 'downloads')
+const acceptanceRoot = path.join(repoRoot, 'acceptance')
 const manifest = JSON.parse(await readFile(path.join(repoRoot, 'manifest', 'exercises.json'), 'utf8'))
 
 const trackTitles = {
@@ -83,6 +84,8 @@ function renderReadme(track, title, entries) {
     '',
     '每个练习目录的 `README.md` 里有一个对应知识卡的链接。',
     '',
+    '验收单在 `acceptance/<track>/<slug>.md`，本压缩包已包含全部 active 练习的验收单；`acceptance/README.md` 说明格式。',
+    '',
   ].join('\n')
 }
 
@@ -119,6 +122,13 @@ for (const track of Object.keys(trackTitles)) {
   zip.addFile(`${prefix}/manifest/exercises.json`, Buffer.from(`${JSON.stringify({ ...manifest, exercises: allEntries }, null, 2)}\n`))
   for (const tool of toolFiles) {
     zip.addFile(`${prefix}/tools/${tool}`, await readFile(path.join(repoRoot, 'tools', tool)))
+  }
+  for (const rel of ['README.md', '_template.md']) {
+    zip.addFile(`${prefix}/acceptance/${rel}`, await readFile(path.join(acceptanceRoot, rel)))
+  }
+  for (const entry of activeEntries) {
+    const source = path.join(acceptanceRoot, track, `${entry.slug}.md`)
+    zip.addFile(`${prefix}/acceptance/${track}/${entry.slug}.md`, await readFile(source))
   }
   await addDirectory(zip, path.join(repoRoot, 'tracks', track), `${prefix}/tracks/${track}`)
 

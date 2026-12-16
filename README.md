@@ -5,7 +5,8 @@
 - 知识内容在 zx 知识卡片里。
 - 练习代码在本仓库里，不进数据库，不新建 zx 资源类型。
 - 两边只互相放一个稳定链接。
-- 不建站点、不做综合项目、不提供参考答案、不写自动评分测试。
+- 不建综合项目、不提供参考答案、不写自动评分测试。
+- 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
 
 ## 当前进度
 
@@ -21,12 +22,14 @@
 ## 目录
 
 ```text
-vue-learning-lab/
+workbook/
   manifest/exercises.json      卡片与练习的唯一映射清单
   tracks/                      六条独立线，每条线一个 package.json
+  acceptance/                  每条练习一份固定验收单
   tools/run-exercise.mjs       启动单个练习
-  tools/verify-exercises.mjs   校验一对一、链接、目录和卡片快照
+  tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
   tools/build-index.mjs        生成 INDEX.md
+  tools/build-site.mjs         打包六条线的压缩包并重建站点下载包
   INDEX.md                     按线浏览的纯文本索引，自动生成
 ```
 
@@ -75,13 +78,20 @@ npm run verify
 npm run index
 ```
 
-`verify` 默认只检查仓库内部。要从快照核对线上卡片，先导出包含卡片 `rid`、`name`、`content`、`metadata` 的 JSON，再执行：
+`verify` 默认只检查仓库内部（含每个 active 练习的验收单）；要从快照核对线上卡片，先导出包含卡片 `rid`、`name`、`content`、`metadata` 的 JSON，再执行：
 
 ```bash
 npm run verify -- --cards /path/to/cards.json
 ```
 
 快照可以是卡片数组，也可以是 `{ "resources": [...] }`。这一步会核对卡片哈希、卡片侧唯一练习链接和旧项目章节是否清干净。
+
+## 验收与评审
+
+- 验收单位置：`acceptance/<track>/<slug>.md`；格式和校验规则见 [acceptance/README.md](acceptance/README.md)。
+- 验收单只描述必过项、理解题和“不检查”，不写完整参考实现；`npm run verify` 会检查格式和覆盖。
+- 线上评审技能是 `workbook-review`；评审时使用 DSH 的 `zx_review` 工具只读读取本项目验收单、练习 README、清单卡片身份和线上卡片正文，不修改文件、不评分代做。技能与工具都不把验收单存进 zx 数据库。
+- 每个 zip 压缩包也包含该线的 `acceptance/` 验收单和说明。
 
 ## 维护规则
 
