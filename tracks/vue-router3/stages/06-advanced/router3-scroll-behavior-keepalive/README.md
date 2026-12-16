@@ -1,0 +1,33 @@
+# scrollBehavior 细节与 keep-alive/过渡下的滚动问题
+
+对应线上知识卡：[ROUTER3-6.2 scrollBehavior 细节与 keep-alive/过渡下的滚动问题](https://cordis.234.wiki/cards/dc0f6a31-d4ce-4c6b-a62b-d64ae5e705bb)
+
+## 本练习练什么
+
+在 `scrollBehavior(to, from, savedPosition)` 中处理浏览器前进/后退恢复位置、锚点滚动与普通进入回顶。
+
+## 涉及文件
+
+- `src/router/index.js（TODO）`
+- `src/App.vue`
+- `src/views/HomeView.vue`
+- `src/views/LongView.vue`
+
+## 怎么运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue-router3
+npm run ex -- vue-router3 router3-scroll-behavior-keepalive
+```
+
+## TODO 位置
+
+- `src/router/index.js`：补全 `scrollBehavior`，有 `savedPosition` 时原样返回；有 `to.hash` 时返回 `{ selector: to.hash, offset: { x: 0, y: 80 } }`；否则返回 `{ x: 0, y: 0 }`。
+
+## 完成标准（可观察结果）
+
+- 从首页滚动到下方“第二部分”后点击锚点链接，页面滚动到该标题并保留 80px 偏移。
+- 进入长页面并滚动后点击浏览器后退，再前进，滚动位置被恢复。
+- 普通点击进入长页面时页面回到顶部。

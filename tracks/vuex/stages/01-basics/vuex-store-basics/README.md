@@ -1,0 +1,30 @@
+# Vuex 是什么
+
+对应线上知识卡：[VUEX-1.1 Vuex 是什么](https://cordis.234.wiki/cards/643d1983-0292-4d13-a647-545ae7af6e6b)
+
+## 本练习练什么
+
+认识 Vuex 的四个核心选项 state、getters、mutations、actions，并在 Vue 2 中用 Vue.use(Vuex) 与 new Vuex.Store 创建并注入 store。
+
+## 涉及文件
+
+- src/main.js
+- src/App.vue
+- src/store/index.js（TODO）
+
+## 怎么运行
+
+在仓库根目录执行：
+
+    npm install --prefix tracks/vuex
+    npm run ex -- vuex vuex-store-basics
+
+## TODO 位置
+
+- src/store/index.js：getters 目前是空对象，补上 double；mutations 为空，补上 increment；actions 为空，补上 incrementAsync。
+
+## 完成标准（可观察结果）
+
+- 页面初始显示 count 为 0、double 为 0。
+- 点击“同步 +1”后 count 加 1，double 变成 count 的 2 倍。
+- 点击“异步 +1”后约 300ms count 加 1，double 同步变化。

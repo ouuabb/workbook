@@ -1,0 +1,96 @@
+# Vue 单点练习
+
+每个练习只讲一个知识点，一张线上知识卡只对应一个练习目录。
+
+- 知识内容在 zx 知识卡片里。
+- 练习代码在本仓库里，不进数据库，不新建 zx 资源类型。
+- 两边只互相放一个稳定链接。
+- 不建站点、不做综合项目、不提供参考答案、不写自动评分测试。
+
+## 当前进度
+
+| 线 | 状态 | 样板练习 |
+| --- | --- | --- |
+| `vue3-core` | 已完成 | `setup-function` |
+| `pinia` | 已完成 | `pinia-shared-state` |
+| `vue-router4` | 已完成 | `install-router-table` |
+| `vue2-core` | 已完成 | `vue2-interpolation-text` |
+| `vue-router3` | 已完成 | `router3-setup-routes` |
+| `vuex` | 已完成 | `vuex-store-basics` |
+
+## 目录
+
+```text
+vue-learning-lab/
+  manifest/exercises.json      卡片与练习的唯一映射清单
+  tracks/                      六条独立线，每条线一个 package.json
+  tools/run-exercise.mjs       启动单个练习
+  tools/verify-exercises.mjs   校验一对一、链接、目录和卡片快照
+  tools/build-index.mjs        生成 INDEX.md
+  INDEX.md                     按线浏览的纯文本索引，自动生成
+```
+
+一个练习长这样：
+
+```text
+tracks/vue3-core/stages/01-setup/setup-function/
+  README.md
+  index.html
+  src/main.js
+  src/App.vue
+```
+
+目录名用稳定的 `slug`，不用会变化的卡片编号。一个练习的所有代码都在自己的目录里，不 import 其它练习的代码。
+
+## 运行
+
+每条线只安装一次依赖：
+
+```bash
+npm install --prefix tracks/vue3-core
+npm install --prefix tracks/vue2-core
+npm install --prefix tracks/pinia
+npm install --prefix tracks/vue-router4
+npm install --prefix tracks/vue-router3
+npm install --prefix tracks/vuex
+```
+
+在仓库根目录启动单个练习：
+
+```bash
+npm run ex -- vue3-core setup-function
+npm run ex -- vue2-core vue2-interpolation-text
+npm run ex -- pinia pinia-shared-state
+npm run ex -- vue-router4 install-router-table
+npm run ex -- vue-router3 router3-setup-routes
+npm run ex -- vuex vuex-store-basics
+```
+
+默认端口是 5173；需要换端口时加 `--port 5174`。
+
+校验与索引：
+
+```bash
+npm run verify
+npm run index
+```
+
+`verify` 默认只检查仓库内部。要从快照核对线上卡片，先导出包含卡片 `rid`、`name`、`content`、`metadata` 的 JSON，再执行：
+
+```bash
+npm run verify -- --cards /path/to/cards.json
+```
+
+快照可以是卡片数组，也可以是 `{ "resources": [...] }`。这一步会核对卡片哈希、卡片侧唯一练习链接和旧项目章节是否清干净。
+
+## 维护规则
+
+1. `manifest/exercises.json` 是唯一映射真源；`cardRid` 是卡片身份，`slug` 是练习身份。
+2. 一个 active 练习只能对应一个 active 卡片，一张 active 卡片只能有一个 active 练习。
+3. 卡片正文只保留一个 `## 单点练习` 区块，里面只有一个练习链接。
+4. 卡片 metadata 的 `project_refs` 只放这一条练习地址；旧的 `starters/`、旧项目名和旧项目章节全部清掉。
+5. 练习 README 只有一个对应知识卡链接，不复制卡片正文，也不挂第二张卡。
+6. 知识卡改编号或标题：更新清单快照和索引，目录与链接不动。
+7. 知识卡改正文：`cardHash` 不一致只提示对应练习，复核后只改这一个练习，再更新哈希。
+8. 知识卡删除或废弃：练习标记 `archived`，保留历史；拆分或合并时记录 `replaces` / `replacedBy`，不强行维持已经失效的一对一。
+9. 不给知识点开长期分支；只有跨线成批改动才用短期分支，合并后删除。

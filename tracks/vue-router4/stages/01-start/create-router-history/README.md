@@ -1,0 +1,34 @@
+# createRouter 与 history 模式
+
+对应线上知识卡：[ROUTER4-1.2 createRouter 与 history 模式](https://cordis.234.wiki/cards/39332406-3391-4375-a565-29c1e3855586)
+
+## 本练习练什么
+
+把 hash 模式换成 history 模式，观察地址栏从 `/#/guide` 变为 `/guide`。
+
+## 涉及文件
+
+- `src/router/index.js（TODO）`
+- `src/App.vue`
+- `src/views/HomeView.vue`
+- `src/views/GuideView.vue`
+
+## 怎么运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue-router4
+npm run ex -- vue-router4 create-router-history
+```
+
+只想换端口时加 `--port 5174`。
+
+## TODO 位置
+
+- src/router/index.js：当前用的是 `createWebHashHistory()` 占位，改成 `createWebHistory(import.meta.env.BASE_URL)`。
+
+## 完成标准（可观察结果）
+
+- 访问 `/guide` 时地址栏是 `/guide`，不再有 `#`；页面显示的 `location.hash` 为空。
+- 从首页点击“指南”，URL 变化且页面显示 `history 模式`。

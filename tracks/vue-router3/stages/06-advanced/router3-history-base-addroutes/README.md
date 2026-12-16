@@ -1,0 +1,33 @@
+# history 模式部署、base、404、addRoutes 与动态路由
+
+对应线上知识卡：[ROUTER3-5.2 history 模式部署、base、404、addRoutes 与动态路由](https://cordis.234.wiki/cards/30c8f1f9-54ff-429c-9502-1806631933de)
+
+## 本练习练什么
+
+在 history 模式下用 `router.addRoutes` 运行时追加报表路由，并把通配 404 放在动态追加列表的末尾，避免提前命中。
+
+## 涉及文件
+
+- `src/App.vue（TODO）`
+- `src/router/index.js`
+- `src/views/HomeView.vue`
+- `src/views/ReportsView.vue`
+- `src/views/NotFoundView.vue`
+
+## 怎么运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue-router3
+npm run ex -- vue-router3 router3-history-base-addroutes
+```
+
+## TODO 位置
+
+- `src/App.vue`：补全 `loadReports`，调用 `this.$router.addRoutes([...])` 追加 `/reports` 路由和一条放在末尾的 `*` 404 路由，并把 `reportsLoaded` 设为 `true`。
+
+## 完成标准（可观察结果）
+
+- 初始点击“报表”无对应页面；点击“加载报表路由”后才出现“报表”入口。
+- 加载后进入 `/reports` 能看到报表页，访问 `/missing` 会显示 404。

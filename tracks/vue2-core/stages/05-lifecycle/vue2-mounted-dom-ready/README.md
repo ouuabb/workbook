@@ -1,0 +1,36 @@
+# VUE2-5.2 mounted 与 DOM 就绪
+
+对应线上知识卡：[VUE2-5.2 mounted 与 DOM 就绪](https://cordis.234.wiki/cards/4deb0a93-4f16-4f61-bc63-709b61674bf3)
+
+## 目标
+
+在 mounted 中读取真实 DOM 尺寸并监听窗口大小变化，在 beforeDestroy 中清理监听，理解“DOM 就绪”和“必须清理”的配合。
+
+## 运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue2-core
+npm run ex -- vue2-core vue2-mounted-dom-ready
+```
+
+只想换端口时加 `--port 5174`。首次运行前先安装一次依赖。
+
+## 任务
+
+1. 在 `MyLayout.vue` 的 `mounted` 中调用 `this.measure()`，并用 `window.addEventListener('resize', this.measure)` 监听窗口变化。
+2. 在 `beforeDestroy` 中移除 resize 监听，避免组件销毁后继续执行。
+3. 运行后拖动浏览器窗口宽度，确认“侧栏宽度”实时变化。
+4. 点击“隐藏布局”再显示，确认隐藏后 resize 不再影响已销毁的实例。
+
+## 自检
+
+- mounted 执行后侧栏宽度不是 0，且等于左侧 aside 的实际宽度。
+- 拖动窗口时宽度文字更新。
+- 隐藏布局后调整窗口大小不再报错，也没有残留监听。
+
+## 你可以先看
+
+- `src/App.vue`
+- `src/MyLayout.vue`

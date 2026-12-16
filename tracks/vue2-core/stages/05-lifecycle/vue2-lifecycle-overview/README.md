@@ -1,0 +1,36 @@
+# VUE2-5.1 生命周期总览
+
+对应线上知识卡：[VUE2-5.1 生命周期总览](https://cordis.234.wiki/cards/e06ff80c-f841-4fc4-b151-4075967c600c)
+
+## 目标
+
+通过一个探针组件，把创建、挂载、更新、销毁四个阶段的 8 个生命周期钩子全部打点，观察它们触发时机。
+
+## 运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue2-core
+npm run ex -- vue2-core vue2-lifecycle-overview
+```
+
+只想换端口时加 `--port 5174`。首次运行前先安装一次依赖。
+
+## 任务
+
+1. 在 `LifecycleProbe.vue` 中补齐 `beforeCreate`、`beforeMount`、`mounted`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed`，每个钩子都调用 `this.log('钩子名')`。
+2. 运行后点击“隐藏 / 显示探针”，观察创建和销毁阶段钩子的先后顺序。
+3. 点击“修改 label”，观察 `beforeUpdate` 与 `updated` 的触发时机，并确认 `beforeUpdate` 时页面还是旧文字。
+4. 对照控制台日志，把 8 个钩子按触发顺序写进 README。
+
+## 自检
+
+- 首次渲染后能看到 beforeCreate、created、beforeMount、mounted 依次出现。
+- 修改 label 时出现 beforeUpdate、updated。
+- 隐藏组件时出现 beforeDestroy、destroyed；再次显示会重新经历创建阶段。
+
+## 你可以先看
+
+- `src/App.vue`
+- `src/LifecycleProbe.vue`

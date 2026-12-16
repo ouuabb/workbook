@@ -1,0 +1,43 @@
+# v-model 与表单控件
+
+对应线上知识卡：[VUE2-1.5 v-model 与表单控件](https://cordis.234.wiki/cards/9f80e3aa-00df-4e77-9881-7c32d2ebf7d5)
+
+## 目标
+
+用 `v-model` 绑定文本、数字、下拉与复选框，并亲手体会 `.trim`、`.number` 修饰符。
+
+## 涉及文件
+
+- `src/App.vue`
+- `src/main.js`
+- `index.html`
+
+## 运行
+
+在仓库根目录执行：
+
+```bash
+npm install --prefix tracks/vue2-core
+npm run ex -- vue2-core vue2-v-model-form
+```
+
+只想换端口时加 `--port 5174`。
+
+## 任务
+
+1. 名称输入框已绑定 `v-model="form.name"`；加上 `.trim` 修饰符。
+2. 超时输入框已绑定 `v-model="form.timeout"`；加上 `.number` 修饰符，再试在框里输入字母观察结果。
+3. 给“跟随重定向”复选框绑定 `v-model="form.followRedirect"`。
+4. 给“启用 A / 启用 B”两个复选框绑定同一个数组 `v-model="tags"`，并在 `data` 里声明 `tags: []`。
+
+## 自检
+
+- 在名称框里输入前后带空格的内容，输入后（或失焦后）`form.name` 不含首尾空格。
+- 超时框里输入数字时，下方预览中 `timeout` 的类型是 `number`。
+- 勾选/取消“跟随重定向”时 `form.followRedirect` 在 `true` / `false` 之间切换。
+- 同时勾选“启用 A”“启用 B”时 `tags` 包含 `"a"`、`"b"`；全部取消后是空数组。
+
+## 你可以先看
+
+- `src/App.vue` 中的 `TODO` 注释。
+- 对应知识卡的“最小示例”和“边界与常见错误”部分。

@@ -1,0 +1,11 @@
+{
+  "name": "vue-learning-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一张线上知识卡对应一个最小单点练习",
+  "scripts": {
+    "ex": "node tools/run-exercise.mjs",
+    "verify": "node tools/verify-exercises.mjs",
+    "index": "node tools/build-index.mjs"
+  }
+}
