@@ -1,0 +1,238 @@
+/* 模仿 zx v1 的极简阅读页：白底、细线、窄栏、单一按钮。 */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text-primary: #111111;
+  --text-heading: #1a1a1a;
+  --text-body: #333333;
+  --text-secondary: #666666;
+  --text-muted: #767676;
+  --line-strong: #eeeeee;
+  --line-soft: #f0f0f0;
+  --surface-hover: #f0f0f0;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+  --leading: 1.8;
+  --content-width: 680px;
+  --page-gutter: 24px;
+  --page-margin-top: 80px;
+  --page-margin-bottom: 200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  max-width: var(--content-width);
+  margin: var(--page-margin-top) auto var(--page-margin-bottom);
+  padding: 0 var(--page-gutter);
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summary-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+a {
+  color: inherit;
+}
+
+.lead {
+  margin-bottom: 32px;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.entry-list {
+  border-top: 1px solid var(--line-soft);
+}
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.entry-main {
+  min-width: 0;
+}
+
+.entry-title {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-heading);
+}
+
+.entry-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.entry-action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.entry-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-heading);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+}
+
+.section-title {
+  margin: 48px 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.usage p {
+  color: var(--text-body);
+}
+
+.usage pre {
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--line-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-margin-top: 48px;
+    --page-margin-bottom: 100px;
+  }
+
+  .entry-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --text-primary: #f0f0f0;
+    --text-heading: #e8e8e8;
+    --text-body: #c4c4c4;
+    --text-secondary: #a8a8a8;
+    --text-muted: #8f8f8f;
+    --line-strong: #2e2e2e;
+    --line-soft: #262626;
+    --surface-hover: #262626;
+  }
+}

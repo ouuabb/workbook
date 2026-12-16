@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vue 单点练习</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Vue 单点练习</h1>
+    <div class="summary-bar">
+      <span class="summary-text">六条线 · 191 个单点练习</span>
+      <a class="btn" href="https://github.com/ouuabb/workbook">GitHub 仓库</a>
+    </div>
+
+    <p class="lead">一张知识卡对应一个可运行的小练习。按线下载压缩包，解压后进入对应目录即可运行。</p>
+
+    <div class="entry-list">
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Vue 3 核心</h2>
+          <p class="entry-desc">组合式 API、响应式、组件、插槽、组合式函数与模板。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">79 个练习</span>
+          <a class="btn" href="./downloads/vue3-core.zip">下载 zip</a>
+        </div>
+      </article>
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Vue Router 4</h2>
+          <p class="entry-desc">路由表、动态路由、导航守卫与数据获取。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">16 个练习</span>
+          <a class="btn" href="./downloads/vue-router4.zip">下载 zip</a>
+        </div>
+      </article>
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Pinia</h2>
+          <p class="entry-desc">Store、state / getters / actions、插件与跨 store。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">15 个练习</span>
+          <a class="btn" href="./downloads/pinia.zip">下载 zip</a>
+        </div>
+      </article>
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Vue 2 核心</h2>
+          <p class="entry-desc">选项式 API、响应式、组件通信、生命周期与混入。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">57 个练习</span>
+          <a class="btn" href="./downloads/vue2-core.zip">下载 zip</a>
+        </div>
+      </article>
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Vue Router 3</h2>
+          <p class="entry-desc">路由匹配、嵌套路由、守卫与 Vuex 联动。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">12 个练习</span>
+          <a class="btn" href="./downloads/vue-router3.zip">下载 zip</a>
+        </div>
+      </article>
+      <article class="entry-item">
+        <div class="entry-main">
+          <h2 class="entry-title">Vuex</h2>
+          <p class="entry-desc">state / getters / mutations / actions、模块与严格模式。</p>
+        </div>
+        <div class="entry-action">
+          <span class="entry-count">12 个练习</span>
+          <a class="btn" href="./downloads/vuex.zip">下载 zip</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="usage">
+      <h2 class="section-title">运行</h2>
+      <p>解压、进入目录、安装该线依赖并启动一个练习：</p>
+      <pre><code>unzip vue3-core.zip
+cd vue3-core
+npm install --prefix tracks/vue3-core
+npm run ex -- vue3-core setup-function</code></pre>
+      <p class="note">其他线把最后的线和 slug 换成压缩包内 <code>INDEX.md</code> 里的值即可。浏览器打开终端输出的地址，默认端口 5173。</p>
+    </section>
+
+    <footer class="footer">
+      <a href="https://github.com/ouuabb/workbook">GitHub 仓库</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://cordis.234.wiki/cards">知识卡片</a>
+    </footer>
+  </main>
+</body>
+</html>

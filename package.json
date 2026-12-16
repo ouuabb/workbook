@@ -6,6 +6,10 @@
   "scripts": {
     "ex": "node tools/run-exercise.mjs",
     "verify": "node tools/verify-exercises.mjs",
-    "index": "node tools/build-index.mjs"
+    "index": "node tools/build-index.mjs",
+    "build:site": "node tools/build-site.mjs"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.6.1"
   }
 }

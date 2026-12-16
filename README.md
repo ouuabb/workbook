@@ -94,3 +94,9 @@ npm run verify -- --cards /path/to/cards.json
 7. 知识卡改正文：`cardHash` 不一致只提示对应练习，复核后只改这一个练习，再更新哈希。
 8. 知识卡删除或废弃：练习标记 `archived`，保留历史；拆分或合并时记录 `replaces` / `replacedBy`，不强行维持已经失效的一对一。
 9. 不给知识点开长期分支；只有跨线成批改动才用短期分支，合并后删除。
+
+## 站点与下载包
+
+运行 `npm run build:site` 会在 `site/downloads/` 生成六条线的 zip。每个 zip 是只含该线的迷你仓库：解压后进入对应目录，按 zip 里的 README 运行即可。
+
+GitHub Pages：<https://ouuabb.github.io/workbook/>。推送 `main` 后，`.github/workflows/pages.yml` 会重建索引、打包、校验并发布。
