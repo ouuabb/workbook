@@ -28,7 +28,7 @@ npm run ex -- vue3-core v3-define-expose-boundary
 
 - 点击“聚焦”后子组件输入框获得焦点。
 - 点击“清空”后子组件输入框内容变为空。
-- 读取内部状态得到 `undefined`，控制台/页面显示“未暴露”。
+- 读取内部状态得到 `undefined`，页面的读取结果显示 `undefined`（说明 `text` 没有被暴露）。
 
 ## 你可以先看
 

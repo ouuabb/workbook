@@ -34,7 +34,12 @@ function makeBadSnapshot() {
     null,
     2,
   )
-  message.value = '已放入一份损坏快照，可尝试恢复'
+  message.value = '已放入含非法条目的快照（entries 中有非法项）'
+}
+
+function makeInvalidSnapshot() {
+  snapshotText.value = JSON.stringify({ entries: 'not-an-array' }, null, 2)
+  message.value = '已放入结构无效的快照（entries 不是数组）'
 }
 </script>
 
@@ -49,6 +54,7 @@ function makeBadSnapshot() {
     <button @click="add">添加请求</button>
     <button @click="takeSnapshot">拍快照</button>
     <button @click="makeBadSnapshot">造坏快照</button>
+    <button @click="makeInvalidSnapshot">造无效结构快照</button>
     <button @click="restoreSnapshot">恢复快照</button>
     <p>结果：{{ message }}</p>
     <textarea v-model="snapshotText" rows="10" cols="60" placeholder="快照 JSON" />

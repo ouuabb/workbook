@@ -32,5 +32,5 @@ npm run ex -- vue-router3 router3-record-fields
 
 ## 完成标准（可观察结果）
 
-- 访问 `/profile/7` 时组件通过 prop 收到 `id` 并显示，页面标题显示“资料”。
+- 访问 `/profile/7` 时组件通过 prop 收到 `id` 并显示，页面面板中 `$route.meta.title` 显示“资料”（本练习不设置 `document.title`）。
 - 访问 `/old` 后地址栏变为 `/`；访问 `/legacy` 地址栏仍是 `/legacy`，但渲染首页。

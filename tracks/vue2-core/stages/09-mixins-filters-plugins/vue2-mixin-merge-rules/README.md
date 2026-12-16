@@ -19,14 +19,14 @@ npm run ex -- vue2-core vue2-mixin-merge-rules
 
 1. 在 `src/mixins/loadingMixin.js` 的 `created()` 中追加一条 `'mixin created'` 到 `this.logs`。
 2. 在 `src/App.vue` 的 `created()` 中追加一条 `'component created'` 到 `this.logs`。
-3. 在 `src/App.vue` 的 `reset()` 中追加一条 `'component reset'`，并把 `this.loading` 设为 `false`（不要调用 `this.$emit`，也不要手动追加 `'mixin reset'`）。
+3. 在 `src/App.vue` 的 `reset()` 中追加一条 `'component reset'`，并把 `this.loading` 设为 `false`（不要调用 `this.$emit`，也不要手动追加 `'mixin reset'`）。若点击前 `loading` 为 `true`，置为 `false` 会触发 `mixin watch: false` 与 `component watch: false`，这是两个同名 watcher 都执行的正常结果。
 4. 不要改 `loadingMixin` 的 `reset` 方法和两边的 `watch.loading`。
 
 ## 自检
 
 - 页面初始 `source` 显示 `component`（组件 data 覆盖了 mixin 的同名键），日志顺序为：`mixin created`、`component created`。
 - 点击“切换 loading”后，`loading` 变化，并追加两条日志：先是 `mixin watch: true`，再是 `component watch: true`（两个 watcher 都执行）。
-- 点击“调用 reset”后，日志只追加 `component reset`，`loading` 变为 `false`，不会出现 `mixin reset`（同名方法组件覆盖 mixin）。
+- 点击“调用 reset”后，`loading` 变为 `false`，日志出现 `component reset`，不会出现 `mixin reset`（同名方法组件覆盖 mixin）；若点击前 `loading` 为 `true`，还会追加 `mixin watch: false`、`component watch: false`。
 - 能解释 data、生命周期、methods、watch 四类同名选项各自的合并规则。
 
 ## 你可以先看

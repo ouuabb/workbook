@@ -6,7 +6,7 @@
     </header>
     <section class="panel">
       <p><input v-model="form.name" type="text" placeholder="集合名称" /></p>
-      <p><input v-model="form.timeout" type="number" min="0" placeholder="超时毫秒" /></p>
+      <p><input v-model="form.timeout" type="text" placeholder="超时毫秒" /></p>
       <p>
         <select v-model="form.method">
           <option value="GET">GET</option>

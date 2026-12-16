@@ -8,7 +8,7 @@
 
 - [B1] 页面初始 `source` 显示 `component`，`loading` 显示 `false`；执行日志按顺序显示 `mixin created`、`component created`。
 - [B2] 点击“切换 loading”后 `loading` 变为 `true`，日志按顺序追加 `mixin watch: true`、`component watch: true`（两个同名 watcher 都执行）。
-- [B3] 点击“调用 reset”后 `loading` 变为 `false`，日志中出现 `component reset`，不出现 `mixin reset`。
+- [B3] 点击“调用 reset”后 `loading` 变为 `false`，日志中出现 `component reset`，不出现 `mixin reset`；若点击前 `loading` 为 `true`，变为 `false` 还会各触发一次 `mixin watch: false` 与 `component watch: false`（两个同名 watcher 都执行）。
 - [C1] 只在 `loadingMixin.js` 的 `created` 与 `App.vue` 的 `created`、`reset` TODO 处补全对应日志与重置逻辑；不改 `loadingMixin` 的 `reset` 方法、两边的 `watch.loading`，也不手动追加 `mixin reset`。
 
 ## 理解题
@@ -21,4 +21,4 @@
 ## 不检查
 
 - 页面布局、配色、字体、按钮和日志列表样式。
-- 日志中 `watch: false` 等由具体操作顺序产生的额外条目，只检查合并规则的结果。
+- 日志条目的具体展示样式与时间戳（只检查合并规则与响应式 watcher 的结果）。

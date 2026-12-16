@@ -9,7 +9,7 @@
 - [B1] 首次渲染后，日志按触发顺序出现 `beforeCreate`、`created`、`beforeMount`、`mounted`；页面上探针显示 `Vue 2`。
 - [B2] 点击“修改 label”后，label 在 `Vue 2` 与 `Vue 2 更新` 之间切换，日志新增 `beforeUpdate` 和 `updated` 两条。
 - [B3] 点击“隐藏探针”后日志新增 `beforeDestroy` 和 `destroyed`，探针从页面移除；再次点击“显示探针”会重新出现创建与挂载阶段的钩子日志。
-- [C1] 只在 `src/LifecycleProbe.vue` 中补全 `beforeCreate`、`beforeMount`、`mounted`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed` 这些缺失钩子并向父组件上报钩子名；不改 `App.vue`、`main.js` 和其他文件。
+- [C1] 只在 `src/LifecycleProbe.vue` 中补全 `beforeCreate`、`beforeMount`、`mounted`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed` 这些缺失钩子并向父组件上报钩子名；`beforeCreate` 时 methods 尚未初始化，需直接通过 `this.$emit('log', 'beforeCreate')` 上报（不能调用 `this.log`），其余钩子调用 `this.log('钩子名')`；不改 `App.vue`、`main.js` 和其他文件。
 
 ## 理解题
 

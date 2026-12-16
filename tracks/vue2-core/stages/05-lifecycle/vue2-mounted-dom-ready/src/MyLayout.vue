@@ -28,7 +28,7 @@ export default {
     <aside ref="sidebar" style="width: 120px; padding: 12px; background: #eee; border-radius: 6px">侧栏</aside>
     <div>
       <p class="value">侧栏宽度：{{ width }} px</p>
-      <p class="hint">拖动浏览器窗口大小，宽度应实时变化。</p>
+      <p class="hint">调整浏览器窗口大小，测量值应始终等于左侧 aside 的实际宽度。</p>
     </div>
   </div>
 </template>

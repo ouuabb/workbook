@@ -9,7 +9,7 @@ export default {
     // TODO：完成本练习
     // 1. 在这里把 'setup' 放进 order（记得用 order.value）
     // 2. 用 onMounted 注册回调，把 'mounted' 放进 order
-    // 3. 完成后删掉下面的占位返回
+    // 3. 保留下面的 return { order }，模板需要读取它
 
     return { order }
   },

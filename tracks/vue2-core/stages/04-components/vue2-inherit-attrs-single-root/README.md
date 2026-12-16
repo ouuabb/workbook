@@ -20,15 +20,15 @@ npm run ex -- vue2-core vue2-inherit-attrs-single-root
 ## 任务
 
 1. 在 `SearchPanel.vue` 中保持唯一根节点，给内部 `input` 加上 `v-bind="$attrs"`。
-2. 运行后确认父组件传入的 `class`、`id`、`data-testid`、`aria-label` 都落在内部 input 上，而不是外层 `div`。
+2. 运行后确认父组件传入的 `id`、`data-testid`、`aria-label`、`placeholder` 都落在内部 input 上，而不是外层 `div` 上；`class` 按 Vue 2 规则合并到组件根元素（`class`/`style` 不进入 `$attrs`）。
 3. 临时再包一个并列根节点，观察开发环境的 “Multiple root nodes” 警告，然后撤销。
 4. 在 `SearchPanel.vue` 中写一句注释，说明为什么 Vue 2 组件不能有多个根节点。
 
 ## 自检
 
 - 组件只有一个根元素，`$attrs` 绑定在内部 input 上。
-- DevTools 里 input 拥有 id、data-testid、aria-label、class 和 placeholder。
-- 外层 wrapper 上没有重复的 class/id；撤销多根实验后控制台没有多根警告。
+- DevTools 里 input 拥有 id、data-testid、aria-label 和 placeholder；根元素 `div.search-wrap` 上合并了父组件传入的 `class="search-input"`。
+- 外层 wrapper 上没有重复的 id、data-testid、aria-label；撤销多根实验后控制台没有多根警告。
 
 ## 你可以先看
 

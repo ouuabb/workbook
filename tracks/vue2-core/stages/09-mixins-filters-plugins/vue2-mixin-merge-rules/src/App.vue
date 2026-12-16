@@ -42,7 +42,7 @@ export default {
       this.loading = !this.loading
     },
     reset() {
-      // TODO 3：向 this.logs 追加 'component reset'，并把 this.loading 设为 false
+      // TODO 3：向 this.logs 追加 'component reset'，并把 this.loading 设为 false（若原为 true，会触发两边 watch 的 false 日志，这是预期行为）
     },
   },
   watch: {

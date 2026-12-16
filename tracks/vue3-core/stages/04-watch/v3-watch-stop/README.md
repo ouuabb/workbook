@@ -16,7 +16,7 @@ npm run ex -- vue3-core v3-watch-stop
 
 ## 任务
 
-在 src/App.vue 中实现 startWatch()/stopWatch()/restartWatch()：startWatch 内监听 count 并更新 log 与 runs（保存 stop 函数），stopWatch 调用停止函数，restartWatch 重新建立；停止后修改 count 不再更新提示。
+在 src/App.vue 中实现 startWatch()/stopIt()/restart()：startWatch 内监听 count 并更新 log 与 runs（把返回的停止函数保存到 stopWatch），stopIt 调用停止函数，restart 重新建立；停止后修改 count 不再更新提示。
 
 完成后回到页面逐项检查下面的自检项；遇到问题时可以先看控制台是否有 Vue 警告。
 

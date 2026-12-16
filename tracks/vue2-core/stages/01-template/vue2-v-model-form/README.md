@@ -26,14 +26,14 @@ npm run ex -- vue2-core vue2-v-model-form
 ## 任务
 
 1. 名称输入框已绑定 `v-model="form.name"`；加上 `.trim` 修饰符。
-2. 超时输入框已绑定 `v-model="form.timeout"`；加上 `.number` 修饰符，再试在框里输入字母观察结果。
+2. 超时输入框已绑定 `v-model="form.timeout"`（文本输入控件，可直接输入字母）；加上 `.number` 修饰符，再试在框里输入字母观察结果。
 3. 给“跟随重定向”复选框绑定 `v-model="form.followRedirect"`。
 4. 给“启用 A / 启用 B”两个复选框绑定同一个数组 `v-model="tags"`，并在 `data` 里声明 `tags: []`。
 
 ## 自检
 
 - 在名称框里输入前后带空格的内容，输入后（或失焦后）`form.name` 不含首尾空格。
-- 超时框里输入数字时，下方预览中 `timeout` 的类型是 `number`。
+- 超时框里输入数字时，下方预览中 `timeout` 的类型是 `number`；输入字母时类型变为 `string`，值保留原字符串而不会变成 `NaN`。
 - 勾选/取消“跟随重定向”时 `form.followRedirect` 在 `true` / `false` 之间切换。
 - 同时勾选“启用 A”“启用 B”时 `tags` 包含 `"a"`、`"b"`；全部取消后是空数组。
 

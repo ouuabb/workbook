@@ -19,15 +19,15 @@ npm run ex -- vue2-core vue2-lifecycle-overview
 
 ## 任务
 
-1. 在 `LifecycleProbe.vue` 中补齐 `beforeCreate`、`beforeMount`、`mounted`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed`，每个钩子都调用 `this.log('钩子名')`。
+1. 在 `LifecycleProbe.vue` 中补齐 `beforeCreate`、`beforeMount`、`mounted`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed` 并打点：`beforeCreate` 时 methods 尚未初始化，不能调用 `this.log`，直接 `this.$emit('log', 'beforeCreate')`；其余钩子调用 `this.log('钩子名')`。
 2. 运行后点击“隐藏 / 显示探针”，观察创建和销毁阶段钩子的先后顺序。
 3. 点击“修改 label”，观察 `beforeUpdate` 与 `updated` 的触发时机，并确认 `beforeUpdate` 时页面还是旧文字。
 4. 对照控制台日志，把 8 个钩子按触发顺序写进 README。
 
 ## 自检
 
-- 首次渲染后能看到 beforeCreate、created、beforeMount、mounted 依次出现。
-- 修改 label 时出现 beforeUpdate、updated。
+- 首次渲染后，日志列表按触发先后从上到下显示 beforeCreate、created、beforeMount、mounted。
+- 修改 label 时日志按顺序追加 beforeUpdate、updated。
 - 隐藏组件时出现 beforeDestroy、destroyed；再次显示会重新经历创建阶段。
 
 ## 你可以先看

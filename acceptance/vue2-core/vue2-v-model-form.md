@@ -7,10 +7,10 @@
 ## 必过项
 
 - [B1] 在名称输入框输入前后带空格的内容（如 `  vue  `），输入后或失焦后 `form.name` 不含首尾空格（`form` 预览中显示 `vue`）。
-- [B2] 在超时输入框输入数字后，下方预览显示 `timeout` 的类型是 `number`；切换方法下拉框时 `form.method` 在 `GET` / `POST` 间变化。
+- [B2] 在超时输入框（文本输入控件，允许输入字母）输入数字后，下方预览显示 `timeout` 的类型是 `number`；清空后输入字母（如 `abc`）时类型变为 `string` 且不会变成 `NaN`；切换方法下拉框时 `form.method` 在 `GET` / `POST` 间变化。
 - [B3] 勾选或取消“跟随重定向”时 `form.followRedirect` 在 `true` / `false` 间切换（初始为 `true`）；同时勾选“启用 A”“启用 B”时 `tags` 包含 `"a"`、`"b"`，全部取消后 `tags` 为空数组。
 
-- [C1] 在 `src/App.vue` 中给名称框加 `.trim`、给超时框加 `.number`、给“跟随重定向”复选框绑定 `v-model="form.followRedirect"`、给两个复选框都绑定 `v-model="tags"`（`value` 分别为 `a`/`b`），并在 `data` 中声明 `tags: []`；不改 `form` 其他字段与初值，不引入额外依赖。
+- [C1] 在 `src/App.vue` 中给名称框加 `.trim`、给超时框加 `.number`、给“跟随重定向”复选框绑定 `v-model="form.followRedirect"`、给两个复选框都绑定 `v-model="tags"`（`value` 分别为 `a`/`b`），并在 `data` 中声明 `tags: []`；不改 `form` 其他字段与初值，不把超时输入框改回 `type="number"`，不引入额外依赖。
 
 ## 理解题
 

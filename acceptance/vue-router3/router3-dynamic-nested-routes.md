@@ -7,7 +7,7 @@
 ## 必过项
 
 - [B1] 访问 `/users/1/posts` 时页面显示“用户 1”，并在 `UserView` 的子路由出口中同时显示“用户 1 的帖子”，当前 name 为 `user-posts`。
-- [B2] 从 `/users/1` 点击“用户 2”后地址变为 `/users/2`，页面显示“用户 2”，且仍复用同一个 `UserView` 组件实例而不重新创建。
+- [B2] 从 `/users/1` 点击“用户 2”后地址变为 `/users/2`，页面显示“用户 2”，且页面上的“组件实例编号”保持不变（`UserView` 实例被复用而不重新创建）。
 - [C1] 只在 `src/router/index.js` 的 `/users/:id` 的 `children` 中添加子路由：相对路径 `posts`（不写前导 `/`）、`name: 'user-posts'`、组件 `UserPostsView`；保留父级 `props: true` 和 `UserView` 内的 `<router-view>`，不改其他文件。
 
 ## 理解题

@@ -8,7 +8,7 @@
 
 - [B1] 点击“加一行”后提示显示“渲染后高度 N px”，N 为数字。
 - [B2] 继续点击“加一行”后 N 随列表内容增加而变大。
-- [C1] 用带 `flush: 'post'` 的 `watch` 监听 `items`（确保 `items` 新增行时回调能触发），在回调中判空后读取 `listEl.value.scrollHeight` 写入 `tip`，格式为 `渲染后高度 ${...} px`，不把 `flush` 写成 `pre`，不改 `addRow` 与模板。
+- [C1] 用带 `flush: 'post'` 的 `watch` 监听 `items`（`items` 是 `ref` 数组且 `addRow` 用 `push` 原地新增，需用 getter 如 `() => items.value.length` 或 `deep: true`，确保新增行时回调能触发），在回调中判空后读取 `listEl.value.scrollHeight` 写入 `tip`，格式为 `渲染后高度 ${...} px`，不把 `flush` 写成 `pre`，不改 `addRow` 与模板。
 
 ## 理解题
 

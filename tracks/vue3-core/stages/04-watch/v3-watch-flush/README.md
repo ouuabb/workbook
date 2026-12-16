@@ -16,7 +16,7 @@ npm run ex -- vue3-core v3-watch-flush
 
 ## 任务
 
-在 src/App.vue 中用 { flush: post } 监听 items，在回调里读取 listEl.value 的 scrollHeight 并写入 tip（格式：渲染后高度 N px）；点击「加一行」后验证读到的是渲染后的高度。
+在 src/App.vue 中用 `{ flush: 'post' }` 监听 `items`，在回调里读取 `listEl.value` 的 `scrollHeight` 并写入 `tip`（格式：渲染后高度 N px）；点击「加一行」后验证读到的是渲染后的高度。注意 `items` 是 `ref` 数组且 `addRow` 通过 `push` 原地新增，需用 getter（如 `() => items.value.length`）或 `deep: true` 监听，浅监听 `items` 不会因 `push` 触发回调。
 
 完成后回到页面逐项检查下面的自检项；遇到问题时可以先看控制台是否有 Vue 警告。
 

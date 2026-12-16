@@ -6,6 +6,8 @@
 
 在 `scrollBehavior(to, from, savedPosition)` 中处理浏览器前进/后退恢复位置、锚点滚动与普通进入回顶。
 
+本练习不接入 `<keep-alive>`、`<transition>` 或路由过渡组件；知识卡中 keep-alive/过渡对滚动的影响作为理解要点，用于识别真实项目中的边界，不要求在本练习中实现。
+
 ## 涉及文件
 
 - `src/router/index.js（TODO）`

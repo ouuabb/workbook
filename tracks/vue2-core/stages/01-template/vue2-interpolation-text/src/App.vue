@@ -7,7 +7,7 @@
     <section class="panel">
       <p>标题：{{ title }}</p>
       <p>数量：{{ count }}，双倍：{{ count * 2 }}</p>
-      <p>状态（TODO 4：改成三目表达式）：{{ loading ? '加载中…' : '已完成' }}</p>
+      <p>状态（TODO 4：用三目表达式根据 loading 显示“加载中…”或“已完成”）：待完成</p>
       <p v-text="summary"></p>
       <!-- TODO 2：在下面这个 div 上用 v-html 渲染 rawHtml -->
       <div></div>

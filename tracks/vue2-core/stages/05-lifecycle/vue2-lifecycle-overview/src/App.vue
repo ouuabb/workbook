@@ -13,7 +13,7 @@ export default {
   },
   methods: {
     onLog(message) {
-      this.logs.unshift(message)
+      this.logs.push(message)
     },
     updateLabel() {
       this.label = this.label === 'Vue 2' ? 'Vue 2 更新' : 'Vue 2'

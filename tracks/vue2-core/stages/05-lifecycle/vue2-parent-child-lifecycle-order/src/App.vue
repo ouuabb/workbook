@@ -20,7 +20,7 @@ export default {
   },
   methods: {
     log(message) {
-      this.logs.unshift(message)
+      this.logs.push(message)
     },
     updateText() {
       this.text = '文案 ' + ++this.seed

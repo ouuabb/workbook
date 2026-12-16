@@ -9,6 +9,8 @@ export default {
     const tip = ref('')
 
     // TODO: 用 flush: 'post' 监听 items，读取 listEl.value.scrollHeight 并更新 tip。
+    // items 是 ref 数组，addRow 通过 push 原地新增；需用 getter（如 () => items.value.length）或 deep: true 监听，
+    // 直接浅监听 items 不会因 push 触发回调。读取 listEl.value 前先判空，格式为「渲染后高度 N px」。
 
     function addRow() {
       items.value.push(items.value.length + 1)

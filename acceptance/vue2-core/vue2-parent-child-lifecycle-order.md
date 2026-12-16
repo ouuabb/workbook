@@ -9,7 +9,7 @@
 - [B1] 首次挂载时，日志按顺序出现 `parent created`、`parent beforeMount`、`child created`、`child beforeMount`、`child mounted`、`parent mounted`。
 - [B2] 点击“修改文案”后，日志按顺序出现 `parent beforeUpdate`、`child beforeUpdate`、`child updated`、`parent updated`，页面文案更新为“文案 N”。
 - [B3] 点击“销毁子组件”后，日志出现 `child beforeDestroy`、`child destroyed`，父组件自身不销毁；再次点击“创建子组件”会重新出现子组件的创建与挂载日志。
-- [C1] 只在 `App.vue` 与 `ChildPanel.vue` 的 TODO 处补全缺失钩子，并在每个钩子里通过 `this.log('parent/child 钩子名')` 上报；不改模板结构、`main.js` 和其他文件。
+- [C1] 只在 `App.vue` 与 `ChildPanel.vue` 的 TODO 处补全缺失钩子（`App.vue`：`beforeMount`、`beforeUpdate`、`updated`；`ChildPanel.vue`：`beforeMount`、`beforeUpdate`、`updated`、`beforeDestroy`、`destroyed`），并在每个钩子里通过 `this.log('parent/child 钩子名')` 上报；不改模板结构、`main.js` 和其他文件。
 
 ## 理解题
 
