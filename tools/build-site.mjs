@@ -25,14 +25,15 @@ function escapeCell(value) {
   return String(value).replaceAll('|', '\\|')
 }
 
-async function addDirectory(zip, sourceDir, zipBase) {
+async function addDirectory(zip, sourceDir, zipBase, sourceRel, dirMap) {
   const entries = await readdir(sourceDir, { withFileTypes: true })
   for (const entry of entries) {
     if (excludedNames.has(entry.name)) continue
     const source = path.join(sourceDir, entry.name)
-    const destination = `${zipBase}/${entry.name}`
+    const sourceRelChild = sourceRel ? `${sourceRel}/${entry.name}` : entry.name
+    const destination = `${zipBase}/${dirMap.get(sourceRelChild) ?? entry.name}`
     if (entry.isDirectory()) {
-      await addDirectory(zip, source, destination)
+      await addDirectory(zip, source, destination, sourceRelChild, dirMap)
     } else if (entry.isFile()) {
       zip.addFile(destination, await readFile(source))
     }
@@ -55,7 +56,7 @@ function renderIndex(track, entries) {
   ]
   for (const entry of entries) {
     const cardUrl = `${cardBaseUrl}/${entry.cardRid}`
-    const exercisePath = `tracks/${entry.track}/stages/${entry.stage}/${entry.slug}/README.md`
+    const exercisePath = `tracks/${entry.track}/stages/${entry.stage}/${entry.dir || entry.slug}/README.md`
     lines.push(
       `| ${entry.order} | [${escapeCell(`${entry.cardNumber} ${entry.cardTitle}`)}](${cardUrl}) | ${escapeCell(entry.stage)} | [${escapeCell(entry.slug)}](${exercisePath}) |`,
     )
@@ -77,7 +78,27 @@ function renderReadme(track, title, entries) {
     '',
     '浏览器打开命令输出的地址（默认 `http://localhost:5173`）。',
     '',
+    '## 练习步骤',
+    '',
+    '一次只做一道题，不要先通读所有知识卡。',
+    '',
+    '1. 首次使用先执行上面的安装命令，安装本线依赖；每条线只安装一次。',
+    '2. 打开 `INDEX.md`，按序号从第 1 题开始；目录名前的两位序号与这里的序号一致。',
+    '3. 打开这一题的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。',
+    '4. 复制该 README 里的“运行”命令启动本题，打开终端输出的地址。每道题只有最后的练习名不同，不用自己拼命令。',
+    '5. 打开 `src/App.vue`，只改题目要求的 `TODO`，不要改无关文件或增加依赖。',
+    '6. 按 README 的“自检”验证页面行为，再对照 `acceptance/<track>/<slug>.md` 验收单，确认必过项、约束和理解题都能满足。',
+    '7. 在终端按 `Ctrl+C` 停止当前练习，再开始下一题。',
+    '',
+    '卡住时先重读知识卡的最小示例和常见错误，再请评审者按验收单检查；不要跳过验收直接往下做。',
+    '',
+    '## 其他命令',
+    '',
     `- 全部练习：\`INDEX.md\``,
+    `- 换一个练习：\`npm run ex -- ${track} <slug>\``,
+    `- 重新生成本线索引：\`npm run index\``,
+    `- 本地校验：\`npm run verify\``,
+    '',    `- 全部练习：\`INDEX.md\``,
     `- 换一个练习：\`npm run ex -- ${track} <slug>\``,
     `- 重新生成本线索引：\`npm run index\``,
     `- 本地校验：\`npm run verify\``,
@@ -101,6 +122,19 @@ for (const track of Object.keys(trackTitles)) {
     .sort((left, right) => Number(left.order) - Number(right.order))
   if (activeEntries.length === 0) continue
 
+  // 压缩包内用两位序号前缀保证资源管理器按练习顺序排列；slug 与命令保持不变。
+  const dirMap = new Map()
+  const zipActiveEntries = activeEntries.map((entry) => {
+    const dir = `${String(entry.order).padStart(2, '0')}-${entry.slug}`
+    dirMap.set(`tracks/${entry.track}/stages/${entry.stage}/${entry.slug}`, dir)
+    return { ...entry, dir }
+  })
+  const zipDirByKey = new Map(zipActiveEntries.map((entry) => [`${entry.track}/${entry.slug}`, entry.dir]))
+  const zipAllEntries = allEntries.map((entry) => {
+    const dir = zipDirByKey.get(`${entry.track}/${entry.slug}`)
+    return dir ? { ...entry, dir } : entry
+  })
+
   const zip = new AdmZip()
   const prefix = track
   const packageJson = {
@@ -116,21 +150,25 @@ for (const track of Object.keys(trackTitles)) {
   }
 
   zip.addFile(`${prefix}/README.md`, Buffer.from(renderReadme(track, title, activeEntries)))
-  zip.addFile(`${prefix}/INDEX.md`, Buffer.from(renderIndex(track, activeEntries)))
+  zip.addFile(`${prefix}/INDEX.md`, Buffer.from(renderIndex(track, zipActiveEntries)))
   zip.addFile(`${prefix}/package.json`, Buffer.from(`${JSON.stringify(packageJson, null, 2)}\n`))
   zip.addFile(`${prefix}/.gitignore`, Buffer.from('node_modules/\ndist/\n.vite/\n*.log\n.DS_Store\n'))
-  zip.addFile(`${prefix}/manifest/exercises.json`, Buffer.from(`${JSON.stringify({ ...manifest, exercises: allEntries }, null, 2)}\n`))
+  zip.addFile(`${prefix}/manifest/exercises.json`, Buffer.from(`${JSON.stringify({ ...manifest, exercises: zipAllEntries }, null, 2)}\n`))
   for (const tool of toolFiles) {
     zip.addFile(`${prefix}/tools/${tool}`, await readFile(path.join(repoRoot, 'tools', tool)))
   }
   for (const rel of ['README.md', '_template.md']) {
     zip.addFile(`${prefix}/acceptance/${rel}`, await readFile(path.join(acceptanceRoot, rel)))
   }
-  for (const entry of activeEntries) {
+  for (const entry of zipActiveEntries) {
     const source = path.join(acceptanceRoot, track, `${entry.slug}.md`)
-    zip.addFile(`${prefix}/acceptance/${track}/${entry.slug}.md`, await readFile(source))
+    const acceptance = (await readFile(source, 'utf8')).replace(
+      `- 练习：\`${entry.track}/stages/${entry.stage}/${entry.slug}\``,
+      `- 练习：\`${entry.track}/stages/${entry.stage}/${entry.dir}\``,
+    )
+    zip.addFile(`${prefix}/acceptance/${track}/${entry.slug}.md`, Buffer.from(acceptance))
   }
-  await addDirectory(zip, path.join(repoRoot, 'tracks', track), `${prefix}/tracks/${track}`)
+  await addDirectory(zip, path.join(repoRoot, 'tracks', track), `${prefix}/tracks/${track}`, `tracks/${track}`, dirMap)
 
   zip.writeZip(path.join(downloadsRoot, `${track}.zip`))
   console.log(`已生成 ${track}.zip（${activeEntries.length} 个 active 练习）`)

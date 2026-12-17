@@ -79,6 +79,7 @@ function parseAcceptanceItems(section) {
 }
 
 async function checkAcceptance(entry, label) {
+  const displayDir = entry.dir || entry.slug
   const relative = `acceptance/${entry.track}/${entry.slug}.md`
   const acceptancePath = path.join(repoRoot, relative)
   if (!(await exists(acceptancePath))) {
@@ -88,7 +89,7 @@ async function checkAcceptance(entry, label) {
   const text = await readFile(acceptancePath, 'utf8')
   check(text.startsWith(`# 验收单：${entry.slug}\n`), `${label}：验收单标题应为 # 验收单：${entry.slug}`)
   check(
-    text.includes(`- 练习：\`${entry.track}/stages/${entry.stage}/${entry.slug}\``),
+    text.includes(`- 练习：\`${entry.track}/stages/${entry.stage}/${displayDir}\``),
     `${label}：验收单的“练习”路径不正确`,
   )
   check(
@@ -214,6 +215,9 @@ for (const entry of manifest.exercises) {
   check(['active', 'archived'].includes(entry.status), `${label}：status 只能是 active 或 archived`)
   check(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(entry.cardRid ?? ''), `${label}：cardRid 不是合法 UUID`)
   check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug ?? ''), `${label}：slug 只能是小写字母、数字和连字符`)
+  if (entry.dir !== undefined) {
+    check(typeof entry.dir === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.dir), `${label}：dir 只能是小写字母、数字和连字符`)
+  }
   check(/^[A-Z][A-Z0-9]*-\d+(?:\.\d+)*[a-z]?$/.test(entry.cardNumber ?? ''), `${label}：卡片编号格式不合法`)
   check(/^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.stage ?? ''), `${label}：stage 应形如 01-setup`)
   check(/^sha256:[0-9a-f]{64}$/.test(entry.cardHash ?? ''), `${label}：cardHash 必须是 sha256 哈希`)
@@ -233,10 +237,11 @@ for (const entry of manifest.exercises) {
     errors.push(`${label}：同一张知识卡存在多个 active 练习`)
   }
 
-  const relativeDir = ['tracks', entry.track, 'stages', entry.stage, entry.slug].join('/')
+  const relativeId = ['tracks', entry.track, 'stages', entry.stage, entry.slug].join('/')
+  const relativeDir = ['tracks', entry.track, 'stages', entry.stage, entry.dir || entry.slug].join('/')
   const exerciseDir = path.join(repoRoot, relativeDir)
   const cardUrl = `${cardBaseUrl}/${entry.cardRid}`
-  const exerciseUrl = `${repoBaseUrl}/tree/${branch}/${relativeDir}`
+  const exerciseUrl = `${repoBaseUrl}/tree/${branch}/${relativeId}`
 
   if (!(await exists(exerciseDir))) {
     errors.push(`${label}：练习目录不存在 ${relativeDir}`)

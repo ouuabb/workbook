@@ -89,7 +89,7 @@ if (!entry) {
 }
 
 const trackDir = path.join(repoRoot, 'tracks', track)
-const exerciseDir = path.join(trackDir, 'stages', entry.stage, entry.slug)
+const exerciseDir = path.join(trackDir, 'stages', entry.stage, entry.dir || entry.slug)
 const viteBin = path.join(trackDir, 'node_modules', 'vite', 'bin', 'vite.js')
 const configFile = path.join(trackDir, 'vite.config.mjs')
 

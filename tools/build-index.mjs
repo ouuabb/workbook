@@ -34,7 +34,7 @@ for (const track of uniqueTracks) {
   lines.push('| --- | --- | --- | --- |')
   for (const entry of entries) {
     const cardUrl = `${manifest.cardBaseUrl.replace(/\/$/, '')}/${entry.cardRid}`
-    const exercisePath = `tracks/${entry.track}/stages/${entry.stage}/${entry.slug}/README.md`
+    const exercisePath = `tracks/${entry.track}/stages/${entry.stage}/${entry.dir || entry.slug}/README.md`
     lines.push(
       `| ${entry.order} | [${escapeCell(`${entry.cardNumber} ${entry.cardTitle}`)}](${cardUrl}) | ${escapeCell(entry.stage)} | [${escapeCell(entry.slug)}](${exercisePath}) |`,
     )
