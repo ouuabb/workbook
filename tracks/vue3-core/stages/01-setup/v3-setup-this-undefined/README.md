@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-setup-this-undefined
 
 - 页面显示 `typeof this` 为 `undefined`。
 - 点击按钮后计数增加，控制台没有 `Cannot read properties of undefined` 报错。
-- 能说明为什么 `setup` 里拿不到 `this.$emit`，以及该从哪里拿 `emit`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `setup` 里的 `this` 是 `undefined`？
+- [U2] `setup` 里拿不到 `this.$emit` 时，应该从哪里拿到 `emit`？
 
 ## 你可以先看
 

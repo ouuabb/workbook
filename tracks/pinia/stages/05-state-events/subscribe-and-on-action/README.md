@@ -30,3 +30,10 @@ npm run ex -- pinia subscribe-and-on-action
 - 输入 URL 点击“添加”后列表增加一项，日志出现 state 变化与 action 的 start/after 记录。
 - URL 留空点击“添加”时列表不变，日志出现 action 的 onError 记录。
 - 点击“清空”后列表归零，日志再次记录 state 变化。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `$subscribe` 和 `$onAction` 分别监听什么？为什么本练习两个都要注册？
+- [U2] action 抛错时，页面的 `try/catch` 会不会影响 `$onAction` 的 `onError` 记录？为什么？

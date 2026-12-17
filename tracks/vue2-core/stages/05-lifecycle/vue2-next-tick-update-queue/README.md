@@ -28,7 +28,13 @@ npm run ex -- vue2-core vue2-next-tick-update-queue
 
 - 点击后页面出现高盒子，afterHeight 大于 0，beforeHeight 为 0 或旧值。
 - 搜索输入框自动获得焦点。
-- 你能说明 Vue 更新队列是异步的，以及 $nextTick 回调在什么时候执行。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `beforeHeight` 是 0 或旧值，而 `await this.$nextTick()` 之后的 `afterHeight` 才是新高度？
+- [U2] 如果去掉 `await this.$nextTick()` 直接读取 `this.$refs.resultBox.offsetHeight`，会发生什么？
 
 ## 你可以先看
 

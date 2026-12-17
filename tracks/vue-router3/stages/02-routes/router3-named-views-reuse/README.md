@@ -36,3 +36,10 @@ npm run ex -- vue-router3 router3-named-views-reuse
 
 - 访问 `/layout` 时同层同时出现主区域、侧边栏和底栏。
 - 访问 `/settings/general` 时内容渲染在设置页自己的 `<router-view>` 中。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `/layout` 要用 `components` 对象而不是 `component`？
+- [U2] 为什么 `/settings/general` 的“通用设置”出现在 `SettingsView` 内部，而不是直接替换掉页面上方的“设置”？

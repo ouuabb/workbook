@@ -36,3 +36,10 @@ npm run ex -- vue-router4 route-record-fields
 - 访问 `/old` 仍显示 NewView，地址栏保持 `/old`，`route.name` 为 `new`。
 - 访问 `/go` 后地址栏跳到 `/new`。
 - 访问 `/user/7` 时 UserView 通过 props 收到 id `7`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `/old` 使用 alias、`/go` 使用 redirect，为什么前者地址栏保留 `/old`，后者变成 `/new`？
+- [U2] 给 `/user/:id` 加上 `props: true` 后，UserView 为什么既能用 `defineProps` 接收 id，又仍能通过 `route.params.id` 读取？

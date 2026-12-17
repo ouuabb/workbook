@@ -28,8 +28,13 @@ npm run ex -- vue3-core v3-vite-entry
 
 - 页面显示“Vite 项目入口”卡片，样式正常加载。
 - 浏览器控制台没有挂载失败或模块加载失败的报错。
-- 能说出 `index.html` 与 `src/main.js` 各自负责什么。
-- 能解释为什么 `mount('#app')` 的选择器必须与 HTML 里的 `id` 一致。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `index.html` 与 `src/main.js` 在入口链里各自负责什么？
+- [U2] 为什么 `mount('#app')` 的选择器必须与 HTML 里的 `id` 一致？
 
 ## 你可以先看
 

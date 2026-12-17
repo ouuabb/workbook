@@ -31,3 +31,10 @@ npm run ex -- pinia plugin-in-depth
 - 页面初始 `count` 为 0，存储内容为空或为上次保存的值。
 - 点击“+1”后存储内容变为包含当前 `count` 的 JSON；刷新页面后 `count` 保持上次的值。
 - 点击“清空本地存储并刷新”后回到初始状态。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么持久化写回的 `$subscribe` 要加 `{ detached: true }`？
+- [U2] 为什么恢复逻辑放在插件里、在 store 创建时读取并用 `$patch` 写入，还要对 `JSON.parse` 做 try/catch？

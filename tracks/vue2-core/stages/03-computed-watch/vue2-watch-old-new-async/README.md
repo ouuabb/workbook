@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-watch-old-new-async
 - `domInWatch` 显示的是上一次的旧文本，`domAfterTick` 显示的是更新后的新文本。
 - 手动输入 `1000` 后 `preview` 变为 `1000`，`changes` 出现 `26000 → 1000`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `applyPreset` 同一轮连续赋值 `25000` 和 `26000`，watch 回调却只触发一次且新值是 `26000`？
+- [U2] 为什么 watch 回调里立即读取 `#preview-text` 的 `textContent` 得到旧文本，而 `$nextTick` 里读到新文本？
+- [U3] watch 回调的 `previous` 与 `next` 在 `applyPreset` 中分别是什么？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

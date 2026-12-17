@@ -32,3 +32,10 @@ npm run ex -- pinia pinia-shared-state
 - 页面出现两个面板，都显示同一份 `count` 和 `double`。
 - 在“面板 A”点击“加一”，两个面板里的 `count` 同时加一，`double` 同时变为它的两倍。
 - 两个面板分别调用 `useCounterStore()`，看到的不是各自的局部状态。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 面板 A 和面板 B 没有父子传值，为什么点击 A 的按钮后 B 也会更新？
+- [U2] `double` 为什么应该基于 `count` 计算，而不是在 `increment` 里手动给它加一？

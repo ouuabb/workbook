@@ -29,7 +29,13 @@ npm run ex -- vue3-core v3-composable-timing
 - 初始显示 `ticks：0`，之后每秒加 `1`。
 - 隐藏、显示面板时控制台不再出现 `onUnmounted is called when there is no active component instance` 之类的警告。
 - 隐藏面板时控制台打印 `[useTicker] 已清理定时器`，重新显示后面板从 `0` 重新计数。
-- 能解释为什么放进 `onMounted` 后定时器仍然在走、但清理没有注册。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么把 `useTicker()` 放进 `onMounted` 后，定时器仍在走但清理没有注册？
+- [U2] 为什么在 composable 内部使用生命周期钩子，要求调用时机在 setup 顶层同步？
 
 ## 你可以先看
 

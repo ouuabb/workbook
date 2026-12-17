@@ -36,6 +36,13 @@ npm run ex -- vue2-core vue2-interpolation-text
 - `summary` 以纯文本显示；`rawHtml` 中的 `<strong>` 被解析成加粗文本。
 - 切换 `loading` 后，三目表达式显示的文字随之变化。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么不能把 `url` 直接写在 `href="{{ url }}"` 里，而要改用 `v-bind`？
+- [U2] `v-text` 和 `v-html` 在渲染 `summary` 与 `rawHtml` 时有什么区别？为什么用户输入不能直接用 `v-html`？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

@@ -26,6 +26,13 @@ npm run ex -- vue3-core v3-watcheffect-vs-watch
 - [ ] 输入 URL 后 preview 变为「GET ...」，watch 不会在建立时执行
 - [ ] 修改 URL 后 log 记录旧值到新值的变化
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 首屏为什么 `preview` 有值而 `log` 为空？
+- [U2] 为什么 `preview` 不需要显式写监听源，而 `log` 需要？
+
 ## 你可以先看
 
 - 回看知识卡《watchEffect 与 watch 的区别》的「概念」「最小示例」与「边界与常见错误」

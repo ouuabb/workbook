@@ -33,3 +33,11 @@ npm run ex -- vue-router3 router3-scroll-behavior-keepalive
 - 从首页滚动到下方“第二部分”后点击锚点链接，页面滚动到该标题并保留 80px 偏移。
 - 进入长页面并滚动后点击浏览器后退，再前进，滚动位置被恢复。
 - 普通点击进入长页面时页面回到顶部。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `scrollBehavior` 要先判断 `savedPosition`，再判断 `to.hash`？
+- [U2] 单页路由切换没有整页刷新，为什么还需要在 `scrollBehavior` 中为普通导航返回 `{ x: 0, y: 0 }`？
+- [U3] 本练习没有把 `<router-view>` 包进 `<keep-alive>` 或 `<transition>`，为什么仍需要理解它们对滚动的影响？

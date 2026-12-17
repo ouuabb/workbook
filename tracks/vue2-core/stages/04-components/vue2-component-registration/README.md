@@ -28,7 +28,13 @@ npm run ex -- vue2-core vue2-component-registration
 
 - `main.js` 里有全局注册代码，`App.vue` 的 `components` 里有 `MyLayout`。
 - 页面显示布局标题、说明和两个按钮。
-- 你能说明全局注册与局部注册各自的作用范围。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `App.vue` 的 `components` 里只声明了 `MyLayout`，为什么模板里直接写 `<AppButton>` 仍然可用？
+- [U2] 如果 `MyLayout.vue` 自己注册了一个只给它内部使用的小组件，`App.vue` 模板里能直接使用那个小组件吗？
 
 ## 你可以先看
 

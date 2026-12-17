@@ -28,7 +28,13 @@ npm run ex -- vue3-core v3-attrs-non-reactive
 
 - 未声明 prop 时，切换 size 后 computed 读数不变化，模板直接读取会变化。
 - 声明 prop 并让 computed 读取 props.size 后，切换 size 时两个读数都变化。
-- 能解释为什么 attrs 不是响应式对象。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么把 `attrs.size` 放进 `computed` 后，`size` 变了 computed 读数却不更新？
+- [U2] 为什么声明成 prop 后让 computed 读取 `props.size` 就能随父组件更新？
 
 ## 你可以先看
 

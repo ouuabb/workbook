@@ -28,7 +28,13 @@ npm run ex -- vue3-core v3-computed-basics
 
 - 切到 `GET` 时徽章文字为 `GET`、颜色为绿色；切到 `POST` 时文字为 `POST`、颜色为橙色。
 - 切到 `DELETE` 时文字为 `DELETE`、颜色为红色。
-- 能解释为什么模板里写 `tone` 而不是 `tone()`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么模板里写 `tone` 而不是 `tone()`？
+- [U2] `tone` 和 `label` 如何随 `method` 自动变化？
 
 ## 你可以先看
 

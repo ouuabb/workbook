@@ -29,3 +29,10 @@ npm run ex -- pinia install-create-pinia
 
 - 页面先提示“尚未安装 Pinia”；补全入口后显示“当前主题：light（深色：否）”。
 - 点击“切换主题”，主题在 `light` 与 `dark` 之间切换，深色状态同步变化。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么必须在挂载前执行 `app.use(pinia)`，页面才不会停在“尚未安装 Pinia”？
+- [U2] `toggleTheme` 修改 `theme` 后，`isDark` 为什么不需要在 action 里手动更新？

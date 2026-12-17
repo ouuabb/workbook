@@ -35,7 +35,13 @@ npm run ex -- vue2-core vue2-request-mixin-url
 - 把 `keyword` 输入框清空后，`keyword=` 这一项也被过滤掉，只剩 `?page=2`。
 - “已有 ? 的地址”为 `https://api.example.com/search?type=post&page=1`，使用 `&` 追加。
 - “未命中的变量”为 `https://api.example.com/users/{{missing}}`，占位符原样保留。
-- 能解释为什么 query 值必须编码，以及 `beforeDestroy` 里为什么要调用 `cancelRequest`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 query 参数的键和值都必须用 `encodeURIComponent` 编码？
+- [U2] `requestRunner` 的 `beforeDestroy` 为什么要调用 `cancelRequest`？
 
 ## 你可以先看
 

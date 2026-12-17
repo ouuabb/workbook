@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-define-props-runtime
 - `tone` 为 `danger` 时，页面仍能渲染，但控制台出现 validator 警告。
 - 不传 `rows` 时，子组件显示空列表而不是报错。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `rows` 的默认值必须写成工厂函数 `() => []`，而不能直接写 `[]`？
+- [U2] `tone` 传入 `danger` 时 validator 返回 false，为什么页面仍能渲染且不中断？
+
 ## 你可以先看
 
 - `src/components/InfoPanel.vue` 的 `TODO`。

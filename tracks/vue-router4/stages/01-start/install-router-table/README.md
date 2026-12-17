@@ -32,3 +32,10 @@ npm run ex -- vue-router4 install-router-table
 
 - 访问 `/` 显示 HomeView，访问 `/about` 显示 AboutView，页面顶部的“当前路由”随之变化。
 - 导航栏点击“关于”后，页面显示 `name: about`，`matched.length` 为 1。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 路由表 `routes` 已经在文件里定义，但 `createRouter` 的 `routes` 传入空数组时为什么两个地址都匹配不到组件？
+- [U2] 为什么访问 `/about` 时 `matched.length` 是 1，而不是 2？

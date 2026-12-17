@@ -29,7 +29,13 @@ npm run ex -- vue3-core v3-composable-basics
 - 初始 `count` 是 `0`，`double` 是 `0`。
 - 点击“加 2”后 `count` 变为 `2`，`double` 变为 `4`。
 - 组件里只调用一次 `useCounter(2)`，解构后模板无需写 `.value`。
-- 能说明为什么返回普通对象里的 ref，而不是直接返回 `reactive` 再解构。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `useCounter` 返回普通对象里的 ref，组件解构后在模板里仍不用写 `.value`？
+- [U2] 为什么 `double` 应由 `computed` 从 `count` 派生，而不是在 `inc()` 里手动同步两个变量？
 
 ## 你可以先看
 

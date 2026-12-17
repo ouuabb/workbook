@@ -32,6 +32,13 @@ npm run ex -- vue3-core v3-sfc-three-blocks
 - `src/StatLabel.vue` 有三块结构，`script setup` 中没有 `return`，`defineProps` 没有 import。
 - 检查元素，`<p class="stat-badge is-up">` 上带有本组件的 `data-v-*` 属性。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `<script setup>` 中不能写 `return`，也不应该从 `vue` 导入 `defineProps`？
+- [U2] 为什么加上 `<style scoped>` 后只有本组件的 `.is-up`/`.is-zero` 生效，元素上还出现 `data-v-*`？
+
 ## 你可以先看
 
 - `src/StatLabel.vue` 的 `TODO` 注释和 `src/App.vue`。

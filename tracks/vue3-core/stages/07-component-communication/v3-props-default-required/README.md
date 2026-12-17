@@ -29,6 +29,13 @@ npm run ex -- vue3-core v3-props-default-required
 - 漏传 title 的实例在控制台出现 required 警告。
 - 不传 tone/rows 的实例显示 default 和空列表。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么漏传必填的 `title` 时页面仍能渲染，但控制台出现警告？
+- [U2] 为什么 `rows` 的默认值要用工厂函数，而 `dense` 可以直接默认 `false`？
+
 ## 你可以先看
 
 - `src/components/InfoPanel.vue` 的 `TODO`。

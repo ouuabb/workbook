@@ -28,3 +28,11 @@
 - 页面顶部显示根 state 的 appName（Vuex 2.1 练习）。
 - 页面显示购物车 items 列表（苹果、香蕉）以及 itemCount 为 2。
 - 点击“往购物车添加商品”后 items 列表多出一项，itemCount 自动加 1。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `mapState('cart', ['items'])` 和 `mapState('cart', { itemCount: (state) => state.items.length })` 两种写法分别解决什么问题？
+- [U2] 为什么在 `cart` 模块里映射并添加商品后，`itemCount` 会自动变化？
+- [U3] 为什么根 state 的 `appName` 和 `cart` 模块的 state 在映射时要写不同的命名空间参数？

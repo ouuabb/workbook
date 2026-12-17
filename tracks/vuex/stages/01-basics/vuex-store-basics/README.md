@@ -28,3 +28,11 @@
 - 页面初始显示 count 为 0、double 为 0。
 - 点击“同步 +1”后 count 加 1，double 变成 count 的 2 倍。
 - 点击“异步 +1”后约 300ms count 加 1，double 同步变化。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么练习要求 `count` 只能通过 `increment` mutation 修改，而不是在 action 或组件里直接改 `state.count`？
+- [U2] `actions.incrementAsync` 和 `mutations.increment` 的分工是什么，为什么把延时放在 action 里？
+- [U3] 页面上的 `double` 为什么应该写成 getter 而不是在 state 里再维护一份字段？

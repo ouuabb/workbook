@@ -30,6 +30,15 @@ npm run ex -- vue2-core vue2-prop-readonly-emit
 - 修改草稿但未保存时，父组件“最新值”不变；保存后才变化。
 - 父组件传入新的 `value` 后，子组件草稿会自动重置为最新值。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么子组件编辑对象 prop 前要先深拷贝出一份 `localRows` 草稿？
+- [U2] 为什么 `save()` 回传时还要再拷贝一份对象，而不是直接 `$emit('input', this.localRows)`？
+- [U3] `watch.value` 为什么要设置 `immediate: true`？不设置会出现什么现象？
+- [U4] 父组件重新传入新的 `value` 对象时，子组件草稿如何保持同步？
+
 ## 你可以先看
 
 - `src/App.vue`

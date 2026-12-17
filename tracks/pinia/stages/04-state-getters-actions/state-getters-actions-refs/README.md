@@ -28,3 +28,10 @@ npm run ex -- pinia state-getters-actions-refs
 
 - 页面初始显示 `count = 0`、`double = 0`。
 - 点击“加一”后页面上的 `count` 变为 1、`double` 变为 2，而不是停在 0。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么写成 `const { count, double } = store` 后，点击按钮页面仍显示 0？
+- [U2] 为什么 count 与 double 要用 `storeToRefs`，而 increment 直接从 store 调用？

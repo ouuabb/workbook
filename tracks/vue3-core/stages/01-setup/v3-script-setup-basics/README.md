@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-script-setup-basics
 
 - 页面初始显示 `count：0`，点击“加 1”后数字增长。
 - 源码中没有 `export default`、没有 `setup()`、没有 `return`。
-- 能说明为什么顶层声明的 `count` 和 `increment` 可以自动进入模板。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么顶层声明的 `count` 和 `increment` 可以直接在模板里使用？
+- [U2] `<script setup>` 最终还需要写 `return` 吗？它的本质是什么？
 
 ## 你可以先看
 

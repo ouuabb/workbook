@@ -36,6 +36,14 @@ npm run ex -- vue2-core vue2-class-style
 - 点击“切换紧凑”与“切换深色”后，对应的 `nav--compact`、`nav--dark` 类名出现在 DOM 的 `class` 属性上。
 - 标题文字颜色随高亮状态在 `themeColor` 与默认色之间变化。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 元素上同时写了静态 `class="nav"` 和 `:class` 时，最终 class 是覆盖还是合并？
+- [U2] 把对象语法写成 `{ isActive }` 而不是 `{ active: isActive }` 时，页面上会出现什么类名？
+- [U3] `:style="{ color: isActive ? themeColor : '' }"` 中为什么要用对象返回值而不是直接写颜色常量？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

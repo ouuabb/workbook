@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-computed-cache
 - 点击“只重渲染（不改数据）”后，重渲染计数增加，但 `formattedBody` 执行次数保持不变。
 - 把 body 改成另一段 JSON，或点击“刷新”按钮后，执行次数才加 1。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么点击“只重渲染”让组件重新渲染了，`formattedBody` 却不会重新执行？
+- [U2] 为什么 `formattedBody` 开头要显式读取 `this.refreshToken`？
+- [U3] 为什么 `JSON.parse` 要放在 `try/catch` 里，解析失败要返回 `this.body`？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

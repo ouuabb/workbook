@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-watch-deep
 - 修改变量 value 或追加变量时，`count` 持续增加，`snapshot` 同步成新的 JSON 字符串。
 - `snapshot` 始终等于 `JSON.stringify(environment.variables)`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `deep: true` 起什么作用？监听整个 `environment` 对象时不加 `deep` 会怎样？
+- [U2] 为什么 deep 回调里的 `next === previous` 是 `true`？
+- [U3] 如果只想监听 `variables[0].value`，应该怎么写 `watch` 才更省性能？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

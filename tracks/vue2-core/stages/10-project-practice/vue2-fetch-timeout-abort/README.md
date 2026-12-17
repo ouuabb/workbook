@@ -31,7 +31,13 @@ npm run ex -- vue2-core vue2-fetch-timeout-abort
 - 点击“快速请求（成功）”：状态显示“成功 200（… ms）”，结果包含 `"ok":true`、`"/api/demo"` 与 `"method":"POST"`。
 - 点击“404 响应”：状态显示失败（错误名 `Error`），结果消息包含 `HTTP 404`，说明 `response.ok` 检查生效。
 - 点击“慢请求（超时 300ms）”：约 300ms 内返回“失败：AbortError”，结果是中止错误，而不是等待 3 秒成功。
-- 能解释 fetch 遇到 404/500 为什么不会自动 reject，以及为什么 `response.json()` 之后不能再 `response.text()`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 fetch 遇到 404/500 响应不会自动 reject，需要手动检查？
+- [U2] 为什么读取 JSON 时不能先 `response.json()` 再 `response.text()`？
 
 ## 你可以先看
 

@@ -29,3 +29,10 @@ npm run ex -- pinia setup-store-boundaries
 - 页面初始显示 `count = 0`、`double = 0`，`$state` 的键只有 `count`。
 - `typeof store.$reset` 显示 `undefined`；点击“手动重置”后 `count` 回到 0。
 - 点击“加一”后 `count` 与 `double` 同步变化，普通字符串 `label` 不进入 `$state`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么普通字符串 `label` 能在页面上显示，却不进入 `store.$state`？
+- [U2] 为什么 Setup Store 上没有内置的 `$reset`，而 Options Store 有？

@@ -29,3 +29,11 @@
 - 页面显示两条任务和“已完成：1”，根 getters 总数为 2。
 - 点击“添加任务”后列表多一条未完成任务，已完成数量不变，总数变为 3。
 - 点击某条任务的“切换”后其完成状态反转，已完成数量随之加减 1，根 getters 总数不变。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `mapGetters('todos', { done: 'doneCount' })` 要带 `'todos'`，而 `mapGetters(['totalTodos'])` 不用带命名空间？
+- [U2] 为什么 `mapMutations('todos', ['TOGGLE_TODO'])` 和 `mapActions('todos', { add: 'addTodo' })` 的写法不同？
+- [U3] 点击“添加任务”和“切换”分别走的是 mutation 还是 action，为什么这里要区分？

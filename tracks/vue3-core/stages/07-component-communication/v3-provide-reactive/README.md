@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-provide-reactive
 - 普通对象与解构后的读数保持不变。
 - 点击写入按钮后控制台出现只读警告，字号不变。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `plainSettings` 和 `destructured` 在 `fontSize` 改变后不会更新？
+- [U2] 为什么 `readonly(settings)` 能让后代读取到更新，却写不进去？
+
 ## 你可以先看
 
 - `src/components/SettingsProvider.vue` 与 `SettingsPanel.vue` 的 `TODO`。

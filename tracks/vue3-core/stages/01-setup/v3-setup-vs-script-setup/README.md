@@ -26,8 +26,13 @@ npm run ex -- vue3-core v3-setup-vs-script-setup
 ## 自检
 
 - 两个组件初始都显示 `count：0`，点击各自按钮都能加 1。
-- 能说出普通 `setup()` 漏写 `return` 时模板会出现什么现象。
-- 能说出 `<script setup>` 编译后是否仍然存在 `setup()`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 普通 `setup()` 漏写 `return` 时模板会出现什么现象？
+- [U2] `<script setup>` 编译后是否仍然存在 `setup()`？
 
 ## 你可以先看
 

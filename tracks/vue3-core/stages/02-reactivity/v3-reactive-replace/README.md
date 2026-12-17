@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-reactive-replace
 
 - 页面初始显示 `theme：light`，每次点击“切换主题”都在 `light` / `dark` 间切换。
 - 点击多次后页面都持续更新。
-- 能解释为什么 `state = reactive({...})` 后模板不再跟着新对象更新。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么执行 `state = reactive({...})` 后模板不再跟着新对象更新？
+- [U2] 为什么直接修改 `state.theme` 可以持续更新？
 
 ## 你可以先看
 

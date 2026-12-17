@@ -35,3 +35,10 @@ npm run ex -- vue-router4 meta-permission-dynamic
 - 未点“添加管理员路由”时访问 `/admin` 不会被任何路由匹配（页面显示 name 未匹配）。
 - 点击“添加管理员路由”后，`hasRoute('admin')` 显示 true；未以管理员身份访问 /admin 会跳到登录页并带 redirect 参数。
 - 切换为管理员后再访问 /admin 可进入；移除管理员路由后 hasRoute 变回 false。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] AdminView 已经在 `router/index.js` 里 import 了，为什么添加路由之前 `/admin` 仍匹配不到？
+- [U2] 为什么移除管理员路由后，再访问 `/admin` 不再被守卫导向登录页，而是直接未匹配？

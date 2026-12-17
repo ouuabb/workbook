@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-bind-on
 - 鼠标悬停按钮时显示的是拼好的标题，`buttonAttrs` 里的 `data-role`、`type` 出现在 DOM 上。
 - 点击按钮后页面上的“已点击”数字增加 1。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `disabled="loading"` 与 `:disabled="loading"` 的结果有什么不同？
+- [U2] `v-bind="buttonAttrs"` 这种对象语法做了什么？
+- [U3] 同一个按钮同时写 `@click="onSend"` 与 `@keyup.enter="onSend"`，事件监听各自在什么操作下触发？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

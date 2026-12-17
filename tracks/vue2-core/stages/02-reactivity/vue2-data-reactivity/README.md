@@ -36,6 +36,14 @@ npm run ex -- vue2-core vue2-data-reactivity
 - 点“把第一项改成 POST”后，列表第一项的 method 变成 POST。
 - 点“$delete 删除 timeout”后，预览里 `timeout` 消失。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么直接写 `this.form.timeout = 30000` 后，控制台能读到值但页面预览不更新？
+- [U2] 为什么修改数组第一项要用 `this.$set(this.requests, 0, ...)`，而不是直接写 `this.requests[0].method = 'POST'`？
+- [U3] `this.$delete` 与 JavaScript 的 `delete` 运算符在删除响应式属性时有什么区别？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

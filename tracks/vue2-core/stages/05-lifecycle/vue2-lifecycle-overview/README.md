@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-lifecycle-overview
 - 修改 label 时日志按顺序追加 beforeUpdate、updated。
 - 隐藏组件时出现 beforeDestroy、destroyed；再次显示会重新经历创建阶段。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `beforeUpdate` 与 `updated` 的触发时机有什么区别？为什么 `beforeUpdate` 执行时页面上仍是旧文字？
+- [U2] 为什么隐藏探针后再显示会重新经历创建、挂载阶段，而不是只触发挂载？
+
 ## 你可以先看
 
 - `src/App.vue`

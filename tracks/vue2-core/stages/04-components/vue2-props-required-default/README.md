@@ -30,6 +30,14 @@ npm run ex -- vue2-core vue2-props-required-default
 - 没有传入 title 时页面仍能渲染，同时控制台出现 missing required prop 警告。
 - actions 的默认值写成 `() => []`，不是共享的 `[]`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么数组/对象 prop 的 `default` 要写成工厂函数 `() => []`，而不能直接写 `[]`？
+- [U2] 设置 `required: true` 的 prop 没有传入时，Vue 会怎样？页面还能渲染吗？
+- [U3] `validator` 返回 `false` 时会发生什么？它应该写成什么样的判断？
+
 ## 你可以先看
 
 - `src/App.vue`

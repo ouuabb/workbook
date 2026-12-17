@@ -26,8 +26,13 @@ npm run ex -- vue2-core vue2-entry-sfc-build
 
 - 页面显示标题“Vue 2 项目入口与 SFC 构建”，`count` 初始为 `0`，点击“加 1”后数字增长。
 - 浏览器控制台没有 `runtime-only build` 或模板编译相关的报错。
-- 能解释 `render: (h) => h(App)` 与 `template: '<App/>'` 的区别，以及为什么本练习用 `render`。
-- 能说出 Vue 2 的 `new Vue` 与 Vue 3 的 `createApp` 在入口写法上的差异。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `render: (h) => h(App)` 与 `template: '<App/>'` 有什么区别？为什么本练习要用 `render`？
+- [U2] Vue 2 的 `new Vue` 入口写法与 Vue 3 的 `createApp` 有什么主要差异？
 
 ## 你可以先看
 

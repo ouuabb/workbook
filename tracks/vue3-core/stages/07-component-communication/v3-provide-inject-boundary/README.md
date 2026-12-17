@@ -28,7 +28,13 @@ npm run ex -- vue3-core v3-provide-inject-boundary
 
 - ChildPanel 里的 GrandPanel 显示 dark 主题与紫色 accent。
 - OrphanPanel 显示 fallback 里的“未提供”主题。
-- 能说明 provide/inject 只在祖先-后代链上有效，不是全局状态。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么中间层 `ChildPanel` 不读取主题，`GrandPanel` 仍能拿到 `ThemeProvider` 提供的值？
+- [U2] 为什么 `OrphanPanel` 拿不到 Provider 的主题，只能得到 fallback？
 
 ## 你可以先看
 

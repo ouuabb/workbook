@@ -34,3 +34,10 @@ npm run ex -- vue-router4 history-deploy-fallback
 - 访问 `/old` 或 `/legacy` 显示 NewView，地址栏保持 alias 路径，`route.name` 为 `new`。
 - 访问 `/go` 后地址栏变成 `/new`，`route.name` 为 `new`。
 - 访问 `/missing/path` 显示 NotFoundView，`route.name` 为 `not-found`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `/old` 配成 alias、`/go` 配成 redirect，为什么两者的地址栏和命中 name 表现不同？
+- [U2] 为什么末尾要加 `/:pathMatch(.*)*` 的 catch-all 路由？没有它时访问 `/missing/path` 会怎样？

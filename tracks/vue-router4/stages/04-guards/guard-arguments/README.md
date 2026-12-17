@@ -34,3 +34,10 @@ npm run ex -- vue-router4 guard-arguments
 - 未登录时点“机密页 /secret”，地址跳到 `/login?redirect=/secret`，页面显示 redirect 参数。
 - 点击“切换登录状态”后再点 /secret，能进入 SecretView。
 - 已登录时访问 /login，也应该可以正常打开登录页（本练习不强制拦截）。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么未登录时要调用 `next({ name: 'login', query: { redirect: to.fullPath } })`，而不是 `next(false)` 或直接不调用 `next`？
+- [U2] `redirect` 为什么使用 `to.fullPath` 而不是 `to.path`？

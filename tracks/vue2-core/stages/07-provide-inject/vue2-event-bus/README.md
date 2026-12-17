@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-event-bus
 - 隐藏 ToastHost 后再点击通知按钮，再显示时不会出现隐藏期间积压的消息。
 - `created` 与 `beforeDestroy` 中的处理函数引用一致。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `$off` 必须传入同一个函数引用，而不是只写 `bus.$off('toast')`？
+- [U2] 为什么 ToastHost 销毁后还要取消订阅？
+
 ## 你可以先看
 
 - `src/App.vue`

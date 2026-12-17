@@ -29,6 +29,13 @@ npm run ex -- vue3-core v3-define-emits
 - 点击非法 email 按钮时，控制台出现 validator 警告，事件仍然发出。
 - 点击取消，父组件状态变为“已取消”。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么点击“提交非法 email”时控制台有 validator 警告，但父组件仍然收到了 `submit` 事件？
+- [U2] 带载荷的 `submit` 与无载荷的 `cancel` 在对象写法里分别怎么写？
+
 ## 你可以先看
 
 - `src/components/FormPanel.vue` 的 `TODO` 与三个按钮。

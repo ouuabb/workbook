@@ -32,3 +32,10 @@ npm run ex -- vue-router4 create-router-history
 
 - 访问 `/guide` 时地址栏是 `/guide`，不再有 `#`；页面显示的 `location.hash` 为空。
 - 从首页点击“指南”，URL 变化且页面显示 `history 模式`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么同样的 `/guide` 路由，用 hash 模式时地址栏是 `/#/guide`，用 history 模式时是 `/guide`？
+- [U2] 为什么改成 history 模式后 `window.location.hash` 是空的？

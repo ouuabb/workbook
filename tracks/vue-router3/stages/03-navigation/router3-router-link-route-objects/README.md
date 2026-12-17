@@ -31,3 +31,10 @@ npm run ex -- vue-router3 router3-router-link-route-objects
 - 导航区的“集合详情”使用命名路由对象且自动带上参数。
 - 点击自定义链接能切换路由不刷新整页，激活时 `<a>` 出现 `on` 类名。
 - 页面实时显示 `$route.path`、`params`、`query` 与 `matched.length`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `$router` 和 `$route` 分别是什么，职责有什么区别？
+- [U2] 为什么自定义链接要用 `custom` 和 `v-slot="{ href, navigate, isActive }"`？

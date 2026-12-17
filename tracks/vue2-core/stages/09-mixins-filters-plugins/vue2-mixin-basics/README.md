@@ -26,7 +26,13 @@ npm run ex -- vue2-core vue2-mixin-basics
 - 初始页面“当前提示”显示“（无）”，提示类型为 `info`。
 - 点击“保存并通知”后，“当前提示”变为“已保存”，提示类型变为 `success`。
 - 点击“清除提示”后，“当前提示”恢复“（无）”。
-- 能解释组件里没有定义 `toastMessage` 和 `notify`，为什么模板与方法里却可以直接使用。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `App.vue` 里并没有定义 `toastMessage`、`toastType` 和 `notify`，为什么模板和 `save()` 方法中可以直接使用？
+- [U2] `toastMixin.js` 里的 `beforeDestroy()` 调用 `this.clearToast()` 说明了 mixin 生命周期钩子的什么行为？
 
 ## 你可以先看
 

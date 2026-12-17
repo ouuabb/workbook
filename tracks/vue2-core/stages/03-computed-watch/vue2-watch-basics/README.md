@@ -36,6 +36,14 @@ npm run ex -- vue2-core vue2-watch-basics
 - 在 URL 输入框里打字，`dirty` 变为 `true`。
 - 启动临时监听后输入内容，`tempLog` 跟随变化；点击“停止临时监听”后继续输入，`tempLog` 不再变化。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `watch.requestId(nextId, previousId)` 的两个参数分别是什么？日志为什么按“旧 → 新”拼接？
+- [U2] `this.$watch` 的返回值是什么？为什么 `startTempWatch` 要把它保存到 `stopTemp`？
+- [U3] 选项式 `watch` 与在方法里手动 `this.$watch` 各适合什么场景？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

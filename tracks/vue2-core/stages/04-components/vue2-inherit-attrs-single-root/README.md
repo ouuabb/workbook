@@ -30,6 +30,15 @@ npm run ex -- vue2-core vue2-inherit-attrs-single-root
 - DevTools 里 input 拥有 id、data-testid、aria-label 和 placeholder；根元素 `div.search-wrap` 上合并了父组件传入的 `class="search-input"`。
 - 外层 wrapper 上没有重复的 id、data-testid、aria-label；撤销多根实验后控制台没有多根警告。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `class` 和 `style` 不会出现在 `$attrs` 里？`inheritAttrs: false` 对它们有影响吗？
+- [U2] `inheritAttrs: false` 与 `v-bind="$attrs"` 配合解决了什么问题？
+- [U3] Vue 2 的组件为什么只能有一个根节点？多根节点会发生什么？
+- [U4] 为什么本练习的 `v-model="keyword"` 在把 `$attrs` 绑到内部 input 后仍能工作？
+
 ## 你可以先看
 
 - `src/App.vue`

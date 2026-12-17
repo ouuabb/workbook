@@ -28,3 +28,11 @@
 - 点击“提交 mutation +1”后 count 增加，控制台打印 [mutation] increment 1。
 - 点击“绕过 mutation 直接改 state”时，开发模式下控制台出现 Vuex 严格模式报错（do not mutate vuex store state outside mutation handlers）。
 - 点击“分发 action 异步 +1”后约 300ms count 增加，并且控制台有对应 mutation 日志。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么严格模式只在开发环境开启，而不是在生产环境也一直打开？
+- [U2] 日志插件里的 `store.subscribe` 是什么时候被登记的，返回的函数有什么用？
+- [U3] 为什么“直接改 state”在严格模式下会被 Vuex 报错，而 mutation 里的修改不会？

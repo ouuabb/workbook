@@ -28,7 +28,13 @@ npm run ex -- vue3-core v3-template-ref-dom-api
 
 - 每点一次“追加一行”，列表多一行并且自动滚动到底部。
 - 页面显示的 `scrollHeight` 随行数增加而变化。
-- 能说明为什么必须等 `nextTick()` 之后才能读到新行对应的布局。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么向 `rows` 追加一行后必须等 `await nextTick()` 才能读到新行对应的 `scrollHeight`？
+- [U2] 如果不等 `nextTick` 就直接读取 `listEl.value.scrollHeight` 和设置 `scrollTop`，会看到什么？
 
 ## 你可以先看
 

@@ -29,3 +29,11 @@
 - 页面初始显示商品数量 1、byId(1) 结果为“苹果”、watch 观察到的数量为 0（初始值由 data 提供）、最近一次 action 为“无”。
 - 点击“添加商品”后商品数量加 1，byId(1) 仍为“苹果”，watch 观察到的数量变为新长度，最近一次 action 变为 addItem。
 - 离开页面时 watch 与 subscribeAction 的取消函数会被调用，不会报错。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `byId` 不能写成一个普通 getter 直接返回商品对象，而要返回一个函数？
+- [U2] `store.watch` 和 `store.subscribeAction({ after })` 各自观察什么，区别是什么？
+- [U3] 为什么页面初始 `watchedLength` 是 0，而不是 store 里实际的商品数量 1？

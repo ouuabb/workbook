@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-named-slots
 - 不传 header 时显示子组件里的后备标题与副标题，而不是空白。
 - 默认内容显示在 header 与 footer 之间。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 父组件里的 `<template #header>` 是如何对应到子组件插槽出口的？
+- [U2] 父组件中没有用具名 `template` 包裹的内容会渲染到哪个出口？
+
 ## 你可以先看
 
 - `src/components/PanelBox.vue` 的三个插槽 `TODO`。

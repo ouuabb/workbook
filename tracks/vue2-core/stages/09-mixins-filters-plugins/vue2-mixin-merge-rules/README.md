@@ -27,7 +27,13 @@ npm run ex -- vue2-core vue2-mixin-merge-rules
 - 页面初始 `source` 显示 `component`（组件 data 覆盖了 mixin 的同名键），日志顺序为：`mixin created`、`component created`。
 - 点击“切换 loading”后，`loading` 变化，并追加两条日志：先是 `mixin watch: true`，再是 `component watch: true`（两个 watcher 都执行）。
 - 点击“调用 reset”后，`loading` 变为 `false`，日志出现 `component reset`，不会出现 `mixin reset`（同名方法组件覆盖 mixin）；若点击前 `loading` 为 `true`，还会追加 `mixin watch: false`、`component watch: false`。
-- 能解释 data、生命周期、methods、watch 四类同名选项各自的合并规则。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 同名选项在 data、生命周期、methods、watch 四类中分别如何合并？
+- [U2] 为什么调用 `reset` 只看到 `component reset`，而切换 `loading` 却能看到两条同名 watch 日志？
 
 ## 你可以先看
 

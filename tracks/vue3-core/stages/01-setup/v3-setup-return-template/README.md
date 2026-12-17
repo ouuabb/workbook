@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-setup-return-template
 
 - 页面初始显示 `count：0`、`double：0`。
 - 点击“加 1”后 `count` 和 `double` 同时更新，模板里没有写 `.value`。
-- 少返回任意一个成员时能说出模板会报什么警告。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么模板里可以直接写 `count` 和 `double`，而 `setup()` 的脚本里访问它们要写 `.value`？
+- [U2] 如果 `setup()` 返回时漏掉 `double`，模板会出现什么现象？
 
 ## 你可以先看
 

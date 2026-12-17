@@ -28,7 +28,15 @@ npm run ex -- vue2-core vue2-attrs-fallthrough
 
 - placeholder 和 autocomplete 出现在内部 input 上。
 - 聚焦输入框时父组件的 focus 计数增加。
-- 知道 class/style 不会出现在 `$attrs` 里，它们始终作用于根元素。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `$attrs` 包含哪些属性？`class` 和 `style` 会不会出现在 `$attrs` 里？
+- [U2] 父组件的 `@focus="onFocus"` 为什么能作用到内部 input 上？
+- [U3] `inheritAttrs: false` 在这里起什么作用？
+- [U4] 如果子组件去掉 `v-on="$listeners"`，聚焦输入框时页面的 focus 次数会怎样？
 
 ## 你可以先看
 

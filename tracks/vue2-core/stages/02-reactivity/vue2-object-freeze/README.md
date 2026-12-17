@@ -36,6 +36,14 @@ npm run ex -- vue2-core vue2-object-freeze
 - 点击“拷贝后追加集合”后，`snapshot.collections` 里出现新集合，页面列表随之更新。
 - 拷贝出来的副本与原 `EMPTY_SNAPSHOT` 不是同一个引用，原冻结常量依然为空。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么尝试 `this.snapshot.settings.theme = 'dark'` 会得到 `TypeError`？
+- [U2] 为什么被 `Object.freeze` 冻结的对象不能被 Vue 2 观察为响应式？
+- [U3] `cloneSnapshot` 为什么要分别用 `slice()` 和 `{ ...snapshot.settings }` 拷贝，而不能直接返回 `snapshot` 或只做顶层浅拷贝？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

@@ -30,3 +30,10 @@ npm run ex -- vue-router3 router3-programmatic-named-nav
 
 - 点击“用 push 打开 c1”后地址变为 `/collections/c1?tab=info`，浏览器后退可回到首页。
 - 点击“用 replace 打开 c2”后地址变为 `/collections/c2`，后退不会回到上一个详情地址。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么这里用 `name: 'collection-detail'` 加 `params`，而不是直接拼 `/collections/c1` 字符串？
+- [U2] `push` 和 `replace` 都跳到详情页，它们对浏览器历史记录的影响有什么不同？

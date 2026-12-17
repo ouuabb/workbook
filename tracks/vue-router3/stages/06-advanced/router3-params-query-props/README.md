@@ -30,3 +30,10 @@ npm run ex -- vue-router3 router3-params-query-props
 
 - 访问 `/collections/c1/requests/r2?from=list` 时组件通过三个 props 收到 `c1`、`r2`、`list`。
 - 页面显示这些值的 `typeof` 都是 `string`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么这里用函数形式的 `props`，而不是简单的 `props: true`？
+- [U2] 为什么从地址中取出的 `collectionId`、`requestId` 和 `from` 都是字符串？

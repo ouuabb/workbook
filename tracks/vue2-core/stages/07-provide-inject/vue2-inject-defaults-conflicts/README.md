@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-inject-defaults-conflicts
 - ChildLayout 存在时 theme 为 dark，移除覆盖后为 light。
 - `app:meta` 键名带命名空间，能通过 `from` 正确映射到 `appMeta`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `theme` 显示 `dark` 而不是 App 提供的 `light`？移除 ChildLayout 的覆盖后又为什么退回 `light`？
+- [U2] 为什么对象类型的默认值要写成 `default: () => ({...})` 工厂函数，而不是直接写一个对象字面量？
+
 ## 你可以先看
 
 - `src/App.vue`

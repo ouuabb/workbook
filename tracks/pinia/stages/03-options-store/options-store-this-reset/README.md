@@ -29,3 +29,10 @@ npm run ex -- pinia options-store-this-reset
 - 页面初始显示 `count = 0`、`double = 0`、`quadruple = 0`。
 - 点击“+1”后 `count = 1`、`double = 2`、`quadruple = 4`。
 - 点击“连续两次 +1”后 `count` 增加 2；点击“$reset 重置”后三个值都回到 0。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] Options Store 的 getter/action 里，`this.double` 和 `this.add(1)` 为什么能访问同一 store 的成员？
+- [U2] 为什么 `$reset()` 能把 state 恢复到初始值，而 Setup Store 里通常没有它？

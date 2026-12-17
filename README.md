@@ -7,6 +7,7 @@
 - 两边只互相放一个稳定链接。
 - 不建综合项目、不提供参考答案、不写自动评分测试。
 - 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
+- 每节课要掌握什么，可以先看 [每节课学到什么](docs/knowledge-index.md) 快速索引。
 
 ## 当前进度
 
@@ -26,6 +27,7 @@ workbook/
   manifest/exercises.json      卡片与练习的唯一映射清单
   tracks/                      六条独立线，每条线一个 package.json
   acceptance/                  每条练习一份固定验收单
+  docs/knowledge-index.md      每节课学到什么：按知识卡“概念”段整理的快速索引
   tools/run-exercise.mjs       启动单个练习
   tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
   tools/build-index.mjs        生成 INDEX.md
@@ -54,8 +56,10 @@ tracks/vue3-core/stages/01-setup/setup-function/
 3. 打开这一题的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。
 4. 复制该 README 里的“运行”命令启动本题；每道题只有最后的练习名（slug）不同，完整命令题目 README 已写好。
 5. 打开 `src/App.vue`，只改题目要求的 `TODO`，不要改无关文件或增加依赖。
-6. 在浏览器按 README 的“自检”验证页面，再对照 `acceptance/<track>/<slug>.md`，确认必过项、约束和理解题都能满足。
+6. 在浏览器按 README 的“自检”验证页面，再用文字回答同一份 README 的“理解题”；验收时再对照 `acceptance/<track>/<slug>.md` 的必过项、约束和理解题。
 7. 在终端按 `Ctrl+C` 停掉当前服务，再开始下一题。
+
+想先知道这一节要掌握什么，可以查 [每节课学到什么](docs/knowledge-index.md)；它是按知识卡摘要整理的导读，不替代知识卡正文。
 
 卡住时先重读知识卡的最小示例和常见错误，再请评审者按验收单检查；不要跳过验收直接往下做。
 

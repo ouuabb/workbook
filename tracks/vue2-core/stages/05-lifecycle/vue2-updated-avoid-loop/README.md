@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-updated-avoid-loop
 - 控制台没有 Vue 的无限更新警告。
 - 清空结果时不会报错，`scrollTop` 操作有存在性判断。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `updated` 中修改 `autoScrolled` 后，还要在 `watch.result` 里把它重置为 `false`？
+- [U2] 为什么自动滚动逻辑放在 `updated` 而不是 `watch.result` 回调里？
+
 ## 你可以先看
 
 - `src/App.vue`

@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-multiple-v-model
 - 在“姓”输入框输入时，父组件的 lastName 回显同步更新。
 - 两个输入框不会互相覆盖。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `v-model:first="firstName"` 在子组件上对应哪个 prop 和哪个事件？
+- [U2] 为什么两个输入框要各自 emit 不同事件，而不能共用一个 `update:modelValue`？
+
 ## 你可以先看
 
 - `src/components/NameFields.vue` 的 `TODO`。

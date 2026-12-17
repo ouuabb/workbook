@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-parent-child-lifecycle-order
 - 更新文案时，父 beforeUpdate 在子 beforeUpdate 之前，子 updated 在父 updated 之前。
 - 销毁子组件时，子 beforeDestroy/destroyed 完成，父组件本身不销毁。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么挂载时父组件的 `beforeMount` 早于子组件，但父组件的 `mounted` 晚于子组件？
+- [U2] 为什么更新时父 `beforeUpdate` 在子 `beforeUpdate` 之前，而子 `updated` 在父 `updated` 之前？
+
 ## 你可以先看
 
 - `src/App.vue`

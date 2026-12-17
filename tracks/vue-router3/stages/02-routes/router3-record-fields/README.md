@@ -34,3 +34,10 @@ npm run ex -- vue-router3 router3-record-fields
 
 - 访问 `/profile/7` 时组件通过 prop 收到 `id` 并显示，页面面板中 `$route.meta.title` 显示“资料”（本练习不设置 `document.title`）。
 - 访问 `/old` 后地址栏变为 `/`；访问 `/legacy` 地址栏仍是 `/legacy`，但渲染首页。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `/old` 与 `/legacy` 最终都显示首页，为什么一个会改写地址栏、一个不会？
+- [U2] 给 `profile` 路由配置 `props: true` 后，`ProfileView` 的 `id` 是从哪里来的，这样写有什么好处？

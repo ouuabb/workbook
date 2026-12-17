@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-define-expose-boundary
 - 点击“清空”后子组件输入框内容变为空。
 - 读取内部状态得到 `undefined`，页面的读取结果显示 `undefined`（说明 `text` 没有被暴露）。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么只暴露 `focus` 和 `clear`、不暴露 `text`，能体现组件封装边界？
+- [U2] 为什么读取 `panelRef.value?.text` 得到的是 `undefined`？
+
 ## 你可以先看
 
 - `src/components/ExposePanel.vue` 的 `TODO`。

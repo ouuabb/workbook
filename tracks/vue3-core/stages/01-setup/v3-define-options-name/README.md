@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-define-options-name
 
 - 页面按钮的 DOM 上能看到 `title="透传标题"` 和 `aria-label="透传按钮"`。
 - Vue DevTools 里组件名是 `BaseButton`。
-- 能解释为什么声明了 `inheritAttrs: false` 后必须手动 `v-bind="$attrs"`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么声明了 `inheritAttrs: false` 后必须手动 `v-bind="$attrs"`？
+- [U2] `defineOptions` 是什么，需要从 `'vue'` 引入吗？
 
 ## 你可以先看
 

@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-replace-immutable
 - 点击“往草稿加一条请求”后，`draft` 预览中的 `requestIds` 每次多出一个 `"req-new"`。
 - 控制台里旧数组与旧第一项的引用都没有被改动。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么重命名后 `old === this.collections` 和 `old[0] === this.collections[0]` 都是 `false`？
+- [U2] 直接修改原对象（如 `collections[0].name = ...`）也能触发更新，为什么本练习还要求不可变更新？
+- [U3] 往草稿追加请求时为什么用对象展开加 `concat`，而不是直接 `push` 到 `requestIds`？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-reactive-deep
 
 - 页面初始显示 `name：Ada，theme：light`。
 - 点击两个按钮后，最里层的 `name` 和 `theme` 都立即更新。
-- 能说出 `state.a.b` 里的 `b` 是怎么被变成响应式的。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `state.user.profile.name` 这类嵌套属性是怎么变成响应式的？
+- [U2] 为什么直接修改最里层属性也能更新页面？
 
 ## 你可以先看
 

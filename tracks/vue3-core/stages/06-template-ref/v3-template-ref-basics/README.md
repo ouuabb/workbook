@@ -30,6 +30,13 @@ npm run ex -- vue3-core v3-template-ref-basics
 - 点击“聚焦输入框”后光标再次进入输入框。
 - `inputEl.value` 在 `onMounted` 之后能拿到真实 DOM 元素，而在 setup 顶层是 `null`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么在 `setup` 顶层读取 `inputEl.value` 得到 `null`，而在 `onMounted` 之后能拿到真实输入框？
+- [U2] 模板上的 `ref="inputEl"` 与脚本里的 `inputEl` 是如何对应的？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

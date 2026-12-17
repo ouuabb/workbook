@@ -30,3 +30,11 @@
 - 初始主题为 light（或上次保存的 dark），组件内与组件外读取到的主题一致。
 - 点击“切换主题并写入 localStorage”后两个主题显示同步切换，localStorage 中 vuex-lab:theme 的值随之更新。
 - 刷新页面后主题保持为切换后的值，不再回到默认 light。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 持久化插件为什么要在 `store.subscribe` 的回调里判断 `mutation.type === 'SET_THEME'`，而不是每次 mutation 都写 `localStorage`？
+- [U2] 刷新页面后主题为什么能恢复，而不是被重置成 `light`？
+- [U3] 为什么插件函数接收 `store` 作为参数，并且 `src/store/index.js` 里写成 `plugins: [createPersistPlugin(STORAGE_KEY)]`？

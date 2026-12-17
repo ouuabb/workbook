@@ -30,6 +30,15 @@ npm run ex -- vue2-core vue2-component-v-model
 - 子组件没有声明 `model` 时 v-model 仍按 value/input 工作。
 - 输入时父组件的 `name` 和镜像文字实时一致。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 组件上的 `v-model` 默认等价于什么写法？
+- [U2] 如果子组件把 `model` 选项改成 `{ prop: 'text', event: 'change' }`，父组件为什么仍然可以直接写 `v-model`？
+- [U3] 子组件里 `:value="value"` 和 `@input="onInput"` 分别承担什么职责？为什么不能只写其中一个？
+- [U4] 直接修改 `value` prop 实现同步为什么不可取？
+
 ## 你可以先看
 
 - `src/App.vue`

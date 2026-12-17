@@ -36,6 +36,14 @@ npm run ex -- vue2-core vue2-events-modifiers
 - 多次点击提交按钮，`onceCount` 始终只增加 1，但表单依然会提交。
 - 点击内层按钮时只有“内层”数字增加；去掉 `.stop` 时内外层同时增加。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `.prevent`、`.stop`、`.once` 三个事件修饰符分别解决什么问题？
+- [U2] 为什么按钮加了 `@click.once="trackOnce"` 后，多次点击仍然会提交表单？
+- [U3] 为什么内层按钮的点击会同时让 `outer` 和 `inner` 增加，加 `.stop` 后只有 `inner` 增加？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

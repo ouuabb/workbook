@@ -24,7 +24,13 @@ npm run ex -- vue3-core v3-lifecycle-map
 
 - [ ] 点击「挂载对照组件」时组合式日志先出现 setup 记录，随后两侧都出现 mounted 对应记录
 - [ ] 点击「卸载对照组件」时两侧都出现 beforeUnmount 对应记录
-- [ ] 组合式面板里不要出现 this，也不要手工写 beforeCreate/created 钩子
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么组合式写法里的 `setup` 对应选项式的 `created`，而不需要单独写 `beforeCreate`/`created` 钩子？
+- [U2] `onBeforeUnmount` 对应选项式生命周期里的哪个钩子？
 
 ## 你可以先看
 

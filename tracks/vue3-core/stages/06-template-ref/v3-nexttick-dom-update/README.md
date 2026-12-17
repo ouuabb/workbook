@@ -28,7 +28,13 @@ npm run ex -- vue3-core v3-nexttick-dom-update
 
 - “立刻读取”的次数比“nextTick 后读取”少 1。
 - 每次追加后，最新一行的输入框获得焦点。
-- 能解释为什么新增的 DOM 节点在下一次渲染前读不到。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么追加数据后立刻读取 `listEl.value.children.length` 还是旧值，等 `nextTick` 后才多 1？
+- [U2] 为什么聚焦最新一行的输入框也必须等到 `nextTick` 之后？
 
 ## 你可以先看
 

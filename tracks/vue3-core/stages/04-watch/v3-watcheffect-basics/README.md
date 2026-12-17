@@ -26,6 +26,13 @@ npm run ex -- vue3-core v3-watcheffect-basics
 - [ ] 输入关键字后 status 显示「搜索「xxx」，命中 0」
 - [ ] 点击 +1 后 N 随 hits 增加，无论是否有关键字
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `watchEffect` 如何自动收集依赖？
+- [U2] `watchEffect` 与 `watch` 在首次执行上有什么差异？
+
 ## 你可以先看
 
 - 回看知识卡《watchEffect 是什么》的「概念」「最小示例」与「边界与常见错误」

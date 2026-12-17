@@ -29,7 +29,13 @@ npm run ex -- vue3-core v3-ref-vs-reactive
 - 页面初始显示 `entries：A` 和 `keyword：（空）`。
 - 点击“整体替换 entries”后显示 `entries：B,C`。
 - 点击“更新 keyword”后显示 `keyword：vue`。
-- 能说出为什么 `entries` 用 `ref` 而 `filter` 用 `reactive`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `entries` 用 `ref` 而 `filter` 用 `reactive`？
+- [U2] 如果 `entries` 改用 `reactive` 数组并整体替换变量，会有什么问题？
 
 ## 你可以先看
 

@@ -26,6 +26,13 @@ npm run ex -- vue3-core v3-parent-child-order
 - [ ] 点击卸载后顺序为 父 beforeUnmount → 子 beforeUnmount → 子 unmounted → 父 unmounted
 - [ ] 每次切换前清空旧日志再观察，不要只看追加后的列表
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么父组件的 `beforeMount` 早于子组件的 `mounted`，而子组件的 `mounted` 又早于父组件的 `mounted`？
+- [U2] 卸载顺序为什么与挂载顺序相反？
+
 ## 你可以先看
 
 - 回看知识卡《父子组件挂载顺序》的「概念」「最小示例」与「边界与常见错误」

@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-provide-reactive-observable
 - `themeStore` 由 `Vue.observable` 创建，修改它的 `theme` 属性会触发依赖更新。
 - 没有直接给 inject 的值重新赋值。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么普通对象作为 `provide` 的值时主题联动不生效，而 `Vue.observable({ theme: 'light' })` 创建的对象可以？
+- [U2] 为什么切换主题要写 `themeStore.theme = ...`，而不能写 `themeStore = ...` 重新赋值？
+
 ## 你可以先看
 
 - `src/App.vue`

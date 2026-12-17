@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-cancel-request-race
 - 加载状态在最新请求结束后恢复为 false。
 - 被取消的慢请求不会弹出错误，控制台也没有未捕获的 AbortError。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么除了 `abort()` 取消旧请求，还需要序号校验？
+- [U2] 为什么捕获 `AbortError` 时只能静默忽略，并且旧请求不能更新 `loading`？
+
 ## 你可以先看
 
 - `src/App.vue`

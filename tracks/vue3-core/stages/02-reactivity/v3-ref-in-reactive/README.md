@@ -27,7 +27,13 @@ npm run ex -- vue3-core v3-ref-in-reactive
 
 - 页面初始显示 `seq：0，items：0`。
 - 点击“下一步”后 `seq` 增长，点击“加项”后 `items` 数量增长。
-- 能说出 `state.seq` 实际还是不是 ref，以及为什么可以直接加 1。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `state.seq` 实际上还是 `ref` 吗？为什么可以直接对它加 1？
+- [U2] 为什么 `addItem` 里 `state.items.push('item')` 也能触发页面更新？
 
 ## 你可以先看
 

@@ -30,6 +30,13 @@ npm run ex -- vue2-core vue2-ref-component-instance
 - 点击“回到顶部”后结果区滚动条位于顶部。
 - 父组件没有直接修改子组件的内部 data。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 在子组件标签上写 `ref="panel"`，父组件的 `this.$refs.panel` 拿到的是什么？能访问哪些东西？
+- [U2] 为什么父组件直接写 `this.$refs.panel.refreshCount += 1` 不如调用 `refresh()` 方法？
+
 ## 你可以先看
 
 - `src/App.vue`

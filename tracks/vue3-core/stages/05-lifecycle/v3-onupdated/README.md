@@ -26,6 +26,13 @@ npm run ex -- vue3-core v3-onupdated
 - [ ] 点击「加一行」后 lastHeight 与 runs 都增加
 - [ ] 修改「备注」输入框后 runs 不变，控制台没有更新循环告警
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么在 `onUpdated` 里更新 `lastHeight` 或 `runs` 之前必须先和旧值比较？
+- [U2] 修改“备注”输入框也会触发 `onUpdated`，为什么此时 `runs` 不应该增加？
+
 ## 你可以先看
 
 - 回看知识卡《onUpdated》的「概念」「最小示例」与「边界与常见错误」

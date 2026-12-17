@@ -27,7 +27,13 @@ npm run ex -- vue2-core vue2-transition-animation
 - 点击“隐藏”/“显示”，元素不是瞬间消失/出现，而是透明度渐变为 0 或 1。
 - 点击“添加一项”“移除最后一项”，列表项有进入/离开过渡；DOM 中列表容器仍是 `<ul>` 而不是默认的 `<span>`。
 - 在元素切换期间用开发者工具查看 class，能看到 `fade-enter-active`、`fade-enter-to`、`fade-leave-active`、`fade-leave-to` 等 Vue 2 类名。
-- 能解释为什么 `<transition>` 只包单个元素，以及列表项为什么必须有稳定 `key`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么单个元素用 `<transition>`，而列表要用 `<transition-group>`？列表项为什么必须有稳定 `key`？
+- [U2] 为什么还要写 `.fade-enter`/`.fade-leave-to` 为 `opacity: 0`，而不是只写 `transition`？
 
 ## 你可以先看
 

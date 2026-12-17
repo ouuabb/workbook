@@ -36,6 +36,15 @@ npm run ex -- vue2-core vue2-watch-sources
 - 修改 name 后 `changed` 变为 `true`。
 - 修改 name 或 baseUrl 时，`fnLog` 同步显示 `name|baseUrl` 的新组合。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 字符串路径监听 `'form.baseUrl'` 与函数源监听 `() => this.form.name + '|' + this.form.baseUrl` 各有什么取舍？
+- [U2] `watch` 中写方法名字符串 `'markChanged'` 代表什么？它和直接内联写 `markChanged() {}` 有什么区别？
+- [U3] 为什么 `this.$watch` 返回的取消函数要保存到 `this.stopFnWatch`，并在 `beforeDestroy` 中调用？
+- [U4] 函数源监听 `fnLog` 在初始化时会不会立即执行？它什么时候开始有值？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

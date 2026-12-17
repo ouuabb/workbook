@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-computed-basics
 - 点击“追加成功请求”后，总数与成功率立即变化，最近一条变成新加的 `/api/users/3`。
 - 成功率里的分母不是 0 时页面上不出现 `NaN`。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `computed` 中的 `totalRequests`、`successRate` 与直接写在 `data` 里的值有什么本质区别？
+- [U2] 计算成功率时为什么要先判断 `history` 是否为空？
+- [U3] 为什么 `latestRequest` 用 `this.history[0] || null`，而不是在新增时手动记录“最新一条”？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

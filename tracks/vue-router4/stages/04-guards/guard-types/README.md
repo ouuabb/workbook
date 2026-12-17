@@ -32,4 +32,10 @@ npm run ex -- vue-router4 guard-types
 
 - 点击导航后，页面“守卫日志”按 beforeEach → beforeResolve → afterEach 的顺序追加三条记录。
 - 从 `/` 到 `/about` 再返回，每次导航都追加一组三条记录。
-- 能说清 `afterEach` 里不能 return false 取消导航。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么日志顺序固定是 beforeEach → beforeResolve → afterEach？
+- [U2] 为什么不能在 `afterEach` 里通过 `return false` 取消这次导航？

@@ -35,6 +35,14 @@ npm run ex -- vue2-core vue2-writable-computed
 - 在超时输入框里输入 `5000` 后，`storeTimeout` 变成数字 `5000`（类型显示 `number`）。
 - 清空超时输入框时 `storeTimeout` 变成 `0`，而不是保留旧值或报错。
 
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `theme` 的 `set` 里不能写 `this.theme = value`，而必须写 `this.storeTheme = value`？
+- [U2] 可写计算属性的 `get` 和 `set` 分别在什么时候被调用？
+- [U3] `timeout` 的 setter 为什么写成 `this.storeTimeout = Number(value) || 0`？
+
 ## 你可以先看
 
 - `src/App.vue` 中的 `TODO` 注释。

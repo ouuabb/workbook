@@ -31,3 +31,10 @@ npm run ex -- pinia cross-store-cycle-and-flow
 - 点击“添加记录”后列表追加一条；`addEntry` 本身不自动裁剪（例如连续添加 5 条后显示 5 条）。
 - 点击“上限设为 2”后上限显示 2，组件 `watch` 调用 `history.trim(2)`，列表自动裁剪为 2 条（保留前 2 条）。
 - 点击“恢复默认上限 3”后上限回到 3（列表已不超过 3，不会被补回）；两个 store 的依赖方向始终是 history → settings。允许 `history.js` 顶层 import `useSettingsStore`，但只能在 action 内调用 `useSettingsStore()`。
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] 为什么 `useSettingsStore()` 要在 action 内按需调用，而不是在模块顶层或 store 创建时提前调用？
+- [U2] 为什么依赖方向必须是 history → settings，而不能让 settings 也导入或调用 history？

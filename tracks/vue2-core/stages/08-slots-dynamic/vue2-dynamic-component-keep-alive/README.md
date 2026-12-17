@@ -26,7 +26,14 @@ npm run ex -- vue2-core vue2-dynamic-component-keep-alive
 - 初始显示“通用设置”，在“站点名称”输入框里输入任意文字。
 - 点击“数据”切到“数据设置”，再点“通用”切回来，输入框里的文字仍然保留（说明实例被缓存）。
 - 每次切回一个设置页，其“激活次数”会加 1；被缓存组件不会重新 `mounted`，而是触发 `activated`。
-- 浏览器控制台没有关于 `Unknown custom element` 或 `include` 不匹配的警告；能说出 `include` 按组件的什么字段匹配。
+- 浏览器控制台没有关于 `Unknown custom element` 或 `include` 不匹配的警告
+
+## 理解题
+
+做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
+
+- [U1] `keep-alive` 的 `include` 按组件的什么字段匹配？为什么这里写 `['GeneralSettings', 'DataSettings']`？
+- [U2] 为什么切回设置页时触发的是 `activated` 而不是重新 `mounted`，输入内容为什么还在？
 
 ## 你可以先看
 
