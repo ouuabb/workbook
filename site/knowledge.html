@@ -54,7 +54,7 @@
           <ul class="knowledge-points">
             <li><code>setup</code> 里的 <code>this</code> 为 <code>undefined</code>，Vue 以普通函数方式调用它，不绑定调用者；单文件组件编译出的 ES 模块默认处于严格模式，普通调用下的 <code>this</code> 保持 <code>undefined</code>。</li>
             <li><code>setup</code> 执行时组件实例尚未建好，实例上的 <code>$emit</code>、<code>$attrs</code>、<code>$refs</code>、<code>$router</code> 尚未存在。</li>
-            <li>Vue 把能力放进参数和导入的函数：第一个参数是 <code>props</code>，第二个参数提供 <code>emit</code>、<code>attrs</code>、<code>slots</code>、<code>expose</code>。</li>
+            <li>Vue 调用 <code>setup</code> 函数时传入两个参数：第一个参数是 <code>props</code>，第二个参数是上下文对象，提供 <code>emit</code>、<code>attrs</code>、<code>slots</code>、<code>expose</code>。</li>
             <li>路由、store 等通过 <code>useRouter()</code>、<code>useStore()</code> 这类组合式函数获取；选项式写法里的 <code>this.$xxx</code> 在 <code>setup</code> 中由参数、组合式函数或自行创建的状态替代。</li>
           </ul>
         </article>

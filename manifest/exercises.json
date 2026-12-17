@@ -37,8 +37,8 @@
       "stage": "01-setup",
       "order": 3,
       "status": "active",
-      "cardHash": "sha256:1179caac9cf6f6c305e982de9e6eaef7a099a92eb515a2d17e02fccf8364b4d2",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:da6fc78c2126544aa4ff658ee6068aafefe215c037745a6fcaaa0f9ae9cd2681",
+      "syncedAt": "2026-12-17"
     },
     {
       "cardRid": "1599b47f-432c-4490-a323-0981418d37a1",
