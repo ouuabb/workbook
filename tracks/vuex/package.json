@@ -5,7 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "ex:vuex-store-basics": "node ../../tools/run-exercise.mjs vuex vuex-store-basics",
+    "ex:flow-strict-plugins": "node ../../tools/run-exercise.mjs vuex flow-strict-plugins",
+    "ex:state-map-state": "node ../../tools/run-exercise.mjs vuex state-map-state",
+    "ex:map-helpers-namespace": "node ../../tools/run-exercise.mjs vuex map-helpers-namespace",
+    "ex:getters-derived-state": "node ../../tools/run-exercise.mjs vuex getters-derived-state",
+    "ex:modules-dynamic-register": "node ../../tools/run-exercise.mjs vuex modules-dynamic-register",
+    "ex:mutations-actions": "node ../../tools/run-exercise.mjs vuex mutations-actions",
+    "ex:getter-args-watch-subscribe": "node ../../tools/run-exercise.mjs vuex getter-args-watch-subscribe",
+    "ex:modules-namespaced": "node ../../tools/run-exercise.mjs vuex modules-namespaced",
+    "ex:store-injection-persist": "node ../../tools/run-exercise.mjs vuex store-injection-persist",
+    "ex:component-usage": "node ../../tools/run-exercise.mjs vuex component-usage",
+    "ex:state-flow": "node ../../tools/run-exercise.mjs vuex state-flow"
   },
   "dependencies": {
     "vue": "^2.7.14",

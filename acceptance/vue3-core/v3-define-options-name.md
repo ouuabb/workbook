@@ -2,22 +2,22 @@
 
 - 练习：`vue3-core/stages/01-setup/v3-define-options-name`
 - 知识卡：VUE3-1.2.3 script setup 的组件名与 defineOptions
-- 验收版本：1
+- 验收版本：2
 
 ## 必过项
 
-- [B1] 页面按钮的 DOM 上能看到 `title="透传标题"` 和 `aria-label="透传按钮"`。
-- [B2] Vue DevTools 中该组件的名称显示为 `BaseButton`。
-- [C1] 在 `src/BaseButton.vue` 的 `<script setup>` 顶层调用 `defineOptions({ name: 'BaseButton', inheritAttrs: false })`（不 import），并在 `<button>` 上用 `v-bind="$attrs"` 透传属性；不修改 `App.vue` 中传给 `BaseButton` 的属性。
+- [B1] 页面正常渲染，按钮中显示默认插槽文字“点我”。
+- [B2] Vue DevTools 中该组件的名称显示为 `BaseButton`，而不是根据文件名推断的 `ButtonBase`。
+- [C1] 在 `src/ButtonBase.vue` 的 `<script setup>` 顶层调用 `defineOptions({ name: 'BaseButton' })`（不 import），不写 `export default`；不修改 `App.vue` 的 import 与模板结构，不引入额外依赖。
 
 ## 理解题
 
-- [U1] 为什么声明了 `inheritAttrs: false` 后必须手动 `v-bind="$attrs"`？
-  - 关键点：`inheritAttrs: false` 关闭父级属性自动落到根元素；不手动绑定 `$attrs` 时属性不会出现在任何元素上。
+- [U1] 如果 `ButtonBase.vue` 不写 `defineOptions`，组件名默认会是什么？为什么？
+  - 关键点：根据文件名 `ButtonBase.vue` 推断为 `ButtonBase`；没有 `defineOptions` 时，编译器用文件名推断组件名。
 - [U2] `defineOptions` 是什么，需要从 `'vue'` 引入吗？
   - 关键点：它是 `<script setup>` 的编译器宏，可直接在顶层使用，不需要 import。
 
 ## 不检查
 
 - 页面布局、配色、字体、按钮样式和额外装饰。
-- 本练习没有要求的其他组件选项、emits 或额外依赖。
+- 本练习没有要求的 `inheritAttrs`、`v-bind="$attrs"`、其他组件选项或额外依赖。

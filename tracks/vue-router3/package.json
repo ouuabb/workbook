@@ -5,7 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "ex:router3-setup-routes": "node ../../tools/run-exercise.mjs vue-router3 router3-setup-routes",
+    "ex:router3-record-fields": "node ../../tools/run-exercise.mjs vue-router3 router3-record-fields",
+    "ex:router3-dynamic-nested-routes": "node ../../tools/run-exercise.mjs vue-router3 router3-dynamic-nested-routes",
+    "ex:router3-named-views-reuse": "node ../../tools/run-exercise.mjs vue-router3 router3-named-views-reuse",
+    "ex:router3-programmatic-named-nav": "node ../../tools/run-exercise.mjs vue-router3 router3-programmatic-named-nav",
+    "ex:router3-router-link-route-objects": "node ../../tools/run-exercise.mjs vue-router3 router3-router-link-route-objects",
+    "ex:router3-guard-types": "node ../../tools/run-exercise.mjs vue-router3 router3-guard-types",
+    "ex:router3-guard-arguments": "node ../../tools/run-exercise.mjs vue-router3 router3-guard-arguments",
+    "ex:router3-mode-meta-scroll-404": "node ../../tools/run-exercise.mjs vue-router3 router3-mode-meta-scroll-404",
+    "ex:router3-history-base-addroutes": "node ../../tools/run-exercise.mjs vue-router3 router3-history-base-addroutes",
+    "ex:router3-params-query-props": "node ../../tools/run-exercise.mjs vue-router3 router3-params-query-props",
+    "ex:router3-scroll-behavior-keepalive": "node ../../tools/run-exercise.mjs vue-router3 router3-scroll-behavior-keepalive"
   },
   "dependencies": {
     "vue": "^2.7.16",

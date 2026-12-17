@@ -17,6 +17,7 @@ const trackTitles = {
   'vue2-core': 'Vue 2 核心',
   'vue-router3': 'Vue Router 3',
   vuex: 'Vuex',
+  javascript: 'JavaScript 核心',
 }
 const excludedNames = new Set(['node_modules', 'dist', '.vite', '.DS_Store'])
 const toolFiles = ['run-exercise.mjs', 'verify-exercises.mjs', 'build-index.mjs']
@@ -86,7 +87,7 @@ function renderReadme(track, title, entries) {
     '2. 打开 `INDEX.md`，按序号从第 1 题开始；目录名前的两位序号与这里的序号一致。',
     '3. 打开这一题的 `知识索引.md` 看核心结论，再打开 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。',
     '4. 复制该 README 里的“运行”命令启动本题，打开终端输出的地址。每道题只有最后的练习名不同，不用自己拼命令。',
-    '5. 打开 `src/App.vue`，只改题目要求的 `TODO`，不要改无关文件或增加依赖。',
+    '5. 打开本题 README 列出的 `TODO` 文件，只改题目要求的部分，不要改无关文件或增加依赖。',
     '6. 按 README 的“自检”验证页面行为，再对照 `acceptance/<track>/<slug>.md` 验收单，确认必过项、约束和理解题都能满足。',
     '7. 在终端按 `Ctrl+C` 停止当前练习，再开始下一题。',
     '',

@@ -1,5 +1,5 @@
 <script setup>
-import BaseButton from './BaseButton.vue'
+import BaseButton from './ButtonBase.vue'
 </script>
 
 <template>
@@ -8,9 +8,9 @@ import BaseButton from './BaseButton.vue'
       <p class="eyebrow">VUE3-1.2.3 · defineOptions</p>
       <h1>组件名与 defineOptions</h1>
       <p class="hint">
-        父组件传下来的 <code>title</code> 和 <code>aria-label</code> 应该出现在按钮上。
+        组件名默认来自文件名；用 <code>defineOptions</code> 声明 <code>name</code> 后，Vue DevTools 里应显示 <code>BaseButton</code>。
       </p>
-      <BaseButton title="透传标题" aria-label="透传按钮">点我</BaseButton>
+      <BaseButton>点我</BaseButton>
     </section>
   </main>
 </template>

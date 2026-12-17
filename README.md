@@ -1,4 +1,4 @@
-# Vue 单点练习
+# Workbook 单点练习
 
 每个练习只讲一个知识点，一张线上知识卡只对应一个练习目录。
 
@@ -7,7 +7,7 @@
 - 两边只互相放一个稳定链接。
 - 不建综合项目、不提供参考答案、不写自动评分测试。
 - 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
-- 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部六条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
+- 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部七条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
 
 ## 当前进度
 
@@ -19,6 +19,7 @@
 | `vue2-core` | 已完成 | `vue2-interpolation-text` |
 | `vue-router3` | 已完成 | `router3-setup-routes` |
 | `vuex` | 已完成 | `vuex-store-basics` |
+| `javascript` | 进行中 | `switch-usage` |
 
 ## 目录
 
@@ -26,7 +27,7 @@
 workbook/
   .agents/skills/workbook-knowledge-index/SKILL.md  知识索引的写作与维护规范
   manifest/exercises.json      卡片与练习的唯一映射清单
-  tracks/                      六条独立线，每条线一个 package.json；每个练习含 知识索引.md
+  tracks/                      七条独立线，每条线一个 package.json；每个练习含 知识索引.md
   acceptance/                  每条练习一份固定验收单
   tools/run-exercise.mjs       启动单个练习
   tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
@@ -34,9 +35,9 @@ workbook/
   tools/check-knowledge-index.mjs 校验全部练习的知识索引
   tools/build-knowledge-page.mjs 生成知识点索引页
   tools/build-index.mjs        生成 INDEX.md
-  tools/build-site.mjs         打包六条线的压缩包并重建知识点索引页
+  tools/build-site.mjs         打包各条线的压缩包并重建知识点索引页
   INDEX.md                     按线浏览的纯文本索引，自动生成
-  site/knowledge.html          按六条线汇总的知识点索引页，自动生成
+  site/knowledge.html          按七条线汇总的知识点索引页，自动生成
 ```
 
 一个练习长这样：
@@ -60,7 +61,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 2. 打开 `INDEX.md`，按序号从第 1 题开始。
 3. 打开这一题的 `知识索引.md`，背下本节的核心结论；再打开同一目录的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。
 4. 复制该 README 里的“运行”命令启动本题；每道题只有最后的练习名（slug）不同，完整命令题目 README 已写好。
-5. 打开 `src/App.vue`，只改题目要求的 `TODO`，不要改无关文件或增加依赖。
+5. 打开本题 README 列出的 `TODO` 文件，只改题目要求的部分，不要改无关文件或增加依赖。
 6. 在浏览器按 README 的“自检”验证页面，再用文字回答同一份 README 的“理解题”；验收时再对照 `acceptance/<track>/<slug>.md` 的必过项、约束和理解题。
 7. 在终端按 `Ctrl+C` 停掉当前服务，再开始下一题。
 
@@ -69,7 +70,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 ## 知识索引
 
 - 每个 active 练习目录有一份 `知识索引.md`，保留从线上知识卡“概念”部分提炼的核心结论，并纳入其他部分中属于主干的关键机制、区别和边界；全部用正向结论句表达，通常 3～6 条，按卡片复杂度决定。
-- 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按六条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
+- 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按七条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
 - 规范在 [.agents/skills/workbook-knowledge-index/SKILL.md](.agents/skills/workbook-knowledge-index/SKILL.md)；新增或修改练习时先按它写。
 - 检查：`npm run check:knowledge`；生成页面：`npm run build:knowledge`；整站构建会顺带生成页面。
 
@@ -88,6 +89,7 @@ npm install --prefix tracks/pinia
 npm install --prefix tracks/vue-router4
 npm install --prefix tracks/vue-router3
 npm install --prefix tracks/vuex
+npm install --prefix tracks/javascript
 ```
 
 在仓库根目录启动单个练习：
@@ -99,6 +101,7 @@ npm run ex -- pinia pinia-shared-state
 npm run ex -- vue-router4 install-router-table
 npm run ex -- vue-router3 router3-setup-routes
 npm run ex -- vuex vuex-store-basics
+npm run ex -- javascript switch-usage
 ```
 
 默认端口是 5173；需要换端口时加 `--port 5174`。
@@ -142,6 +145,6 @@ npm run verify -- --cards /path/to/cards.json
 
 ## 站点与下载包
 
-运行 `npm run build:site` 会在 `site/downloads/` 生成六条线的 zip，并重新生成 `site/knowledge.html`。每个 zip 是只含该线的迷你仓库：解压后进入对应目录，按 zip 里的 README 运行即可。
+运行 `npm run build:site` 会在 `site/downloads/` 生成各条线的 zip，并重新生成 `site/knowledge.html`。每个 zip 是只含该线的迷你仓库：解压后进入对应目录，按 zip 里的 README 运行即可。
 
 GitHub Pages：<https://ouuabb.github.io/workbook/>。推送 `main` 后，`.github/workflows/pages.yml` 会重建索引、打包、校验并发布。

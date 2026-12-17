@@ -248,7 +248,9 @@ for (const entry of manifest.exercises) {
     continue
   }
 
-  for (const file of ['README.md', 'index.html', 'src/main.js', 'src/App.vue']) {
+  const requiredFiles = ['README.md', 'index.html', 'src/main.js']
+  if (entry.track !== 'javascript') requiredFiles.push('src/App.vue')
+  for (const file of requiredFiles) {
     if (!(await exists(path.join(exerciseDir, file)))) {
       errors.push(`${label}：缺少文件 ${relativeDir}/${file}`)
     }

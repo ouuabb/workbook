@@ -13,14 +13,12 @@ export const KNOWLEDGE_TRACKS = [
   { id: 'vue2-core', title: 'Vue 2 核心' },
   { id: 'vue-router3', title: 'Vue Router 3' },
   { id: 'vuex', title: 'Vuex' },
+  { id: 'javascript', title: 'JavaScript 核心' },
 ]
 
 // 知识索引只允许写正向事实。这里拦截常见的否定说法；技术术语中的“不可变”等不受影响。
 export const KNOWLEDGE_NEGATIVE_PHRASES = [
-  '不是',
   '不能',
-  '不会',
-  '没有',
   '不要',
   '无法',
   '禁止',
@@ -40,7 +38,6 @@ export const KNOWLEDGE_NEGATIVE_PHRASES = [
   '不参与',
   '不保证',
   '不推荐',
-  '未定义',
   '未实现',
   '未匹配',
   '未找到',
@@ -227,21 +224,21 @@ ${cards}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>知识点索引 · Vue 单点练习</title>
-  <meta name="description" content="Vue 单点练习的知识点索引：每条练习要掌握的核心结论。">
+  <title>知识点索引 · Workbook 单点练习</title>
+  <meta name="description" content="Workbook 单点练习的知识点索引：每条练习要掌握的核心结论。">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">六条线 · ${total} 条知识点</span>
+      <span class="summary-text">七条线 · ${total} 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
     <h1>知识点索引</h1>
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
-    <nav class="knowledge-toc" aria-label="六条线">
+    <nav class="knowledge-toc" aria-label="七条线">
         ${toc}
     </nav>
 

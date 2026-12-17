@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>知识点索引 · Vue 单点练习</title>
-  <meta name="description" content="Vue 单点练习的知识点索引：每条练习要掌握的核心结论。">
+  <title>知识点索引 · Workbook 单点练习</title>
+  <meta name="description" content="Workbook 单点练习的知识点索引：每条练习要掌握的核心结论。">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">六条线 · 191 条知识点</span>
+      <span class="summary-text">七条线 · 192 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
     <h1>知识点索引</h1>
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
-    <nav class="knowledge-toc" aria-label="六条线">
+    <nav class="knowledge-toc" aria-label="七条线">
         <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">79</span></a>
         <a href="#vue-router4">Vue Router 4 <span class="knowledge-toc-count">16</span></a>
         <a href="#pinia">Pinia <span class="knowledge-toc-count">15</span></a>
         <a href="#vue2-core">Vue 2 核心 <span class="knowledge-toc-count">57</span></a>
         <a href="#vue-router3">Vue Router 3 <span class="knowledge-toc-count">12</span></a>
         <a href="#vuex">Vuex <span class="knowledge-toc-count">12</span></a>
+        <a href="#javascript">JavaScript 核心 <span class="knowledge-toc-count">1</span></a>
     </nav>
 
       <section class="knowledge-track" id="vue3-core">
@@ -52,7 +53,7 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/911d5532-9ba6-4713-ab0f-c28b4032fdca"><span class="knowledge-number">VUE3-1.1.3</span> setup 里的 this 为什么是 undefined</a></h3>
           <ul class="knowledge-points">
-            <li><code>setup</code> 里的 <code>this</code> 为 <code>undefined</code>，Vue 以普通函数方式调用它，不绑定调用者；单文件组件编译出的 ES 模块默认处于严格模式，普通调用下的 <code>this</code> 保持 <code>undefined</code>。</li>
+            <li>Vue 调用 <code>setup</code> 时是直接裸调用，前面没有对象接收者，所以 <code>this</code> 不会绑定到组件实例；而单文件组件按 ES 模块运行，ES 模块默认处于严格模式，普通函数调用下 <code>this</code> 就是 <code>undefined</code>。这两个条件叠加，导致 <code>setup</code> 里的 <code>this</code> 既不是组件实例，也不是 <code>window</code>，而是 <code>undefined</code>。</li>
             <li><code>setup</code> 执行时组件实例尚未建好，实例上的 <code>$emit</code>、<code>$attrs</code>、<code>$refs</code>、<code>$router</code> 尚未存在。</li>
             <li>Vue 调用 <code>setup</code> 函数时传入两个参数：第一个参数是 <code>props</code>，第二个参数是上下文对象，提供 <code>emit</code>、<code>attrs</code>、<code>slots</code>、<code>expose</code>。</li>
             <li>路由、store 等通过 <code>useRouter()</code>、<code>useStore()</code> 这类组合式函数获取；选项式写法里的 <code>this.$xxx</code> 在 <code>setup</code> 中由参数、组合式函数或自行创建的状态替代。</li>
@@ -61,7 +62,8 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/1599b47f-432c-4490-a323-0981418d37a1"><span class="knowledge-number">VUE3-1.1.4</span> setup 的返回值如何暴露给模板</a></h3>
           <ul class="knowledge-points">
-            <li><code>setup</code> 返回普通对象，Vue 把对象的键放进组件的 <code>setupState</code>，模板按名字取到对应成员。</li>
+            <li><code>setup</code> 返回普通对象，Vue 把返回对象的成员作为模板可用的数据，模板按返回对象的键名读取对应值。</li>
+            <li>模板访问未定义成员时，Vue 会给出属性未定义警告。</li>
             <li>返回对象中的 <code>ref</code> 与 <code>computed</code> 在模板里自动解包，直接写变量名；<code>setup</code> 函数体内拿到的是 Ref 对象本身，读写需要 <code>.value</code>。</li>
             <li>自动解包只发生在模板这一层，且只作用于返回对象的顶层属性。</li>
             <li>返回的函数可以直接绑定到事件，函数闭包可以访问 <code>setup</code> 里的状态。</li>
@@ -83,7 +85,7 @@
           <ul class="knowledge-points">
             <li><code>&lt;script setup&gt;</code> 与普通 <code>setup()</code> 在 <code>ref</code>、<code>computed</code>、<code>watch</code>、生命周期钩子和组合式函数上的能力等价，区别在写法与编译产物。</li>
             <li><code>&lt;script setup&gt;</code> 编译后仍然是一个 <code>setup()</code>。</li>
-            <li>普通 <code>setup()</code> 显式 <code>return</code> 一个对象，Vue 把该对象作为 <code>setupState</code> 暴露给模板。</li>
+            <li>普通 <code>setup()</code> 显式 <code>return</code> 一个对象，Vue 把返回对象的成员作为模板可用的数据，模板按返回对象的键名读取对应值；模板访问未定义成员时，Vue 会给出属性未定义警告。</li>
             <li><code>&lt;script setup&gt;</code> 的顶层绑定由编译器直接写入渲染函数作用域，模板引用更接近普通变量引用。</li>
             <li><code>&lt;script setup&gt;</code> 的组件名等选项通过 <code>defineOptions</code> 声明，导入的组件自动注册，顶层 <code>await</code> 会生成异步 setup。</li>
             <li>普通 <code>setup()</code> 写在选项对象里，可与 <code>data</code>、<code>methods</code> 等选项混用，并自行维护 <code>return</code> 列表。</li>
@@ -94,7 +96,7 @@
           <ul class="knowledge-points">
             <li><code>&lt;script setup&gt;</code> 省略 <code>export default</code> 对象，组件名由编译器根据文件名推断，<code>MyButton.vue</code> 推断为 <code>MyButton</code>，<code>index.vue</code> 取目录名或退化为 <code>Index</code>。</li>
             <li>组件名出现在 DevTools 组件树、递归自引用、<code>&lt;KeepAlive&gt;</code> 的 <code>include</code> 与 <code>exclude</code> 中。</li>
-            <li>Vue 3.3 起提供 <code>defineOptions</code> 宏，用于在 <code>&lt;script setup&gt;</code> 中声明组件选项，常用项是 <code>name</code> 和 <code>inheritAttrs</code>。</li>
+            <li>Vue 3.3 起提供 <code>defineOptions</code> 宏，用于在 <code>&lt;script setup&gt;</code> 中声明组件选项；常用它声明 <code>name</code>，覆盖编译器由文件名推断的组件名。</li>
             <li><code>defineOptions</code> 是编译期宏，无需 <code>import</code>，在组件顶层调用一次即可。</li>
             <li>组件名与路由名、模板标签名分别独立，模板中的 <code>&lt;MyButton&gt;</code> 由 <code>import</code> 的变量决定，<code>name</code> 影响调试、递归和缓存匹配。</li>
           </ul>
@@ -102,9 +104,10 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/8c06f75e-13ad-4cf2-a2b0-a1ee549827f1"><span class="knowledge-number">VUE3-2.1.1</span> ref 是什么</a></h3>
           <ul class="knowledge-points">
-            <li><code>ref</code> 是 Vue 3 的响应式容器，把任意值装进带 <code>.value</code> 属性的对象，<code>.value</code> 的读写经过 getter/setter 被依赖追踪接管。</li>
+            <li><code>ref</code> 是 Vue 3 的响应式容器，把任意值装进带 <code>.value</code> 属性的对象。</li>
+            <li>基本类型按值保存在变量绑定中，对变量的赋值不经过对象属性；Proxy 的拦截目标是对象属性。</li>
+            <li><code>ref</code> 用带 <code>.value</code> 访问器的对象包裹基本类型：读取 <code>.value</code> 时 getter 收集依赖，写入 <code>.value</code> 时 setter 触发更新，从而把值的变化转换成对象属性的变化。</li>
             <li><code>ref</code> 可以装入数字、字符串、布尔、null、对象与数组。</li>
-            <li>基本类型的赋值落在裸变量上，Proxy 以对象属性为拦截目标，<code>ref</code> 把值的变化转换成对象属性的变化。</li>
             <li>模板、<code>computed</code>、<code>watchEffect</code> 通过对象属性的变化收到通知。</li>
             <li><code>ref</code> 常用于组件里的计数器、输入框绑定值、异步请求结果以及需要整体替换的列表。</li>
           </ul>
@@ -112,7 +115,7 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/764c8dae-95aa-4a5c-bfed-123bbc8c8bf3"><span class="knowledge-number">VUE3-2.1.2</span> ref 的 .value 规则</a></h3>
           <ul class="knowledge-points">
-            <li><code>ref</code> 返回一个只有 <code>value</code> 访问器的对象，脚本里读写一律通过 <code>.value</code>，例如 <code>draftName.value = &#39;x&#39;</code>、<code>draftName.value = &#39;&#39;</code>。</li>
+            <li><code>ref</code> 返回一个带 <code>.value</code> 访问器的对象；读取 <code>.value</code> 时 getter 收集依赖，写入 <code>.value</code> 时 setter 触发更新。</li>
             <li>脚本中的 ref 始终保持对象身份，读写统一走 <code>.value</code>，值的形态保持一致。</li>
             <li>模板与 reactive 容器里的自动解包属于额外的语法糖，与脚本规则分开记忆。</li>
             <li>脚本里写 <code>.value</code>，模板顶层直接写变量名，这是区分两种场景的固定规则。</li>
@@ -121,39 +124,39 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/b0f929a8-fea1-4cf8-8fa9-e654f8c75700"><span class="knowledge-number">VUE3-2.1.3</span> ref 在模板里自动解包</a></h3>
           <ul class="knowledge-points">
-            <li>模板访问顶层 ref 时自动取 <code>.value</code>，<code>{{ count }}</code>、<code>v-model=&quot;keyword&quot;</code>、<code>@click=&quot;count++&quot;</code> 都直接写变量名。</li>
-            <li>解包发生在渲染上下文这一层：<code>&lt;script setup&gt;</code> 暴露的绑定被包成 <code>proxyRefs</code>，编译出的渲染函数对顶层变量做 <code>unref</code>。</li>
-            <li>模板顶层变量由渲染上下文解包，数据本身保持 ref 结构。</li>
-            <li><code>items[0]</code>、<code>form.count</code> 和函数返回对象里的 ref 属于成员访问路径，模板中通过 <code>.value</code> 读取。</li>
+            <li>模板会自动解包渲染上下文里的顶层 ref：在插值、指令和事件表达式中直接使用这个绑定，读写的就是它 <code>.value</code> 中的值，写法上省去 <code>.value</code>。</li>
+            <li>自动解包只覆盖模板的顶层绑定；脚本中的 ref 仍是对象本身，读写要走 <code>.value</code>，数据本身始终保持 ref 结构。</li>
+            <li>数组元素、普通对象属性以及函数返回的普通对象里的 ref 仍按成员路径使用，模板中访问这些成员时要写 <code>.value</code>。</li>
+            <li>reactive 对象属性上的 ref 由 reactive 的读写代理自动解包，这和模板对顶层绑定的解包是两套机制。</li>
           </ul>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ee13e6f8-2670-4d81-b335-7983058bf677"><span class="knowledge-number">VUE3-2.1.4</span> ref 放对象时内部发生什么</a></h3>
           <ul class="knowledge-points">
-            <li><code>ref(obj)</code> 把对象交给 <code>reactive</code> 处理，<code>.value</code> 里存的是 reactive 返回的代理对象，原对象保留。</li>
-            <li>ref 装对象时同时具备 <code>.value</code> 整体替换与内部属性深层追踪两种能力。</li>
-            <li>深层修改 <code>draft.value.params.push(...)</code> 与整体替换 <code>draft.value = next</code> 都能触发更新。</li>
-            <li><code>draft.value</code> 与原对象引用不同，依赖比较、缓存与序列化使用代理这一侧。</li>
+            <li><code>ref</code> 装对象时会把对象交给 <code>reactive</code> 处理，<code>.value</code> 中保存的是 reactive 返回的代理对象，原对象保留。</li>
+            <li><code>ref</code> 装对象时同时具备 <code>.value</code> 整体替换与内部属性深层追踪两种能力：替换 <code>.value</code> 会触发 ref 的 setter，修改 <code>.value</code> 所指对象的内部属性会经过 reactive 的深层代理触发依赖，两者都会通知渲染更新。</li>
+            <li><code>.value</code> 返回的响应式代理与原始对象引用不同；响应式读写和依赖收集都发生在代理这一侧，原始对象保持非响应式。</li>
+            <li>序列化对象数据时通过 <code>.value</code> 取出代理对象；直接序列化 ref 本身会得到它的内部结构。</li>
           </ul>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c85f8dd8-2053-4cdf-a736-ee4b8d96daa7"><span class="knowledge-number">VUE3-2.1.5</span> ref 在 reactive 里自动解包</a></h3>
           <ul class="knowledge-points">
-            <li>ref 作为 reactive 对象的属性时，该属性的读写由 reactive 的 get/set 统一接管。</li>
-            <li>读取属性时 reactive 解包 ref，写入属性时把新值写入原 ref 的 <code>.value</code>，并保留 ref 身份。</li>
-            <li><code>state.seq += 1</code> 等价于 <code>state.seq.value += 1</code>，<code>state.items.push(...)</code> 同样省略 <code>.value</code>。</li>
-            <li>从 reactive 中单独取出的 ref 按普通 ref 规则使用 <code>.value</code>。</li>
-            <li>这层设计兼顾容器内的简洁访问与跨模块、跨 hook 返回时共享同一个盒子。</li>
+            <li>把 ref 存成 reactive 对象的属性后，读取 reactive 对象的 ref 属性会直接得到 ref 的值，不用写 <code>.value</code>。</li>
+            <li>给 reactive 对象的 ref 属性赋普通值时，Vue 会把普通值写进 ref 的 <code>.value</code>，ref 对象保持不变；赋一个新的 ref 时，Vue 会用新 ref 替换旧 ref。</li>
+            <li>自动解包只对 reactive 对象的属性生效；数组元素中的 ref 不会自动解包，读取数组元素得到的是 ref 对象，仍然要写 <code>.value</code>。</li>
+            <li>从 reactive 对象解构 ref 属性时，解构结果是 ref 当前的值，不是 ref 对象；解构结果不会随着 reactive 对象上的 ref 属性被重新赋值而更新。</li>
+            <li>在把 ref 存进 reactive 对象之前另行保存的 ref 变量仍是普通 ref，脚本中读写仍要写 <code>.value</code>；通过 reactive 对象属性读取时得到的是值。自动解包只改变通过 reactive 对象属性访问时的写法，ref 对象本身不被改写。</li>
           </ul>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/811e1091-bac2-49d2-9db6-ffb328ba2775"><span class="knowledge-number">VUE3-2.2.1</span> reactive 是什么</a></h3>
           <ul class="knowledge-points">
-            <li><code>reactive(obj)</code> 接收对象、数组或集合，返回一个 Proxy。</li>
-            <li>读属性时 getter 收集依赖，写属性时 setter 派发更新，<code>state.theme = &#39;light&#39;</code> 触发模板重新渲染。</li>
-            <li>返回的代理与原对象共享同一份数据，通过代理的读写才会被追踪。</li>
-            <li>reactive 的属性直接读写，访问形式为 <code>state.theme</code>，与 ref 的 <code>.value</code> 形式不同。</li>
-            <li>reactive 适合装一组互相关联的状态；单个标量或需要整体替换的状态适合用 ref。</li>
+            <li><code>reactive</code> 的可代理目标包括对象、数组和集合。</li>
+            <li><code>reactive(obj)</code> 返回的是一个包在 <code>obj</code> 外面的 Proxy，不是复制新对象；Proxy 和原始对象 <code>obj</code> 共享同一份底层数据，任一侧读取都能看到另一侧写入的新值。</li>
+            <li>Vue 只在通过 Proxy 读写属性时经过 <code>get</code>/<code>set</code> 收集依赖和触发更新；直接修改原始对象 <code>obj</code> 会绕过 Proxy，页面不会因此刷新。</li>
+            <li><code>reactive</code> 的属性直接读写，访问形式为 <code>state.theme</code>，与 ref 的 <code>.value</code> 形式不同。</li>
+            <li><code>reactive</code> 适合装一组互相关联的状态；单个标量或需要整体替换的状态适合用 ref。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -177,19 +180,19 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/903844e4-925b-4f84-bd42-88bdacea1d59"><span class="knowledge-number">VUE3-2.2.4</span> reactive 解构为什么丢响应式</a></h3>
           <ul class="knowledge-points">
-            <li><code>const { count } = state</code> 是一次普通属性读取，代理的 getter 执行并返回当前值，局部变量此后与代理分离。</li>
-            <li>响应式依赖建立在「对代理属性的访问」上，模板绑定的是 <code>state.count</code> 这条路径。</li>
-            <li>解构得到值副本，修改 <code>state.count</code> 或局部变量 <code>count</code> 时，模板仍显示旧值。</li>
-            <li><code>toRefs(state)</code> 把每个属性包成仍指向原代理的 ref，解构后保持响应通路。</li>
+            <li>解构 reactive 对象时，被解构的属性只被读取一次，当前值赋给新的局部变量；局部变量已经脱离原对象的属性访问路径。</li>
+            <li>响应式依赖建立在对 reactive 对象属性的访问上；模板绑定解构出来的局部变量时，原对象把属性替换成新值不会驱动这段模板更新。</li>
+            <li>解构后，原对象把属性替换成新值，局部变量保持旧值；给局部变量重新赋值，也不会写回原对象。</li>
+            <li>toRefs 会把 reactive 对象的每个属性包装成仍连接到原对象的 ref；解构这些 ref 后，读写 ref 的值会回到原对象，响应式连接得以保留。</li>
           </ul>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c0d2f017-9fa4-49ca-870a-f95c6721fe8b"><span class="knowledge-number">VUE3-2.2.5</span> reactive 整体替换为什么丢响应式</a></h3>
           <ul class="knowledge-points">
-            <li>响应式依赖登记在旧代理对象上，渲染读取 <code>state.theme</code> 时 effect 挂在旧代理的 dep 集合里。</li>
-            <li><code>state = reactive({...})</code> 把变量指向新代理，新代理的 dep 集合为空，模板与函数保存的仍是旧代理。</li>
-            <li>模板绑定仍旧代理，界面停留在旧值，这条断链发生在代理、依赖、effect 三者之间。</li>
-            <li>reactive 容器用 <code>const</code> 声明，修改属性并保留同一代理；需要整体替换的对象用 <code>ref</code> 包住。</li>
+            <li>响应式依赖记在 reactive 返回的代理对象上；模板读取代理属性时，读取动作会被记录成这个代理的依赖。</li>
+            <li>把保存代理的变量换成新的 reactive 对象后，变量指向新代理；新代理没有已登记的依赖，模板此前建立的依赖仍留在旧代理上。</li>
+            <li>整体替换只是普通变量赋值，没有通过旧代理写入属性，旧代理的依赖不会收到通知，所以页面继续显示旧值。</li>
+            <li>reactive 返回的代理适合保存在不重新赋值的变量里，只修改属性；确实需要整体替换的对象用 ref 包住，通过替换 ref 保存的值通知依赖。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -214,10 +217,10 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/de5417c0-b7f5-475c-8526-0e2a4b5c082e"><span class="knowledge-number">VUE3-2.3.2</span> toRef 是什么</a></h3>
           <ul class="knowledge-points">
-            <li><code>toRef(source, key)</code> 返回转发器式的 ref，读 <code>.value</code> 等于读 <code>source[key]</code>，写 <code>.value</code> 等于写 <code>source[key]</code>，本身不产生新状态。</li>
-            <li><code>toRefs</code> 批量取全部字段，<code>toRef</code> 只取一个字段。</li>
-            <li>单个字段需要以 ref 形式交给子组件或 composable 时使用 <code>toRef</code>。</li>
-            <li>源是 reactive 对象时，得到的 ref 与源字段完全同步；源是普通对象时语法上仍可用，得到的 ref 缺少响应式依赖。</li>
+            <li><code>toRef</code> 是 Vue 提供的一个函数：把对象的某个属性变成 ref。读这个 ref 的 <code>.value</code> 就是读对象上的那个属性，写 <code>.value</code> 就是写对象上的那个属性；数据只有一份，没有复制。</li>
+            <li><code>toRef</code> 一次处理一个属性；<code>toRefs</code> 一次把对象的所有属性都变成 ref，并返回一个对象。</li>
+            <li>对象本身继续使用，但要把其中某个属性单独传给子组件或组合式函数时，用 <code>toRef</code> 保留这个属性和源对象的响应式连接。</li>
+            <li>源对象是 reactive 时，得到的 ref 和源属性保持同步；源对象是普通对象时，ref 仍可读写，但源对象本身不响应式，修改 ref 的 <code>.value</code> 不会触发页面更新。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -242,7 +245,8 @@
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/bbd0cc51-3919-4263-b22d-2ba61cc3012b"><span class="knowledge-number">VUE3-3.1.1</span> computed 是什么</a></h3>
           <ul class="knowledge-points">
             <li><code>computed(fn)</code> 返回一个只读 ref，值由 <code>fn</code> 根据依赖计算得出。</li>
-            <li>依赖变化时 computed 被标记为脏，下次读取才重新计算，同时具有响应式和惰性；<code>fn</code> 内只做纯计算。</li>
+            <li>computed 根据依赖计算并缓存结果，依赖不变时重复读取复用缓存；依赖变化时只标记需要更新，下一次读取 <code>.value</code> 时才重新计算，读取前多次依赖变化只触发一次重算。</li>
+            <li>计算函数 <code>fn</code> 只根据依赖返回结果，在其中修改其他状态或执行外部副作用会破坏纯计算语义。</li>
             <li>computed 表达派生关系，数据源头在别处，<code>fn</code> 负责换算；ref 的值由写入决定，computed 的值随依赖变化。</li>
             <li>computed 返回的是 ref，模板自动解包后直接写 <code>{{ tone }}</code>，脚本里通过 <code>.value</code> 读写。</li>
           </ul>
@@ -252,7 +256,7 @@
           <ul class="knowledge-points">
             <li>computed 带缓存，依赖不变时重复读取直接返回上次结果，<code>fn</code> 保持上次的计算结果。</li>
             <li>普通函数在 methods 或模板里直接调用时，每次重渲染都执行一遍。</li>
-            <li>缓存失效条件是依赖版本变化，与时间无关；依赖变化后下次读取重新计算。</li>
+            <li>computed 没有过期时间，不会到点自动重算；它读取的响应式数据变化后，下一次读取时才重新计算。</li>
             <li>过滤、排序、格式化 JSON 这类昂贵计算放在 computed 里只算一次。</li>
           </ul>
         </article>
@@ -552,7 +556,7 @@
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ae80bbf1-ef22-4cea-9068-d061ee35ffee"><span class="knowledge-number">VUE3-7.2.1</span> 自定义事件是什么</a></h3>
           <ul class="knowledge-points">
             <li>自定义事件是子组件向父组件汇报变化的通知通道：子组件负责说明发生了什么，父组件接到后决定状态如何变化，与 DOM 的 click 事件一样属于通知机制。</li>
-            <li>Vue 3 用 <code>defineEmits</code> 显式声明事件名与载荷，父级写 <code>@change</code> 监听，子级用返回的 <code>emit</code> 函数触发。</li>
+            <li>Vue 3 用 <code>defineEmits</code> 或 Options API 的 <code>emits</code> 选项（如 <code>emits: [&#39;change&#39;]</code>）声明事件名与载荷，父级在使用子组件时写 <code>@change</code> 监听，子级用返回的 <code>emit</code> 函数触发。</li>
             <li>事件触发后由父组件的监听器决定状态变化，缺少对应监听器时状态保持原样。</li>
             <li>事件名在模板里使用 kebab-case，在脚本里使用 camelCase，编译后相互对应；事件载荷为对象时父子共享同一引用。</li>
           </ul>
@@ -1962,6 +1966,24 @@
             <li><code>environments</code> 模块的 <code>SET_ACTIVE</code> 同步每个环境的 active 标记与 <code>activeId</code>，<code>REMOVE_ENVIRONMENT</code> 删除当前激活项时切换到第一个；<code>settings</code> 模块的 <code>createSettingsState</code> 与 <code>SET_SETTINGS</code> 把 <code>timeoutMs</code> 归一到 1000–60000、<code>historyLimit</code> 归一到 5–500。</li>
             <li>持久化插件订阅 mutation，把四个模块写入 localStorage，刷新时由 <code>createStore()</code> 的 <code>hydrateState()</code> 恢复；导入/导出把四模块导出为 JSON，导入时深拷贝并逐模块 <code>commit(&#39;…/REPLACE_STATE&#39;, data)</code>。</li>
             <li>路由守卫从 store 校验集合与请求的存在性，缺失时通过 <code>next({ name: &#39;not-found&#39;, query: { from, reason } })</code> 配合 <code>*</code> 通配生成 404；组件从 store 读数据并用 <code>$router.push</code> 跳转详情，参数变化通过 <code>watch</code> 重载草稿。</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="knowledge-track" id="javascript">
+        <div class="knowledge-track-head">
+          <h2>JavaScript 核心</h2>
+          <span class="knowledge-track-count">1 条</span>
+        </div>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/15254b0f-094d-41e2-b6b6-1963d3209252"><span class="knowledge-number">JAVASCRIPT-1.1.1</span> switch 的使用</a></h3>
+          <ul class="knowledge-points">
+            <li><code>switch</code> 对括号内表达式求值一次，再按从上到下的顺序用严格相等 <code>===</code> 比较各个 <code>case</code>，从第一个匹配项后开始执行。</li>
+            <li><code>case</code> 是进入分支的标签；执行从匹配处向下继续，直到 <code>break</code>、<code>return</code>、<code>throw</code> 或循环中的 <code>continue</code>，省略 <code>break</code> 时多个 <code>case</code> 共用一段代码。</li>
+            <li>所有 <code>case</code> 都没匹配时执行 <code>default</code>；严格相等不做类型转换，字符串 <code>&#39;3&#39;</code> 与数字 <code>3</code> 属于不同类型。</li>
+            <li><code>switch</code> 适合对离散固定值做分派；范围判断、大小比较和复合条件使用 <code>if...else</code>；各 <code>case</code> 共享块级作用域，需要独立临时变量时用花括号包住分支。</li>
+            <li><code>break</code> 结束最近的 <code>switch</code> 或循环；<code>continue</code> 结束循环当前一轮，只能出现在循环体内，循环中的 <code>switch</code> 使用 <code>continue</code> 时进入下一轮循环；<code>return</code> 结束当前函数并返回值。</li>
+            <li><code>throw</code> 抛出异常并把执行交给最近的 <code>catch</code> 或调用方，异常处理独立于正常分支分派。</li>
           </ul>
         </article>
       </section>

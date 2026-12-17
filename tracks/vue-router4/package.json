@@ -5,7 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "ex:install-router-table": "node ../../tools/run-exercise.mjs vue-router4 install-router-table",
+    "ex:create-router-history": "node ../../tools/run-exercise.mjs vue-router4 create-router-history",
+    "ex:dynamic-nested-routes": "node ../../tools/run-exercise.mjs vue-router4 dynamic-nested-routes",
+    "ex:route-record-fields": "node ../../tools/run-exercise.mjs vue-router4 route-record-fields",
+    "ex:named-views-slots-meta": "node ../../tools/run-exercise.mjs vue-router4 named-views-slots-meta",
+    "ex:programmatic-lazy-loading": "node ../../tools/run-exercise.mjs vue-router4 programmatic-lazy-loading",
+    "ex:router-link-and-view": "node ../../tools/run-exercise.mjs vue-router4 router-link-and-view",
+    "ex:guard-types": "node ../../tools/run-exercise.mjs vue-router4 guard-types",
+    "ex:guard-arguments": "node ../../tools/run-exercise.mjs vue-router4 guard-arguments",
+    "ex:in-component-guards": "node ../../tools/run-exercise.mjs vue-router4 in-component-guards",
+    "ex:meta-scroll-404": "node ../../tools/run-exercise.mjs vue-router4 meta-scroll-404",
+    "ex:meta-permission-dynamic": "node ../../tools/run-exercise.mjs vue-router4 meta-permission-dynamic",
+    "ex:scroll-behavior": "node ../../tools/run-exercise.mjs vue-router4 scroll-behavior",
+    "ex:route-params-props": "node ../../tools/run-exercise.mjs vue-router4 route-params-props",
+    "ex:router-route-objects": "node ../../tools/run-exercise.mjs vue-router4 router-route-objects",
+    "ex:history-deploy-fallback": "node ../../tools/run-exercise.mjs vue-router4 history-deploy-fallback"
   },
   "dependencies": {
     "vue": "^3.5.13",

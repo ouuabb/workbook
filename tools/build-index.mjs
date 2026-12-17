@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const manifest = JSON.parse(await readFile(path.join(repoRoot, 'manifest', 'exercises.json'), 'utf8'))
 
-const trackOrder = ['vue3-core', 'vue-router4', 'pinia', 'vue2-core', 'vue-router3', 'vuex']
+const trackOrder = ['vue3-core', 'vue-router4', 'pinia', 'vue2-core', 'vue-router3', 'vuex', 'javascript']
 const orderedTracks = [
   ...trackOrder,
   ...manifest.exercises.map((entry) => entry.track).filter((track) => !trackOrder.includes(track)),

@@ -39,3 +39,4 @@ npm run ex -- vue3-core v3-setup-this-undefined
 
 - `src/App.vue` 的 `TODO` 注释。
 - 对应知识卡的“概念”和“最小示例”部分。
+- 本题的 `emits` / `emit` 只用于演示 `setup` 的第二个参数；自定义事件的声明、父组件监听和“没有监听器就没有接收者”的规则见 VUE3-7.2.1、VUE3-7.2.2。

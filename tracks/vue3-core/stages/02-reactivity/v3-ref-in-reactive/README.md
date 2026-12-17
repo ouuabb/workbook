@@ -4,7 +4,7 @@
 
 ## 目标
 
-把 ref 放进 `reactive` 对象的属性后，像普通属性一样读写，观察自动解包。
+观察 ref 作为 reactive 对象属性和数组元素时的区别，验证自动解包、普通值写入、新 ref 替换和解构快照。
 
 ## 运行
 
@@ -19,21 +19,29 @@ npm run ex -- vue3-core v3-ref-in-reactive
 
 ## 任务
 
-1. 把 `state` 里的 `seq` 改成 `ref(0)`。
-2. 实现 `next`：直接用 `state.seq += 1`，不要写 `state.seq.value`。
-3. 保持 `addItem` 不变，观察 `state.items` 的响应式更新。
+1. 把 `state.seq` 初始化为外部定义的 `seq`，把 `state.boxed` 初始化为 `[boxed]`。
+2. 实现 `next`：直接写 `state.seq += 1`。
+3. 实现 `setPlain`：给 `state.seq` 赋普通值 `10`。
+4. 实现 `replaceRef`：给 `state.seq` 赋一个新的 `ref(20)`。
+5. 实现 `bumpBoxed`：通过 `state.boxed[0].value` 把数组元素里的 ref 加 1。
 
 ## 自检
 
-- 页面初始显示 `seq：0，items：0`。
-- 点击“下一步”后 `seq` 增长，点击“加项”后 `items` 数量增长。
+按顺序操作，观察四行显示：
+
+- 初始：`state.seq` 为 0，`seq.value` 为 0，`snapshot` 为 0，`boxed[0].value` 为 0。
+- 点“下一步”：`state.seq` 和 `seq.value` 都变成 1，`snapshot` 仍为 0。
+- 点“赋普通值 10”：`state.seq` 和 `seq.value` 都变成 10，`snapshot` 仍为 0。
+- 点“换成新 ref(20)”：`state.seq` 变成 20，`seq.value` 保持 10，`snapshot` 仍为 0。
+- 点“数组 ref 加 1”：`boxed[0].value` 变成 1。
 
 ## 理解题
 
 做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
 
-- [U1] `state.seq` 实际上还是 `ref` 吗？为什么可以直接对它加 1？
-- [U2] 为什么 `addItem` 里 `state.items.push('item')` 也能触发页面更新？
+- [U1] 为什么 `state.seq = 10` 后外部 `seq.value` 也变成 10，而 `state.seq = ref(20)` 后外部 `seq.value` 保持 10？
+- [U2] 为什么 `state.boxed[0] += 1` 不能正确更新，必须通过 `state.boxed[0].value`？
+- [U3] 为什么 `snapshot` 不会随着 `state.seq` 后续被替换而更新？
 
 ## 你可以先看
 

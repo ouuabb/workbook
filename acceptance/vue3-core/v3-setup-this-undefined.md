@@ -2,7 +2,7 @@
 
 - 练习：`vue3-core/stages/01-setup/v3-setup-this-undefined`
 - 知识卡：VUE3-1.1.3 setup 里的 this 为什么是 undefined
-- 验收版本：1
+- 验收版本：2
 
 ## 必过项
 
@@ -13,7 +13,7 @@
 ## 理解题
 
 - [U1] 为什么 `setup` 里的 `this` 是 `undefined`？
-  - 关键点：`setup` 以普通函数方式调用，组件实例尚未建立，也没有把 `this` 绑定到实例。
+  - 关键点：`setup` 以普通函数方式调用，没有把 `this` 绑定到组件实例；单文件组件编译后的代码处于严格模式，普通调用下的 `this` 保持 `undefined`，不指向全局对象；此时组件对外实例尚未建立。
 - [U2] `setup` 里拿不到 `this.$emit` 时，应该从哪里拿到 `emit`？
   - 关键点：从 `setup` 的第二个参数解构 `emit`；`this` 为 `undefined` 无法访问实例方法。
 

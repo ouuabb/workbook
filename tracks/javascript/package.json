@@ -1,0 +1,14 @@
+{
+  "name": "workbook-javascript",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "ex:switch-usage": "node ../../tools/run-exercise.mjs javascript switch-usage"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

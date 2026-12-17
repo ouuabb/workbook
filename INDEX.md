@@ -2,7 +2,7 @@
 
 > 自动生成，不要手改；运行 `npm run index` 重新生成。
 
-当前共 191 个 active 练习。
+当前共 192 个 active 练习。
 
 ## vue3-core
 
@@ -224,4 +224,10 @@
 | 189 | [VUEX-5.2 store 与 Vue 实例配合、this.$store、store 注入、组件外使用与持久化](https://cordis.234.wiki/cards/1d6079bf-7385-403d-8109-3779c2914963) | 05-modules-store | [store-injection-persist](tracks/vuex/stages/05-modules-store/store-injection-persist/README.md) |
 | 190 | [VUEX-6.1 组件里怎么用 Vuex](https://cordis.234.wiki/cards/bdcd3cab-4f55-4381-b801-da8f9e16259d) | 06-components-flow | [component-usage](tracks/vuex/stages/06-components-flow/component-usage/README.md) |
 | 191 | [VUEX-6.2 项目状态流](https://cordis.234.wiki/cards/35ae2633-4ffd-40fb-a5c2-6499cdb58d24) | 06-components-flow | [state-flow](tracks/vuex/stages/06-components-flow/state-flow/README.md) |
+
+## javascript
+
+| 序号 | 知识卡 | 阶段 | 练习 |
+| --- | --- | --- | --- |
+| 192 | [JAVASCRIPT-1.1.1 switch 的使用](https://cordis.234.wiki/cards/15254b0f-094d-41e2-b6b6-1963d3209252) | 01-basics | [switch-usage](tracks/javascript/stages/01-basics/switch-usage/README.md) |
 

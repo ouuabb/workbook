@@ -5,7 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "ex:pinia-shared-state": "node ../../tools/run-exercise.mjs pinia pinia-shared-state",
+    "ex:install-create-pinia": "node ../../tools/run-exercise.mjs pinia install-create-pinia",
+    "ex:setup-store-basics": "node ../../tools/run-exercise.mjs pinia setup-store-basics",
+    "ex:setup-store-boundaries": "node ../../tools/run-exercise.mjs pinia setup-store-boundaries",
+    "ex:options-store-basics": "node ../../tools/run-exercise.mjs pinia options-store-basics",
+    "ex:options-store-this-reset": "node ../../tools/run-exercise.mjs pinia options-store-this-reset",
+    "ex:state-getters-actions-refs": "node ../../tools/run-exercise.mjs pinia state-getters-actions-refs",
+    "ex:getters-and-helpers": "node ../../tools/run-exercise.mjs pinia getters-and-helpers",
+    "ex:store-to-refs-boundary": "node ../../tools/run-exercise.mjs pinia store-to-refs-boundary",
+    "ex:patch-and-subscribe": "node ../../tools/run-exercise.mjs pinia patch-and-subscribe",
+    "ex:subscribe-and-on-action": "node ../../tools/run-exercise.mjs pinia subscribe-and-on-action",
+    "ex:patch-state-snapshot": "node ../../tools/run-exercise.mjs pinia patch-state-snapshot",
+    "ex:plugin-and-cross-store": "node ../../tools/run-exercise.mjs pinia plugin-and-cross-store",
+    "ex:plugin-in-depth": "node ../../tools/run-exercise.mjs pinia plugin-in-depth",
+    "ex:cross-store-cycle-and-flow": "node ../../tools/run-exercise.mjs pinia cross-store-cycle-and-flow"
   },
   "dependencies": {
     "pinia": "^2.3.0",
