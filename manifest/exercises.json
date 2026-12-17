@@ -2307,6 +2307,54 @@
       "cardHash": "sha256:7932bbe8dfebed95b60a21c5e568ced005863c89541f5c658fcd073dead33549",
       "syncedAt": "2026-12-17",
       "order": 192
+    },
+    {
+      "cardRid": "325c0dfb-e079-4a57-a6c4-8e3e16bb13e2",
+      "cardNumber": "VUE3-7.3.6",
+      "cardTitle": "defineModel 是什么",
+      "slug": "v3-define-model",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 193,
+      "status": "active",
+      "cardHash": "sha256:6bb3e26173c6fdec3d82e4d70e6aad8af75b292b3d5546cbb3cc5be09df209ad",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b",
+      "cardNumber": "VUE3-11.1.1",
+      "cardTitle": "Teleport 是什么",
+      "slug": "v3-teleport",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 194,
+      "status": "active",
+      "cardHash": "sha256:f095b74c9b70134057933ba05f5bbf18ce1eea64cec2b947413c9693d7f12e81",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "0d7eec72-c525-4fdf-8e78-f068a9d6abc2",
+      "cardNumber": "VUE3-11.1.2",
+      "cardTitle": "Suspense 是什么",
+      "slug": "v3-suspense",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 195,
+      "status": "active",
+      "cardHash": "sha256:f9b00e72c7af5e77ae85c89b5c94e924796ddabceb00e1cdf2c9e415ec6dd0e4",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "b17b3277-8c07-48ea-9fa6-084eb49d3328",
+      "cardNumber": "VUE3-11.1.3",
+      "cardTitle": "KeepAlive 是什么",
+      "slug": "v3-keep-alive",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 196,
+      "status": "active",
+      "cardHash": "sha256:5e4092d9f2497a02880cfdb1b2ea67282cacf1b3f2fae221dc2ba4b998d57182",
+      "syncedAt": "2026-12-17"
     }
   ]
 }

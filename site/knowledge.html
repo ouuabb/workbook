@@ -10,7 +10,7 @@
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">七条线 · 192 条知识点</span>
+      <span class="summary-text">七条线 · 196 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
@@ -18,7 +18,7 @@
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
     <nav class="knowledge-toc" aria-label="七条线">
-        <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">79</span></a>
+        <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">83</span></a>
         <a href="#vue-router4">Vue Router 4 <span class="knowledge-toc-count">16</span></a>
         <a href="#pinia">Pinia <span class="knowledge-toc-count">15</span></a>
         <a href="#vue2-core">Vue 2 核心 <span class="knowledge-toc-count">57</span></a>
@@ -30,7 +30,7 @@
       <section class="knowledge-track" id="vue3-core">
         <div class="knowledge-track-head">
           <h2>Vue 3 核心</h2>
-          <span class="knowledge-track-count">79 条</span>
+          <span class="knowledge-track-count">83 条</span>
         </div>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3dd48e13-afdc-4c15-a1ca-7786002a6eec"><span class="knowledge-number">VUE3-1.1.1</span> setup 是什么</a></h3>
@@ -791,6 +791,48 @@
             <li><code>main.js</code> 的顺序为 <code>createApp(App)</code> 创建应用实例、<code>use(pinia)</code> 安装状态容器、<code>use(router)</code> 安装路由、<code>mount(&#39;#app&#39;)</code> 挂载。</li>
             <li>插件安装顺序由插件依赖决定：某个插件在初始化或守卫执行时读取另一个插件提供的状态时，被依赖的插件先安装；缺少这种依赖时顺序保持灵活。</li>
             <li><code>vite.config.js</code> 注册 <code>@vitejs/plugin-vue</code> 让 <code>.vue</code> 文件可编译，并常配置 <code>@</code> 指向 <code>src</code> 的 alias；环境变量通过 <code>import.meta.env</code> 读取，<code>VITE_</code> 前缀的变量暴露给客户端。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/325c0dfb-e079-4a57-a6c4-8e3e16bb13e2"><span class="knowledge-number">VUE3-7.3.6</span> defineModel 是什么</a></h3>
+          <ul class="knowledge-points">
+            <li><code>defineModel</code> 是 <code>&lt;script setup&gt;</code> 的编译宏，用于声明组件上的 <code>v-model</code>；它把对应的 prop 与 <code>update</code> 事件合并成一个可读写的 ref。</li>
+            <li><code>defineModel()</code> 默认对应 <code>modelValue</code> prop 与 <code>update:modelValue</code> 事件；<code>defineModel(&#39;title&#39;)</code> 对应 <code>title</code> prop 与 <code>update:title</code> 事件，供父组件 <code>v-model:title</code> 使用。</li>
+            <li><code>defineModel</code> 返回的 ref 与父组件传入值同步：读取 <code>.value</code> 得到当前值，修改 <code>.value</code> 会触发对应的更新事件；模板 input 可以直接 <code>v-model=&quot;model&quot;</code>。</li>
+            <li><code>defineModel</code> 的第二个参数接收 prop 选项（如 <code>type</code>、<code>default</code>、<code>required</code>），也可以传 <code>{ get, set }</code> 自定义读写；Vue 3.4 起，它是实现组件 <code>v-model</code> 的推荐写法。</li>
+            <li><code>defineModel</code> 只在 <code>&lt;script setup&gt;</code> 顶层由编译器展开，父组件继续使用 <code>v-model</code> 或 <code>v-model:参数名</code> 绑定。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b"><span class="knowledge-number">VUE3-11.1.1</span> Teleport 是什么</a></h3>
+          <ul class="knowledge-points">
+            <li><code>Teleport</code> 是 Vue 的内置组件，把子树真实 DOM 渲染到组件 DOM 树之外的指定容器，同时保留原组件的逻辑父子关系。</li>
+            <li><code>to</code> 接收 CSS 选择器或真实 DOM 元素，目标节点在 Teleport 挂载时已经存在；<code>disabled</code> 为 <code>true</code> 时内容留在原位置，为 <code>false</code> 时送往目标。</li>
+            <li>传送到同一目标的多个 Teleport 按挂载顺序追加；Vue 3.5 的 <code>defer</code> 把目标解析推迟到本轮挂载结束，目标须在同一挂载或更新周期内出现。</li>
+            <li>Teleport 的内容继续使用原组件的响应式数据、事件、provide/inject 与 scoped 样式作用域，在 Vue Devtools 中仍嵌套在原父组件下。</li>
+            <li>Teleport 的目标节点缺失时 Vue 给出警告，内容保持未渲染状态；目标可以提前放进页面，或用 <code>defer</code> 等待同一周期内渲染的目标。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/0d7eec72-c525-4fdf-8e78-f068a9d6abc2"><span class="knowledge-number">VUE3-11.1.2</span> Suspense 是什么</a></h3>
+          <ul class="knowledge-points">
+            <li><code>Suspense</code> 是 Vue 的内置组件，用来协调组件树中的异步依赖：等待期间显示 <code>fallback</code> 插槽，全部解析完成后显示 <code>default</code> 插槽。<code>Suspense</code> 当前是实验特性。</li>
+            <li><code>Suspense</code> 等待的异步依赖包括带异步 <code>setup()</code> 的组件、在 <code>&lt;script setup&gt;</code> 中使用顶层 <code>await</code> 的组件以及异步组件；等待范围覆盖整个默认插槽子树。</li>
+            <li><code>Suspense</code> 的 <code>default</code> 插槽与 <code>fallback</code> 插槽各自只接受一个直接子节点；多个异步根用一个外层元素包起来。</li>
+            <li>初始渲染在默认插槽子树中遇到异步依赖时进入挂起并显示 <code>fallback</code>；子树全部解析完成后显示 <code>default</code> 内容；初始渲染的子树全部已解析时直接完成。</li>
+            <li><code>Suspense</code> 完成状态中替换默认插槽根节点时重新进入挂起；深层新增的异步依赖继续单独等待，外层继续保留旧默认内容，等待超过 <code>timeout</code> 毫秒后显示 <code>fallback</code>，<code>timeout</code> 为 0 时立即显示。</li>
+            <li><code>Suspense</code> 触发 <code>pending</code>、<code>resolve</code>、<code>fallback</code> 事件；异步错误由父组件的 <code>errorCaptured</code> 或 <code>onErrorCaptured</code> 捕获；嵌套 <code>Suspense</code> 可以设置 <code>suspensible</code> 把依赖交给父级边界处理。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/b17b3277-8c07-48ea-9fa6-084eb49d3328"><span class="knowledge-number">VUE3-11.1.3</span> KeepAlive 是什么</a></h3>
+          <ul class="knowledge-points">
+            <li><code>KeepAlive</code> 是 Vue 的内置组件，用于在多个组件动态切换时缓存被移走的组件实例，再次显示时恢复实例与已改状态。</li>
+            <li><code>KeepAlive</code> 通常包住 <code>&lt;component :is=&quot;...&quot;&gt;</code>；缓存实例离开 DOM 时进入不活跃状态，重新插入时恢复活跃状态。</li>
+            <li><code>include</code> 与 <code>exclude</code> 按组件 <code>name</code> 匹配，值可以是英文逗号分隔字符串、正则表达式或数组；<code>&lt;script setup&gt;</code> 组件默认以文件名推断 name，也可以用 <code>defineOptions</code> 显式声明。</li>
+            <li><code>max</code> 限制缓存实例数量；达到上限后按 LRU 淘汰最久未访问的实例，为新实例腾出空间。</li>
+            <li><code>onActivated</code> 在首次挂载和每次从缓存重新插入时调用；<code>onDeactivated</code> 在从 DOM 移除进入缓存和组件卸载时调用；这两个钩子也适用于缓存树中的后代组件。</li>
+            <li>缓存期间组件实例与状态随缓存树保留，<code>onUnmounted</code> 在缓存被销毁时触发；<code>KeepAlive</code> 自身卸载或缓存淘汰时，对应实例才卸载。</li>
           </ul>
         </article>
       </section>

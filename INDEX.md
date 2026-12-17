@@ -2,7 +2,7 @@
 
 > 自动生成，不要手改；运行 `npm run index` 重新生成。
 
-当前共 192 个 active 练习。
+当前共 196 个 active 练习。
 
 ## vue3-core
 
@@ -87,6 +87,10 @@
 | 77 | [VUE3-10.2.1 单文件组件的三块](https://cordis.234.wiki/cards/cbe20a73-4e79-4a98-b6a6-2bf4cb40df51) | 10-template-and-sfc | [v3-sfc-three-blocks](tracks/vue3-core/stages/10-template-and-sfc/v3-sfc-three-blocks/README.md) |
 | 78 | [VUE3-10.2.2 scoped 样式](https://cordis.234.wiki/cards/00c7d61e-6226-4142-bf65-bcbe0dd0c689) | 10-template-and-sfc | [v3-scoped-style](tracks/vue3-core/stages/10-template-and-sfc/v3-scoped-style/README.md) |
 | 79 | [VUE3-10.2.3 Vite 项目入口](https://cordis.234.wiki/cards/32f0c1c6-c362-4188-a280-8099735bb5e0) | 10-template-and-sfc | [v3-vite-entry](tracks/vue3-core/stages/10-template-and-sfc/v3-vite-entry/README.md) |
+| 193 | [VUE3-7.3.6 defineModel 是什么](https://cordis.234.wiki/cards/325c0dfb-e079-4a57-a6c4-8e3e16bb13e2) | 07-component-communication | [v3-define-model](tracks/vue3-core/stages/07-component-communication/v3-define-model/README.md) |
+| 194 | [VUE3-11.1.1 Teleport 是什么](https://cordis.234.wiki/cards/7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b) | 11-builtin-components | [v3-teleport](tracks/vue3-core/stages/11-builtin-components/v3-teleport/README.md) |
+| 195 | [VUE3-11.1.2 Suspense 是什么](https://cordis.234.wiki/cards/0d7eec72-c525-4fdf-8e78-f068a9d6abc2) | 11-builtin-components | [v3-suspense](tracks/vue3-core/stages/11-builtin-components/v3-suspense/README.md) |
+| 196 | [VUE3-11.1.3 KeepAlive 是什么](https://cordis.234.wiki/cards/b17b3277-8c07-48ea-9fa6-084eb49d3328) | 11-builtin-components | [v3-keep-alive](tracks/vue3-core/stages/11-builtin-components/v3-keep-alive/README.md) |
 
 ## vue-router4
 

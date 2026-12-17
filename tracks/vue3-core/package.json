@@ -84,7 +84,11 @@
     "ex:v3-bind-and-on": "node ../../tools/run-exercise.mjs vue3-core v3-bind-and-on",
     "ex:v3-sfc-three-blocks": "node ../../tools/run-exercise.mjs vue3-core v3-sfc-three-blocks",
     "ex:v3-scoped-style": "node ../../tools/run-exercise.mjs vue3-core v3-scoped-style",
-    "ex:v3-vite-entry": "node ../../tools/run-exercise.mjs vue3-core v3-vite-entry"
+    "ex:v3-vite-entry": "node ../../tools/run-exercise.mjs vue3-core v3-vite-entry",
+    "ex:v3-define-model": "node ../../tools/run-exercise.mjs vue3-core v3-define-model",
+    "ex:v3-teleport": "node ../../tools/run-exercise.mjs vue3-core v3-teleport",
+    "ex:v3-suspense": "node ../../tools/run-exercise.mjs vue3-core v3-suspense",
+    "ex:v3-keep-alive": "node ../../tools/run-exercise.mjs vue3-core v3-keep-alive"
   },
   "dependencies": {
     "vue": "^3.5.13"
