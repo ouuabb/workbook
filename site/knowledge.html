@@ -10,7 +10,7 @@
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">七条线 · 196 条知识点</span>
+      <span class="summary-text">七条线 · 197 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
@@ -18,7 +18,7 @@
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
     <nav class="knowledge-toc" aria-label="七条线">
-        <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">83</span></a>
+        <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">84</span></a>
         <a href="#vue-router4">Vue Router 4 <span class="knowledge-toc-count">16</span></a>
         <a href="#pinia">Pinia <span class="knowledge-toc-count">15</span></a>
         <a href="#vue2-core">Vue 2 核心 <span class="knowledge-toc-count">57</span></a>
@@ -30,7 +30,7 @@
       <section class="knowledge-track" id="vue3-core">
         <div class="knowledge-track-head">
           <h2>Vue 3 核心</h2>
-          <span class="knowledge-track-count">83 条</span>
+          <span class="knowledge-track-count">84 条</span>
         </div>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3dd48e13-afdc-4c15-a1ca-7786002a6eec"><span class="knowledge-number">VUE3-1.1.1</span> setup 是什么</a></h3>
@@ -833,6 +833,17 @@
             <li><code>max</code> 限制缓存实例数量；达到上限后按 LRU 淘汰最久未访问的实例，为新实例腾出空间。</li>
             <li><code>onActivated</code> 在首次挂载和每次从缓存重新插入时调用；<code>onDeactivated</code> 在从 DOM 移除进入缓存和组件卸载时调用；这两个钩子也适用于缓存树中的后代组件。</li>
             <li>缓存期间组件实例与状态随缓存树保留，<code>onUnmounted</code> 在缓存被销毁时触发；<code>KeepAlive</code> 自身卸载或缓存淘汰时，对应实例才卸载。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/701fb90d-bad7-4ff6-972f-4314425967a6"><span class="knowledge-number">VUE3-12.1.1</span> Vue 3 响应式原理是什么</a></h3>
+          <ul class="knowledge-points">
+            <li>Vue 3 响应式系统让 <code>reactive</code>、<code>ref</code> 的读取与 <code>effect</code> 建立依赖关系，数据变化时只重新执行依赖它的副作用。</li>
+            <li><code>effect</code> 首次执行会立即运行并把自身设为 <code>activeEffect</code>；读取响应式属性时，<code>track</code> 把当前 effect 登记到 <code>targetMap</code> 中 target 与 key 对应的依赖集合。</li>
+            <li><code>reactive</code> 使用 Proxy 拦截读写：<code>get</code> 在返回属性前调用 <code>track</code>，<code>set</code> 在值变化后调用 <code>trigger</code>；嵌套对象在读取时包装并复用同一代理。</li>
+            <li><code>trigger</code> 取出对应 key 的 effect 集合并逐个重跑；effect 每次重跑前先清理上一轮依赖，再只收集这一轮真正读到的 key。</li>
+            <li>effect 使用 <code>effectStack</code> 保存嵌套执行现场，结束时恢复外层 <code>activeEffect</code>；条件分支切换后的旧依赖会在重跑前被移除。</li>
+            <li>官方 effect 支持 <code>scheduler</code>：组件渲染、<code>computed</code> 和 <code>watch</code> 都通过调度器决定何时重跑；<code>ref</code> 通过 <code>.value</code> 的 getter/setter 维护自己的依赖。</li>
           </ul>
         </article>
       </section>

@@ -1,0 +1,155 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #222;
+  background: #f4f4f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 620px;
+  margin: 56px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 13px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.hint {
+  margin: 0 0 24px;
+  color: #555;
+  line-height: 1.7;
+}
+
+.value {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+button {
+  padding: 8px 18px;
+  color: #222;
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #aaa;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  padding: 8px 10px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.box {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px dashed #bbb;
+  border-radius: 6px;
+}
+
+.small {
+  margin: 8px 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.list {
+  max-height: 140px;
+  padding: 8px;
+  margin: 12px 0;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.demo-input {
+  border-color: #d00;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  color: #444;
+  font-size: 13px;
+}
+
+.field input {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.log {
+  min-height: 72px;
+  max-height: 180px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  list-style: none;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+}
+
+.log li + li {
+  border-top: 1px dashed #e5e5e5;
+}

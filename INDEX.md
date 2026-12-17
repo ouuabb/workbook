@@ -2,7 +2,7 @@
 
 > 自动生成，不要手改；运行 `npm run index` 重新生成。
 
-当前共 196 个 active 练习。
+当前共 197 个 active 练习。
 
 ## vue3-core
 
@@ -91,6 +91,7 @@
 | 194 | [VUE3-11.1.1 Teleport 是什么](https://cordis.234.wiki/cards/7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b) | 11-builtin-components | [v3-teleport](tracks/vue3-core/stages/11-builtin-components/v3-teleport/README.md) |
 | 195 | [VUE3-11.1.2 Suspense 是什么](https://cordis.234.wiki/cards/0d7eec72-c525-4fdf-8e78-f068a9d6abc2) | 11-builtin-components | [v3-suspense](tracks/vue3-core/stages/11-builtin-components/v3-suspense/README.md) |
 | 196 | [VUE3-11.1.3 KeepAlive 是什么](https://cordis.234.wiki/cards/b17b3277-8c07-48ea-9fa6-084eb49d3328) | 11-builtin-components | [v3-keep-alive](tracks/vue3-core/stages/11-builtin-components/v3-keep-alive/README.md) |
+| 197 | [VUE3-12.1.1 Vue 3 响应式原理是什么](https://cordis.234.wiki/cards/701fb90d-bad7-4ff6-972f-4314425967a6) | 12-reactivity-internals | [v3-reactivity-principle](tracks/vue3-core/stages/12-reactivity-internals/v3-reactivity-principle/README.md) |
 
 ## vue-router4
 

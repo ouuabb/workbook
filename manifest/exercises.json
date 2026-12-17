@@ -2355,6 +2355,18 @@
       "status": "active",
       "cardHash": "sha256:5e4092d9f2497a02880cfdb1b2ea67282cacf1b3f2fae221dc2ba4b998d57182",
       "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "701fb90d-bad7-4ff6-972f-4314425967a6",
+      "cardNumber": "VUE3-12.1.1",
+      "cardTitle": "Vue 3 响应式原理是什么",
+      "slug": "v3-reactivity-principle",
+      "track": "vue3-core",
+      "stage": "12-reactivity-internals",
+      "order": 197,
+      "status": "active",
+      "cardHash": "sha256:726db3928b1b7fc71f80aabfd27c33814abd8f20fc601a0a14b99bce1d63181a",
+      "syncedAt": "2026-12-18"
     }
   ]
 }
