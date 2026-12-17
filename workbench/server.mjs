@@ -1,0 +1,493 @@
+#!/usr/bin/env node
+import http from 'node:http'
+import fs from 'node:fs/promises'
+import { createReadStream, existsSync } from 'node:fs'
+import path from 'node:path'
+import net from 'node:net'
+import { spawn } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
+const workbenchDir = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(workbenchDir, '..')
+const manifestPath = path.join(repoRoot, 'manifest', 'exercises.json')
+const uiDir = path.join(workbenchDir, 'dist')
+
+const TRACKS = [
+  { id: 'vue3-core', title: 'Vue 3 核心' },
+  { id: 'vue-router4', title: 'Vue Router 4' },
+  { id: 'pinia', title: 'Pinia' },
+  { id: 'vue2-core', title: 'Vue 2 核心' },
+  { id: 'vue-router3', title: 'Vue Router 3' },
+  { id: 'vuex', title: 'Vuex' },
+  { id: 'javascript', title: 'JavaScript' },
+]
+const trackTitle = new Map(TRACKS.map((track) => [track.id, track.title]))
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+}
+
+const argv = process.argv.slice(2)
+function argValue(name) {
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === name && argv[i + 1]) return argv[i + 1]
+    if (argv[i].startsWith(`${name}=`)) return argv[i].slice(name.length + 1)
+  }
+  return ''
+}
+const port = Number(argValue('--port') || process.env.WORKBENCH_PORT || 6173)
+const host = argValue('--host') || process.env.WORKBENCH_HOST || '127.0.0.1'
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error(`工作台端口不合法：${port}`)
+  process.exit(1)
+}
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.status = status
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function readManifest() {
+  return JSON.parse(await fs.readFile(manifestPath, 'utf8'))
+}
+
+function activeExercises(manifest) {
+  return manifest.exercises
+    .filter((entry) => entry.status === 'active')
+    .sort((a, b) => a.order - b.order)
+}
+
+function exerciseDir(entry) {
+  return path.join(repoRoot, 'tracks', entry.track, 'stages', entry.stage, entry.dir || entry.slug)
+}
+
+function findExercise(manifest, track, slug) {
+  const entry = activeExercises(manifest).find((item) => item.track === track && item.slug === slug)
+  if (!entry) throw new HttpError(404, `找不到练习：${track}/${slug}`)
+  return entry
+}
+
+function publicEntry(entry) {
+  return {
+    cardNumber: entry.cardNumber,
+    cardTitle: entry.cardTitle,
+    slug: entry.slug,
+    track: entry.track,
+    trackTitle: trackTitle.get(entry.track) || entry.track,
+    stage: entry.stage,
+    order: entry.order,
+  }
+}
+
+function isEditableFile(rel) {
+  if (rel === 'index.html') return true
+  if (!rel.startsWith('src/')) return false
+  return rel.split('/').every((part) => part && part !== '.' && part !== '..')
+}
+
+function normalizeRel(input) {
+  const rel = String(input || '').replaceAll('\\', '/').replace(/^\/+/, '')
+  if (!rel || rel.includes('\0')) return ''
+  const parts = rel.split('/')
+  if (parts.some((part) => part === '' || part === '.' || part === '..')) return ''
+  return parts.join('/')
+}
+
+async function readText(filePath) {
+  try {
+    return await fs.readFile(filePath, 'utf8')
+  } catch (error) {
+    if (error.code === 'ENOENT') return ''
+    throw error
+  }
+}
+
+async function collectFiles(dir, base, out) {
+  let entries
+  try {
+    entries = await fs.readdir(dir, { withFileTypes: true })
+  } catch (error) {
+    if (error.code === 'ENOENT') return
+    throw error
+  }
+  entries.sort((a, b) => a.name.localeCompare(b.name))
+  for (const item of entries) {
+    if (item.name.startsWith('.') || item.name === 'node_modules' || item.name === 'dist') continue
+    const rel = base ? `${base}/${item.name}` : item.name
+    const fullPath = path.join(dir, item.name)
+    if (item.isDirectory()) {
+      await collectFiles(fullPath, rel, out)
+    } else if (item.isFile() && isEditableFile(rel)) {
+      out.push({ path: rel, content: await fs.readFile(fullPath, 'utf8') })
+    }
+  }
+}
+
+function getViteBin(entry) {
+  return path.join(repoRoot, 'tracks', entry.track, 'node_modules', 'vite', 'bin', 'vite.js')
+}
+
+function getViteConfig(entry) {
+  return path.join(repoRoot, 'tracks', entry.track, 'vite.config.mjs')
+}
+
+let preview = null
+let previewQueue = Promise.resolve().then(() => undefined)
+
+function withPreviewLock(task) {
+  const next = previewQueue.then(task, task)
+  previewQueue = next.catch(() => undefined)
+  return next
+}
+
+function isPortFree(value) {
+  return new Promise((resolve) => {
+    const tester = net.createServer()
+    tester.unref()
+    tester.once('error', () => resolve(false))
+    tester.listen(value, '127.0.0.1', () => {
+      tester.close(() => resolve(true))
+    })
+  })
+}
+
+async function findFreePort(start) {
+  for (let value = start; value < start + 60; value += 1) {
+    if (await isPortFree(value)) return value
+  }
+  throw new HttpError(503, '没有可用的预览端口')
+}
+
+function killPreviewProcess(child) {
+  return new Promise((resolve) => {
+    if (!child || child.exitCode !== null) {
+      resolve()
+      return
+    }
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve()
+    }
+    const timer = setTimeout(finish, 2500)
+    child.once('exit', finish)
+    if (process.platform === 'win32') {
+      const killer = spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
+      killer.once('error', () => {
+        try {
+          child.kill()
+        } catch {
+          finish()
+        }
+      })
+      killer.once('exit', () => {
+        // 给 exit 事件一点时间，超时由 timer 兜底。
+      })
+    } else {
+      child.kill('SIGTERM')
+      setTimeout(() => {
+        if (child.exitCode === null) {
+          try {
+            child.kill('SIGKILL')
+          } catch {
+            // 进程已经退出。
+          }
+        }
+      }, 1000).unref()
+    }
+  })
+}
+
+async function stopPreviewLocked() {
+  if (!preview) return
+  const old = preview
+  preview = null
+  await killPreviewProcess(old.child)
+}
+
+async function startPreviewLocked(entry) {
+  await stopPreviewLocked()
+  const viteBin = getViteBin(entry)
+  const configFile = getViteConfig(entry)
+  if (!existsSync(viteBin)) {
+    throw new HttpError(409, `该练习所在线路尚未安装依赖，请先执行：npm install --prefix tracks/${entry.track}`)
+  }
+  const dir = exerciseDir(entry)
+  if (!existsSync(path.join(dir, 'index.html'))) {
+    throw new HttpError(404, `练习目录缺少 index.html：${path.relative(repoRoot, dir)}`)
+  }
+
+  const previewPort = await findFreePort(5280)
+  const child = spawn(
+    process.execPath,
+    [viteBin, dir, '--config', configFile, '--host', '127.0.0.1', '--port', String(previewPort), '--strictPort'],
+    { cwd: path.join(repoRoot, 'tracks', entry.track), stdio: ['ignore', 'pipe', 'pipe'] },
+  )
+  let logs = ''
+  const appendLog = (chunk) => {
+    logs = `${logs}${chunk}`.slice(-6000)
+  }
+  child.stdout.on('data', appendLog)
+  child.stderr.on('data', appendLog)
+  child.once('exit', () => {
+    if (preview?.child === child) preview = null
+  })
+
+  let ready = false
+  const startedAt = Date.now()
+  while (Date.now() - startedAt < 25000) {
+    if (child.exitCode !== null) break
+    try {
+      const response = await fetch(`http://127.0.0.1:${previewPort}/`, {
+        signal: AbortSignal.timeout(1000),
+      })
+      if (response.ok) {
+        ready = true
+        break
+      }
+    } catch {
+      // Vite 还在启动。
+    }
+    await sleep(250)
+  }
+
+  if (!ready) {
+    await killPreviewProcess(child)
+    throw new HttpError(500, `预览启动失败。\n${logs.trim() || 'Vite 没有在 25 秒内就绪。'}`)
+  }
+
+  preview = {
+    child,
+    port: previewPort,
+    url: `http://127.0.0.1:${previewPort}/`,
+    track: entry.track,
+    slug: entry.slug,
+  }
+  return { url: preview.url, port: preview.port }
+}
+
+async function readJsonBody(req) {
+  const chunks = []
+  let size = 0
+  for await (const chunk of req) {
+    size += chunk.length
+    if (size > 1024 * 1024) throw new HttpError(413, '请求体超过 1MB')
+    chunks.push(chunk)
+  }
+  try {
+    return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}
+  } catch {
+    throw new HttpError(400, '请求体必须是合法 JSON')
+  }
+}
+
+function sendJson(res, status, value) {
+  const body = JSON.stringify(value)
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store',
+  })
+  res.end(body)
+}
+
+function sendText(res, status, text) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' })
+  res.end(text)
+}
+
+function originAllowed(req) {
+  const origin = req.headers.origin
+  if (!origin) return true
+  try {
+    return new URL(origin).host === req.headers.host
+  } catch {
+    return false
+  }
+}
+
+async function handleApi(req, res, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD' && !originAllowed(req)) {
+    throw new HttpError(403, '拒绝跨站请求')
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/exercises') {
+    const manifest = await readManifest()
+    const exercises = activeExercises(manifest).map(publicEntry)
+    const tracks = TRACKS.map((track) => ({
+      ...track,
+      count: exercises.filter((entry) => entry.track === track.id).length,
+    }))
+    sendJson(res, 200, { tracks, exercises })
+    return
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/exercise') {
+    const manifest = await readManifest()
+    const entry = findExercise(manifest, url.searchParams.get('track') || '', url.searchParams.get('slug') || '')
+    const dir = exerciseDir(entry)
+    const files = [{ path: 'index.html', content: await readText(path.join(dir, 'index.html')) }]
+    const srcFiles = []
+    await collectFiles(path.join(dir, 'src'), 'src', srcFiles)
+    files.push(...srcFiles)
+    const docs = {
+      readme: await readText(path.join(dir, 'README.md')),
+      knowledge: await readText(path.join(dir, '知识索引.md')),
+      acceptance: await readText(path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)),
+    }
+    sendJson(res, 200, {
+      exercise: {
+        ...publicEntry(entry),
+        cardUrl: `${manifest.cardBaseUrl}/${entry.cardRid}`,
+        repoPath: path.relative(repoRoot, dir).split(path.sep).join('/'),
+      },
+      docs,
+      files,
+      previewReady: existsSync(getViteBin(entry)),
+    })
+    return
+  }
+
+  if (req.method === 'PUT' && url.pathname === '/api/file') {
+    const body = await readJsonBody(req)
+    const manifest = await readManifest()
+    const entry = findExercise(manifest, body.track || '', body.slug || '')
+    const rel = normalizeRel(body.file)
+    if (!isEditableFile(rel)) throw new HttpError(400, '只能编辑当前练习的 index.html 和 src/ 下的文件')
+    const dir = exerciseDir(entry)
+    const target = path.resolve(dir, rel)
+    if (!target.startsWith(`${path.resolve(dir)}${path.sep}`)) throw new HttpError(400, '文件路径越界')
+    if (typeof body.content !== 'string') throw new HttpError(400, 'content 必须是字符串')
+    if (Buffer.byteLength(body.content) > 512 * 1024) throw new HttpError(413, '文件内容超过 512KB')
+    const stat = await fs.stat(target).catch(() => null)
+    if (!stat || !stat.isFile()) throw new HttpError(404, `文件不存在：${rel}`)
+    await fs.writeFile(target, body.content, 'utf8')
+    sendJson(res, 200, { ok: true, file: rel })
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/preview') {
+    const body = await readJsonBody(req)
+    const manifest = await readManifest()
+    const entry = findExercise(manifest, body.track || '', body.slug || '')
+    const started = await withPreviewLock(() => startPreviewLocked(entry))
+    sendJson(res, 200, started)
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/preview/stop') {
+    await withPreviewLock(() => stopPreviewLocked())
+    sendJson(res, 200, { ok: true })
+    return
+  }
+
+  throw new HttpError(404, '接口不存在')
+}
+
+async function serveStatic(req, res, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    sendText(res, 405, 'Method Not Allowed')
+    return
+  }
+  if (!existsSync(path.join(uiDir, 'index.html'))) {
+    sendText(res, 500, '工作台界面尚未构建。请先在仓库根目录执行 npm run workbench:build')
+    return
+  }
+  if (url.pathname === '/favicon.ico') {
+    res.writeHead(204)
+    res.end()
+    return
+  }
+  let relative
+  try {
+    relative = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)
+  } catch {
+    sendText(res, 400, 'Bad Request')
+    return
+  }
+  const target = path.resolve(uiDir, `.${relative}`)
+  if (!target.startsWith(`${path.resolve(uiDir)}${path.sep}`) && target !== path.resolve(uiDir, 'index.html')) {
+    sendText(res, 403, 'Forbidden')
+    return
+  }
+  let stat
+  try {
+    stat = await fs.stat(target)
+  } catch {
+    sendText(res, 404, 'Not Found')
+    return
+  }
+  if (!stat.isFile()) {
+    sendText(res, 404, 'Not Found')
+    return
+  }
+  const ext = path.extname(target).toLowerCase()
+  res.writeHead(200, {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
+    'Content-Length': stat.size,
+    'Cache-Control': path.basename(target) === 'index.html' ? 'no-store' : 'public, max-age=3600',
+  })
+  if (req.method === 'HEAD') {
+    res.end()
+    return
+  }
+  createReadStream(target).pipe(res)
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`)
+    if (url.pathname.startsWith('/api/')) {
+      await handleApi(req, res, url)
+    } else {
+      await serveStatic(req, res, url)
+    }
+  } catch (error) {
+    const status = error instanceof HttpError ? error.status : 500
+    if (!res.headersSent) {
+      if (req.url?.startsWith('/api/')) sendJson(res, status, { error: error.message || '服务器内部错误' })
+      else sendText(res, status, error.message || '服务器内部错误')
+    } else {
+      res.end()
+    }
+    if (status >= 500) console.error(error)
+  }
+})
+
+let shuttingDown = false
+async function shutdown() {
+  if (shuttingDown) return
+  shuttingDown = true
+  server.close()
+  await withPreviewLock(() => stopPreviewLocked())
+  process.exit(0)
+}
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)
+
+server.once('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`端口 ${port} 已被占用，请换一个端口：npm run workbench -- --port ${port + 1}`)
+  } else {
+    console.error(error)
+  }
+  process.exit(1)
+})
+
+server.listen(port, host, () => {
+  console.log(`Workbook 本地工作台已启动：http://${host === '127.0.0.1' ? '127.0.0.1' : host}:${port}/`)
+  console.log('原有练习方式不变，仍然可以使用 npm run ex -- <线> <slug> 单独运行。')
+})

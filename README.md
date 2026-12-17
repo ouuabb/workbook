@@ -38,6 +38,7 @@ workbook/
   tools/build-site.mjs         打包各条线的压缩包并重建知识点索引页
   INDEX.md                     按线浏览的纯文本索引，自动生成
   site/knowledge.html          按七条线汇总的知识点索引页，自动生成
+  workbench/                   本地练习工作台（额外练习方式，不影响现有命令）
 ```
 
 一个练习长这样：
@@ -122,6 +123,38 @@ npm run verify -- --cards /path/to/cards.json
 ```
 
 快照可以是卡片数组，也可以是 `{ "resources": [...] }`。这一步会核对卡片哈希、卡片侧唯一练习链接和旧项目章节是否清干净。
+
+## 本地工作台（可选）
+
+原有 `npm run ex` 的单题运行方式保持不变；工作台只是多一种本地练习方式，代码仍直接改仓库里的真实文件。工作台需要 Node.js 18 或更高版本。
+
+第一次使用工作台前，在仓库根目录安装一次工作台自己的依赖：
+
+```bash
+npm install --prefix workbench
+```
+
+然后启动：
+
+```bash
+npm run workbench
+```
+
+打开终端输出的 `http://127.0.0.1:6173/` 即可。要换端口：
+
+```bash
+npm run workbench -- --port 6174
+```
+
+工作台提供：
+
+- 七条线全部练习的搜索与阶段浏览；
+- 当前练习的 README、知识索引、验收单只读展示；
+- 当前练习 `index.html` 与 `src/` 文件的编辑和保存（`Ctrl+S`）；
+- 点击“运行预览”启动当前练习的 Vite，在页面内预览；保存后由 Vite 热更新；
+- 进度标记存在浏览器 `localStorage`，不会改仓库，也没有自动评分。
+
+预览仍然使用各条线自己的 `node_modules`，所以需要先按上面的“运行”部分安装对应线的依赖。工作台只监听 `127.0.0.1`，不会部署到 GitHub Pages；`workbench/dist` 是构建物，不提交。
 
 ## 验收与评审
 

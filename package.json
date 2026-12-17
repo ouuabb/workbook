@@ -9,7 +9,10 @@
     "check:knowledge": "node tools/check-knowledge-index.mjs",
     "build:knowledge": "node tools/build-knowledge-page.mjs",
     "index": "node tools/build-index.mjs",
-    "build:site": "node tools/build-site.mjs && node tools/build-knowledge-page.mjs"
+    "build:site": "node tools/build-site.mjs && node tools/build-knowledge-page.mjs",
+    "workbench": "node workbench/start.mjs",
+    "workbench:build": "node workbench/build.mjs",
+    "workbench:install": "npm install --prefix workbench"
   },
   "devDependencies": {
     "adm-zip": "^0.6.1"
