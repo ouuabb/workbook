@@ -80,6 +80,13 @@ h1 {
   gap: 12px;
 }
 
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 a {
   color: inherit;
 }
@@ -234,5 +241,122 @@ code {
     --line-strong: #2e2e2e;
     --line-soft: #262626;
     --surface-hover: #262626;
+  }
+}
+
+/* 知识点索引页：沿用 v1 的窄栏、细线和弱化操作色。 */
+.knowledge-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 48px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.knowledge-toc a {
+  text-decoration: none;
+}
+
+.knowledge-toc a:hover {
+  color: var(--text-primary);
+}
+
+.knowledge-toc-count {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.knowledge-track {
+  margin-top: 56px;
+}
+
+.knowledge-track-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.knowledge-track-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.knowledge-track-count {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.knowledge-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.knowledge-title {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-heading);
+}
+
+.knowledge-title a {
+  text-decoration: none;
+}
+
+.knowledge-title a:hover {
+  text-decoration: underline;
+}
+
+.knowledge-number {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.knowledge-points {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-body);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.knowledge-points li {
+  margin: 6px 0;
+  padding-left: 2px;
+}
+
+.knowledge-points li::marker {
+  color: var(--text-muted);
+}
+
+.knowledge-points code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--line-soft);
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .knowledge-track {
+    margin-top: 40px;
+  }
+
+  .knowledge-track-head h2 {
+    font-size: 20px;
+  }
+
+  .knowledge-points {
+    font-size: 14px;
   }
 }

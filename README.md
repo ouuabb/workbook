@@ -7,7 +7,7 @@
 - 两边只互相放一个稳定链接。
 - 不建综合项目、不提供参考答案、不写自动评分测试。
 - 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
-- 每节课要掌握什么，可以先看 [每节课学到什么](docs/knowledge-index.md) 快速索引。
+- 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部六条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
 
 ## 当前进度
 
@@ -24,21 +24,26 @@
 
 ```text
 workbook/
+  .agents/skills/workbook-knowledge-index/SKILL.md  知识索引的写作与维护规范
   manifest/exercises.json      卡片与练习的唯一映射清单
-  tracks/                      六条独立线，每条线一个 package.json
+  tracks/                      六条独立线，每条线一个 package.json；每个练习含 知识索引.md
   acceptance/                  每条练习一份固定验收单
-  docs/knowledge-index.md      每节课学到什么：按知识卡“概念”段整理的快速索引
   tools/run-exercise.mjs       启动单个练习
   tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
+  tools/knowledge-index-lib.mjs 知识索引的解析、校验和页面渲染
+  tools/check-knowledge-index.mjs 校验全部练习的知识索引
+  tools/build-knowledge-page.mjs 生成知识点索引页
   tools/build-index.mjs        生成 INDEX.md
-  tools/build-site.mjs         打包六条线的压缩包并重建站点下载包
+  tools/build-site.mjs         打包六条线的压缩包并重建知识点索引页
   INDEX.md                     按线浏览的纯文本索引，自动生成
+  site/knowledge.html          按六条线汇总的知识点索引页，自动生成
 ```
 
 一个练习长这样：
 
 ```text
 tracks/vue3-core/stages/01-setup/setup-function/
+  知识索引.md
   README.md
   index.html
   src/main.js
@@ -53,13 +58,20 @@ tracks/vue3-core/stages/01-setup/setup-function/
 
 1. 每条线先安装一次依赖（见下方“运行”），以后不用重复安装。
 2. 打开 `INDEX.md`，按序号从第 1 题开始。
-3. 打开这一题的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。
+3. 打开这一题的 `知识索引.md`，背下本节的核心结论；再打开同一目录的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。
 4. 复制该 README 里的“运行”命令启动本题；每道题只有最后的练习名（slug）不同，完整命令题目 README 已写好。
 5. 打开 `src/App.vue`，只改题目要求的 `TODO`，不要改无关文件或增加依赖。
 6. 在浏览器按 README 的“自检”验证页面，再用文字回答同一份 README 的“理解题”；验收时再对照 `acceptance/<track>/<slug>.md` 的必过项、约束和理解题。
 7. 在终端按 `Ctrl+C` 停掉当前服务，再开始下一题。
 
-想先知道这一节要掌握什么，可以查 [每节课学到什么](docs/knowledge-index.md)；它是按知识卡摘要整理的导读，不替代知识卡正文。
+每个练习目录里的 `知识索引.md` 是这一节的主干结论，只用来背诵和复习；知识卡正文和练习说明仍以线上卡片与 README 为准。
+
+## 知识索引
+
+- 每个 active 练习目录有一份 `知识索引.md`，保留从线上知识卡“概念”部分提炼的核心结论，并纳入其他部分中属于主干的关键机制、区别和边界；全部用正向结论句表达，通常 3～6 条，按卡片复杂度决定。
+- 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按六条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
+- 规范在 [.agents/skills/workbook-knowledge-index/SKILL.md](.agents/skills/workbook-knowledge-index/SKILL.md)；新增或修改练习时先按它写。
+- 检查：`npm run check:knowledge`；生成页面：`npm run build:knowledge`；整站构建会顺带生成页面。
 
 卡住时先重读知识卡的最小示例和常见错误，再请评审者按验收单检查；不要跳过验收直接往下做。
 
@@ -95,6 +107,8 @@ npm run ex -- vuex vuex-store-basics
 
 ```bash
 npm run verify
+npm run check:knowledge
+npm run build:knowledge
 npm run index
 ```
 
@@ -120,13 +134,14 @@ npm run verify -- --cards /path/to/cards.json
 3. 卡片正文只保留一个 `## 单点练习` 区块，里面只有一个练习链接。
 4. 卡片 metadata 的 `project_refs` 只放这一条练习地址；旧的 `starters/`、旧项目名和旧项目章节全部清掉。
 5. 练习 README 只有一个对应知识卡链接，不复制卡片正文，也不挂第二张卡。
-6. 知识卡改编号或标题：更新清单快照和索引，目录与链接不动。
-7. 知识卡改正文：`cardHash` 不一致只提示对应练习，复核后只改这一个练习，再更新哈希。
-8. 知识卡删除或废弃：练习标记 `archived`，保留历史；拆分或合并时记录 `replaces` / `replacedBy`，不强行维持已经失效的一对一。
-9. 不给知识点开长期分支；只有跨线成批改动才用短期分支，合并后删除。
+6. 新增或修改 active 练习，或者知识卡内容变化：先读 `.agents/skills/workbook-knowledge-index/SKILL.md`，同步更新该练习的 `知识索引.md`。
+7. 知识卡改编号或标题：同步更新清单快照、对应 `知识索引.md` 的标题和索引，目录与链接不动。
+8. 知识卡改正文：`cardHash` 不一致只提示对应练习，复核后只改这一个练习，再更新哈希。
+9. 知识卡删除或废弃：练习标记 `archived`，保留历史；拆分或合并时记录 `replaces` / `replacedBy`，不强行维持已经失效的一对一。
+10. 不给知识点开长期分支；只有跨线成批改动才用短期分支，合并后删除。
 
 ## 站点与下载包
 
-运行 `npm run build:site` 会在 `site/downloads/` 生成六条线的 zip。每个 zip 是只含该线的迷你仓库：解压后进入对应目录，按 zip 里的 README 运行即可。
+运行 `npm run build:site` 会在 `site/downloads/` 生成六条线的 zip，并重新生成 `site/knowledge.html`。每个 zip 是只含该线的迷你仓库：解压后进入对应目录，按 zip 里的 README 运行即可。
 
 GitHub Pages：<https://ouuabb.github.io/workbook/>。推送 `main` 后，`.github/workflows/pages.yml` 会重建索引、打包、校验并发布。

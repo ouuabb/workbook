@@ -28,7 +28,9 @@ jobs:
         run: npm ci
       - name: Refresh index
         run: npm run index
-      - name: Build download bundles
+      - name: Check knowledge indexes
+        run: npm run check:knowledge
+      - name: Build download bundles and knowledge page
         run: npm run build:site
       - name: Verify
         run: npm run verify

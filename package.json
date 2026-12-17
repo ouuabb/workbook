@@ -6,8 +6,10 @@
   "scripts": {
     "ex": "node tools/run-exercise.mjs",
     "verify": "node tools/verify-exercises.mjs",
+    "check:knowledge": "node tools/check-knowledge-index.mjs",
+    "build:knowledge": "node tools/build-knowledge-page.mjs",
     "index": "node tools/build-index.mjs",
-    "build:site": "node tools/build-site.mjs"
+    "build:site": "node tools/build-site.mjs && node tools/build-knowledge-page.mjs"
   },
   "devDependencies": {
     "adm-zip": "^0.6.1"
