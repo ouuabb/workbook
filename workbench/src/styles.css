@@ -334,29 +334,6 @@ select:focus-visible {
   line-height: 1.5;
 }
 
-.crumb-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 15px;
-  line-height: 1;
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.crumb-arrow:hover {
-  color: var(--text-primary);
-  background: var(--surface-hover);
-}
-
 .crumb-link {
   padding: 0;
   color: var(--text-secondary);

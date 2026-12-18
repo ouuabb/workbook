@@ -429,7 +429,7 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="lead">
-          这里就是全部练习的汇总。点开一条线，再点一个练习进入工作区；进入后点左上角“← 汇总”回来。原有
+          这里就是全部练习的汇总。点开一条线，再点一个练习进入工作区；进入后点左上角的“汇总”回来。原有
           <code>npm run ex -- &lt;线&gt; &lt;slug&gt;</code> 仍然可用。
         </p>
 
@@ -506,7 +506,6 @@ onBeforeUnmount(() => {
 
       <section v-else-if="!selected && currentTrackData" class="summary track-page">
         <nav class="crumbs" aria-label="面包屑">
-          <button type="button" class="crumb-arrow" aria-label="返回汇总" title="返回汇总" @click="goSummary">←</button>
           <button type="button" class="crumb-link" @click="goSummary">汇总</button>
           <span class="crumb-sep">/</span>
           <span class="crumb-current">{{ currentTrackData.title }}</span>
@@ -544,20 +543,13 @@ onBeforeUnmount(() => {
             </div>
           </section>
         </div>
-        <p class="summary-tip">点一个练习进入工作区；练习页左上角的返回箭头会回到这条线的索引页。</p>
+        <p class="summary-tip">点一个练习进入工作区；练习页面包屑里的线名可以回到这条线的索引页。</p>
       </section>
 
       <template v-else>
         <div class="studio">
           <header class="studio-head">
             <nav class="crumbs studio-crumbs" aria-label="面包屑">
-              <button
-                type="button"
-                class="crumb-arrow"
-                aria-label="返回该线索引"
-                title="返回该线索引"
-                @click="goTrack(selected.track)"
-              >←</button>
               <button type="button" class="crumb-link" @click="goSummary">汇总</button>
               <span class="crumb-sep">/</span>
               <button type="button" class="crumb-link" @click="goTrack(selected.track)">{{ selected.trackTitle }}</button>
