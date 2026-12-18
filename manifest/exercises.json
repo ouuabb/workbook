@@ -5,13 +5,25 @@
   "branch": "main",
   "exercises": [
     {
+      "cardRid": "f8564bc9-ea48-41f2-84da-1f841747d2c0",
+      "cardNumber": "VUE3-1.1",
+      "cardTitle": "setup：组件的入口",
+      "slug": "v3-nav-setup",
+      "track": "vue3-core",
+      "stage": "01-setup",
+      "order": 1,
+      "status": "active",
+      "cardHash": "sha256:c2e0673c13bbea3db9ab9379271eae3d73bac9b179870f6524ba41ef485018ab",
+      "syncedAt": "2026-12-19"
+    },
+    {
       "cardRid": "3dd48e13-afdc-4c15-a1ca-7786002a6eec",
       "cardNumber": "VUE3-1.1.1",
       "cardTitle": "setup 是什么",
       "slug": "setup-function",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 1,
+      "order": 2,
       "status": "active",
       "cardHash": "sha256:49741e5b619f895fc8ba65525fc30c39d2d2feb492ce965d3a90a8775b6b2251",
       "syncedAt": "2026-12-16"
@@ -23,7 +35,7 @@
       "slug": "v3-setup-timing",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 2,
+      "order": 3,
       "status": "active",
       "cardHash": "sha256:49f47ad80d937bdbfd2c0cf06630a73dc48f15a98df95eeec4f9d454b70bcf51",
       "syncedAt": "2026-12-16"
@@ -35,7 +47,7 @@
       "slug": "v3-setup-this-undefined",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 3,
+      "order": 4,
       "status": "active",
       "cardHash": "sha256:4023b27de79437b01dd561b295b75064ed4e96616990c4501a3021ada4c4968b",
       "syncedAt": "2026-12-17"
@@ -47,10 +59,22 @@
       "slug": "v3-setup-return-template",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 4,
+      "order": 5,
       "status": "active",
       "cardHash": "sha256:72387da4e4fb99326002c3172c21e40848590ff093c517910be738e9f04b9c08",
       "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "60837a29-3aed-4412-9652-2fda4de11d45",
+      "cardNumber": "VUE3-1.2",
+      "cardTitle": "script setup：更省事的组件写法",
+      "slug": "v3-nav-script-setup",
+      "track": "vue3-core",
+      "stage": "01-setup",
+      "order": 6,
+      "status": "active",
+      "cardHash": "sha256:aba5d87d2223ce57be73bcc96943d505581387c1d76075cbccac445160db9650",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "20378c23-b3be-493e-9d99-a85b179f8d82",
@@ -59,7 +83,7 @@
       "slug": "v3-script-setup-basics",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 5,
+      "order": 7,
       "status": "active",
       "cardHash": "sha256:d69650487be408f52f0644ad877c5386f65a90211a0221a034f5b11bbfcc42c0",
       "syncedAt": "2026-12-16"
@@ -71,7 +95,7 @@
       "slug": "v3-setup-vs-script-setup",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 6,
+      "order": 8,
       "status": "active",
       "cardHash": "sha256:1bc3ad371921c91bf92615268fdb204ad4936b176ec8c3ab856292735a377227",
       "syncedAt": "2026-12-17"
@@ -83,10 +107,22 @@
       "slug": "v3-define-options-name",
       "track": "vue3-core",
       "stage": "01-setup",
-      "order": 7,
+      "order": 9,
       "status": "active",
       "cardHash": "sha256:7c348eb1265824521744487ead1e0326521ecac2304148b6d0f81624ac2b1b9c",
       "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "3c364bf1-8c47-4422-9952-21b2884977c1",
+      "cardNumber": "VUE3-2.1",
+      "cardTitle": "ref：单个值的响应式盒子",
+      "slug": "v3-nav-ref",
+      "track": "vue3-core",
+      "stage": "02-reactivity",
+      "order": 10,
+      "status": "active",
+      "cardHash": "sha256:f379861eb81799026c15808815227239e56b2b8ece857d8515ed15e455763fec",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "8c06f75e-13ad-4cf2-a2b0-a1ee549827f1",
@@ -95,7 +131,7 @@
       "slug": "v3-ref-basics",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 8,
+      "order": 11,
       "status": "active",
       "cardHash": "sha256:9c5001ac8f5f40b5f880293c2819915246fcf44945c5816c148d3f2dae70656d",
       "syncedAt": "2026-12-17"
@@ -107,7 +143,7 @@
       "slug": "v3-ref-value",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 9,
+      "order": 12,
       "status": "active",
       "cardHash": "sha256:30f6cc28e2c955f399a36d9bdb50775b3c33cbfe39296a2207d0c7e4a43318e1",
       "syncedAt": "2026-12-17"
@@ -119,7 +155,7 @@
       "slug": "v3-ref-template-unwrap",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 10,
+      "order": 13,
       "status": "active",
       "cardHash": "sha256:516e125c7dbb74274a8ec3f65e3a8e6380e10ecf98dedbb535102642f1bedadf",
       "syncedAt": "2026-12-17"
@@ -131,7 +167,7 @@
       "slug": "v3-ref-object",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 11,
+      "order": 14,
       "status": "active",
       "cardHash": "sha256:033f859a5cb890ebe50c3dcc8a66259b479a211256a45e125882be80fa18171d",
       "syncedAt": "2026-12-17"
@@ -143,10 +179,22 @@
       "slug": "v3-ref-in-reactive",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 12,
+      "order": 15,
       "status": "active",
       "cardHash": "sha256:214086c8524d3b111bc5eabff191fc6b291619b59ba8cee45c154e7f896f3139",
       "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "6168866e-e95b-41d9-ba42-c5743203e719",
+      "cardNumber": "VUE3-2.2",
+      "cardTitle": "reactive：一组状态的对象盒子",
+      "slug": "v3-nav-reactive",
+      "track": "vue3-core",
+      "stage": "02-reactivity",
+      "order": 16,
+      "status": "active",
+      "cardHash": "sha256:69e09cb721cb2542ba161d85b3bd3b1675a24239ab5f8229149bd0f72976d629",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "811e1091-bac2-49d2-9db6-ffb328ba2775",
@@ -155,7 +203,7 @@
       "slug": "v3-reactive-basics",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 13,
+      "order": 17,
       "status": "active",
       "cardHash": "sha256:a96d2dbaaad3483e762730ac3c6dcbe0fe0c1b81998ec75691bd62415d5fd251",
       "syncedAt": "2026-12-17"
@@ -167,7 +215,7 @@
       "slug": "v3-reactive-object-only",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 14,
+      "order": 18,
       "status": "active",
       "cardHash": "sha256:2c703406bf269e71024a0ea254b88fa8af97bd0d17ca5d5848c151035cea501b",
       "syncedAt": "2026-12-16"
@@ -179,7 +227,7 @@
       "slug": "v3-reactive-deep",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 15,
+      "order": 19,
       "status": "active",
       "cardHash": "sha256:d5d9b7884bff7b2c3ebbe484a75da4a39a95d6f7f78158f3594b5fbc389c6fc3",
       "syncedAt": "2026-12-16"
@@ -191,7 +239,7 @@
       "slug": "v3-reactive-destructure",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 16,
+      "order": 20,
       "status": "active",
       "cardHash": "sha256:23d69e47192601d45f3e801a25fdd514c37eb214246d335d50c9b183e27e53f8",
       "syncedAt": "2026-12-17"
@@ -203,7 +251,7 @@
       "slug": "v3-reactive-replace",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 17,
+      "order": 21,
       "status": "active",
       "cardHash": "sha256:bb8772e71d271cf71a26b81b098e7d5733a01dbb1f4c3c1dc1665adde57c60c3",
       "syncedAt": "2026-12-17"
@@ -215,10 +263,22 @@
       "slug": "v3-shallow-boundary",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 18,
+      "order": 22,
       "status": "active",
       "cardHash": "sha256:f63f8082e84f746d84a7a03237908231c6a47381f86b5a3b547120eea35a859a",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "75e1a779-8c1f-42c5-ad56-ccf5e3fc2dff",
+      "cardNumber": "VUE3-2.3",
+      "cardTitle": "ref 与 reactive：选型与互相转换",
+      "slug": "v3-nav-ref-reactive",
+      "track": "vue3-core",
+      "stage": "02-reactivity",
+      "order": 23,
+      "status": "active",
+      "cardHash": "sha256:e78c0b0bf999852c986ea01b5888ce6e39d9d18362c2375dea00b711686d754d",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "8be0fe26-9571-414b-ac85-2ab7d0fc91c1",
@@ -227,7 +287,7 @@
       "slug": "v3-ref-vs-reactive",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 19,
+      "order": 24,
       "status": "active",
       "cardHash": "sha256:101a82cf7ced988c06d7f8705cda0479372e3f61e00ad494be28a8284a460a16",
       "syncedAt": "2026-12-16"
@@ -239,7 +299,7 @@
       "slug": "v3-to-ref",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 20,
+      "order": 25,
       "status": "active",
       "cardHash": "sha256:d0e67c96bdafa1817c0b3af7ea1571aa0b96c05a24ab076bbe5409cf80d0dada",
       "syncedAt": "2026-12-17"
@@ -251,7 +311,7 @@
       "slug": "v3-to-refs",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 21,
+      "order": 26,
       "status": "active",
       "cardHash": "sha256:3082d06dbb43fd8efc0841c1fcd78b30ebc5f1e5392bb84875997abc43571fc9",
       "syncedAt": "2026-12-16"
@@ -263,10 +323,22 @@
       "slug": "v3-reactivity-debug",
       "track": "vue3-core",
       "stage": "02-reactivity",
-      "order": 22,
+      "order": 27,
       "status": "active",
       "cardHash": "sha256:74046dcc6efc00140618961301bfc688b77a8c277998bdba710d7af4b735e039",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "6ba9a0cc-74f9-450a-8176-9e892e261e25",
+      "cardNumber": "VUE3-3.1",
+      "cardTitle": "computed：算出来的值",
+      "slug": "v3-nav-computed",
+      "track": "vue3-core",
+      "stage": "03-computed",
+      "order": 28,
+      "status": "active",
+      "cardHash": "sha256:c1aa8c1aa20dcda86c2ae48c08e9748e199464200086498645c982c2aa8544ab",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "bbd0cc51-3919-4263-b22d-2ba61cc3012b",
@@ -275,7 +347,7 @@
       "slug": "v3-computed-basics",
       "track": "vue3-core",
       "stage": "03-computed",
-      "order": 23,
+      "order": 29,
       "status": "active",
       "cardHash": "sha256:d331d9b20a3b7f7f7a70c924c1b5718d687f8eafeb43a87a02a4ebfc19ba5697",
       "syncedAt": "2026-12-17"
@@ -287,7 +359,7 @@
       "slug": "v3-computed-cache",
       "track": "vue3-core",
       "stage": "03-computed",
-      "order": 24,
+      "order": 30,
       "status": "active",
       "cardHash": "sha256:f003545d4134cd194cda6390eaf7c557563fd7ea8278d6482e224e10c15a200b",
       "syncedAt": "2026-12-16"
@@ -299,7 +371,7 @@
       "slug": "v3-computed-vs-method",
       "track": "vue3-core",
       "stage": "03-computed",
-      "order": 25,
+      "order": 31,
       "status": "active",
       "cardHash": "sha256:89574886e0aae2879123ee831e1a5504161b6b6a4c9d67c2cf4f7d27535d2a58",
       "syncedAt": "2026-12-16"
@@ -311,7 +383,7 @@
       "slug": "v3-writable-computed",
       "track": "vue3-core",
       "stage": "03-computed",
-      "order": 26,
+      "order": 32,
       "status": "active",
       "cardHash": "sha256:430bec0e5c19b98bca3e207b5343d9ea50b682d9a3907e034465d74f6ccb9877",
       "syncedAt": "2026-12-16"
@@ -323,10 +395,22 @@
       "slug": "v3-computed-deps",
       "track": "vue3-core",
       "stage": "03-computed",
-      "order": 27,
+      "order": 33,
       "status": "active",
       "cardHash": "sha256:0438bbaac14c65f96f303e3160092b0a8947e9a75d1c4b4ee6f52ab4cf143e7a",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "ab043e2d-74b6-4323-9147-82356a5f659b",
+      "cardNumber": "VUE3-4.1",
+      "cardTitle": "watch：盯住变化再做副作用",
+      "slug": "v3-nav-watch",
+      "track": "vue3-core",
+      "stage": "04-watch",
+      "order": 34,
+      "status": "active",
+      "cardHash": "sha256:f3d3ca3ffd5a157de5d04c3a1adecf8f6328dc6ab39e97a586261ac69a73a9d0",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "c389c71e-9c84-434e-85ed-e57a3b405584",
@@ -335,7 +419,7 @@
       "slug": "v3-watch-basics",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 28,
+      "order": 35,
       "status": "active",
       "cardHash": "sha256:9426d9980c1389d963a991565f00e96d45e6869376b5387b7694c89feee67e51",
       "syncedAt": "2026-12-16"
@@ -347,7 +431,7 @@
       "slug": "v3-watch-sources",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 29,
+      "order": 36,
       "status": "active",
       "cardHash": "sha256:b3295e4dd747a52124260a8292a80f95db25ca3ec1255ce3e6b7eed7c0abb771",
       "syncedAt": "2026-12-16"
@@ -359,7 +443,7 @@
       "slug": "v3-watch-new-old",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 30,
+      "order": 37,
       "status": "active",
       "cardHash": "sha256:38807b76302cd845f52050cc809f78570265dee0700ca313f5afc29aa49d7762",
       "syncedAt": "2026-12-16"
@@ -371,7 +455,7 @@
       "slug": "v3-watch-immediate",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 31,
+      "order": 38,
       "status": "active",
       "cardHash": "sha256:87482929114dfcc5360fd7157bb516a70f1ebcf5113500c958d35e14048f8f61",
       "syncedAt": "2026-12-16"
@@ -383,7 +467,7 @@
       "slug": "v3-watch-deep",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 32,
+      "order": 39,
       "status": "active",
       "cardHash": "sha256:d7721bb0d7c4cfeebee790969ac750cefbfc69b457ca096dcac5688a957883c6",
       "syncedAt": "2026-12-16"
@@ -395,7 +479,7 @@
       "slug": "v3-watch-getter",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 33,
+      "order": 40,
       "status": "active",
       "cardHash": "sha256:b2e0a35d35c6bb19e5dd89e769a2e49183ee0841c2461cf9356a65b85ad8d2a1",
       "syncedAt": "2026-12-16"
@@ -407,7 +491,7 @@
       "slug": "v3-watch-flush",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 34,
+      "order": 41,
       "status": "active",
       "cardHash": "sha256:53731c7505b6a12c380d1cac1c1ff3a8d7f31d9c72a77d784b38ba6341f30727",
       "syncedAt": "2026-12-16"
@@ -419,10 +503,22 @@
       "slug": "v3-watch-stop",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 35,
+      "order": 42,
       "status": "active",
       "cardHash": "sha256:bedd589bda3350167a20dc801fcfbc76bab419c77b01b911c2b894acc7b704ef",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "c13a7dd5-7eed-4d85-983c-5dc5b7963bb6",
+      "cardNumber": "VUE3-4.2",
+      "cardTitle": "watchEffect：自动收集依赖的副作用",
+      "slug": "v3-nav-watcheffect",
+      "track": "vue3-core",
+      "stage": "04-watch",
+      "order": 43,
+      "status": "active",
+      "cardHash": "sha256:13440a1489e642caf7d4a829a5e22ef93c4bf98c1f56880ea5e247caa0a223ea",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "2646d34f-814e-41a1-bd5e-4fed2b8e6669",
@@ -431,7 +527,7 @@
       "slug": "v3-watcheffect-basics",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 36,
+      "order": 44,
       "status": "active",
       "cardHash": "sha256:40486fbb5439303d1a30f3d524360b13b8060113bcc275b3f1d8f9ac15eb7dbd",
       "syncedAt": "2026-12-16"
@@ -443,7 +539,7 @@
       "slug": "v3-watcheffect-vs-watch",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 37,
+      "order": 45,
       "status": "active",
       "cardHash": "sha256:360e2786bf4a76fbbaef465c86fe3cf89471ad8f23ffcfbe364245b27687d4c8",
       "syncedAt": "2026-12-16"
@@ -455,10 +551,22 @@
       "slug": "v3-watcheffect-cleanup",
       "track": "vue3-core",
       "stage": "04-watch",
-      "order": 38,
+      "order": 46,
       "status": "active",
       "cardHash": "sha256:56b073f58739c4b4c9e61c5e21a8e215d350d8f6b740969f3df2f2d311340ade",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "f97757d7-4885-44b4-8ca9-1db09a9fb8c2",
+      "cardNumber": "VUE3-5.1",
+      "cardTitle": "生命周期：在固定时机干活",
+      "slug": "v3-nav-lifecycle",
+      "track": "vue3-core",
+      "stage": "05-lifecycle",
+      "order": 47,
+      "status": "active",
+      "cardHash": "sha256:aeecf536630674c3a8b15bb886982f46a65071ddacab441c49b81fd29df798ac",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "3ff41687-04b6-4b8c-b446-0172bc291459",
@@ -467,7 +575,7 @@
       "slug": "v3-lifecycle-basics",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 39,
+      "order": 48,
       "status": "active",
       "cardHash": "sha256:3877415179ee6b210b47e78337f7b58a9821400565e5fb08836ed6cff57c1b12",
       "syncedAt": "2026-12-16"
@@ -479,7 +587,7 @@
       "slug": "v3-onmounted",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 40,
+      "order": 49,
       "status": "active",
       "cardHash": "sha256:dd4994e117e806c51ec79722b95dca596a97460b6a29f805eb0d4e11eab29a94",
       "syncedAt": "2026-12-16"
@@ -491,7 +599,7 @@
       "slug": "v3-onupdated",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 41,
+      "order": 50,
       "status": "active",
       "cardHash": "sha256:84ff200913bb647004bea5c0e4d0cb542fa4911fa37c95220360b2a9526cd1ce",
       "syncedAt": "2026-12-16"
@@ -503,7 +611,7 @@
       "slug": "v3-onunmounted",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 42,
+      "order": 51,
       "status": "active",
       "cardHash": "sha256:aaebc8f8c3ccdcc9588df0c313ba14e0917dd1d856b058f8bc2bb4442d5e5e75",
       "syncedAt": "2026-12-16"
@@ -515,7 +623,7 @@
       "slug": "v3-lifecycle-map",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 43,
+      "order": 52,
       "status": "active",
       "cardHash": "sha256:117f59356065980cf7efe438e335e29f8dd450f60da20c3528f6f64261af0f57",
       "syncedAt": "2026-12-16"
@@ -527,10 +635,22 @@
       "slug": "v3-parent-child-order",
       "track": "vue3-core",
       "stage": "05-lifecycle",
-      "order": 44,
+      "order": 53,
       "status": "active",
       "cardHash": "sha256:d56dd67b5e933ca513c9b66d84b03ed37b9bef7c7af09fcaac572a95eec00018",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "5a00ba6d-16cf-41b4-96a9-50203fba7c01",
+      "cardNumber": "VUE3-6.1",
+      "cardTitle": "模板 ref：拿到 DOM 和组件实例",
+      "slug": "v3-nav-template-ref",
+      "track": "vue3-core",
+      "stage": "06-template-ref",
+      "order": 54,
+      "status": "active",
+      "cardHash": "sha256:f235d86a947e3a95b24e94b90c48db24be3b3387a87c2cca125ea4db7763b404",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "03fb86d7-11d6-4609-a153-ccf50addf72d",
@@ -539,7 +659,7 @@
       "slug": "v3-template-ref-basics",
       "track": "vue3-core",
       "stage": "06-template-ref",
-      "order": 45,
+      "order": 55,
       "status": "active",
       "cardHash": "sha256:723776702fd5967240930417f9cca2df9d5a9cc6fd361d72057b6ec88a9ccaf9",
       "syncedAt": "2026-12-16"
@@ -551,7 +671,7 @@
       "slug": "v3-template-ref-dom-api",
       "track": "vue3-core",
       "stage": "06-template-ref",
-      "order": 46,
+      "order": 56,
       "status": "active",
       "cardHash": "sha256:a21c0690636dedf86e5caa7f9c997417edf7e4c0297a792a6ab3ff3956ed3389",
       "syncedAt": "2026-12-16"
@@ -563,7 +683,7 @@
       "slug": "v3-template-ref-component",
       "track": "vue3-core",
       "stage": "06-template-ref",
-      "order": 47,
+      "order": 57,
       "status": "active",
       "cardHash": "sha256:34f98e12b7a39b9c6f30bdfa990d10686f204d64132be79aa32e0d6c7d04cc86",
       "syncedAt": "2026-12-16"
@@ -575,7 +695,7 @@
       "slug": "v3-define-expose-boundary",
       "track": "vue3-core",
       "stage": "06-template-ref",
-      "order": 48,
+      "order": 58,
       "status": "active",
       "cardHash": "sha256:2a50f9b583da703844850ac3a56a11bd4e50fb7f508849b9ea3aa3ccd436b5be",
       "syncedAt": "2026-12-16"
@@ -587,10 +707,22 @@
       "slug": "v3-nexttick-dom-update",
       "track": "vue3-core",
       "stage": "06-template-ref",
-      "order": 49,
+      "order": 59,
       "status": "active",
       "cardHash": "sha256:fd7925455acf50f9801642cf9dd08475da7296adee464042ff8b3c2613935723",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "40a87c55-abce-4f81-bb51-5e2afd87a5fc",
+      "cardNumber": "VUE3-7.1",
+      "cardTitle": "props：父传子的只读输入",
+      "slug": "v3-nav-props",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 60,
+      "status": "active",
+      "cardHash": "sha256:5b6f467a9ce163bc47c3b11c355497f464f3e4545e4a8075d95c5233bfdd48d7",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "9f4d5210-27a6-4f4f-9c74-a17179ce089e",
@@ -599,7 +731,7 @@
       "slug": "v3-props-basics",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 50,
+      "order": 61,
       "status": "active",
       "cardHash": "sha256:0cfb4f5839bf6b1d970f952c72020f3f574bb241395498e3578962231f033877",
       "syncedAt": "2026-12-16"
@@ -611,7 +743,7 @@
       "slug": "v3-define-props-runtime",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 51,
+      "order": 62,
       "status": "active",
       "cardHash": "sha256:9abf86dc50904699b36f1c824ae16dede0d405e16684d3743b3a964f971d118e",
       "syncedAt": "2026-12-16"
@@ -623,7 +755,7 @@
       "slug": "v3-define-props-types",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 52,
+      "order": 63,
       "status": "active",
       "cardHash": "sha256:56bce08ef8fb6389928ab07a791a3dfd8a9b0c88325475ee851c455584b20184",
       "syncedAt": "2026-12-16"
@@ -635,7 +767,7 @@
       "slug": "v3-props-readonly",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 53,
+      "order": 64,
       "status": "active",
       "cardHash": "sha256:2ce610eeef09d99449c8b6e27e4f90b889b5e50f7e9b35ff552ca94b1c5d8e11",
       "syncedAt": "2026-12-16"
@@ -647,10 +779,22 @@
       "slug": "v3-props-default-required",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 54,
+      "order": 65,
       "status": "active",
       "cardHash": "sha256:d09579654d66655d47c7311bd05cf84bc605da29b4abc69305fb992e599b1475",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "cbabfdd6-c6d4-4e31-946f-9b1aa83cd9e4",
+      "cardNumber": "VUE3-7.2",
+      "cardTitle": "emits：子组件向父组件汇报",
+      "slug": "v3-nav-emits",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 66,
+      "status": "active",
+      "cardHash": "sha256:d1279cebb59a8c1fb6054c7d1b4d888623db02fe7ee51fac45cd1ad5e3638477",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "ae80bbf1-ef22-4cea-9068-d061ee35ffee",
@@ -659,7 +803,7 @@
       "slug": "v3-custom-events",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 55,
+      "order": 67,
       "status": "active",
       "cardHash": "sha256:beb441754ac92217724945e790566a4822d58745f3494121b9f2bfee607fe75d",
       "syncedAt": "2026-12-17"
@@ -671,7 +815,7 @@
       "slug": "v3-define-emits",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 56,
+      "order": 68,
       "status": "active",
       "cardHash": "sha256:b6d01b4785f204014cede4ec7fe55908e945e26ffd032e402e88e399e2f80741",
       "syncedAt": "2026-12-16"
@@ -683,10 +827,22 @@
       "slug": "v3-event-name-case",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 57,
+      "order": 69,
       "status": "active",
       "cardHash": "sha256:181d990f04fb118a25e46201ca1ce68a526c86a2cfe86da4e42ae31c93c07ccc",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "c36b6117-f2bd-45ca-a6e7-d68d16d4fdaa",
+      "cardNumber": "VUE3-7.3",
+      "cardTitle": "v-model 与 $attrs：双向绑定和属性透传",
+      "slug": "v3-nav-v-model-attrs",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 70,
+      "status": "active",
+      "cardHash": "sha256:9a8d6e9f2dc9660bdb33585a785e1dc41c20e1c08cad62c5f751b1f99d2c165c",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "26937ced-cde2-4ba9-83f4-0e38e9eb2f05",
@@ -695,7 +851,7 @@
       "slug": "v3-component-v-model",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 58,
+      "order": 71,
       "status": "active",
       "cardHash": "sha256:0561c74461216acbea78424ed5a5a221070f182e26e0232ae80ddea645e1430f",
       "syncedAt": "2026-12-16"
@@ -707,7 +863,7 @@
       "slug": "v3-multiple-v-model",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 59,
+      "order": 72,
       "status": "active",
       "cardHash": "sha256:152eb1be012416a69e7a78f447778bb096727737804493bdc727a25e104a0dfd",
       "syncedAt": "2026-12-16"
@@ -719,7 +875,7 @@
       "slug": "v3-attrs-basics",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 60,
+      "order": 73,
       "status": "active",
       "cardHash": "sha256:9ab81f45ad6b66fd469af0feee3bb9ffb12ba35aeaad260fa4292bbece7945f7",
       "syncedAt": "2026-12-16"
@@ -731,7 +887,7 @@
       "slug": "v3-attrs-non-reactive",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 61,
+      "order": 74,
       "status": "active",
       "cardHash": "sha256:6c8cc7d06b578136da94f760a6d6fae906f2cf2ffd088a727e8bfb4f9b349c3a",
       "syncedAt": "2026-12-16"
@@ -743,10 +899,34 @@
       "slug": "v3-inherit-attrs-bind",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 62,
+      "order": 75,
       "status": "active",
       "cardHash": "sha256:0938580edd848ac238c8524ba7767ae48797ce8030d25916108d21dfc36705dc",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "325c0dfb-e079-4a57-a6c4-8e3e16bb13e2",
+      "cardNumber": "VUE3-7.3.6",
+      "cardTitle": "defineModel 是什么",
+      "slug": "v3-define-model",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 76,
+      "status": "active",
+      "cardHash": "sha256:6bb3e26173c6fdec3d82e4d70e6aad8af75b292b3d5546cbb3cc5be09df209ad",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "80761026-1aee-4ce8-a02e-329889bcf0f1",
+      "cardNumber": "VUE3-7.4",
+      "cardTitle": "跨层级通信：provide/inject 与事件总线",
+      "slug": "v3-nav-provide-inject",
+      "track": "vue3-core",
+      "stage": "07-component-communication",
+      "order": 77,
+      "status": "active",
+      "cardHash": "sha256:b83a10d0615c91936d292e0fbe923e0c82ebbe00f03153e9eec4e60f25ab0cc7",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "d270b53e-9a96-4ede-9557-102c72082ba1",
@@ -755,7 +935,7 @@
       "slug": "v3-provide-inject-boundary",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 63,
+      "order": 78,
       "status": "active",
       "cardHash": "sha256:84e65a853100f4504e05b8e2e681423bd6922339765ccca1c167704eb8549bc9",
       "syncedAt": "2026-12-16"
@@ -767,7 +947,7 @@
       "slug": "v3-provide-reactive",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 64,
+      "order": 79,
       "status": "active",
       "cardHash": "sha256:191505c2392dde35e5da7df39c60fade7ad7a353daf7986920867d49ed79db31",
       "syncedAt": "2026-12-16"
@@ -779,7 +959,7 @@
       "slug": "v3-mitt-event-bus",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 65,
+      "order": 80,
       "status": "active",
       "cardHash": "sha256:a5d520dd771969bb39c88cd18b6c60a9366cbbce4927e0acc476f7fc6773efaa",
       "syncedAt": "2026-12-16"
@@ -791,10 +971,22 @@
       "slug": "v3-refs-parent-avoid",
       "track": "vue3-core",
       "stage": "07-component-communication",
-      "order": 66,
+      "order": 81,
       "status": "active",
       "cardHash": "sha256:a2c7186d6f295706a24932d1e944f84c40b89d30bec2e50f811706910f3ae5ff",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "965e53ce-67a8-49e8-be50-8d89e1ab9456",
+      "cardNumber": "VUE3-8.1",
+      "cardTitle": "插槽：让父组件往里填内容",
+      "slug": "v3-nav-slots",
+      "track": "vue3-core",
+      "stage": "08-slots",
+      "order": 82,
+      "status": "active",
+      "cardHash": "sha256:d277120420b508ec25b0166894ade28ac4a912ce337940196a869ccb6bda7d75",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "7f3c831f-2687-4ea5-a2de-276eb7708f5f",
@@ -803,7 +995,7 @@
       "slug": "v3-slots-basics",
       "track": "vue3-core",
       "stage": "08-slots",
-      "order": 67,
+      "order": 83,
       "status": "active",
       "cardHash": "sha256:6b0d07e2ebe9be0b90ff1504a168b6628e2020e2583cab3c600f01cfad2d698f",
       "syncedAt": "2026-12-16"
@@ -815,7 +1007,7 @@
       "slug": "v3-named-slots",
       "track": "vue3-core",
       "stage": "08-slots",
-      "order": 68,
+      "order": 84,
       "status": "active",
       "cardHash": "sha256:838571cd2ad8d1b61a68f1f68b8e0573d33ed2796f794acd501b7463934f935a",
       "syncedAt": "2026-12-16"
@@ -827,7 +1019,7 @@
       "slug": "v3-scoped-slots",
       "track": "vue3-core",
       "stage": "08-slots",
-      "order": 69,
+      "order": 85,
       "status": "active",
       "cardHash": "sha256:31da6856c86f2514ee586bdfd644b6435de34bdc8f057fa1719ffd26fbf94ae7",
       "syncedAt": "2026-12-16"
@@ -839,10 +1031,22 @@
       "slug": "v3-slots-existence",
       "track": "vue3-core",
       "stage": "08-slots",
-      "order": 70,
+      "order": 86,
       "status": "active",
       "cardHash": "sha256:9ebeed1b7f03e365b3181d982ccfe6765f7ad9fe52cef80f4a9f59dd091a063f",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "95d9dd29-46dc-477d-946d-fd5e67740f95",
+      "cardNumber": "VUE3-9.1",
+      "cardTitle": "组合式函数：把逻辑装进 use 函数",
+      "slug": "v3-nav-composables",
+      "track": "vue3-core",
+      "stage": "09-composables",
+      "order": 87,
+      "status": "active",
+      "cardHash": "sha256:20e55c3b129485401caa48bc8712589785e5b7b243d7c04a71c67d7cf49cb680",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "e4ee053e-5a88-4292-8d08-26eab4665190",
@@ -851,7 +1055,7 @@
       "slug": "v3-composable-basics",
       "track": "vue3-core",
       "stage": "09-composables",
-      "order": 71,
+      "order": 88,
       "status": "active",
       "cardHash": "sha256:b4cc0adb5312aa0b920c246fab121a89fb8c9e3ef29b9deeaa719665a6c62173",
       "syncedAt": "2026-12-16"
@@ -863,7 +1067,7 @@
       "slug": "v3-composable-timing",
       "track": "vue3-core",
       "stage": "09-composables",
-      "order": 72,
+      "order": 89,
       "status": "active",
       "cardHash": "sha256:bd6f9ecc8ac44810c229603eb12745cab1cf11b18766354ba1a67ef70fe37a76",
       "syncedAt": "2026-12-16"
@@ -875,7 +1079,7 @@
       "slug": "v3-composable-cleanup",
       "track": "vue3-core",
       "stage": "09-composables",
-      "order": 73,
+      "order": 90,
       "status": "active",
       "cardHash": "sha256:eef7837b32b756b852b1c1f844afbb81171a5ed397ef16733662b9cb5002179c",
       "syncedAt": "2026-12-16"
@@ -887,10 +1091,22 @@
       "slug": "v3-composable-vs-mixin",
       "track": "vue3-core",
       "stage": "09-composables",
-      "order": 74,
+      "order": 91,
       "status": "active",
       "cardHash": "sha256:68739a78fe78c3dc4a8972ea37d887032849e8a9588476b51dba1faa8b6b5ed2",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "49edf00b-5f45-4fbc-b017-9a0ebda429f8",
+      "cardNumber": "VUE3-10.1",
+      "cardTitle": "模板语法：插值、v-bind 与 v-on",
+      "slug": "v3-nav-template",
+      "track": "vue3-core",
+      "stage": "10-template-and-sfc",
+      "order": 92,
+      "status": "active",
+      "cardHash": "sha256:54d611cf069f736ac66618ae60a3f371a27c2aeedd8df0805fe1f1a3c436bf54",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "9486870c-6227-4032-af67-e55c69ad3c18",
@@ -899,7 +1115,7 @@
       "slug": "v3-template-interpolation",
       "track": "vue3-core",
       "stage": "10-template-and-sfc",
-      "order": 75,
+      "order": 93,
       "status": "active",
       "cardHash": "sha256:495b3eed163d6665d0ed53a3beed1bbabeebba19b0cb740c0e98ff0726895837",
       "syncedAt": "2026-12-16"
@@ -911,10 +1127,22 @@
       "slug": "v3-bind-and-on",
       "track": "vue3-core",
       "stage": "10-template-and-sfc",
-      "order": 76,
+      "order": 94,
       "status": "active",
       "cardHash": "sha256:1b35c920e0d487c5e6ecc6c571256bb9a35443e24151d672080f5723f1bb27ef",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "fb2d2b65-321c-41b5-8463-a28c1cdfcb01",
+      "cardNumber": "VUE3-10.2",
+      "cardTitle": "单文件组件与 Vite 入口",
+      "slug": "v3-nav-sfc",
+      "track": "vue3-core",
+      "stage": "10-template-and-sfc",
+      "order": 95,
+      "status": "active",
+      "cardHash": "sha256:ebd72a4b12c968d6e60932721a13094453656b37c7bad8c7996d89f2ac1705bc",
+      "syncedAt": "2026-12-19"
     },
     {
       "cardRid": "cbe20a73-4e79-4a98-b6a6-2bf4cb40df51",
@@ -923,7 +1151,7 @@
       "slug": "v3-sfc-three-blocks",
       "track": "vue3-core",
       "stage": "10-template-and-sfc",
-      "order": 77,
+      "order": 96,
       "status": "active",
       "cardHash": "sha256:eb735176779100d5147fb2990e5d19b0595b05d6f9d2c184533857d71334acfd",
       "syncedAt": "2026-12-16"
@@ -935,7 +1163,7 @@
       "slug": "v3-scoped-style",
       "track": "vue3-core",
       "stage": "10-template-and-sfc",
-      "order": 78,
+      "order": 97,
       "status": "active",
       "cardHash": "sha256:519eb1b1118bbe513771a696c91ec3d5d44ab78140ccec453a4f5f849d562c57",
       "syncedAt": "2026-12-16"
@@ -947,10 +1175,70 @@
       "slug": "v3-vite-entry",
       "track": "vue3-core",
       "stage": "10-template-and-sfc",
-      "order": 79,
+      "order": 98,
       "status": "active",
       "cardHash": "sha256:55dcc67cbb0476a8048e8cf92dd343680f967743a4d727ca225e225bec710521",
       "syncedAt": "2026-12-16"
+    },
+    {
+      "cardRid": "c153b536-6ae7-456c-ac63-66a96536649e",
+      "cardNumber": "VUE3-11.1",
+      "cardTitle": "内置组件：Teleport、Suspense、KeepAlive",
+      "slug": "v3-nav-builtins",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 99,
+      "status": "active",
+      "cardHash": "sha256:1f892c24f28a78ffe3f22219d999ef330cf3daa2ffacc4700e5d30c7b4818fe4",
+      "syncedAt": "2026-12-19"
+    },
+    {
+      "cardRid": "7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b",
+      "cardNumber": "VUE3-11.1.1",
+      "cardTitle": "Teleport 是什么",
+      "slug": "v3-teleport",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 100,
+      "status": "active",
+      "cardHash": "sha256:f095b74c9b70134057933ba05f5bbf18ce1eea64cec2b947413c9693d7f12e81",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "0d7eec72-c525-4fdf-8e78-f068a9d6abc2",
+      "cardNumber": "VUE3-11.1.2",
+      "cardTitle": "Suspense 是什么",
+      "slug": "v3-suspense",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 101,
+      "status": "active",
+      "cardHash": "sha256:f9b00e72c7af5e77ae85c89b5c94e924796ddabceb00e1cdf2c9e415ec6dd0e4",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "b17b3277-8c07-48ea-9fa6-084eb49d3328",
+      "cardNumber": "VUE3-11.1.3",
+      "cardTitle": "KeepAlive 是什么",
+      "slug": "v3-keep-alive",
+      "track": "vue3-core",
+      "stage": "11-builtin-components",
+      "order": 102,
+      "status": "active",
+      "cardHash": "sha256:5e4092d9f2497a02880cfdb1b2ea67282cacf1b3f2fae221dc2ba4b998d57182",
+      "syncedAt": "2026-12-17"
+    },
+    {
+      "cardRid": "701fb90d-bad7-4ff6-972f-4314425967a6",
+      "cardNumber": "VUE3-12.1.1",
+      "cardTitle": "Vue 3 响应式原理是什么",
+      "slug": "v3-reactivity-principle",
+      "track": "vue3-core",
+      "stage": "12-reactivity-internals",
+      "order": 103,
+      "status": "active",
+      "cardHash": "sha256:726db3928b1b7fc71f80aabfd27c33814abd8f20fc601a0a14b99bce1d63181a",
+      "syncedAt": "2026-12-18"
     },
     {
       "cardRid": "a736c961-f46b-43b4-b33d-faf116b5ff01",
@@ -959,7 +1247,7 @@
       "slug": "vue2-interpolation-text",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 80,
+      "order": 104,
       "status": "active",
       "cardHash": "sha256:9ef5266015d567559cd91523eb48220c68ef0d6739276e35506f88b4c674d657",
       "syncedAt": "2026-12-16"
@@ -971,7 +1259,7 @@
       "slug": "vue2-bind-on",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 81,
+      "order": 105,
       "status": "active",
       "cardHash": "sha256:44e24cac182fd3841c2f440652f8e4c130abe4b5ff0d92bd38d38a37c61f1829",
       "syncedAt": "2026-12-16"
@@ -983,7 +1271,7 @@
       "slug": "vue2-class-style",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 82,
+      "order": 106,
       "status": "active",
       "cardHash": "sha256:216a938ba5e8a5873a12c142ab80c9c2b2bf0f2db62cc08b225b6a4844a98fed",
       "syncedAt": "2026-12-16"
@@ -995,7 +1283,7 @@
       "slug": "vue2-cond-list-key",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 83,
+      "order": 107,
       "status": "active",
       "cardHash": "sha256:929c82b5551b8970751fd8bce716a10aadf9db02b58c8422737c0c00a7f6bb42",
       "syncedAt": "2026-12-16"
@@ -1007,7 +1295,7 @@
       "slug": "vue2-v-model-form",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 84,
+      "order": 108,
       "status": "active",
       "cardHash": "sha256:5c922e52b5c64f9aba1f8c3cd7504b3de2a130690ed33a0ae5418c7a57d3ab34",
       "syncedAt": "2026-12-16"
@@ -1019,7 +1307,7 @@
       "slug": "vue2-events-modifiers",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 85,
+      "order": 109,
       "status": "active",
       "cardHash": "sha256:8cbad774d1486bd2249c79a45bfdbcc8fa73fdbb72e4c96b9d5e4bfba351eddb",
       "syncedAt": "2026-12-16"
@@ -1031,7 +1319,7 @@
       "slug": "vue2-custom-directives",
       "track": "vue2-core",
       "stage": "01-template",
-      "order": 86,
+      "order": 110,
       "status": "active",
       "cardHash": "sha256:fcd7a53bb0ba03e7d07de543a01330c236e42943541129943617c03363f88b2d",
       "syncedAt": "2026-12-16"
@@ -1043,7 +1331,7 @@
       "slug": "vue2-data-reactivity",
       "track": "vue2-core",
       "stage": "02-reactivity",
-      "order": 87,
+      "order": 111,
       "status": "active",
       "cardHash": "sha256:387983a37320ea119428b60f1f09e6444a6cca30e77ce405916e93d297cf9a25",
       "syncedAt": "2026-12-16"
@@ -1055,7 +1343,7 @@
       "slug": "vue2-replace-immutable",
       "track": "vue2-core",
       "stage": "02-reactivity",
-      "order": 88,
+      "order": 112,
       "status": "active",
       "cardHash": "sha256:40941d41877cd2ba63b470599bd0977a50f17e07b0cc8cf8d22b2d2e5ed17698",
       "syncedAt": "2026-12-16"
@@ -1067,7 +1355,7 @@
       "slug": "vue2-change-detection",
       "track": "vue2-core",
       "stage": "02-reactivity",
-      "order": 89,
+      "order": 113,
       "status": "active",
       "cardHash": "sha256:94a9e28cbe7721043116e41ee99ec3e65bad144f8bfb0b88167f055cc7d8c5f9",
       "syncedAt": "2026-12-16"
@@ -1079,7 +1367,7 @@
       "slug": "vue2-object-freeze",
       "track": "vue2-core",
       "stage": "02-reactivity",
-      "order": 90,
+      "order": 114,
       "status": "active",
       "cardHash": "sha256:c1c00e2a7e6b2eb299efceffcb1a8b8380e3c3dea8379413363af7d75f60cf9a",
       "syncedAt": "2026-12-16"
@@ -1091,7 +1379,7 @@
       "slug": "vue2-computed-basics",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 91,
+      "order": 115,
       "status": "active",
       "cardHash": "sha256:869584d854d41dab7f922974bade4727a2a8fe50b722b5b86003a12ac018e26e",
       "syncedAt": "2026-12-16"
@@ -1103,7 +1391,7 @@
       "slug": "vue2-computed-cache",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 92,
+      "order": 116,
       "status": "active",
       "cardHash": "sha256:34e44fc49c2071c3b69d22d8c2efb42bdc58fb846fa858e9b41ed22a6e32d037",
       "syncedAt": "2026-12-16"
@@ -1115,7 +1403,7 @@
       "slug": "vue2-computed-vs-method",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 93,
+      "order": 117,
       "status": "active",
       "cardHash": "sha256:3e0adc5e1b05d08178f277d33f26eff5c0d2abc86107dec392c2d62488782b62",
       "syncedAt": "2026-12-16"
@@ -1127,7 +1415,7 @@
       "slug": "vue2-writable-computed",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 94,
+      "order": 118,
       "status": "active",
       "cardHash": "sha256:9831fc2158d834d647fb7cc1824453109c0bffbfbf020450fb7de55c210b4aec",
       "syncedAt": "2026-12-16"
@@ -1139,7 +1427,7 @@
       "slug": "vue2-computed-side-effects",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 95,
+      "order": 119,
       "status": "active",
       "cardHash": "sha256:403173d83f1a8db6b2eb164caabdccf3dd06d24676f158b990bc4ab2a376909a",
       "syncedAt": "2026-12-16"
@@ -1151,7 +1439,7 @@
       "slug": "vue2-watch-basics",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 96,
+      "order": 120,
       "status": "active",
       "cardHash": "sha256:d8d88f180b9d0f8a29adc018d7042bc6e104f48709e1049bd80b6842e3f9326f",
       "syncedAt": "2026-12-16"
@@ -1163,7 +1451,7 @@
       "slug": "vue2-watch-sources",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 97,
+      "order": 121,
       "status": "active",
       "cardHash": "sha256:dc4dfd8409e819253df8033cc317ac56a1f9242880cab299e5a60feec535109e",
       "syncedAt": "2026-12-16"
@@ -1175,7 +1463,7 @@
       "slug": "vue2-watch-deep",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 98,
+      "order": 122,
       "status": "active",
       "cardHash": "sha256:2924606639137ef6e348ea66761e8daf24098c910c2beeed1b450bb67c76320d",
       "syncedAt": "2026-12-16"
@@ -1187,7 +1475,7 @@
       "slug": "vue2-watch-immediate",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 99,
+      "order": 123,
       "status": "active",
       "cardHash": "sha256:5b99fcd602cb2ee142ee9dd3c34a3b19a316ae1a4049382bc390fc7f2cabf1df",
       "syncedAt": "2026-12-16"
@@ -1199,7 +1487,7 @@
       "slug": "vue2-watch-old-new-async",
       "track": "vue2-core",
       "stage": "03-computed-watch",
-      "order": 100,
+      "order": 124,
       "status": "active",
       "cardHash": "sha256:d59e634b075de5eb5aaab3532508fd4d7554ac68b10a2b68121b8912f85c23c8",
       "syncedAt": "2026-12-16"
@@ -1211,7 +1499,7 @@
       "slug": "vue2-props-one-way-flow",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 101,
+      "order": 125,
       "status": "active",
       "cardHash": "sha256:ea7cfb0375ee48cdfc1c2fb795e890e689fb9c682487005969d39d25dacd71e0",
       "syncedAt": "2026-12-16"
@@ -1223,7 +1511,7 @@
       "slug": "vue2-props-type-validation",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 102,
+      "order": 126,
       "status": "active",
       "cardHash": "sha256:f0a62d237ff507b265f37c11a655b8b228c680342c53932d255d1d8c0c51a25b",
       "syncedAt": "2026-12-16"
@@ -1235,7 +1523,7 @@
       "slug": "vue2-props-required-default",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 103,
+      "order": 127,
       "status": "active",
       "cardHash": "sha256:d195e9c8eff4554aa9d42224fdaee840a838319b453575ac1fd1dcb5fb8b787d",
       "syncedAt": "2026-12-16"
@@ -1247,7 +1535,7 @@
       "slug": "vue2-prop-readonly-emit",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 104,
+      "order": 128,
       "status": "active",
       "cardHash": "sha256:cb30f61b198e22012f3898c1f46cdf3f615bbced5ba8bb51f04ce33a4cd6e28d",
       "syncedAt": "2026-12-16"
@@ -1259,7 +1547,7 @@
       "slug": "vue2-custom-event-emit",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 105,
+      "order": 129,
       "status": "active",
       "cardHash": "sha256:e59c0b03f517fa12d944d9da626bd8c092c0dd45d16baed3ccba3b648e382ddb",
       "syncedAt": "2026-12-16"
@@ -1271,7 +1559,7 @@
       "slug": "vue2-component-v-model",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 106,
+      "order": 130,
       "status": "active",
       "cardHash": "sha256:9d02de584f935ddad17cb41c3ad2c435dd199000877027f6c2de1ae9816ac274",
       "syncedAt": "2026-12-16"
@@ -1283,7 +1571,7 @@
       "slug": "vue2-attrs-fallthrough",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 107,
+      "order": 131,
       "status": "active",
       "cardHash": "sha256:de078c9ee4966752c1bf750cfac153f2a8dde7020d2ce44171ef4d424bcc8770",
       "syncedAt": "2026-12-16"
@@ -1295,7 +1583,7 @@
       "slug": "vue2-inherit-attrs-single-root",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 108,
+      "order": 132,
       "status": "active",
       "cardHash": "sha256:05d4ed83bb8c06db2fc77b074b7a7aad88d91d668427ae54924622da3a34941e",
       "syncedAt": "2026-12-16"
@@ -1307,7 +1595,7 @@
       "slug": "vue2-refs-parent-children",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 109,
+      "order": 133,
       "status": "active",
       "cardHash": "sha256:e6947db5776617d91d245a476bc2d3aafccf4c40791a05a27ee27b5c3a3c7f63",
       "syncedAt": "2026-12-16"
@@ -1319,7 +1607,7 @@
       "slug": "vue2-component-registration",
       "track": "vue2-core",
       "stage": "04-components",
-      "order": 110,
+      "order": 134,
       "status": "active",
       "cardHash": "sha256:d721048f1bb1c4c4e717a146f36b7fe946cfa3f4c997bc3e2753e83394785bcc",
       "syncedAt": "2026-12-16"
@@ -1331,7 +1619,7 @@
       "slug": "vue2-lifecycle-overview",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 111,
+      "order": 135,
       "status": "active",
       "cardHash": "sha256:539fdc4205b85a967ae2f196a4bb54e002589943580a0c414288e96c2da997bd",
       "syncedAt": "2026-12-16"
@@ -1343,7 +1631,7 @@
       "slug": "vue2-mounted-dom-ready",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 112,
+      "order": 136,
       "status": "active",
       "cardHash": "sha256:9c6e3dbcc0360aa43203f6c7e751b54e932a56a23ff6810ce028712dd43a1f71",
       "syncedAt": "2026-12-16"
@@ -1355,7 +1643,7 @@
       "slug": "vue2-updated-avoid-loop",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 113,
+      "order": 137,
       "status": "active",
       "cardHash": "sha256:1142ed027665209e8030b32b0a229152b139d249601e20bfa172b22fa7659ca0",
       "syncedAt": "2026-12-16"
@@ -1367,7 +1655,7 @@
       "slug": "vue2-before-destroy-cleanup",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 114,
+      "order": 138,
       "status": "active",
       "cardHash": "sha256:0c949cce1113c149037a548787377641d10b0001eddfb098120ed033b48c75b9",
       "syncedAt": "2026-12-16"
@@ -1379,7 +1667,7 @@
       "slug": "vue2-cancel-request-race",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 115,
+      "order": 139,
       "status": "active",
       "cardHash": "sha256:ca8484a5b4361a57c1ab6be1743d7b91c7dc296fd2eb279a4007063366adf7e2",
       "syncedAt": "2026-12-16"
@@ -1391,7 +1679,7 @@
       "slug": "vue2-parent-child-lifecycle-order",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 116,
+      "order": 140,
       "status": "active",
       "cardHash": "sha256:b745814f1fcbe2828cd82348e29537cc2cfef4bc142338ba865c0d7176ba8ed4",
       "syncedAt": "2026-12-16"
@@ -1403,7 +1691,7 @@
       "slug": "vue2-next-tick-update-queue",
       "track": "vue2-core",
       "stage": "05-lifecycle",
-      "order": 117,
+      "order": 141,
       "status": "active",
       "cardHash": "sha256:5c71190f399c36448ff4032115cf3bcaf81fc904f59e0b24ccdb4e72e5b307b0",
       "syncedAt": "2026-12-16"
@@ -1415,7 +1703,7 @@
       "slug": "vue2-ref-dom-node",
       "track": "vue2-core",
       "stage": "06-refs",
-      "order": 118,
+      "order": 142,
       "status": "active",
       "cardHash": "sha256:dc8e0c643b6e7f852eebe7f764264ca8556f7deb7cabef7e6bd8a7ea5ba73a91",
       "syncedAt": "2026-12-16"
@@ -1427,7 +1715,7 @@
       "slug": "vue2-ref-component-instance",
       "track": "vue2-core",
       "stage": "06-refs",
-      "order": 119,
+      "order": 143,
       "status": "active",
       "cardHash": "sha256:d4c5060245c03f76212e86ed2bfcad7ac1a9deab1a514eadd839b10bb94c2d04",
       "syncedAt": "2026-12-16"
@@ -1439,7 +1727,7 @@
       "slug": "vue2-ref-encapsulation-boundary",
       "track": "vue2-core",
       "stage": "06-refs",
-      "order": 120,
+      "order": 144,
       "status": "active",
       "cardHash": "sha256:fefc2b61363c15eed8506ca9930d04246a8a32e00bf0d7cd6f8569e4d3b92b3e",
       "syncedAt": "2026-12-16"
@@ -1451,7 +1739,7 @@
       "slug": "vue2-provide-inject-basic",
       "track": "vue2-core",
       "stage": "07-provide-inject",
-      "order": 121,
+      "order": 145,
       "status": "active",
       "cardHash": "sha256:afdea1c7130fe3bb9b3131314a34f4ccfbfc2ab10dd0037dbf5940887ed1d64e",
       "syncedAt": "2026-12-16"
@@ -1463,7 +1751,7 @@
       "slug": "vue2-provide-reactive-observable",
       "track": "vue2-core",
       "stage": "07-provide-inject",
-      "order": 122,
+      "order": 146,
       "status": "active",
       "cardHash": "sha256:7762ec0bbbb043184633942c2c41fdefcce60785909566283b0525c59f58bb67",
       "syncedAt": "2026-12-16"
@@ -1475,7 +1763,7 @@
       "slug": "vue2-event-bus",
       "track": "vue2-core",
       "stage": "07-provide-inject",
-      "order": 123,
+      "order": 147,
       "status": "active",
       "cardHash": "sha256:5e55f304d802dbc8560658adee8e3eff3e425ed02d4c74f23eb33eae9add36f4",
       "syncedAt": "2026-12-16"
@@ -1487,7 +1775,7 @@
       "slug": "vue2-inject-defaults-conflicts",
       "track": "vue2-core",
       "stage": "07-provide-inject",
-      "order": 124,
+      "order": 148,
       "status": "active",
       "cardHash": "sha256:492a46a12a5eacecdc78e9498543233b1c50ead9e67b37b827f4f50cdd54ece3",
       "syncedAt": "2026-12-16"
@@ -1499,7 +1787,7 @@
       "slug": "vue2-slot-default-fallback",
       "track": "vue2-core",
       "stage": "08-slots-dynamic",
-      "order": 125,
+      "order": 149,
       "status": "active",
       "cardHash": "sha256:f4dcc9ffe6b417561a492dc46801690b8395b31b728b8b408e12ad30a93b96aa",
       "syncedAt": "2026-12-16"
@@ -1511,7 +1799,7 @@
       "slug": "vue2-slot-named",
       "track": "vue2-core",
       "stage": "08-slots-dynamic",
-      "order": 126,
+      "order": 150,
       "status": "active",
       "cardHash": "sha256:b0d882b77c256125631f069aff6d81cdc832f05542fb5a4f1667336171bab99f",
       "syncedAt": "2026-12-16"
@@ -1523,7 +1811,7 @@
       "slug": "vue2-slot-scoped",
       "track": "vue2-core",
       "stage": "08-slots-dynamic",
-      "order": 127,
+      "order": 151,
       "status": "active",
       "cardHash": "sha256:a30a7b63c97857335e937f5bbeabe2e684da432e6a735efad6472e238baed072",
       "syncedAt": "2026-12-16"
@@ -1535,7 +1823,7 @@
       "slug": "vue2-dynamic-component-keep-alive",
       "track": "vue2-core",
       "stage": "08-slots-dynamic",
-      "order": 128,
+      "order": 152,
       "status": "active",
       "cardHash": "sha256:b6af479022fa105968a0fd50045ef9366582ddf37e09201dd0d297189937881f",
       "syncedAt": "2026-12-16"
@@ -1547,7 +1835,7 @@
       "slug": "vue2-transition-animation",
       "track": "vue2-core",
       "stage": "08-slots-dynamic",
-      "order": 129,
+      "order": 153,
       "status": "active",
       "cardHash": "sha256:c022999bf71975513367d72e77f361c37e9202d2d81aabab62b1c70ed5cb384a",
       "syncedAt": "2026-12-16"
@@ -1559,7 +1847,7 @@
       "slug": "vue2-mixin-basics",
       "track": "vue2-core",
       "stage": "09-mixins-filters-plugins",
-      "order": 130,
+      "order": 154,
       "status": "active",
       "cardHash": "sha256:8bcb252d433ef1b9bd8c311a530dd693c7c20942e842b4f3e0bb8b0522e48ed8",
       "syncedAt": "2026-12-16"
@@ -1571,7 +1859,7 @@
       "slug": "vue2-mixin-merge-rules",
       "track": "vue2-core",
       "stage": "09-mixins-filters-plugins",
-      "order": 131,
+      "order": 155,
       "status": "active",
       "cardHash": "sha256:354c17019257c1e49c039ef7a0b28936cdf5bc22fa93dcd2f3cd12dbafc5081d",
       "syncedAt": "2026-12-16"
@@ -1583,7 +1871,7 @@
       "slug": "vue2-filters",
       "track": "vue2-core",
       "stage": "09-mixins-filters-plugins",
-      "order": 132,
+      "order": 156,
       "status": "active",
       "cardHash": "sha256:aac698c014f7e315c264a9c5efcfcaefbc84416af728bc9a2ec7de07c6e76dc0",
       "syncedAt": "2026-12-16"
@@ -1595,7 +1883,7 @@
       "slug": "vue2-plugin-vue-use",
       "track": "vue2-core",
       "stage": "09-mixins-filters-plugins",
-      "order": 133,
+      "order": 157,
       "status": "active",
       "cardHash": "sha256:f17395c6ff67a8fe463898a1e41dfdffeb7f72a8b59f598532f97748e339fa67",
       "syncedAt": "2026-12-16"
@@ -1607,7 +1895,7 @@
       "slug": "vue2-entry-sfc-build",
       "track": "vue2-core",
       "stage": "10-project-practice",
-      "order": 134,
+      "order": 158,
       "status": "active",
       "cardHash": "sha256:43af6047e5d22f7d4820acee9f2b1b9ed9484d78b9cd4fbdc9eafa3e3981c45c",
       "syncedAt": "2026-12-16"
@@ -1619,7 +1907,7 @@
       "slug": "vue2-fetch-timeout-abort",
       "track": "vue2-core",
       "stage": "10-project-practice",
-      "order": 135,
+      "order": 159,
       "status": "active",
       "cardHash": "sha256:8fdaca16e992477422d72de035c0085a2b7d8ecd759d0e19fc3ffd31f5ccb3f3",
       "syncedAt": "2026-12-16"
@@ -1631,7 +1919,7 @@
       "slug": "vue2-request-mixin-url",
       "track": "vue2-core",
       "stage": "10-project-practice",
-      "order": 136,
+      "order": 160,
       "status": "active",
       "cardHash": "sha256:8568163fc892f7ec0c6bc53acac1214de315a5eea26062b7363f42729e915010",
       "syncedAt": "2026-12-16"
@@ -1643,7 +1931,7 @@
       "slug": "install-router-table",
       "track": "vue-router4",
       "stage": "01-start",
-      "order": 137,
+      "order": 161,
       "status": "active",
       "cardHash": "sha256:52b9745e5b86c806efb04058ce4d485fd42b0aaf9cb3a23c62efd4d2a97dc555",
       "syncedAt": "2026-12-16"
@@ -1655,7 +1943,7 @@
       "slug": "create-router-history",
       "track": "vue-router4",
       "stage": "01-start",
-      "order": 138,
+      "order": 162,
       "status": "active",
       "cardHash": "sha256:f4f21d7e9193a9f09f19da72ae455c0a80a63adb15142426e3b69765b770c594",
       "syncedAt": "2026-12-16"
@@ -1667,7 +1955,7 @@
       "slug": "dynamic-nested-routes",
       "track": "vue-router4",
       "stage": "02-routes",
-      "order": 139,
+      "order": 163,
       "status": "active",
       "cardHash": "sha256:f1e741de5f8943c337d5ed21a8fec4a69852b038de4ba39e734aa80f2894dac8",
       "syncedAt": "2026-12-16"
@@ -1679,7 +1967,7 @@
       "slug": "route-record-fields",
       "track": "vue-router4",
       "stage": "02-routes",
-      "order": 140,
+      "order": 164,
       "status": "active",
       "cardHash": "sha256:e8beba78be9bc7e8fa4d7d8c5332ff6c2e2d62592d1f715ab94856a1b36e0a9a",
       "syncedAt": "2026-12-16"
@@ -1691,7 +1979,7 @@
       "slug": "named-views-slots-meta",
       "track": "vue-router4",
       "stage": "02-routes",
-      "order": 141,
+      "order": 165,
       "status": "active",
       "cardHash": "sha256:cb295f43c1c42790182b1b31059997649db1c226267c315ecbeb0da87ad5d6a7",
       "syncedAt": "2026-12-16"
@@ -1703,7 +1991,7 @@
       "slug": "programmatic-lazy-loading",
       "track": "vue-router4",
       "stage": "03-navigation",
-      "order": 142,
+      "order": 166,
       "status": "active",
       "cardHash": "sha256:d09c0c4d49c6478de5fa1098ebc78bb82c746d3c8961a8dd5bd9ce1271a723ad",
       "syncedAt": "2026-12-16"
@@ -1715,7 +2003,7 @@
       "slug": "router-link-and-view",
       "track": "vue-router4",
       "stage": "03-navigation",
-      "order": 143,
+      "order": 167,
       "status": "active",
       "cardHash": "sha256:c37b89f0bda4031d0448ebe0e26803ba4f2c1dc05d7b6060be3cf253aa4ac5cb",
       "syncedAt": "2026-12-16"
@@ -1727,7 +2015,7 @@
       "slug": "guard-types",
       "track": "vue-router4",
       "stage": "04-guards",
-      "order": 144,
+      "order": 168,
       "status": "active",
       "cardHash": "sha256:27f518596ce8d6890c95748973ab5e55af7e9beae007a1d887c6f49f82bcbb9a",
       "syncedAt": "2026-12-16"
@@ -1739,7 +2027,7 @@
       "slug": "guard-arguments",
       "track": "vue-router4",
       "stage": "04-guards",
-      "order": 145,
+      "order": 169,
       "status": "active",
       "cardHash": "sha256:a0d0d34650692e05b0d6ccea192fc36a6d4c9de9608b55e0bf9cc96fa9131d5b",
       "syncedAt": "2026-12-16"
@@ -1751,7 +2039,7 @@
       "slug": "in-component-guards",
       "track": "vue-router4",
       "stage": "04-guards",
-      "order": 146,
+      "order": 170,
       "status": "active",
       "cardHash": "sha256:6f124d5dd3e922b6cb815d880c6f6542e4486cadec1b1ae103728bb066188fb0",
       "syncedAt": "2026-12-16"
@@ -1763,7 +2051,7 @@
       "slug": "meta-scroll-404",
       "track": "vue-router4",
       "stage": "05-meta-scroll",
-      "order": 147,
+      "order": 171,
       "status": "active",
       "cardHash": "sha256:1d462bfa46e55433320ff84d6e63b77959075c90d9055d2ecca963bd6b4683f9",
       "syncedAt": "2026-12-16"
@@ -1775,7 +2063,7 @@
       "slug": "meta-permission-dynamic",
       "track": "vue-router4",
       "stage": "05-meta-scroll",
-      "order": 148,
+      "order": 172,
       "status": "active",
       "cardHash": "sha256:4c24b35e8333ddf32b0a8a7655739331d4e54ae41192fc437ba3e9d0505af5a2",
       "syncedAt": "2026-12-16"
@@ -1787,7 +2075,7 @@
       "slug": "scroll-behavior",
       "track": "vue-router4",
       "stage": "05-meta-scroll",
-      "order": 149,
+      "order": 173,
       "status": "active",
       "cardHash": "sha256:4fe2cc646d18a2eae8716ee2fe3dec11ee7e7c7b15bb5577bad0b2e9d4a26fd2",
       "syncedAt": "2026-12-16"
@@ -1799,7 +2087,7 @@
       "slug": "route-params-props",
       "track": "vue-router4",
       "stage": "06-advanced",
-      "order": 150,
+      "order": 174,
       "status": "active",
       "cardHash": "sha256:2b19f511b541754ec36c2a2a3d6c2e3ddd114f5be8d4adafa0071b7015ad20ee",
       "syncedAt": "2026-12-16"
@@ -1811,7 +2099,7 @@
       "slug": "router-route-objects",
       "track": "vue-router4",
       "stage": "06-advanced",
-      "order": 151,
+      "order": 175,
       "status": "active",
       "cardHash": "sha256:eb633561a86b62dcdf9dd7dcf922ea89906cb6ff40853cc7e8ce6379c0b65a02",
       "syncedAt": "2026-12-16"
@@ -1823,7 +2111,7 @@
       "slug": "history-deploy-fallback",
       "track": "vue-router4",
       "stage": "06-advanced",
-      "order": 152,
+      "order": 176,
       "status": "active",
       "cardHash": "sha256:dbe5a87c206de26f821a503a6a96e0c6e8b0dacd733044c6f99700ec21cced09",
       "syncedAt": "2026-12-16"
@@ -1838,7 +2126,7 @@
       "status": "active",
       "cardHash": "sha256:331853a1ff4ff1ea2a4931da9cc37ddff37c81ce5f6c84a82abc22d39a47dced",
       "syncedAt": "2026-12-16",
-      "order": 153
+      "order": 177
     },
     {
       "cardRid": "09a7d020-97b7-458c-9583-63b276e437d2",
@@ -1850,7 +2138,7 @@
       "status": "active",
       "cardHash": "sha256:207f2ed0308ad763357719b6ca101af8293601e3bfee50dd673d435f59f4b06c",
       "syncedAt": "2026-12-16",
-      "order": 154
+      "order": 178
     },
     {
       "cardRid": "236850e1-5611-4556-a341-bc895638fa09",
@@ -1862,7 +2150,7 @@
       "status": "active",
       "cardHash": "sha256:8ce77b9f47d0d19f2072efb5739a0081720ed4fad33afdab693c3760b96c69dd",
       "syncedAt": "2026-12-16",
-      "order": 155
+      "order": 179
     },
     {
       "cardRid": "66d1ecc0-43b2-41e9-acda-07bc154fa546",
@@ -1874,7 +2162,7 @@
       "status": "active",
       "cardHash": "sha256:7337b5a056150ad7f4a5c7e3cbed9b9297ae2e4434a256ba39c00974833b6b5e",
       "syncedAt": "2026-12-16",
-      "order": 156
+      "order": 180
     },
     {
       "cardRid": "d343c051-4ff1-444a-aff1-add5d60a8036",
@@ -1886,7 +2174,7 @@
       "status": "active",
       "cardHash": "sha256:da1c608fa025c2a3c972d43c8941ab6aaf9fc33074c3263dbaadea811f2b22e2",
       "syncedAt": "2026-12-16",
-      "order": 157
+      "order": 181
     },
     {
       "cardRid": "bc91d377-b002-49fe-8f23-cc530ff2bb7b",
@@ -1898,7 +2186,7 @@
       "status": "active",
       "cardHash": "sha256:98a7e7dd05da65129277ff91f30ef3e1fc77452faaf8a99ec46344dc62c1976d",
       "syncedAt": "2026-12-16",
-      "order": 158
+      "order": 182
     },
     {
       "cardRid": "958ded5b-de06-4202-b9d5-8a0b43b01ac5",
@@ -1910,7 +2198,7 @@
       "status": "active",
       "cardHash": "sha256:4c3d42c0b4023523a73fcbd21cd37cd5c70c3ec337852591d15f257bf540efdf",
       "syncedAt": "2026-12-16",
-      "order": 159
+      "order": 183
     },
     {
       "cardRid": "7cd67ef1-dd60-4db6-a38d-a7ad6857b956",
@@ -1922,7 +2210,7 @@
       "status": "active",
       "cardHash": "sha256:9bf07418527d9673db7201df7711c3a2885f839d9ae4c94c7373bea296c5704a",
       "syncedAt": "2026-12-16",
-      "order": 160
+      "order": 184
     },
     {
       "cardRid": "0d5a4e8d-f171-4f62-9700-305c36831bb9",
@@ -1934,7 +2222,7 @@
       "status": "active",
       "cardHash": "sha256:23003a4fe8dc52ca7d131d24279ce7c60e36bde5b08f6842ffcdd2e07858a017",
       "syncedAt": "2026-12-16",
-      "order": 161
+      "order": 185
     },
     {
       "cardRid": "75bf5240-3d81-4b3f-8c4c-b9d614238e9b",
@@ -1946,7 +2234,7 @@
       "status": "active",
       "cardHash": "sha256:ee8c6c813a5ebacaa3a4782131228021fd2014e2eb154a9eeb151dd224f8698c",
       "syncedAt": "2026-12-16",
-      "order": 162
+      "order": 186
     },
     {
       "cardRid": "3bd5b9c3-8735-4fd1-b9d6-6835f60baa69",
@@ -1958,7 +2246,7 @@
       "status": "active",
       "cardHash": "sha256:30fd29018ee0b642360ed598ecb1bce3399207ff5510005b85c4ad017b9e46c8",
       "syncedAt": "2026-12-16",
-      "order": 163
+      "order": 187
     },
     {
       "cardRid": "e258d808-f980-4b5c-ad9e-9f8db6ee4082",
@@ -1970,7 +2258,7 @@
       "status": "active",
       "cardHash": "sha256:5db5dd8d3caf81930699422bdba9b5843b9249dab1b52994490808c7520a10a6",
       "syncedAt": "2026-12-16",
-      "order": 164
+      "order": 188
     },
     {
       "cardRid": "f9f940b2-ee9c-43f9-b494-e047ab061732",
@@ -1982,7 +2270,7 @@
       "status": "active",
       "cardHash": "sha256:432c61e61d0b1d1b1c8b7abf100954939f981d9009b0debbf25be4241abce9ce",
       "syncedAt": "2026-12-16",
-      "order": 165
+      "order": 189
     },
     {
       "cardRid": "93352567-6b51-4235-8742-bae8c9a6dd4d",
@@ -1994,7 +2282,7 @@
       "status": "active",
       "cardHash": "sha256:b2b7a727218c61be274159d9c0c63cf57e5ba8c1301b6c49a7638991f5b376d3",
       "syncedAt": "2026-12-16",
-      "order": 166
+      "order": 190
     },
     {
       "cardRid": "306fab9d-2fd6-4969-b7c0-85e70e8dfdd5",
@@ -2006,7 +2294,7 @@
       "status": "active",
       "cardHash": "sha256:49c2e4b8513fc78d1ddb8e9201ff34213b66b06b75c3bde6a968eeb46f9ed676",
       "syncedAt": "2026-12-16",
-      "order": 167
+      "order": 191
     },
     {
       "cardRid": "59372d50-9682-40fa-9ce1-771f036f9a4d",
@@ -2018,7 +2306,7 @@
       "status": "active",
       "cardHash": "sha256:249dbeb9f962b0403ccdc235576f485807e0557329a82620ec97ece33b8905cd",
       "syncedAt": "2026-12-16",
-      "order": 168
+      "order": 192
     },
     {
       "cardRid": "5b9caa49-bfe8-461a-9b54-99948cda7e01",
@@ -2030,7 +2318,7 @@
       "status": "active",
       "cardHash": "sha256:a53d8044f0abf79b59b1205d7d04eb62c169ba351f6f2a7390e5507477f0638b",
       "syncedAt": "2026-12-16",
-      "order": 169
+      "order": 193
     },
     {
       "cardRid": "ad58b966-c581-40aa-b258-5c1d30022ed5",
@@ -2042,7 +2330,7 @@
       "status": "active",
       "cardHash": "sha256:4a4ebae6b25cdc4e384fa8c5826d66e36486fd9bbcd7658fb20d6a00d91c7f86",
       "syncedAt": "2026-12-16",
-      "order": 170
+      "order": 194
     },
     {
       "cardRid": "3129f6ba-ec1f-472b-bc23-c44b9420ac90",
@@ -2054,7 +2342,7 @@
       "status": "active",
       "cardHash": "sha256:b85775ddb92724117eb8388367c9ef03d158229f6a8052ff7391944a27d2219f",
       "syncedAt": "2026-12-16",
-      "order": 171
+      "order": 195
     },
     {
       "cardRid": "df5a39b5-e1eb-4449-9276-31ae8fec59b0",
@@ -2066,7 +2354,7 @@
       "status": "active",
       "cardHash": "sha256:3aee7526091c540f8729ef4d7c5bbae57acc4bf24331735223565e88cc74605f",
       "syncedAt": "2026-12-16",
-      "order": 172
+      "order": 196
     },
     {
       "cardRid": "c9abd361-d02d-4e8b-b07f-7aba8116cdb7",
@@ -2078,7 +2366,7 @@
       "status": "active",
       "cardHash": "sha256:97db7d4962d4306a3878b62d36c049e259d9bfc889021fc5c05f7a64289d0de0",
       "syncedAt": "2026-12-16",
-      "order": 173
+      "order": 197
     },
     {
       "cardRid": "be240d87-dc3d-4955-bfbf-c23c9706e0e0",
@@ -2090,7 +2378,7 @@
       "status": "active",
       "cardHash": "sha256:f89b967ef676ddde1dfa8b2297aedb4831fcf26f5d99aeced6a11ed88c871f36",
       "syncedAt": "2026-12-16",
-      "order": 174
+      "order": 198
     },
     {
       "cardRid": "50be307d-fd1f-4a45-9708-26e2be3eb53c",
@@ -2102,7 +2390,7 @@
       "status": "active",
       "cardHash": "sha256:c3deba66eb6041f0be3f7798c76f391de75c3fd2bbbb8fdabce834ba55613fb3",
       "syncedAt": "2026-12-16",
-      "order": 175
+      "order": 199
     },
     {
       "cardRid": "9d5ad718-6273-4f12-a382-c02c0f64342e",
@@ -2114,7 +2402,7 @@
       "status": "active",
       "cardHash": "sha256:6eac90de1e7afae10ff278b0c6dd928c8fffda6ea6a88690ba7b679f47a52ee2",
       "syncedAt": "2026-12-16",
-      "order": 176
+      "order": 200
     },
     {
       "cardRid": "30c8f1f9-54ff-429c-9502-1806631933de",
@@ -2126,7 +2414,7 @@
       "status": "active",
       "cardHash": "sha256:ad2e5fb4684aff834c9b799d8eb99dd030817442b72833c1a163b7db8532d108",
       "syncedAt": "2026-12-16",
-      "order": 177
+      "order": 201
     },
     {
       "cardRid": "502f15fe-9a35-4651-a02d-6af2b8e8ef9b",
@@ -2138,7 +2426,7 @@
       "status": "active",
       "cardHash": "sha256:481cca5b8c345d458d461ab8950ef35faade43910c8c4630b945f1d06a64962d",
       "syncedAt": "2026-12-16",
-      "order": 178
+      "order": 202
     },
     {
       "cardRid": "dc0f6a31-d4ce-4c6b-a62b-d64ae5e705bb",
@@ -2150,7 +2438,7 @@
       "status": "active",
       "cardHash": "sha256:8636e69378a731e47f27ba6272bbb23ad64fb22dd0525766f54da5a66a4dd0d7",
       "syncedAt": "2026-12-16",
-      "order": 179
+      "order": 203
     },
     {
       "cardRid": "643d1983-0292-4d13-a647-545ae7af6e6b",
@@ -2162,7 +2450,7 @@
       "status": "active",
       "cardHash": "sha256:8add7a212f63089821c9f40a95cd8622e58ddf04ccd9da3a8a911975be56a1da",
       "syncedAt": "2026-12-16",
-      "order": 180
+      "order": 204
     },
     {
       "cardRid": "82f1819a-da28-4095-90ee-b00369cbd04c",
@@ -2174,7 +2462,7 @@
       "status": "active",
       "cardHash": "sha256:d1e8362b3e7b941fc2f3def3ae78ec648227f95ea512f4f1476afbbcd763651d",
       "syncedAt": "2026-12-16",
-      "order": 181
+      "order": 205
     },
     {
       "cardRid": "94469c84-36a5-433e-a709-6411a9d9c480",
@@ -2186,7 +2474,7 @@
       "status": "active",
       "cardHash": "sha256:6605ea5dc705672aff9963c6d3266fd885ad01047ca687010a7b9d3b303f9d9c",
       "syncedAt": "2026-12-16",
-      "order": 182
+      "order": 206
     },
     {
       "cardRid": "16e59577-6037-43c7-be18-e7780103ab26",
@@ -2198,7 +2486,7 @@
       "status": "active",
       "cardHash": "sha256:d8c4b09e7c0f761923e1430b46db14910604cfeea9614573cd399667d9d0438f",
       "syncedAt": "2026-12-16",
-      "order": 183
+      "order": 207
     },
     {
       "cardRid": "6a88e4b0-51af-4a77-bb99-5dd3bcf83b22",
@@ -2210,7 +2498,7 @@
       "status": "active",
       "cardHash": "sha256:1e6ef9080d6a96e42bbeaadbba81597dd17e072c57dea73d67b880057c647465",
       "syncedAt": "2026-12-16",
-      "order": 184
+      "order": 208
     },
     {
       "cardRid": "9416bc85-8896-4e8e-ae22-92dfc45dddbf",
@@ -2222,7 +2510,7 @@
       "status": "active",
       "cardHash": "sha256:d1e91324c07facaf326d84f9c1ed305d0d9359cb3bf93f7b55afab80d3cc3483",
       "syncedAt": "2026-12-16",
-      "order": 185
+      "order": 209
     },
     {
       "cardRid": "cacca1bb-3ebb-486b-94ba-e6b20f24b7a6",
@@ -2234,7 +2522,7 @@
       "status": "active",
       "cardHash": "sha256:6c6590d8be2d75d18dc7192caac1d484932476efb103a937d43e2bd54461eafd",
       "syncedAt": "2026-12-16",
-      "order": 186
+      "order": 210
     },
     {
       "cardRid": "56816c95-c2ab-473b-bf42-9a0948a90204",
@@ -2246,7 +2534,7 @@
       "status": "active",
       "cardHash": "sha256:835f775f172e4478ea5d272479afe3da545bec294269bf10ee775171ab441f2a",
       "syncedAt": "2026-12-16",
-      "order": 187
+      "order": 211
     },
     {
       "cardRid": "e34a115a-8338-4b97-97e2-519c8a077b18",
@@ -2258,7 +2546,7 @@
       "status": "active",
       "cardHash": "sha256:d5e359f33df65e6ff0928dc451faa87cc4a2249353808c0f9207b1ae6bdfb928",
       "syncedAt": "2026-12-16",
-      "order": 188
+      "order": 212
     },
     {
       "cardRid": "1d6079bf-7385-403d-8109-3779c2914963",
@@ -2270,7 +2558,7 @@
       "status": "active",
       "cardHash": "sha256:904a0741cabebc8a401adaf89a1c0b107f13b0604773b426941a326c132dfd9b",
       "syncedAt": "2026-12-16",
-      "order": 189
+      "order": 213
     },
     {
       "cardRid": "bdcd3cab-4f55-4381-b801-da8f9e16259d",
@@ -2282,7 +2570,7 @@
       "status": "active",
       "cardHash": "sha256:2c4206d57f4f489642758ec24827245b292dbcdfca409ed42c3c9b80e1b404d8",
       "syncedAt": "2026-12-16",
-      "order": 190
+      "order": 214
     },
     {
       "cardRid": "35ae2633-4ffd-40fb-a5c2-6499cdb58d24",
@@ -2294,7 +2582,7 @@
       "status": "active",
       "cardHash": "sha256:d6cbea50f6cd8121cdb30ec921f8b6228b82c4bdf8f471e7575597ac5b00e223",
       "syncedAt": "2026-12-16",
-      "order": 191
+      "order": 215
     },
     {
       "cardRid": "15254b0f-094d-41e2-b6b6-1963d3209252",
@@ -2306,67 +2594,7 @@
       "status": "active",
       "cardHash": "sha256:7932bbe8dfebed95b60a21c5e568ced005863c89541f5c658fcd073dead33549",
       "syncedAt": "2026-12-17",
-      "order": 192
-    },
-    {
-      "cardRid": "325c0dfb-e079-4a57-a6c4-8e3e16bb13e2",
-      "cardNumber": "VUE3-7.3.6",
-      "cardTitle": "defineModel 是什么",
-      "slug": "v3-define-model",
-      "track": "vue3-core",
-      "stage": "07-component-communication",
-      "order": 193,
-      "status": "active",
-      "cardHash": "sha256:6bb3e26173c6fdec3d82e4d70e6aad8af75b292b3d5546cbb3cc5be09df209ad",
-      "syncedAt": "2026-12-17"
-    },
-    {
-      "cardRid": "7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b",
-      "cardNumber": "VUE3-11.1.1",
-      "cardTitle": "Teleport 是什么",
-      "slug": "v3-teleport",
-      "track": "vue3-core",
-      "stage": "11-builtin-components",
-      "order": 194,
-      "status": "active",
-      "cardHash": "sha256:f095b74c9b70134057933ba05f5bbf18ce1eea64cec2b947413c9693d7f12e81",
-      "syncedAt": "2026-12-17"
-    },
-    {
-      "cardRid": "0d7eec72-c525-4fdf-8e78-f068a9d6abc2",
-      "cardNumber": "VUE3-11.1.2",
-      "cardTitle": "Suspense 是什么",
-      "slug": "v3-suspense",
-      "track": "vue3-core",
-      "stage": "11-builtin-components",
-      "order": 195,
-      "status": "active",
-      "cardHash": "sha256:f9b00e72c7af5e77ae85c89b5c94e924796ddabceb00e1cdf2c9e415ec6dd0e4",
-      "syncedAt": "2026-12-17"
-    },
-    {
-      "cardRid": "b17b3277-8c07-48ea-9fa6-084eb49d3328",
-      "cardNumber": "VUE3-11.1.3",
-      "cardTitle": "KeepAlive 是什么",
-      "slug": "v3-keep-alive",
-      "track": "vue3-core",
-      "stage": "11-builtin-components",
-      "order": 196,
-      "status": "active",
-      "cardHash": "sha256:5e4092d9f2497a02880cfdb1b2ea67282cacf1b3f2fae221dc2ba4b998d57182",
-      "syncedAt": "2026-12-17"
-    },
-    {
-      "cardRid": "701fb90d-bad7-4ff6-972f-4314425967a6",
-      "cardNumber": "VUE3-12.1.1",
-      "cardTitle": "Vue 3 响应式原理是什么",
-      "slug": "v3-reactivity-principle",
-      "track": "vue3-core",
-      "stage": "12-reactivity-internals",
-      "order": 197,
-      "status": "active",
-      "cardHash": "sha256:726db3928b1b7fc71f80aabfd27c33814abd8f20fc601a0a14b99bce1d63181a",
-      "syncedAt": "2026-12-18"
+      "order": 216
     }
   ]
 }

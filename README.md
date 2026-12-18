@@ -8,6 +8,7 @@
 - 不建综合项目、不提供参考答案、不写自动评分测试。
 - 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
 - 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部七条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
+- Vue 3 线包含 19 个导航卡组块练习（`v3-nav-*`）和 84 个原子卡单点练习；导航卡练习先练整族写法，原子卡练习再进细节。
 
 ## 当前进度
 
@@ -166,7 +167,7 @@ npm run workbench -- --port 6174
 
 - 验收单位置：`acceptance/<track>/<slug>.md`；格式和校验规则见 [acceptance/README.md](acceptance/README.md)。
 - 验收单只描述必过项、理解题和“不检查”，不写完整参考实现；`npm run verify` 会检查格式和覆盖。
-- 线上评审技能是 `workbook-review`；评审时使用 DSH 的 `zx_review` 工具只读读取本项目验收单、理解题、练习 README、清单卡片身份和线上卡片正文，不修改文件、不评分代做。技能与工具都不把验收单存进 zx 数据库。
+- 普通单点练习的线上评审技能是 `zx-card-single-review`，导航卡整套材料的线上评审技能是 `zx-card-nav-review`；评审时使用 DSH 的 `zx_review` 工具只读读取本项目验收单、理解题、练习 README、清单卡片身份和线上卡片正文，不修改文件、不评分代做。技能与工具都不把验收单存进 zx 数据库。
 - 每个 zip 压缩包也包含该线的 `acceptance/` 验收单和说明。
 
 ## 维护规则
