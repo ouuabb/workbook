@@ -32,10 +32,7 @@ npm run ex -- vue2-core vue2-ref-encapsulation-boundary
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么父组件调用 `this.$refs.search.focus()` 比调用 `this.$refs.search.$refs.input.focus()` 更符合封装边界？
-- [U2] `MyInput.vue` 的 `clear()` 为什么要通过 `this.$emit('input', '')` 通知父组件，而不是直接修改 `value`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

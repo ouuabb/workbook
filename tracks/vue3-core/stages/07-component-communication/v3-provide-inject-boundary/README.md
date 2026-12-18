@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-provide-inject-boundary
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么中间层 `ChildPanel` 不读取主题，`GrandPanel` 仍能拿到 `ThemeProvider` 提供的值？
-- [U2] 为什么 `OrphanPanel` 拿不到 Provider 的主题，只能得到 fallback？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

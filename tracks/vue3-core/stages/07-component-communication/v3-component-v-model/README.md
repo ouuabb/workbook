@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-component-v-model
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 模板上的 `<BaseInput v-model="name" />` 展开成什么 prop 和什么事件？
-- [U2] 为什么子组件内部 input 要写成 `:value` 加 `@input` 手动 emit，而不是直接 `v-model`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

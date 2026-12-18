@@ -13,6 +13,7 @@ const progressOptions = [
 const docTabs = [
   { key: 'knowledge', label: '知识索引' },
   { key: 'readme', label: 'README' },
+  { key: 'understanding', label: '理解题' },
   { key: 'acceptance', label: '验收单' },
 ]
 
@@ -44,7 +45,7 @@ const files = ref([])
 const activeFile = ref('')
 const fileContent = ref('')
 const savedContent = ref('')
-const docs = ref({ readme: '', knowledge: '', acceptance: '' })
+const docs = ref({ readme: '', understanding: '', knowledge: '', acceptance: '' })
 const workspaceTab = ref('edit')
 const docTab = ref('knowledge')
 const preview = ref(null)
@@ -272,7 +273,7 @@ function clearExercise() {
   activeFile.value = ''
   fileContent.value = ''
   savedContent.value = ''
-  docs.value = { readme: '', knowledge: '', acceptance: '' }
+  docs.value = { readme: '', understanding: '', knowledge: '', acceptance: '' }
   workspaceTab.value = 'edit'
   docTab.value = 'knowledge'
   saveMessage.value = ''
@@ -332,7 +333,7 @@ async function selectExercise(item) {
   activeFile.value = ''
   fileContent.value = ''
   savedContent.value = ''
-  docs.value = { readme: '', knowledge: '', acceptance: '' }
+  docs.value = { readme: '', understanding: '', knowledge: '', acceptance: '' }
   workspaceTab.value = 'edit'
   docTab.value = 'knowledge'
   document.title = `${item.cardNumber} ${item.cardTitle} · Workbook 工作台`
@@ -397,6 +398,14 @@ async function openFile(path) {
   saveMessage.value = ''
 }
 
+async function editDoc() {
+  if (!selected.value) return
+  const path = docTab.value === 'understanding' ? '理解题.md' : ''
+  if (!path) return
+  workspaceTab.value = 'edit'
+  await openFile(path)
+}
+
 async function saveOnce() {
   if (!selected.value || !activeFile.value) return true
   const content = fileContent.value
@@ -417,6 +426,7 @@ async function saveOnce() {
     if (!response.ok) throw new Error(data.error || '保存失败')
     const file = files.value.find((entry) => entry.path === filePath)
     if (file) file.content = content
+    if (filePath === '理解题.md') docs.value = { ...docs.value, understanding: content }
     if (
       selected.value?.track === track &&
       selected.value?.slug === slug &&
@@ -764,13 +774,23 @@ onBeforeUnmount(() => {
                 >
                   {{ tab.label }}
                 </button>
-                <a
-                  v-if="exercise.cardUrl"
-                  :href="exercise.cardUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="wb-doc-link"
-                >线上知识卡 ↗</a>
+                <div class="wb-doc-actions">
+                  <button
+                    v-if="docTab === 'understanding'"
+                    type="button"
+                    class="wb-doc-edit"
+                    @click="editDoc"
+                  >
+                    编辑
+                  </button>
+                  <a
+                    v-if="exercise.cardUrl"
+                    :href="exercise.cardUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="wb-doc-link"
+                  >线上知识卡 ↗</a>
+                </div>
               </div>
               <div class="wb-doc markdown" @click="onDocClick" v-html="docHtml"></div>
             </section>

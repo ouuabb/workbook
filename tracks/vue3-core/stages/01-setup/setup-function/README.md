@@ -31,10 +31,7 @@ npm run ex -- vue3-core setup-function
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么模板里可以直接写 `count`，而在 `setup()` 的 JavaScript 代码里必须写 `count.value`？
-- [U2] 为什么把 `count` 从 `ref(0)` 换成普通 `let count = 0` 后，点击按钮页面不再更新？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

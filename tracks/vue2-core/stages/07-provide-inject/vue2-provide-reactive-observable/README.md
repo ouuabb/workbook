@@ -32,10 +32,7 @@ npm run ex -- vue2-core vue2-provide-reactive-observable
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么普通对象作为 `provide` 的值时主题联动不生效，而 `Vue.observable({ theme: 'light' })` 创建的对象可以？
-- [U2] 为什么切换主题要写 `themeStore.theme = ...`，而不能写 `themeStore = ...` 重新赋值？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

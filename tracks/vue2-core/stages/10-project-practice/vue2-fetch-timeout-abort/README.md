@@ -34,10 +34,7 @@ npm run ex -- vue2-core vue2-fetch-timeout-abort
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 fetch 遇到 404/500 响应不会自动 reject，需要手动检查？
-- [U2] 为什么读取 JSON 时不能先 `response.json()` 再 `response.text()`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

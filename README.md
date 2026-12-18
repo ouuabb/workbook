@@ -27,7 +27,7 @@
 workbook/
   .agents/skills/workbook-knowledge-index/SKILL.md  知识索引的写作与维护规范
   manifest/exercises.json      卡片与练习的唯一映射清单
-  tracks/                      七条独立线，每条线一个 package.json；每个练习含 知识索引.md
+  tracks/                      七条独立线，每条线一个 package.json；每个练习含 知识索引.md、README.md 和 理解题.md
   acceptance/                  每条练习一份固定验收单
   tools/run-exercise.mjs       启动单个练习
   tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
@@ -47,6 +47,7 @@ workbook/
 tracks/vue3-core/stages/01-setup/setup-function/
   知识索引.md
   README.md
+  理解题.md
   index.html
   src/main.js
   src/App.vue
@@ -63,7 +64,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 3. 打开这一题的 `知识索引.md`，背下本节的核心结论；再打开同一目录的 `README.md`，点“对应线上知识卡”，重点看“最小示例”和“边界与常见错误”。
 4. 复制该 README 里的“运行”命令启动本题；每道题只有最后的练习名（slug）不同，完整命令题目 README 已写好。
 5. 打开本题 README 列出的 `TODO` 文件，只改题目要求的部分，不要改无关文件或增加依赖。
-6. 在浏览器按 README 的“自检”验证页面，再用文字回答同一份 README 的“理解题”；验收时再对照 `acceptance/<track>/<slug>.md` 的必过项、约束和理解题。
+6. 在浏览器按 README 的“自检”验证页面，再用文字回答同目录 `理解题.md` 里的理解题；验收时再对照 `acceptance/<track>/<slug>.md` 的必过项、约束和理解题。
 7. 在终端按 `Ctrl+C` 停掉当前服务，再开始下一题。
 
 每个练习目录里的 `知识索引.md` 是这一节的主干结论，只用来背诵和复习；知识卡正文和练习说明仍以线上卡片与 README 为准。
@@ -116,7 +117,7 @@ npm run build:knowledge
 npm run index
 ```
 
-`verify` 默认只检查仓库内部（含每个 active 练习的验收单）；要从快照核对线上卡片，先导出包含卡片 `rid`、`name`、`content`、`metadata` 的 JSON，再执行：
+`verify` 默认只检查仓库内部（含每个 active 练习的验收单和 `理解题.md`）；要从快照核对线上卡片，先导出包含卡片 `rid`、`name`、`content`、`metadata` 的 JSON，再执行：
 
 ```bash
 npm run verify -- --cards /path/to/cards.json
@@ -150,12 +151,12 @@ npm run workbench -- --port 6174
 
 - 首页就是完整的练习汇总页：不分开左右栏，只列七条线的练习数与进度；点一条线进入这条线自己的索引页，里面按阶段列出全部练习；
 - 汇总页顶部可以搜索七条线的全部练习；
-- 点练习后进入工作区：顶部有位置、“选题”、进度，以及“编辑 / 文档 / 预览”页签，文档页签内再分知识索引、README、验收单；
+- 点练习后进入工作区：顶部有位置、“选题”、进度，以及“编辑 / 文档 / 预览”页签，文档页签内再分知识索引、README、理解题、验收单；
 - 点“选题”打开可搜索、按线筛选的练习列表，直接跳到任意一题，不按顺序翻页；
 - 编辑时实时自动保存；切换文件、切换练习或返回索引时会等待当前修改保存完成，保存失败会留在当前题；
 - 面包屑里的 Workbook 回到首页，线名进入该线索引页；
-- 当前练习的 README、知识索引、验收单只读展示；
-- 当前练习 `index.html` 与 `src/` 文件的编辑和自动保存（`Ctrl+S` 可手动触发）；
+- 当前练习的 README、理解题在文档页签中展示；理解题可直接点“编辑”切到编辑页签修改，README、知识索引、验收单只读展示；
+- 当前练习 `index.html`、`理解题.md` 与 `src/` 文件的编辑和自动保存（`Ctrl+S` 可手动触发）；
 - 在“预览”页签点“运行预览”启动当前练习的 Vite；会先保存未保存的修改，保存后由 Vite 热更新；
 - 进度标记存在浏览器 `localStorage`，不会改仓库，也没有自动评分。
 
@@ -165,7 +166,7 @@ npm run workbench -- --port 6174
 
 - 验收单位置：`acceptance/<track>/<slug>.md`；格式和校验规则见 [acceptance/README.md](acceptance/README.md)。
 - 验收单只描述必过项、理解题和“不检查”，不写完整参考实现；`npm run verify` 会检查格式和覆盖。
-- 线上评审技能是 `workbook-review`；评审时使用 DSH 的 `zx_review` 工具只读读取本项目验收单、练习 README、清单卡片身份和线上卡片正文，不修改文件、不评分代做。技能与工具都不把验收单存进 zx 数据库。
+- 线上评审技能是 `workbook-review`；评审时使用 DSH 的 `zx_review` 工具只读读取本项目验收单、理解题、练习 README、清单卡片身份和线上卡片正文，不修改文件、不评分代做。技能与工具都不把验收单存进 zx 数据库。
 - 每个 zip 压缩包也包含该线的 `acceptance/` 验收单和说明。
 
 ## 维护规则
@@ -174,7 +175,7 @@ npm run workbench -- --port 6174
 2. 一个 active 练习只能对应一个 active 卡片，一张 active 卡片只能有一个 active 练习。
 3. 卡片正文只保留一个 `## 单点练习` 区块，里面只有一个练习链接。
 4. 卡片 metadata 的 `project_refs` 只放这一条练习地址；旧的 `starters/`、旧项目名和旧项目章节全部清掉。
-5. 练习 README 只有一个对应知识卡链接，不复制卡片正文，也不挂第二张卡。
+5. 练习 README 只有一个对应知识卡链接，不复制卡片正文，也不挂第二张卡；理解题放在同目录的 `理解题.md`，README 的“## 理解题”只保留指向它的链接。
 6. 新增或修改 active 练习，或者知识卡内容变化：先读 `.agents/skills/workbook-knowledge-index/SKILL.md`，同步更新该练习的 `知识索引.md`。
 7. 知识卡改编号或标题：同步更新清单快照、对应 `知识索引.md` 的标题和索引，目录与链接不动。
 8. 知识卡改正文：`cardHash` 不一致只提示对应练习，复核后只改这一个练习，再更新哈希。

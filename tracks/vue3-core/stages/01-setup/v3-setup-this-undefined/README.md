@@ -30,10 +30,7 @@ npm run ex -- vue3-core v3-setup-this-undefined
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `setup` 里的 `this` 是 `undefined`？
-- [U2] `setup` 里拿不到 `this.$emit` 时，应该从哪里拿到 `emit`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

@@ -31,7 +31,4 @@ npm run ex -- pinia options-store-basics
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `double` 应写在 getters 里，而不是在 `increment` 里同时修改 count 和 double？
-- [U2] Options Store 的 getter 中何时用 `state` 参数、何时需要用 `this`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

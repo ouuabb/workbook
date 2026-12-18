@@ -30,10 +30,7 @@ npm run ex -- vue2-core vue2-transition-animation
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么单个元素用 `<transition>`，而列表要用 `<transition-group>`？列表项为什么必须有稳定 `key`？
-- [U2] 为什么还要写 `.fade-enter`/`.fade-leave-to` 为 `opacity: 0`，而不是只写 `transition`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

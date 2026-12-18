@@ -37,7 +37,4 @@ npm run ex -- vue-router4 route-params-props
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 从 `/items/1` 切到 `/items/2` 时组件没有重新创建，为什么仍要在 `watch(() => props.id, ...)` 里重新加载数据？
-- [U2] `props: true` 是如何把路径中的 id 交给 ItemView 的？query 参数 `tab` 会不会也自动变成 props？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

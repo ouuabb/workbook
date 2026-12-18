@@ -128,6 +128,37 @@ async function checkAcceptance(entry, label) {
   check(skippedLines.length >= 1, `${label}：验收单“## 不检查”至少要有一条`)
 }
 
+function parseUnderstandingItems(text) {
+  const items = []
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(/^- \[U(\d+)\] (.+)$/)
+    if (match) items.push({ id: match[1], text: match[2].trim() })
+  }
+  return items
+}
+
+async function checkUnderstanding(entry, exerciseDir, label) {
+  const understandingPath = path.join(exerciseDir, '理解题.md')
+  if (!(await exists(understandingPath))) return
+  const text = await readFile(understandingPath, 'utf8')
+  check(/^# 理解题\r?\n/.test(text), `${label}：理解题.md 标题应为 # 理解题`)
+  const items = parseUnderstandingItems(text)
+  check(items.length >= 2, `${label}：理解题.md 至少要有两条 [U] 理解题`)
+  const ids = new Set()
+  for (const item of items) {
+    check(!ids.has(item.id), `${label}：理解题.md 编号重复：[U${item.id}]`)
+    ids.add(item.id)
+    check(item.text.length > 0, `${label}：理解题.md [U${item.id}] 内容为空`)
+  }
+  const acceptancePath = path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)
+  if (!(await exists(acceptancePath))) return
+  const acceptance = await readFile(acceptancePath, 'utf8')
+  const uItems = parseAcceptanceItems(extractSection(acceptance, '理解题')).filter((item) => item.kind === 'U')
+  for (const item of uItems) {
+    check(ids.has(item.id), `${label}：理解题.md 缺少验收单中的 [U${item.id}]`)
+  }
+}
+
 async function listAcceptanceDocs(dir) {
   const result = []
   if (!(await exists(dir))) return result
@@ -248,7 +279,7 @@ for (const entry of manifest.exercises) {
     continue
   }
 
-  const requiredFiles = ['README.md', 'index.html', 'src/main.js']
+  const requiredFiles = ['README.md', '理解题.md', 'index.html', 'src/main.js']
   if (entry.track !== 'javascript') requiredFiles.push('src/App.vue')
   for (const file of requiredFiles) {
     if (!(await exists(path.join(exerciseDir, file)))) {
@@ -268,9 +299,16 @@ for (const entry of manifest.exercises) {
     if (cardLinks.length === 1) {
       check(cardLinks[0] === cardUrl, `${label}：README 的卡片链接不是本卡 ${cardUrl}`)
     }
+    const understandingSection = extractSection(readme, '理解题')
+    check(understandingSection !== null, `${label}：README 缺少“## 理解题”`)
+    if (understandingSection !== null) {
+      check(understandingSection.includes('理解题.md'), `${label}：README 的“## 理解题”应指向 理解题.md`)
+      check(!/^- \[U\d+\]/m.test(understandingSection), `${label}：README 的“## 理解题”不应再放题目，应放在 理解题.md`)
+    }
   }
 
   await checkAcceptance(entry, label)
+  await checkUnderstanding(entry, exerciseDir, label)
   await checkRelativeImports(exerciseDir, label)
 
   if (cards) {

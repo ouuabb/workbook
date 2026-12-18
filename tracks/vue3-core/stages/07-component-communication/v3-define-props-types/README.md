@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-define-props-types
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `Props` 类型里 `rows` 已经是可选的，为什么运行时仍然需要 `withDefaults` 提供默认值？
-- [U2] 如果把 `withDefaults` 中 `tone` 的默认值删掉，模板里为什么需要兼容 `undefined`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

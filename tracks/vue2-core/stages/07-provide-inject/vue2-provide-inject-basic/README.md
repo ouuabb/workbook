@@ -32,10 +32,7 @@ npm run ex -- vue2-core vue2-provide-inject-basic
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 中间层 `ChildLayout` 既不接收也不转交 `appMeta`，为什么孙组件仍然能拿到它？
-- [U2] 如果把 `App.vue` 中 `provide` 的键名 `appMeta` 改名，而 `GrandchildBadge` 的 `inject` 不跟着改，会发生什么？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

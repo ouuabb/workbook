@@ -30,10 +30,7 @@ npm run ex -- vue2-core vue2-mixin-merge-rules
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 同名选项在 data、生命周期、methods、watch 四类中分别如何合并？
-- [U2] 为什么调用 `reset` 只看到 `component reset`，而切换 `loading` 却能看到两条同名 watch 日志？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

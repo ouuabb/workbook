@@ -29,10 +29,7 @@ npm run ex -- vue2-core vue2-entry-sfc-build
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `render: (h) => h(App)` 与 `template: '<App/>'` 有什么区别？为什么本练习要用 `render`？
-- [U2] Vue 2 的 `new Vue` 入口写法与 Vue 3 的 `createApp` 有什么主要差异？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

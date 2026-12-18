@@ -35,7 +35,4 @@ npm run ex -- vue-router4 create-router-history
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么同样的 `/guide` 路由，用 hash 模式时地址栏是 `/#/guide`，用 history 模式时是 `/guide`？
-- [U2] 为什么改成 history 模式后 `window.location.hash` 是空的？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

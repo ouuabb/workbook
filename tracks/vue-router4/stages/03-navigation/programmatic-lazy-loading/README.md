@@ -37,7 +37,4 @@ npm run ex -- vue-router4 programmatic-lazy-loading
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `router.push('/about')` 与 `router.replace({ name: 'about' })` 都能到 AboutView，为什么前者让 `history.length` 增加、后者不增加？
-- [U2] 为什么把 AboutView 的静态 import 改成 `component: () => import('../views/AboutView.vue')` 后，只在访问 `/about` 时才加载该组件？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

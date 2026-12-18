@@ -36,7 +36,4 @@ npm run ex -- vue-router4 in-component-guards
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么这里用 `onBeforeRouteLeave`，而不是在路由表里注册全局 `beforeEach` 来拦截未保存草稿？
-- [U2] 确认框选择取消后为什么必须 `return false`，而选择确认时可以继续放行？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

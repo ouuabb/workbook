@@ -27,10 +27,7 @@ npm run ex -- vue3-core v3-lifecycle-map
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么组合式写法里的 `setup` 对应选项式的 `created`，而不需要单独写 `beforeCreate`/`created` 钩子？
-- [U2] `onBeforeUnmount` 对应选项式生命周期里的哪个钩子？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

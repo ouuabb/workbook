@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-nexttick-dom-update
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么追加数据后立刻读取 `listEl.value.children.length` 还是旧值，等 `nextTick` 后才多 1？
-- [U2] 为什么聚焦最新一行的输入框也必须等到 `nextTick` 之后？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

@@ -34,7 +34,4 @@ npm run ex -- vue-router3 router3-setup-routes
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `src/main.js` 中要先 `Vue.use(VueRouter)` 并把 `router` 传给根实例，模板里才能使用 `<router-link>`、`<router-view>` 和 `$route`？
-- [U2] 本练习使用 `mode: 'history'` 时，访问 `/about` 的地址栏为什么没有 `#`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

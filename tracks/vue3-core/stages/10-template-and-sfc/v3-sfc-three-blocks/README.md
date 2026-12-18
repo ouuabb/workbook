@@ -34,10 +34,7 @@ npm run ex -- vue3-core v3-sfc-three-blocks
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `<script setup>` 中不能写 `return`，也不应该从 `vue` 导入 `defineProps`？
-- [U2] 为什么加上 `<style scoped>` 后只有本组件的 `.is-up`/`.is-zero` 生效，元素上还出现 `data-v-*`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

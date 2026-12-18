@@ -32,10 +32,7 @@ npm run ex -- vue3-core v3-writable-computed
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `timeoutSeconds` 的 `get` 和 `set` 分别在什么时候执行？
-- [U2] 为什么 `set` 必须把结果写回源状态 `timeoutMs.value`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

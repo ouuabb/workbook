@@ -34,7 +34,4 @@ npm run ex -- pinia plugin-in-depth
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么持久化写回的 `$subscribe` 要加 `{ detached: true }`？
-- [U2] 为什么恢复逻辑放在插件里、在 store 创建时读取并用 `$patch` 写入，还要对 `JSON.parse` 做 try/catch？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

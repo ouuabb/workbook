@@ -37,11 +37,7 @@ npm run ex -- vue3-core v3-ref-in-reactive
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `state.seq = 10` 后外部 `seq.value` 也变成 10，而 `state.seq = ref(20)` 后外部 `seq.value` 保持 10？
-- [U2] 为什么 `state.boxed[0] += 1` 不能正确更新，必须通过 `state.boxed[0].value`？
-- [U3] 为什么 `snapshot` 不会随着 `state.seq` 后续被替换而更新？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

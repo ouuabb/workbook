@@ -32,10 +32,7 @@ npm run ex -- vue3-core v3-provide-reactive
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `plainSettings` 和 `destructured` 在 `fontSize` 改变后不会更新？
-- [U2] 为什么 `readonly(settings)` 能让后代读取到更新，却写不进去？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

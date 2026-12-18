@@ -34,7 +34,4 @@ npm run ex -- vue-router4 named-views-slots-meta
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `/layout` 要从 `component: MainView` 改成 `components: { default: MainView, sidebar: SidebarView }`？
-- [U2] 访问 `/dashboard/profile` 时子路由的 `meta.title` 是“个人资料”，但父记录本身仍是“面板”，这是怎样得到的？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

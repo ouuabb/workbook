@@ -31,10 +31,7 @@ npm run ex -- vue2-core vue2-component-registration
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `App.vue` 的 `components` 里只声明了 `MyLayout`，为什么模板里直接写 `<AppButton>` 仍然可用？
-- [U2] 如果 `MyLayout.vue` 自己注册了一个只给它内部使用的小组件，`App.vue` 模板里能直接使用那个小组件吗？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

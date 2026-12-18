@@ -32,12 +32,7 @@ npm run ex -- vue2-core vue2-refs-parent-children
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么父组件应调用 `this.$refs.urlInput.focus()`，而不是直接写 `this.$refs.urlInput.$refs.input.focus()`？
-- [U2] `this.$refs.urlInput` 在什么时候才可用？为什么不能在 `created` 里直接调用？
-- [U3] 子组件里的 `focus()` 与 `select()` 是如何操作到真正的 input 元素的？
-- [U4] `$refs` 为什么不适合直接用在模板表达式或 `computed` 中做响应式数据？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

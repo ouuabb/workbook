@@ -29,10 +29,7 @@ npm run ex -- vue3-core v3-setup-timing
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `setup` 里不能直接操作 DOM，而要把相关操作放进 `onMounted`？
-- [U2] `setup` 与 `beforeCreate` 谁先执行？`beforeCreate` 里的 `this.order` 为什么能取到 `setup` 返回的成员？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

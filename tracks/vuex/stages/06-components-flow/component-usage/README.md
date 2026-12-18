@@ -31,8 +31,4 @@
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么在输入框修改 `draft` 时，页面上的 store 昵称和问候语不会跟着变？
-- [U2] 为什么点击保存后，`mapState` 显示的昵称、`mapGetters` 的问候语和模板直接读取的 `$store.state.nickname` 会同时更新？
-- [U3] 为什么“保存到 store”要通过 `commit('SET_NICKNAME', ...)` 而不是在 `save` 里直接写 `this.$store.state.nickname = this.draft`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

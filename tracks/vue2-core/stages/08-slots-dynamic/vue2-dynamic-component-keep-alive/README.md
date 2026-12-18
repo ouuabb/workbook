@@ -30,10 +30,7 @@ npm run ex -- vue2-core vue2-dynamic-component-keep-alive
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `keep-alive` 的 `include` 按组件的什么字段匹配？为什么这里写 `['GeneralSettings', 'DataSettings']`？
-- [U2] 为什么切回设置页时触发的是 `activated` 而不是重新 `mounted`，输入内容为什么还在？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

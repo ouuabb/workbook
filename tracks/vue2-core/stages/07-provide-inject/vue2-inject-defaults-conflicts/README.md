@@ -32,10 +32,7 @@ npm run ex -- vue2-core vue2-inject-defaults-conflicts
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `theme` 显示 `dark` 而不是 App 提供的 `light`？移除 ChildLayout 的覆盖后又为什么退回 `light`？
-- [U2] 为什么对象类型的默认值要写成 `default: () => ({...})` 工厂函数，而不是直接写一个对象字面量？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

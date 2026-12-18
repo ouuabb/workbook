@@ -38,11 +38,7 @@ npm run ex -- vue2-core vue2-class-style
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 元素上同时写了静态 `class="nav"` 和 `:class` 时，最终 class 是覆盖还是合并？
-- [U2] 把对象语法写成 `{ isActive }` 而不是 `{ active: isActive }` 时，页面上会出现什么类名？
-- [U3] `:style="{ color: isActive ? themeColor : '' }"` 中为什么要用对象返回值而不是直接写颜色常量？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

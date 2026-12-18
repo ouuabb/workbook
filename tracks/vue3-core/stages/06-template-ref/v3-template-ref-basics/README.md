@@ -32,10 +32,7 @@ npm run ex -- vue3-core v3-template-ref-basics
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么在 `setup` 顶层读取 `inputEl.value` 得到 `null`，而在 `onMounted` 之后能拿到真实输入框？
-- [U2] 模板上的 `ref="inputEl"` 与脚本里的 `inputEl` 是如何对应的？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

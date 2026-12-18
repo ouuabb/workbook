@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-shallow-boundary
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `shallowRef` 和 `shallowReactive` 各自只追踪哪一层？
-- [U2] 为什么 `bumpNested` 页面不更新，而 `bumpViews` 需要调用 `triggerRef(profile)`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

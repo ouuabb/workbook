@@ -33,7 +33,4 @@ npm run ex -- pinia subscribe-and-on-action
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `$subscribe` 和 `$onAction` 分别监听什么？为什么本练习两个都要注册？
-- [U2] action 抛错时，页面的 `try/catch` 会不会影响 `$onAction` 的 `onError` 记录？为什么？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

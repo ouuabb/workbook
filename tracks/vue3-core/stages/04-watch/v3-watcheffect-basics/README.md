@@ -28,10 +28,7 @@ npm run ex -- vue3-core v3-watcheffect-basics
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `watchEffect` 如何自动收集依赖？
-- [U2] `watchEffect` 与 `watch` 在首次执行上有什么差异？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

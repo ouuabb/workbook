@@ -36,7 +36,4 @@ npm run ex -- vue-router4 dynamic-nested-routes
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么子路由写成 `path: 'posts'`，而不是 `path: '/posts'`？
-- [U2] `/users/1/posts` 切到 `/users/2/posts` 时，UserView 和 UserPostsView 没有重新创建，为什么页面上的 id 仍能更新？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

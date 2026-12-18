@@ -33,7 +33,4 @@ npm run ex -- vue-router3 router3-params-query-props
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么这里用函数形式的 `props`，而不是简单的 `props: true`？
-- [U2] 为什么从地址中取出的 `collectionId`、`requestId` 和 `from` 都是字符串？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

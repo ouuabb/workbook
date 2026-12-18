@@ -32,12 +32,7 @@ npm run ex -- vue2-core vue2-inherit-attrs-single-root
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `class` 和 `style` 不会出现在 `$attrs` 里？`inheritAttrs: false` 对它们有影响吗？
-- [U2] `inheritAttrs: false` 与 `v-bind="$attrs"` 配合解决了什么问题？
-- [U3] Vue 2 的组件为什么只能有一个根节点？多根节点会发生什么？
-- [U4] 为什么本练习的 `v-model="keyword"` 在把 `$attrs` 绑到内部 input 后仍能工作？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

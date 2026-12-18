@@ -38,12 +38,7 @@ npm run ex -- vue2-core vue2-computed-side-effects
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么“预览已变化”的日志要写在 `watch` 的 `parsedUrl` 里，而不能直接写在 `parsedUrl` 的 `computed` 函数体内？
-- [U2] `parsedUrl` 的依赖边界是什么？修改 `environment.name` 会不会让 `parsedUrl` 重新计算？
-- [U3] 为什么正则替换时找不到变量要保留 `{{missing}}` 原样，而不是替换成空字符串？
-- [U4] `watch.parsedUrl(value)` 监听的是 `parsedUrl` 而不是 `rawUrl`，有什么好处？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

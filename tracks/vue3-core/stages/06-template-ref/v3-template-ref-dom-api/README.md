@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-template-ref-dom-api
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么向 `rows` 追加一行后必须等 `await nextTick()` 才能读到新行对应的 `scrollHeight`？
-- [U2] 如果不等 `nextTick` 就直接读取 `listEl.value.scrollHeight` 和设置 `scrollTop`，会看到什么？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

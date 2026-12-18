@@ -32,10 +32,7 @@ npm run ex -- vue2-core vue2-ref-component-instance
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 在子组件标签上写 `ref="panel"`，父组件的 `this.$refs.panel` 拿到的是什么？能访问哪些东西？
-- [U2] 为什么父组件直接写 `this.$refs.panel.refreshCount += 1` 不如调用 `refresh()` 方法？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

@@ -32,10 +32,7 @@ npm run ex -- vue3-core v3-define-expose-boundary
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么只暴露 `focus` 和 `clear`、不暴露 `text`，能体现组件封装边界？
-- [U2] 为什么读取 `panelRef.value?.text` 得到的是 `undefined`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

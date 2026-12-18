@@ -34,10 +34,7 @@ npm run ex -- vue3-core v3-composable-cleanup
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `dismiss` 必须同时 `clearTimeout` 并删除 Map 记录，再移出 items？
-- [U2] 为什么 `clear` 必须遍历清除定时器并清空 Map，并且需要可重复调用？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

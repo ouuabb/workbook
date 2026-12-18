@@ -31,7 +31,4 @@ npm run ex -- pinia getters-and-helpers
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `totalAmount` 可用箭头函数直接读 `state.orders`，而 `paidOrders` 要写成普通函数并使用 `this.orders`？
-- [U2] `byStatus` 为什么返回一个函数，而不是直接返回筛选后的数组？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

@@ -31,10 +31,7 @@ npm run ex -- vue3-core v3-inherit-attrs-bind
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 关闭 `inheritAttrs` 后，如果不手动绑定 `v-bind="$attrs"`，`type`、`aria-label` 与 `click` 监听会怎样？
-- [U2] 为什么把 `$attrs` 绑定到内部 `button` 后，父级的 `@click` 会在按钮上触发？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

@@ -38,11 +38,7 @@ npm run ex -- vue2-core vue2-watch-basics
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] `watch.requestId(nextId, previousId)` 的两个参数分别是什么？日志为什么按“旧 → 新”拼接？
-- [U2] `this.$watch` 的返回值是什么？为什么 `startTempWatch` 要把它保存到 `stopTemp`？
-- [U3] 选项式 `watch` 与在方法里手动 `this.$watch` 各适合什么场景？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

@@ -21,6 +21,7 @@ function languageFor(filename) {
   const name = String(filename || '').toLowerCase()
   if (name.endsWith('.js') || name.endsWith('.mjs') || name.endsWith('.cjs')) return javascript()
   if (name.endsWith('.css')) return css()
+  if (name.endsWith('.md')) return []
   return html()
 }
 

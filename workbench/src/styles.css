@@ -1836,14 +1836,29 @@ select:focus-visible {
   content: "";
 }
 
-.wb-doc-link {
+.wb-doc-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   margin-left: auto;
+}
+
+.wb-doc-edit,
+.wb-doc-link {
   color: var(--text-muted);
   font-size: 11px;
   text-decoration: none;
   white-space: nowrap;
 }
 
+.wb-doc-edit {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.wb-doc-edit:hover,
 .wb-doc-link:hover {
   color: var(--text-primary);
 }

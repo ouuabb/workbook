@@ -30,10 +30,7 @@ npm run ex -- vue3-core v3-attrs-basics
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 对于没有声明为 props 的 `class` 与 `placeholder`，Vue 默认把它们放到哪里？`$attrs` 包含哪些内容？
-- [U2] 为什么 `TextFieldForward` 关闭 `inheritAttrs` 后必须在 `input` 上手动写 `v-bind="$attrs"`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

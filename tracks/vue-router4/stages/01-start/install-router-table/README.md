@@ -35,7 +35,4 @@ npm run ex -- vue-router4 install-router-table
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 路由表 `routes` 已经在文件里定义，但 `createRouter` 的 `routes` 传入空数组时为什么两个地址都匹配不到组件？
-- [U2] 为什么访问 `/about` 时 `matched.length` 是 1，而不是 2？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

@@ -32,7 +32,4 @@ npm run ex -- pinia install-create-pinia
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么必须在挂载前执行 `app.use(pinia)`，页面才不会停在“尚未安装 Pinia”？
-- [U2] `toggleTheme` 修改 `theme` 后，`isDark` 为什么不需要在 action 里手动更新？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

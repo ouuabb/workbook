@@ -38,10 +38,7 @@ npm run ex -- vue2-core vue2-interpolation-text
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么不能把 `url` 直接写在 `href="{{ url }}"` 里，而要改用 `v-bind`？
-- [U2] `v-text` 和 `v-html` 在渲染 `summary` 与 `rawHtml` 时有什么区别？为什么用户输入不能直接用 `v-html`？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 

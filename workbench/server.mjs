@@ -91,7 +91,7 @@ function publicEntry(entry) {
 }
 
 function isEditableFile(rel) {
-  if (rel === 'index.html') return true
+  if (rel === 'index.html' || rel === '理解题.md') return true
   if (!rel.startsWith('src/')) return false
   return rel.split('/').every((part) => part && part !== '.' && part !== '..')
 }
@@ -339,15 +339,17 @@ async function handleApi(req, res, url) {
     const manifest = await readManifest()
     const entry = findExercise(manifest, url.searchParams.get('track') || '', url.searchParams.get('slug') || '')
     const dir = exerciseDir(entry)
+    const docs = {
+      readme: await readText(path.join(dir, 'README.md')),
+      understanding: await readText(path.join(dir, '理解题.md')),
+      knowledge: await readText(path.join(dir, '知识索引.md')),
+      acceptance: await readText(path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)),
+    }
     const files = [{ path: 'index.html', content: await readText(path.join(dir, 'index.html')) }]
     const srcFiles = []
     await collectFiles(path.join(dir, 'src'), 'src', srcFiles)
     files.push(...srcFiles)
-    const docs = {
-      readme: await readText(path.join(dir, 'README.md')),
-      knowledge: await readText(path.join(dir, '知识索引.md')),
-      acceptance: await readText(path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)),
-    }
+    files.push({ path: '理解题.md', content: docs.understanding })
     sendJson(res, 200, {
       exercise: {
         ...publicEntry(entry),
@@ -366,7 +368,7 @@ async function handleApi(req, res, url) {
     const manifest = await readManifest()
     const entry = findExercise(manifest, body.track || '', body.slug || '')
     const rel = normalizeRel(body.file)
-    if (!isEditableFile(rel)) throw new HttpError(400, '只能编辑当前练习的 index.html 和 src/ 下的文件')
+    if (!isEditableFile(rel)) throw new HttpError(400, '只能编辑当前练习的 index.html、理解题.md 和 src/ 下的文件')
     const dir = exerciseDir(entry)
     const target = path.resolve(dir, rel)
     if (!target.startsWith(`${path.resolve(dir)}${path.sep}`)) throw new HttpError(400, '文件路径越界')

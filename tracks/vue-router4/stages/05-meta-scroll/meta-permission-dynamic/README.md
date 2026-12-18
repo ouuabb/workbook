@@ -38,7 +38,4 @@ npm run ex -- vue-router4 meta-permission-dynamic
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] AdminView 已经在 `router/index.js` 里 import 了，为什么添加路由之前 `/admin` 仍匹配不到？
-- [U2] 为什么移除管理员路由后，再访问 `/admin` 不再被守卫导向登录页，而是直接未匹配？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。

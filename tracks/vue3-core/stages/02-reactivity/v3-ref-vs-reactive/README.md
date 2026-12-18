@@ -32,10 +32,7 @@ npm run ex -- vue3-core v3-ref-vs-reactive
 
 ## 理解题
 
-做完后用文字回答下面的问题，不需要写进代码；验收时会检查你的回答。
-
-- [U1] 为什么 `entries` 用 `ref` 而 `filter` 用 `reactive`？
-- [U2] 如果 `entries` 改用 `reactive` 数组并整体替换变量，会有什么问题？
+做完后在 [理解题.md](理解题.md) 中用文字回答下面的问题；验收时会检查你的回答。
 
 ## 你可以先看
 
