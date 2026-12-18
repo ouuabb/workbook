@@ -16,6 +16,16 @@ const docTabs = [
   { key: 'acceptance', label: '验收单' },
 ]
 
+const trackDescriptions = {
+  'vue3-core': '组合式 API、响应式、组件、插槽与内置组件。',
+  'vue-router4': '路由表、动态路由、守卫与数据获取。',
+  pinia: 'Store、state / getters / actions、插件与跨 store。',
+  'vue2-core': '选项式 API、组件通信、生命周期与混入。',
+  'vue-router3': '路由匹配、嵌套路由、守卫与组件内钩子。',
+  vuex: 'state / getters / mutations / actions 与模块。',
+  javascript: '基础语法与流程控制，一条线持续补充。',
+}
+
 const meta = ref({ tracks: [], exercises: [] })
 const loading = ref(true)
 const loadError = ref('')
@@ -30,7 +40,7 @@ const activeFile = ref('')
 const fileContent = ref('')
 const savedContent = ref('')
 const docs = ref({ readme: '', knowledge: '', acceptance: '' })
-const docsTab = ref('knowledge')
+const rightTab = ref('knowledge')
 const preview = ref(null)
 const previewLoading = ref(false)
 const previewError = ref('')
@@ -72,12 +82,40 @@ const visibleGroups = computed(() => {
   return [...groups.entries()].map(([label, items]) => ({ label, items }))
 })
 
+const progressCounts = computed(() => {
+  const counts = { todo: 0, doing: 0, done: 0, review: 0 }
+  for (const item of meta.value.exercises) {
+    const key = statusOf(item)
+    if (key in counts) counts[key] += 1
+  }
+  return counts
+})
+
+const summaryTracks = computed(() =>
+  tracks.value.map((track) => {
+    const items = meta.value.exercises.filter((item) => item.track === track.id)
+    const done = items.filter((item) => statusOf(item) === 'done').length
+    return {
+      ...track,
+      desc: trackDescriptions[track.id] || '',
+      done,
+      percent: items.length ? Math.round((done / items.length) * 100) : 0,
+    }
+  }),
+)
+
+const donePercent = computed(() => {
+  const total = meta.value.exercises.length
+  return total ? Math.round((progressCounts.value.done / total) * 100) : 0
+})
+
 const isDirty = computed(() => fileContent.value !== savedContent.value)
 
 const docHtml = computed(() => {
-  const text = docs.value[docsTab.value] || ''
+  const docKey = docTabs.some((tab) => tab.key === rightTab.value) ? rightTab.value : 'knowledge'
+  const text = docs.value[docKey] || ''
   if (!text.trim()) {
-    const label = docTabs.find((tab) => tab.key === docsTab.value)?.label || '文档'
+    const label = docTabs.find((tab) => tab.key === docKey)?.label || '文档'
     return `<p class="muted">这个练习没有${label}文件。</p>`
   }
   try {
@@ -142,6 +180,32 @@ async function loadMeta() {
   }
 }
 
+function chooseTrack(trackId) {
+  search.value = ''
+  activeTrack.value = trackId
+}
+
+function goSummary() {
+  if (!selected.value && !exercise.value) return
+  if (isDirty.value && !window.confirm('当前文件有未保存的修改，返回汇总会丢失。继续吗？')) return
+
+  stopPreviewQuietly()
+  loadSeq += 1
+  selected.value = null
+  exercise.value = null
+  loadingExercise.value = false
+  exerciseError.value = ''
+  files.value = []
+  activeFile.value = ''
+  fileContent.value = ''
+  savedContent.value = ''
+  docs.value = { readme: '', knowledge: '', acceptance: '' }
+  rightTab.value = 'knowledge'
+  saveMessage.value = ''
+  history.replaceState(null, '', `${location.pathname}${location.search}`)
+  document.title = 'Workbook 本地工作台'
+}
+
 async function selectExercise(item) {
   if (!item) return
   if (isDirty.value && !window.confirm('当前文件有未保存的修改，切换后会丢失。继续吗？')) return
@@ -159,6 +223,7 @@ async function selectExercise(item) {
   fileContent.value = ''
   savedContent.value = ''
   docs.value = { readme: '', knowledge: '', acceptance: '' }
+  rightTab.value = 'knowledge'
   document.title = `${item.cardNumber} ${item.cardTitle} · Workbook 工作台`
   history.replaceState(null, '', `#${item.track}/${item.slug}`)
 
@@ -231,6 +296,7 @@ async function runPreview() {
     const saved = await saveFile()
     if (!saved) return
   }
+  rightTab.value = 'preview'
   const seq = ++previewSeq
   previewLoading.value = true
   previewError.value = ''
@@ -310,43 +376,50 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="workbench">
-    <aside class="sidebar" aria-label="练习导航">
-      <div class="brand">
-        <div class="brand-name">Workbook</div>
-        <p class="brand-sub">本地练习控制台 · 原有 npm run ex 仍可用</p>
-      </div>
+  <div class="workbench" :class="{ focused: !!selected }">
+    <aside v-show="!selected" class="sidebar" aria-label="练习导航">
+      <header class="sidebar-head">
+        <div class="brand-row">
+          <span class="brand-name">Workbook</span>
+          <button type="button" class="brand-link" @click="goSummary">汇总</button>
+        </div>
+        <p class="brand-sub">本地练习工作台 · 原有 npm run ex 仍可用</p>
+      </header>
 
       <div class="sidebar-tools">
         <input
           v-model="search"
           class="search"
           type="search"
-          placeholder="搜索编号、标题、阶段（全部七条线）"
+          placeholder="搜索编号、标题或阶段"
           aria-label="搜索练习"
         />
       </div>
 
-      <div v-if="!searchTerm" class="track-tabs" role="tablist" aria-label="练习线">
-        <button
-          v-for="track in tracks"
-          :key="track.id"
-          class="track-tab"
-          :class="{ active: track.id === activeTrack }"
-          :title="`${track.title}（${track.count} 个练习）`"
-          @click="activeTrack = track.id"
-        >
-          {{ track.title }} <span class="track-count">{{ track.count }}</span>
-        </button>
-      </div>
-
+      <template v-if="!searchTerm">
+        <div class="sidebar-label">练习线</div>
+        <div class="track-tabs" role="tablist" aria-label="练习线">
+          <button
+            v-for="track in tracks"
+            :key="track.id"
+            type="button"
+            class="track-tab"
+            :class="{ active: track.id === activeTrack }"
+            :title="`${track.title}（${track.count} 个练习）`"
+            @click="activeTrack = track.id"
+          >
+            <span class="track-name">{{ track.title }}</span>
+            <span class="track-count">{{ track.count }}</span>
+          </button>
+        </div>
+      </template>
       <div v-else class="search-hint">
         {{ visibleGroups.reduce((count, group) => count + group.items.length, 0) }} 个搜索结果
       </div>
 
       <div v-if="loading" class="sidebar-state">正在读取练习清单…</div>
       <div v-else-if="loadError" class="sidebar-state error">{{ loadError }}</div>
-      <div v-else class="exercise-list">
+      <nav v-else class="exercise-list" aria-label="练习题">
         <section v-for="group in visibleGroups" :key="group.label" class="stage-group">
           <h2 class="stage-heading">
             {{ group.label }} <span>{{ group.items.length }}</span>
@@ -354,6 +427,7 @@ onBeforeUnmount(() => {
           <button
             v-for="item in group.items"
             :key="`${item.track}/${item.slug}`"
+            type="button"
             class="exercise-item"
             :class="{
               selected: selected && selected.track === item.track && selected.slug === item.slug,
@@ -364,38 +438,78 @@ onBeforeUnmount(() => {
             <span class="dot" :class="`status-${statusOf(item)}`"></span>
             <span class="order">{{ item.order }}</span>
             <span class="exercise-name">
-              {{ item.cardNumber }} {{ item.cardTitle }}
+              <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
               <small v-if="searchTerm">{{ item.trackTitle }} · {{ item.stage }}</small>
             </span>
           </button>
         </section>
         <p v-if="!visibleGroups.length" class="sidebar-state">没有匹配的练习。</p>
-      </div>
+      </nav>
     </aside>
 
     <main class="main">
-      <div class="content">
-        <section v-if="!selected" class="welcome">
-          <h1>从一个练习开始</h1>
-          <p>
-            左侧选一条线，再选一个练习。每个练习都可以在这里看 README、知识索引和验收单，直接改代码并运行预览。
-          </p>
-          <ul>
-            <li>进度保存在当前浏览器的 localStorage，不会改动仓库。</li>
-            <li>
-              工作台只读取当前练习的 <code>index.html</code> 和 <code>src/</code> 文件；README、知识索引和验收单只读。
-            </li>
-            <li>
-              想只用终端也可以，原来的 <code>npm run ex -- &lt;线&gt; &lt;slug&gt;</code> 仍然可用。
-            </li>
-          </ul>
-        </section>
+      <section v-if="!selected" class="summary">
+        <header class="summary-head">
+          <p class="eyebrow">七条线 · 单点练习</p>
+          <h1>练习汇总</h1>
+        </header>
 
-        <template v-else>
-          <section class="exercise-head">
-            <p class="crumbs">{{ selected.trackTitle }} / {{ selected.stage }}</p>
-            <div class="title-line">
-              <h1>{{ selected.cardNumber }} {{ selected.cardTitle }}</h1>
+        <div class="summary-bar">
+          <span>七条线 · {{ meta.exercises.length }} 个练习</span>
+          <span class="summary-progress">
+            已通过 {{ progressCounts.done }} · 在做 {{ progressCounts.doing }} · 待复习
+            {{ progressCounts.review }} · 未开始 {{ progressCounts.todo }}
+          </span>
+        </div>
+
+        <p class="lead">
+          左侧选一条线和一个练习。进入练习后侧栏收起，编辑器、文档和预览占满整个屏幕；点左上角“汇总”回来。原有
+          <code>npm run ex -- &lt;线&gt; &lt;slug&gt;</code> 仍然可用。
+        </p>
+
+        <div class="overall-meter" :aria-label="`总体进度 ${donePercent}%`">
+          <span :style="{ width: `${donePercent}%` }"></span>
+        </div>
+        <div class="overall-caption">
+          <span>总体进度</span>
+          <span>{{ progressCounts.done }} / {{ meta.exercises.length }} 已通过</span>
+        </div>
+
+        <div v-if="loading" class="state-box">正在读取练习清单…</div>
+        <div v-else-if="loadError" class="state-box error">{{ loadError }}</div>
+        <ol v-else class="track-overview">
+          <li v-for="(track, index) in summaryTracks" :key="track.id">
+            <button
+              type="button"
+              class="track-row"
+              :class="{ current: track.id === activeTrack }"
+              @click="chooseTrack(track.id)"
+            >
+              <span class="track-no">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="track-body">
+                <span class="track-title">{{ track.title }}</span>
+                <span class="track-desc">{{ track.desc }}</span>
+              </span>
+              <span class="track-progress">
+                <span class="track-count"><strong>{{ track.done }}</strong> / {{ track.count }}</span>
+                <span class="meter"><span :style="{ width: `${track.percent}%` }"></span></span>
+              </span>
+              <span class="track-go">{{ track.id === activeTrack ? '左侧已选' : '看左侧' }}</span>
+            </button>
+          </li>
+        </ol>
+        <p class="summary-tip">点一行会把左侧切到这条线；再点左侧的具体练习进入工作区。</p>
+      </section>
+
+      <template v-else>
+        <div class="studio">
+          <header class="studio-head">
+            <div class="studio-topline">
+              <button type="button" class="back-link" @click="goSummary">← 汇总</button>
+              <span class="crumb-sep">/</span>
+              <span>{{ selected.trackTitle }}</span>
+              <span class="crumb-sep">/</span>
+              <span>{{ selected.stage }}</span>
               <a
                 v-if="exercise?.cardUrl"
                 :href="exercise.cardUrl"
@@ -404,9 +518,9 @@ onBeforeUnmount(() => {
                 class="card-link"
               >线上知识卡 ↗</a>
             </div>
-            <div class="summary-bar">
-              <span class="exercise-path">{{ exercise?.repoPath || `${selected.track}/${selected.slug}` }}</span>
-              <div class="head-actions">
+            <div class="studio-titlebar">
+              <h1>{{ selected.cardNumber }} {{ selected.cardTitle }}</h1>
+              <div class="studio-actions">
                 <label class="progress-select">
                   <span>进度</span>
                   <select :value="statusOf(selected)" @change="setStatus($event.target.value)">
@@ -415,36 +529,35 @@ onBeforeUnmount(() => {
                     </option>
                   </select>
                 </label>
-                <button class="btn" :disabled="!activeFile || saving" @click="saveFile">
+                <button type="button" class="btn" :disabled="!activeFile || saving" @click="saveFile">
                   {{ saving ? '保存中…' : '保存' }}
                 </button>
-                <button class="btn primary" :disabled="previewLoading || !exercise" @click="runPreview">
-                  {{ previewLoading ? '启动中…' : '运行预览' }}
+                <button
+                  type="button"
+                  class="btn primary"
+                  :disabled="previewLoading || !exercise"
+                  @click="runPreview"
+                >
+                  {{ previewLoading ? '启动中…' : preview ? '重启预览' : '运行预览' }}
                 </button>
               </div>
             </div>
-          </section>
+            <p class="studio-path">{{ exercise?.repoPath || `${selected.track}/${selected.slug}` }}</p>
+          </header>
 
-          <p
-            v-if="saveMessage"
-            class="save-message"
-            :class="{ error: saveMessage.startsWith('保存失败') }"
-          >
-            {{ saveMessage }}
-          </p>
-          <p v-if="exerciseError" class="error-box">{{ exerciseError }}</p>
-          <p v-if="exercise && !exercise.previewReady" class="warn-box">
-            该线路尚未安装 Vite 依赖。预览前请执行：
-            <code>npm install --prefix tracks/{{ selected.track }}</code>
+          <p v-if="exercise && !exercise.previewReady" class="notice warn">
+            当前线尚未安装 Vite 依赖；预览前执行
+            <code>npm install --prefix tracks/{{ selected.track }}</code>。
           </p>
 
-          <div v-if="loadingExercise" class="state-box">正在加载练习…</div>
-          <div v-else-if="exercise" class="editor-grid">
-            <section class="card editor-card">
-              <div class="file-tabs">
+          <div v-if="loadingExercise" class="empty-panel">正在加载练习…</div>
+          <div v-else-if="exercise" class="workspace">
+            <section class="pane editor-pane">
+              <div class="file-tabs" role="tablist" aria-label="练习文件">
                 <button
                   v-for="file in files"
                   :key="file.path"
+                  type="button"
                   class="file-tab"
                   :class="{ active: file.path === activeFile }"
                   :title="file.path"
@@ -461,73 +574,106 @@ onBeforeUnmount(() => {
                   :filename="activeFile"
                   @update:model-value="fileContent = $event"
                 />
-                <p v-else class="empty-state">这个练习没有可编辑的代码文件。</p>
+                <p v-else class="empty-panel">这个练习没有可编辑的代码文件。</p>
               </div>
-              <div class="editor-foot">
-                <span>{{ activeFile || '未选择文件' }}</span>
-                <span :class="{ dirty: isDirty, 'save-ok': !isDirty && saveMessage === '已保存' }">
+              <footer class="editor-foot">
+                <span class="editor-file">{{ activeFile || '未选择文件' }}</span>
+                <span
+                  class="editor-state"
+                  :class="{ dirty: isDirty, error: saveMessage.startsWith('保存失败') }"
+                >
                   {{
-                    isDirty
-                      ? '有未保存修改（Ctrl+S 保存）'
-                      : saveMessage === '已保存'
-                        ? '已保存'
-                        : '已与磁盘一致'
+                    saveMessage.startsWith('保存失败')
+                      ? saveMessage
+                      : isDirty
+                        ? '有未保存修改 · Ctrl+S 保存'
+                        : saveMessage === '已保存'
+                          ? '已保存'
+                          : '与磁盘一致'
                   }}
                 </span>
-              </div>
+              </footer>
             </section>
 
-            <section class="card docs-card">
-              <div class="doc-tabs">
+            <section class="pane side-pane">
+              <div class="side-tabs" role="tablist" aria-label="文档与预览">
                 <button
                   v-for="tab in docTabs"
                   :key="tab.key"
-                  class="doc-tab"
-                  :class="{ active: docsTab === tab.key }"
-                  @click="docsTab = tab.key"
+                  type="button"
+                  class="side-tab"
+                  :class="{ active: rightTab === tab.key }"
+                  @click="rightTab = tab.key"
                 >
                   {{ tab.label }}
                 </button>
+                <button
+                  type="button"
+                  class="side-tab preview-tab"
+                  :class="{ active: rightTab === 'preview' }"
+                  @click="rightTab = 'preview'"
+                >
+                  预览 <span v-if="preview" class="live-dot" aria-hidden="true"></span>
+                </button>
               </div>
-              <div class="docs-body markdown" @click="onDocClick" v-html="docHtml"></div>
+
+              <div v-if="rightTab === 'preview'" class="preview-pane">
+                <div class="preview-toolbar">
+                  <span v-if="preview" class="preview-url" :title="preview.url">{{ preview.url }}</span>
+                  <span v-else-if="previewLoading" class="preview-status">正在启动 Vite…</span>
+                  <span v-else class="preview-status">未运行</span>
+                  <div class="preview-actions">
+                    <button type="button" class="btn btn-sm" :disabled="!preview" @click="reloadPreview">
+                      刷新
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      :disabled="!preview && !previewLoading"
+                      @click="stopPreview"
+                    >
+                      停止
+                    </button>
+                  </div>
+                </div>
+                <div class="preview-body">
+                  <div v-if="previewLoading" class="empty-panel">正在启动当前练习的 Vite 预览…</div>
+                  <div v-else-if="previewError" class="preview-error">
+                    <p class="error-title">预览启动失败</p>
+                    <pre>{{ previewError }}</pre>
+                    <p class="muted">
+                      依赖还没装时，先执行
+                      <code>npm install --prefix tracks/{{ selected.track }}</code>，再点右上角“运行预览”。
+                    </p>
+                  </div>
+                  <iframe
+                    v-else-if="preview"
+                    :src="preview.url"
+                    title="练习预览"
+                    class="preview-frame"
+                  ></iframe>
+                  <div v-else class="empty-panel preview-empty">
+                    <p>还没有运行预览。</p>
+                    <p class="muted">点右上角“运行预览”，或先 <strong>Ctrl+S</strong> 保存，再点运行。</p>
+                    <button
+                      type="button"
+                      class="btn primary"
+                      :disabled="previewLoading || !exercise"
+                      @click="runPreview"
+                    >
+                      运行预览
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div v-else class="docs-body markdown" @click="onDocClick" v-html="docHtml"></div>
             </section>
           </div>
 
-          <section v-if="exercise" class="card preview-card">
-            <div class="preview-head">
-              <div class="preview-title">
-                <strong>运行预览</strong>
-                <span v-if="preview" class="preview-url">{{ preview.url }}</span>
-              </div>
-              <div class="preview-actions">
-                <button class="btn" :disabled="!preview" @click="reloadPreview">刷新 iframe</button>
-                <button class="btn" :disabled="!preview && !previewLoading" @click="stopPreview">
-                  停止预览
-                </button>
-              </div>
-            </div>
-            <div class="preview-body">
-              <div v-if="previewLoading" class="state-box">正在启动当前练习的 Vite 预览…</div>
-              <div v-else-if="previewError" class="state-box error">
-                <pre>{{ previewError }}</pre>
-                <p>
-                  依赖还没装时，先执行
-                  <code>npm install --prefix tracks/{{ selected.track }}</code>，再点“运行预览”。
-                </p>
-              </div>
-              <iframe
-                v-else-if="preview"
-                :src="preview.url"
-                title="练习预览"
-                class="preview-frame"
-              ></iframe>
-              <div v-else class="state-box">
-                点击右上角“运行预览”，会启动当前练习的 Vite 并在这里显示。编辑并保存后，Vite 会热更新。
-              </div>
-            </div>
-          </section>
-        </template>
-      </div>
+          <div v-else class="empty-panel error">{{ exerciseError || '练习读取失败。' }}</div>
+        </div>
+      </template>
     </main>
   </div>
 </template>
