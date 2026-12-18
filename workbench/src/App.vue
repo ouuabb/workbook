@@ -30,8 +30,8 @@ const meta = ref({ tracks: [], exercises: [] })
 const loading = ref(true)
 const loadError = ref('')
 const search = ref('')
-const activeTrack = ref('vue3-core')
 const selected = ref(null)
+const openTracks = ref({})
 const exercise = ref(null)
 const loadingExercise = ref(false)
 const exerciseError = ref('')
@@ -63,24 +63,24 @@ function loadProgress() {
 const tracks = computed(() => meta.value.tracks)
 const searchTerm = computed(() => search.value.trim().toLowerCase())
 
-const visibleGroups = computed(() => {
-  const all = meta.value.exercises
-  const filtered = searchTerm.value
-    ? all.filter((item) =>
-        [item.cardNumber, item.cardTitle, item.stage, item.trackTitle]
-          .join(' ')
-          .toLowerCase()
-          .includes(searchTerm.value),
-      )
-    : all.filter((item) => item.track === activeTrack.value)
+const searchGroups = computed(() => {
+  if (!searchTerm.value) return []
   const groups = new Map()
-  for (const item of filtered) {
-    const label = searchTerm.value ? `${item.trackTitle} · ${item.stage}` : item.stage
+  for (const item of meta.value.exercises) {
+    const haystack = [item.cardNumber, item.cardTitle, item.stage, item.trackTitle]
+      .join(' ')
+      .toLowerCase()
+    if (!haystack.includes(searchTerm.value)) continue
+    const label = `${item.trackTitle} · ${item.stage}`
     if (!groups.has(label)) groups.set(label, [])
     groups.get(label).push(item)
   }
   return [...groups.entries()].map(([label, items]) => ({ label, items }))
 })
+
+const searchCount = computed(() =>
+  searchGroups.value.reduce((count, group) => count + group.items.length, 0),
+)
 
 const progressCounts = computed(() => {
   const counts = { todo: 0, doing: 0, done: 0, review: 0 }
@@ -94,12 +94,22 @@ const progressCounts = computed(() => {
 const summaryTracks = computed(() =>
   tracks.value.map((track) => {
     const items = meta.value.exercises.filter((item) => item.track === track.id)
+    const stageMap = new Map()
+    for (const item of items) {
+      if (!stageMap.has(item.stage)) stageMap.set(item.stage, [])
+      stageMap.get(item.stage).push(item)
+    }
     const done = items.filter((item) => statusOf(item) === 'done').length
     return {
       ...track,
       desc: trackDescriptions[track.id] || '',
       done,
       percent: items.length ? Math.round((done / items.length) * 100) : 0,
+      stages: [...stageMap.entries()].map(([name, stageItems]) => ({
+        name,
+        items: stageItems,
+        count: stageItems.length,
+      })),
     }
   }),
 )
@@ -168,10 +178,8 @@ async function loadMeta() {
     const data = await response.json().catch(() => ({}))
     if (!response.ok) throw new Error(data.error || '读取练习清单失败')
     meta.value = data
-    if (data.tracks.some((track) => track.id === activeTrack.value)) {
-      activeTrack.value = activeTrack.value
-    } else {
-      activeTrack.value = data.tracks[0]?.id || ''
+    if (data.tracks.length && !Object.keys(openTracks.value).length) {
+      openTracks.value = { [data.tracks[0].id]: true }
     }
   } catch (error) {
     loadError.value = error.message || '读取练习清单失败'
@@ -180,15 +188,15 @@ async function loadMeta() {
   }
 }
 
-function chooseTrack(trackId) {
-  search.value = ''
-  activeTrack.value = trackId
+function onTrackToggle(trackId, event) {
+  openTracks.value = { ...openTracks.value, [trackId]: Boolean(event.target.open) }
 }
 
 function goSummary() {
   if (!selected.value && !exercise.value) return
   if (isDirty.value && !window.confirm('当前文件有未保存的修改，返回汇总会丢失。继续吗？')) return
 
+  const lastTrack = selected.value?.track
   stopPreviewQuietly()
   loadSeq += 1
   selected.value = null
@@ -202,6 +210,8 @@ function goSummary() {
   docs.value = { readme: '', knowledge: '', acceptance: '' }
   rightTab.value = 'knowledge'
   saveMessage.value = ''
+  search.value = ''
+  if (lastTrack) openTracks.value = { ...openTracks.value, [lastTrack]: true }
   history.replaceState(null, '', `${location.pathname}${location.search}`)
   document.title = 'Workbook 本地工作台'
 }
@@ -211,7 +221,6 @@ async function selectExercise(item) {
   if (isDirty.value && !window.confirm('当前文件有未保存的修改，切换后会丢失。继续吗？')) return
 
   stopPreviewQuietly()
-  activeTrack.value = item.track
   const seq = ++loadSeq
   selected.value = item
   loadingExercise.value = true
@@ -377,80 +386,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="workbench" :class="{ focused: !!selected }">
-    <aside v-show="!selected" class="sidebar" aria-label="练习导航">
-      <header class="sidebar-head">
-        <div class="brand-row">
-          <span class="brand-name">Workbook</span>
-          <button type="button" class="brand-link" @click="goSummary">汇总</button>
-        </div>
-        <p class="brand-sub">本地练习工作台 · 原有 npm run ex 仍可用</p>
-      </header>
-
-      <div class="sidebar-tools">
-        <input
-          v-model="search"
-          class="search"
-          type="search"
-          placeholder="搜索编号、标题或阶段"
-          aria-label="搜索练习"
-        />
-      </div>
-
-      <template v-if="!searchTerm">
-        <div class="sidebar-label">练习线</div>
-        <div class="track-tabs" role="tablist" aria-label="练习线">
-          <button
-            v-for="track in tracks"
-            :key="track.id"
-            type="button"
-            class="track-tab"
-            :class="{ active: track.id === activeTrack }"
-            :title="`${track.title}（${track.count} 个练习）`"
-            @click="activeTrack = track.id"
-          >
-            <span class="track-name">{{ track.title }}</span>
-            <span class="track-count">{{ track.count }}</span>
-          </button>
-        </div>
-      </template>
-      <div v-else class="search-hint">
-        {{ visibleGroups.reduce((count, group) => count + group.items.length, 0) }} 个搜索结果
-      </div>
-
-      <div v-if="loading" class="sidebar-state">正在读取练习清单…</div>
-      <div v-else-if="loadError" class="sidebar-state error">{{ loadError }}</div>
-      <nav v-else class="exercise-list" aria-label="练习题">
-        <section v-for="group in visibleGroups" :key="group.label" class="stage-group">
-          <h2 class="stage-heading">
-            {{ group.label }} <span>{{ group.items.length }}</span>
-          </h2>
-          <button
-            v-for="item in group.items"
-            :key="`${item.track}/${item.slug}`"
-            type="button"
-            class="exercise-item"
-            :class="{
-              selected: selected && selected.track === item.track && selected.slug === item.slug,
-            }"
-            :title="`${item.cardNumber} ${item.cardTitle}`"
-            @click="selectExercise(item)"
-          >
-            <span class="dot" :class="`status-${statusOf(item)}`"></span>
-            <span class="order">{{ item.order }}</span>
-            <span class="exercise-name">
-              <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
-              <small v-if="searchTerm">{{ item.trackTitle }} · {{ item.stage }}</small>
-            </span>
-          </button>
-        </section>
-        <p v-if="!visibleGroups.length" class="sidebar-state">没有匹配的练习。</p>
-      </nav>
-    </aside>
-
     <main class="main">
       <section v-if="!selected" class="summary">
         <header class="summary-head">
-          <p class="eyebrow">七条线 · 单点练习</p>
+          <div class="brand-line">
+            <span class="brand-name">Workbook</span>
+            <span class="brand-sub">本地练习工作台 · 原有 npm run ex 仍可用</span>
+          </div>
           <h1>练习汇总</h1>
         </header>
 
@@ -463,7 +405,7 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="lead">
-          左侧选一条线和一个练习。进入练习后侧栏收起，编辑器、文档和预览占满整个屏幕；点左上角“汇总”回来。原有
+          这里就是全部练习的汇总。点开一条线，再点一个练习进入工作区；进入后点左上角“← 汇总”回来。原有
           <code>npm run ex -- &lt;线&gt; &lt;slug&gt;</code> 仍然可用。
         </p>
 
@@ -475,16 +417,55 @@ onBeforeUnmount(() => {
           <span>{{ progressCounts.done }} / {{ meta.exercises.length }} 已通过</span>
         </div>
 
+        <div class="summary-search">
+          <input
+            v-model="search"
+            class="search"
+            type="search"
+            placeholder="搜索编号、标题、线或阶段"
+            aria-label="搜索全部练习"
+          />
+          <span v-if="searchTerm" class="search-count">{{ searchCount }} 个结果</span>
+        </div>
+
         <div v-if="loading" class="state-box">正在读取练习清单…</div>
         <div v-else-if="loadError" class="state-box error">{{ loadError }}</div>
-        <ol v-else class="track-overview">
-          <li v-for="(track, index) in summaryTracks" :key="track.id">
-            <button
-              type="button"
-              class="track-row"
-              :class="{ current: track.id === activeTrack }"
-              @click="chooseTrack(track.id)"
-            >
+
+        <template v-else-if="searchTerm">
+          <div v-if="searchGroups.length" class="search-results">
+            <section v-for="group in searchGroups" :key="group.label" class="result-group">
+              <h2 class="stage-heading">{{ group.label }} <span>{{ group.items.length }}</span></h2>
+              <div class="exercise-links">
+                <button
+                  v-for="item in group.items"
+                  :key="`${item.track}/${item.slug}`"
+                  type="button"
+                  class="exercise-item"
+                  :title="`${item.cardNumber} ${item.cardTitle}`"
+                  @click="selectExercise(item)"
+                >
+                  <span class="dot" :class="`status-${statusOf(item)}`"></span>
+                  <span class="order">{{ item.order }}</span>
+                  <span class="exercise-name">
+                    <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+          <p v-else class="state-box">没有匹配的练习。</p>
+        </template>
+
+        <div v-else class="track-overview">
+          <details
+            v-for="(track, index) in summaryTracks"
+            :key="track.id"
+            class="track-block"
+            :open="!!openTracks[track.id]"
+            @toggle="onTrackToggle(track.id, $event)"
+          >
+            <summary class="track-row">
+              <span class="track-caret" aria-hidden="true"></span>
               <span class="track-no">{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="track-body">
                 <span class="track-title">{{ track.title }}</span>
@@ -494,11 +475,33 @@ onBeforeUnmount(() => {
                 <span class="track-count"><strong>{{ track.done }}</strong> / {{ track.count }}</span>
                 <span class="meter"><span :style="{ width: `${track.percent}%` }"></span></span>
               </span>
-              <span class="track-go">{{ track.id === activeTrack ? '左侧已选' : '看左侧' }}</span>
-            </button>
-          </li>
-        </ol>
-        <p class="summary-tip">点一行会把左侧切到这条线；再点左侧的具体练习进入工作区。</p>
+            </summary>
+
+            <div class="track-exercises">
+              <section v-for="stage in track.stages" :key="stage.name" class="stage-group">
+                <h2 class="stage-heading">{{ stage.name }} <span>{{ stage.count }}</span></h2>
+                <div class="exercise-links">
+                  <button
+                    v-for="item in stage.items"
+                    :key="`${item.track}/${item.slug}`"
+                    type="button"
+                    class="exercise-item"
+                    :title="`${item.cardNumber} ${item.cardTitle}`"
+                    @click="selectExercise(item)"
+                  >
+                    <span class="dot" :class="`status-${statusOf(item)}`"></span>
+                    <span class="order">{{ item.order }}</span>
+                    <span class="exercise-name">
+                      <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
+                    </span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </details>
+        </div>
+
+        <p class="summary-tip">练习进度只保存在这台设备的浏览器里；点开一条线，练习会列在线的下方。</p>
       </section>
 
       <template v-else>
