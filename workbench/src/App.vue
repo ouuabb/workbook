@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { marked } from 'marked'
 import CodeEditor from './components/CodeEditor.vue'
 
@@ -31,7 +31,8 @@ const loading = ref(true)
 const loadError = ref('')
 const search = ref('')
 const selected = ref(null)
-const openTracks = ref({})
+const trackId = ref('')
+const mainEl = ref(null)
 const exercise = ref(null)
 const loadingExercise = ref(false)
 const exerciseError = ref('')
@@ -114,6 +115,10 @@ const summaryTracks = computed(() =>
   }),
 )
 
+const currentTrackData = computed(() =>
+  summaryTracks.value.find((track) => track.id === trackId.value) || null,
+)
+
 const donePercent = computed(() => {
   const total = meta.value.exercises.length
   return total ? Math.round((progressCounts.value.done / total) * 100) : 0
@@ -178,9 +183,6 @@ async function loadMeta() {
     const data = await response.json().catch(() => ({}))
     if (!response.ok) throw new Error(data.error || '读取练习清单失败')
     meta.value = data
-    if (data.tracks.length && !Object.keys(openTracks.value).length) {
-      openTracks.value = { [data.tracks[0].id]: true }
-    }
   } catch (error) {
     loadError.value = error.message || '读取练习清单失败'
   } finally {
@@ -188,15 +190,13 @@ async function loadMeta() {
   }
 }
 
-function onTrackToggle(trackId, event) {
-  openTracks.value = { ...openTracks.value, [trackId]: Boolean(event.target.open) }
+function scrollMainTop() {
+  nextTick(() => {
+    if (mainEl.value) mainEl.value.scrollTop = 0
+  })
 }
 
-function goSummary() {
-  if (!selected.value && !exercise.value) return
-  if (isDirty.value && !window.confirm('当前文件有未保存的修改，返回汇总会丢失。继续吗？')) return
-
-  const lastTrack = selected.value?.track
+function clearExercise() {
   stopPreviewQuietly()
   loadSeq += 1
   selected.value = null
@@ -210,10 +210,31 @@ function goSummary() {
   docs.value = { readme: '', knowledge: '', acceptance: '' }
   rightTab.value = 'knowledge'
   saveMessage.value = ''
+}
+
+function goTrack(id) {
+  const track = tracks.value.find((entry) => entry.id === id)
+  if (!track) return
+  if (selected.value && isDirty.value && !window.confirm('当前文件有未保存的修改，返回该线索引会丢失。继续吗？')) return
+
+  if (selected.value || exercise.value) clearExercise()
+  trackId.value = id
   search.value = ''
-  if (lastTrack) openTracks.value = { ...openTracks.value, [lastTrack]: true }
-  history.replaceState(null, '', `${location.pathname}${location.search}`)
+  history.replaceState(null, '', '#' + id)
+  document.title = track.title + ' · Workbook 工作台'
+  scrollMainTop()
+}
+
+function goSummary() {
+  if (!selected.value && !trackId.value) return
+  if (selected.value && isDirty.value && !window.confirm('当前文件有未保存的修改，返回汇总会丢失。继续吗？')) return
+
+  if (selected.value || exercise.value) clearExercise()
+  trackId.value = ''
+  search.value = ''
+  history.replaceState(null, '', location.pathname + location.search)
   document.title = 'Workbook 本地工作台'
+  scrollMainTop()
 }
 
 async function selectExercise(item) {
@@ -223,6 +244,7 @@ async function selectExercise(item) {
   stopPreviewQuietly()
   const seq = ++loadSeq
   selected.value = item
+  scrollMainTop()
   loadingExercise.value = true
   exerciseError.value = ''
   saveMessage.value = ''
@@ -370,10 +392,12 @@ onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('beforeunload', onBeforeUnload)
   await loadMeta()
-  const [track, slug] = decodeURIComponent(location.hash.slice(1)).split('/')
-  if (track && slug) {
-    const match = meta.value.exercises.find((item) => item.track === track && item.slug === slug)
+  const parts = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)
+  if (parts.length === 2) {
+    const match = meta.value.exercises.find((item) => item.track === parts[0] && item.slug === parts[1])
     if (match) await selectExercise(match)
+  } else if (parts.length === 1 && meta.value.tracks.some((track) => track.id === parts[0])) {
+    goTrack(parts[0])
   }
 })
 
@@ -386,8 +410,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="workbench" :class="{ focused: !!selected }">
-    <main class="main">
-      <section v-if="!selected" class="summary">
+    <main ref="mainEl" class="main">
+      <section v-if="!selected && !currentTrackData" class="summary">
         <header class="summary-head">
           <div class="brand-line">
             <span class="brand-name">Workbook</span>
@@ -457,62 +481,88 @@ onBeforeUnmount(() => {
         </template>
 
         <div v-else class="track-overview">
-          <details
+          <button
             v-for="(track, index) in summaryTracks"
             :key="track.id"
-            class="track-block"
-            :open="!!openTracks[track.id]"
-            @toggle="onTrackToggle(track.id, $event)"
+            type="button"
+            class="track-row"
+            @click="goTrack(track.id)"
           >
-            <summary class="track-row">
-              <span class="track-caret" aria-hidden="true"></span>
-              <span class="track-no">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="track-body">
-                <span class="track-title">{{ track.title }}</span>
-                <span class="track-desc">{{ track.desc }}</span>
-              </span>
-              <span class="track-progress">
-                <span class="track-count"><strong>{{ track.done }}</strong> / {{ track.count }}</span>
-                <span class="meter"><span :style="{ width: `${track.percent}%` }"></span></span>
-              </span>
-            </summary>
-
-            <div class="track-exercises">
-              <section v-for="stage in track.stages" :key="stage.name" class="stage-group">
-                <h2 class="stage-heading">{{ stage.name }} <span>{{ stage.count }}</span></h2>
-                <div class="exercise-links">
-                  <button
-                    v-for="item in stage.items"
-                    :key="`${item.track}/${item.slug}`"
-                    type="button"
-                    class="exercise-item"
-                    :title="`${item.cardNumber} ${item.cardTitle}`"
-                    @click="selectExercise(item)"
-                  >
-                    <span class="dot" :class="`status-${statusOf(item)}`"></span>
-                    <span class="order">{{ item.order }}</span>
-                    <span class="exercise-name">
-                      <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
-                    </span>
-                  </button>
-                </div>
-              </section>
-            </div>
-          </details>
+            <span class="track-no">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="track-body">
+              <span class="track-title">{{ track.title }}</span>
+              <span class="track-desc">{{ track.desc }}</span>
+            </span>
+            <span class="track-progress">
+              <span class="track-count"><strong>{{ track.done }}</strong> / {{ track.count }}</span>
+              <span class="meter"><span :style="{ width: `${track.percent}%` }"></span></span>
+            </span>
+            <span class="track-enter" aria-hidden="true">→</span>
+          </button>
         </div>
 
-        <p class="summary-tip">练习进度只保存在这台设备的浏览器里；点开一条线，练习会列在线的下方。</p>
+        <p class="summary-tip">点一条线进入它的练习索引页，再点练习开始；进度只保存在这台设备的浏览器里。</p>
+      </section>
+
+      <section v-else-if="!selected && currentTrackData" class="summary track-page">
+        <nav class="crumbs" aria-label="面包屑">
+          <button type="button" class="crumb-arrow" aria-label="返回汇总" title="返回汇总" @click="goSummary">←</button>
+          <button type="button" class="crumb-link" @click="goSummary">汇总</button>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">{{ currentTrackData.title }}</span>
+        </nav>
+        <h1>{{ currentTrackData.title }}</h1>
+        <div class="summary-bar">
+          <span>{{ currentTrackData.desc }}</span>
+          <span class="summary-progress">已通过 {{ currentTrackData.done }} / {{ currentTrackData.count }}</span>
+        </div>
+        <div class="overall-meter" :aria-label="`本条线进度 ${currentTrackData.percent}%`">
+          <span :style="{ width: `${currentTrackData.percent}%` }"></span>
+        </div>
+        <div class="overall-caption">
+          <span>本条线进度</span>
+          <span>{{ currentTrackData.done }} / {{ currentTrackData.count }} 已通过 · {{ currentTrackData.stages.length }} 个阶段</span>
+        </div>
+        <div class="track-index">
+          <section v-for="stage in currentTrackData.stages" :key="stage.name" class="stage-group">
+            <h2 class="stage-heading">{{ stage.name }} <span>{{ stage.count }}</span></h2>
+            <div class="exercise-links">
+              <button
+                v-for="item in stage.items"
+                :key="`${item.track}/${item.slug}`"
+                type="button"
+                class="exercise-item"
+                :title="`${item.cardNumber} ${item.cardTitle}`"
+                @click="selectExercise(item)"
+              >
+                <span class="dot" :class="`status-${statusOf(item)}`"></span>
+                <span class="order">{{ item.order }}</span>
+                <span class="exercise-name">
+                  <span class="exercise-title">{{ item.cardNumber }} {{ item.cardTitle }}</span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <p class="summary-tip">点一个练习进入工作区；练习页左上角的返回箭头会回到这条线的索引页。</p>
       </section>
 
       <template v-else>
         <div class="studio">
           <header class="studio-head">
-            <div class="studio-topline">
-              <button type="button" class="back-link" @click="goSummary">← 汇总</button>
+            <nav class="crumbs studio-crumbs" aria-label="面包屑">
+              <button
+                type="button"
+                class="crumb-arrow"
+                aria-label="返回该线索引"
+                title="返回该线索引"
+                @click="goTrack(selected.track)"
+              >←</button>
+              <button type="button" class="crumb-link" @click="goSummary">汇总</button>
               <span class="crumb-sep">/</span>
-              <span>{{ selected.trackTitle }}</span>
+              <button type="button" class="crumb-link" @click="goTrack(selected.track)">{{ selected.trackTitle }}</button>
               <span class="crumb-sep">/</span>
-              <span>{{ selected.stage }}</span>
+              <span class="crumb-current">{{ selected.stage }}</span>
               <a
                 v-if="exercise?.cardUrl"
                 :href="exercise.cardUrl"
@@ -520,7 +570,7 @@ onBeforeUnmount(() => {
                 rel="noopener noreferrer"
                 class="card-link"
               >线上知识卡 ↗</a>
-            </div>
+            </nav>
             <div class="studio-titlebar">
               <h1>{{ selected.cardNumber }} {{ selected.cardTitle }}</h1>
               <div class="studio-actions">

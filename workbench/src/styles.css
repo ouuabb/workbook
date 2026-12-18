@@ -323,34 +323,86 @@ select:focus-visible {
   color: var(--danger);
 }
 
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.crumb-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.crumb-arrow:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.crumb-link {
+  padding: 0;
+  color: var(--text-secondary);
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.crumb-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumb-sep {
+  color: var(--text-faint);
+}
+
+.crumb-current {
+  color: var(--text-muted);
+}
+
+.studio-crumbs {
+  margin-bottom: 8px;
+}
+
 .track-overview {
   border-top: 1px solid var(--line-strong);
 }
 
-.track-block {
-  margin: 0;
-}
-
 .track-row {
   display: grid;
-  grid-template-columns: 14px 22px minmax(0, 1fr) 132px;
+  grid-template-columns: 22px minmax(0, 1fr) 132px 16px;
   gap: 14px;
   align-items: center;
+  width: 100%;
   padding: 18px 0;
   color: inherit;
   font: inherit;
   line-height: inherit;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
+  background: none;
+  border: 0;
   border-bottom: 1px solid var(--line-soft);
-}
-
-.track-row::-webkit-details-marker {
-  display: none;
-}
-
-.track-row::marker {
-  content: '';
 }
 
 .track-row:focus-visible,
@@ -364,17 +416,16 @@ select:focus-visible {
   text-underline-offset: 3px;
 }
 
-.track-caret {
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 5px solid var(--text-muted);
-  transition: transform 0.2s ease;
+.track-row:hover .track-enter {
+  color: var(--text-primary);
 }
 
-.track-block[open] > .track-row .track-caret {
-  transform: rotate(90deg);
+.track-enter {
+  color: var(--text-faint);
+  font-size: 14px;
+  line-height: 1;
+  text-align: right;
+  transition: color 0.2s ease;
 }
 
 .track-no {
@@ -440,8 +491,12 @@ select:focus-visible {
   background: var(--text-primary);
 }
 
-.track-exercises {
-  padding: 2px 0 18px 62px;
+.track-index {
+  padding-top: 4px;
+}
+
+.track-index .stage-group + .stage-group {
+  margin-top: 24px;
 }
 
 .stage-group + .stage-group {
@@ -572,37 +627,6 @@ select:focus-visible {
   flex: none;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line-strong);
-}
-
-.studio-topline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 8px;
-  align-items: center;
-  margin-bottom: 8px;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.back-link {
-  padding: 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.back-link:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.crumb-sep {
-  color: var(--text-faint);
 }
 
 .card-link {
@@ -1153,12 +1177,8 @@ select:focus-visible {
   }
 
   .track-row {
-    grid-template-columns: 12px 22px minmax(0, 1fr) 100px;
+    grid-template-columns: 22px minmax(0, 1fr) 100px 14px;
     gap: 10px;
-  }
-
-  .track-exercises {
-    padding-left: 46px;
   }
 }
 
@@ -1197,7 +1217,7 @@ select:focus-visible {
   }
 
   .track-row {
-    grid-template-columns: 12px 20px minmax(0, 1fr) 64px;
+    grid-template-columns: 20px minmax(0, 1fr) 64px 14px;
     gap: 8px;
     padding: 14px 0;
   }
@@ -1208,10 +1228,6 @@ select:focus-visible {
 
   .track-desc {
     display: none;
-  }
-
-  .track-exercises {
-    padding-left: 30px;
   }
 
   .track-count {
