@@ -51,12 +51,15 @@ const docTab = ref('knowledge')
 const preview = ref(null)
 const previewLoading = ref(false)
 const previewError = ref('')
+const previewLogs = ref([])
+const showConsole = ref(true)
 const saving = ref(false)
 const saveMessage = ref('')
 const progress = ref(loadProgress())
 
 let loadSeq = 0
 let previewSeq = 0
+let previewLogId = 0
 let autosaveTimer = 0
 let saveChain = Promise.resolve(true)
 
@@ -215,13 +218,46 @@ function pickDefaultFile(list) {
   return list[0]?.path || ''
 }
 
-function stopPreviewQuietly() {
+function clearPreviewLogs() {
+  previewLogs.value = []
+}
+
+function toggleConsole() {
+  showConsole.value = !showConsole.value
+}
+
+function onPreviewMessage(event) {
+  const data = event.data
+  if (!data || data.source !== 'workbook-preview-console') return
+  if (!preview.value) return
+  let expectedOrigin = ''
+  try {
+    expectedOrigin = new URL(preview.value.url).origin
+  } catch {
+    return
+  }
+  if (event.origin !== expectedOrigin) return
+  if (data.level === 'clear') {
+    clearPreviewLogs()
+    return
+  }
+  if (data.level === 'ready') return
+  const text = Array.isArray(data.args) ? data.args.join(' ') : String(data.args ?? '')
+  previewLogId += 1
+  previewLogs.value.push({ id: previewLogId, level: data.level || 'log', text })
+  if (previewLogs.value.length > 200) {
+    previewLogs.value.splice(0, previewLogs.value.length - 200)
+  }
+}
+
+async function stopPreviewQuietly() {
   previewSeq += 1
   preview.value = null
   previewError.value = ''
   previewLoading.value = false
+  clearPreviewLogs()
   if (exercise.value || selected.value) {
-    fetch('/api/preview/stop', { method: 'POST' }).catch(() => {})
+    await fetch('/api/preview/stop', { method: 'POST' }).catch(() => {})
   }
 }
 
@@ -320,7 +356,7 @@ async function selectExercise(item) {
   }
   if (!(await ensureSaved())) return
 
-  stopPreviewQuietly()
+  await stopPreviewQuietly()
   const seq = ++loadSeq
   selected.value = item
   trackId.value = item.track
@@ -346,7 +382,7 @@ async function selectExercise(item) {
     if (!response.ok) throw new Error(data.error || '读取练习失败')
     if (seq !== loadSeq) return
 
-    exercise.value = data.exercise
+    exercise.value = { ...data.exercise, previewReady: data.previewReady }
     docs.value = data.docs
     files.value = data.files
     const firstFile = pickDefaultFile(data.files)
@@ -354,6 +390,7 @@ async function selectExercise(item) {
     const file = data.files.find((entry) => entry.path === firstFile)
     fileContent.value = file?.content || ''
     savedContent.value = file?.content || ''
+    if (data.previewReady) runPreview({ switchTab: false })
   } catch (error) {
     if (seq === loadSeq) exerciseError.value = error.message || '读取练习失败'
   } finally {
@@ -466,17 +503,18 @@ watch(fileContent, () => {
   else cancelAutosave()
 })
 
-async function runPreview() {
+async function runPreview({ switchTab = true } = {}) {
   if (!selected.value || !exercise.value || previewLoading.value) return
   if (isDirty.value) {
     const saved = await saveFile()
     if (!saved) return
   }
-  workspaceTab.value = 'preview'
+  if (switchTab) workspaceTab.value = 'preview'
   const seq = ++previewSeq
   previewLoading.value = true
   previewError.value = ''
   preview.value = null
+  clearPreviewLogs()
   try {
     const response = await fetch('/api/preview', {
       method: 'POST',
@@ -499,12 +537,14 @@ function reloadPreview() {
   const url = new URL(preview.value.url)
   url.searchParams.set('t', String(Date.now()))
   preview.value = { url: url.toString() }
+  clearPreviewLogs()
 }
 
 async function stopPreview() {
   previewSeq += 1
   preview.value = null
   previewError.value = ''
+  clearPreviewLogs()
   await fetch('/api/preview/stop', { method: 'POST' }).catch(() => {})
 }
 
@@ -541,6 +581,7 @@ function onBeforeUnload(event) {
 onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('beforeunload', onBeforeUnload)
+  window.addEventListener('message', onPreviewMessage)
   await loadMeta()
   const parts = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)
   if (parts.length === 2) {
@@ -555,6 +596,7 @@ onBeforeUnmount(() => {
   cancelAutosave()
   window.removeEventListener('keydown', onKeydown)
   window.removeEventListener('beforeunload', onBeforeUnload)
+  window.removeEventListener('message', onPreviewMessage)
   stopPreviewQuietly()
 })
 </script>
@@ -799,6 +841,9 @@ onBeforeUnmount(() => {
               <div v-if="preview" class="wb-preview-bar">
                 <span class="wb-preview-url" :title="preview.url">{{ preview.url }}</span>
                 <div class="wb-preview-actions">
+                  <button type="button" class="wb-text-btn" @click="toggleConsole">
+                    {{ showConsole ? '隐藏控制台' : '控制台' }}
+                  </button>
                   <button type="button" class="wb-text-btn" @click="reloadPreview">刷新</button>
                   <button type="button" class="wb-text-btn" @click="stopPreview">停止</button>
                 </div>
@@ -833,6 +878,27 @@ onBeforeUnmount(() => {
                   >
                     运行预览
                   </button>
+                </div>
+              </div>
+              <div
+                v-if="showConsole && (preview || previewLoading || previewLogs.length)"
+                class="wb-console"
+              >
+                <div class="wb-console-head">
+                  <span>控制台</span>
+                  <button type="button" class="wb-text-btn" @click="clearPreviewLogs">清空</button>
+                </div>
+                <div class="wb-console-list">
+                  <div v-if="!previewLogs.length" class="wb-console-empty">暂无输出</div>
+                  <div
+                    v-for="log in previewLogs"
+                    :key="log.id"
+                    class="wb-console-line"
+                    :class="`wb-console-${log.level}`"
+                  >
+                    <span class="wb-console-level">{{ log.level }}</span>
+                    <span class="wb-console-text">{{ log.text }}</span>
+                  </div>
                 </div>
               </div>
             </section>

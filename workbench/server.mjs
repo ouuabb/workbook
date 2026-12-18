@@ -221,7 +221,8 @@ async function stopPreviewLocked() {
 async function startPreviewLocked(entry) {
   await stopPreviewLocked()
   const viteBin = getViteBin(entry)
-  const configFile = getViteConfig(entry)
+  const trackConfigFile = getViteConfig(entry)
+  const previewConfigFile = path.join(workbenchDir, 'preview-config.mjs')
   if (!existsSync(viteBin)) {
     throw new HttpError(409, `该练习所在线路尚未安装依赖，请先执行：npm install --prefix tracks/${entry.track}`)
   }
@@ -233,8 +234,17 @@ async function startPreviewLocked(entry) {
   const previewPort = await findFreePort(5280)
   const child = spawn(
     process.execPath,
-    [viteBin, dir, '--config', configFile, '--host', '127.0.0.1', '--port', String(previewPort), '--strictPort'],
-    { cwd: path.join(repoRoot, 'tracks', entry.track), stdio: ['ignore', 'pipe', 'pipe'] },
+    [viteBin, dir, '--config', previewConfigFile, '--host', '127.0.0.1', '--port', String(previewPort), '--strictPort'],
+    {
+      cwd: path.join(repoRoot, 'tracks', entry.track),
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: {
+        ...process.env,
+        WORKBOOK_PREVIEW_TRACK: entry.track,
+        WORKBOOK_PREVIEW_ROOT: dir,
+        WORKBOOK_PREVIEW_CONFIG: trackConfigFile,
+      },
+    },
   )
   let logs = ''
   const appendLog = (chunk) => {
