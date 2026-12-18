@@ -1,9 +1,11 @@
 <script>
+  import {ref} from 'vue'
 export default {
   name: 'SetupFunctionExercise',
   setup() {
     // TODO：完成本练习
     // 1. 从 'vue' 引入 ref，在 setup 中创建 count，初始为 0
+    
     // 2. 实现 increment，每次让 count 加 1
     // 3. 返回 count 和 increment；然后删掉下面的占位返回
     return {
