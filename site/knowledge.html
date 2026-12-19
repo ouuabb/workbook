@@ -10,15 +10,16 @@
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">七条线 · 216 条知识点</span>
+      <span class="summary-text">八条线 · 216 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
     <h1>知识点索引</h1>
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
-    <nav class="knowledge-toc" aria-label="七条线">
-        <a href="#vue3-core">Vue 3 核心 <span class="knowledge-toc-count">103</span></a>
+    <nav class="knowledge-toc" aria-label="八条线">
+        <a href="#vue3-nav">Vue 3 导航卡 <span class="knowledge-toc-count">19</span></a>
+        <a href="#vue3-core">Vue 3 细节卡 <span class="knowledge-toc-count">84</span></a>
         <a href="#vue-router4">Vue Router 4 <span class="knowledge-toc-count">16</span></a>
         <a href="#pinia">Pinia <span class="knowledge-toc-count">15</span></a>
         <a href="#vue2-core">Vue 2 核心 <span class="knowledge-toc-count">57</span></a>
@@ -27,10 +28,10 @@
         <a href="#javascript">JavaScript 核心 <span class="knowledge-toc-count">1</span></a>
     </nav>
 
-      <section class="knowledge-track" id="vue3-core">
+      <section class="knowledge-track" id="vue3-nav">
         <div class="knowledge-track-head">
-          <h2>Vue 3 核心</h2>
-          <span class="knowledge-track-count">103 条</span>
+          <h2>Vue 3 导航卡</h2>
+          <span class="knowledge-track-count">19 条</span>
         </div>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f8564bc9-ea48-41f2-84da-1f841747d2c0"><span class="knowledge-number">VUE3-1.1</span> setup：组件的入口</a></h3>
@@ -42,6 +43,181 @@
             <li>setup 的第一个参数是 props，第二个参数是 context；context.attrs、context.slots、context.emit、context.expose 分别提供属性、插槽、事件与实例暴露能力。</li>
           </ul>
         </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/60837a29-3aed-4412-9652-2fda4de11d45"><span class="knowledge-number">VUE3-1.2</span> script setup：更省事的组件写法</a></h3>
+          <ul class="knowledge-points">
+            <li>script setup 是单文件组件的编译时语法糖，顶层声明的变量、函数与导入的组件自动暴露给模板。</li>
+            <li>script setup 中的代码在组件 setup 阶段执行，每创建一次组件实例执行一次；顶层表达式在每次实例化时运行。</li>
+            <li>script setup 支持顶层 await，使组件成为异步组件，供 Suspense 等待；返回值为空时组件模板仍可渲染。</li>
+            <li>defineOptions 用于声明组件名、inheritAttrs 等选项；defineProps、defineEmits、defineExpose 是编译宏，直接在 script setup 中使用。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3c364bf1-8c47-4422-9952-21b2884977c1"><span class="knowledge-number">VUE3-2.1</span> ref：单个值的响应式盒子</a></h3>
+          <ul class="knowledge-points">
+            <li>ref 接收初始值并返回响应式对象，脚本中通过 <code>.value</code> 读取和写入，模板中顶层 ref 自动解包。</li>
+            <li>ref 的值变化时，模板里读取过它的位置与依赖它的 computed、watch 会收到更新通知。</li>
+            <li>ref 可以存放任意类型，包括对象与数组；传入对象时内部用 reactive 做深层代理，修改嵌套属性保持响应。</li>
+            <li>把 ref 放进 reactive 对象或数组时，访问和修改自动解包；ref 作为数组元素时通过索引读取的是 ref 对象本身。</li>
+            <li>模板中只有顶层属性自动解包，文本插值中的 <code>count</code> 直接写名称；在 JavaScript 表达式里修改时使用 <code>count.value</code>。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/6168866e-e95b-41d9-ba42-c5743203e719"><span class="knowledge-number">VUE3-2.2</span> reactive：一组状态的对象盒子</a></h3>
+          <ul class="knowledge-points">
+            <li>reactive 接收对象并返回响应式代理，访问属性时收集依赖，属性变化时通知模板与依赖它的逻辑。</li>
+            <li>reactive 只代理对象的属性访问，包含对象、数组、Map 与 Set；传入原始值时不创建代理并给出警告。</li>
+            <li>reactive 是深层代理，默认递归代理嵌套对象；<code>shallowReactive</code> 只代理第一层，修改嵌套对象属性不会触发更新。</li>
+            <li>reactive 的解构与整体替换会断开与代理的连接，使用 <code>toRefs</code> 保持每个属性到原对象的连接。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/75e1a779-8c1f-42c5-ad56-ccf5e3fc2dff"><span class="knowledge-number">VUE3-2.3</span> ref 与 reactive：选型与互相转换</a></h3>
+          <ul class="knowledge-points">
+            <li>ref 适合单个值、需要整体替换的值与回调中传递的变量；reactive 适合字段固定、按属性更新的对象状态。</li>
+            <li><code>toRefs</code> 把 reactive 对象的每个属性转成 ref，解构后各项通过 <code>.value</code> 读写并保持与源对象的连接。</li>
+            <li><code>toRef</code> 将一个属性转成 ref，属性变化时 ref 跟随更新；属性缺失时创建的 ref 写入后作用于源对象。</li>
+            <li>排查响应式丢失时检查是否解构了 reactive、整体替换了 reactive、把 ref 赋给了普通变量，以及是否使用了浅层 API 包装深层对象。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/6ba9a0cc-74f9-450a-8176-9e892e261e25"><span class="knowledge-number">VUE3-3.1</span> computed：算出来的值</a></h3>
+          <ul class="knowledge-points">
+            <li>computed 接收 getter 并返回只读 ref，值由依赖计算得出；依赖变化时在下一次读取时重新计算，依赖不变时复用缓存。</li>
+            <li>computed 的 getter 只声明派生关系，读取哪些响应式数据就追踪哪些依赖，条件分支只收集当前执行路径上的依赖。</li>
+            <li>结果只依赖响应式状态且无需参数时使用 computed；需要传参或由事件触发时使用方法，方法是行为、computed 是值。</li>
+            <li>可写 computed 使用 <code>{ get, set }</code>，set 把写入转换为对源状态的修改；修改派生结果时操作源数据。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ab043e2d-74b6-4323-9147-82356a5f659b"><span class="knowledge-number">VUE3-4.1</span> watch：盯住变化再做副作用</a></h3>
+          <ul class="knowledge-points">
+            <li><code>watch</code> 监听指定响应式源，值变化时执行回调并接收 <code>newValue</code> 与 <code>oldValue</code>，返回停止函数。</li>
+            <li><code>watch</code> 的源可以是 ref、getter 函数、reactive 对象与多源数组；监听 reactive 对象时默认深度监听，监听具体属性用 getter。</li>
+            <li><code>immediate: true</code> 让回调在首次执行时运行一次，此时 <code>oldValue</code> 为 <code>undefined</code>；<code>deep: true</code> 递归监听对象内部变化。</li>
+            <li><code>flush: &quot;pre&quot;</code> 在组件更新前回调，<code>&quot;post&quot;</code> 在更新后回调，<code>&quot;sync&quot;</code> 同步回调；回调在异步依赖变化时可能收到旧值。</li>
+            <li>在组件内创建的 watcher 随组件卸载自动停止；在异步回调中创建的 watcher 与手动创建的 watcher 用返回的停止函数清理。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c13a7dd5-7eed-4d85-983c-5dc5b7963bb6"><span class="knowledge-number">VUE3-4.2</span> watchEffect：自动收集依赖的副作用</a></h3>
+          <ul class="knowledge-points">
+            <li><code>watchEffect</code> 立即执行一次回调，自动收集回调执行路径中读取到的响应式依赖，依赖变化时重新执行。</li>
+            <li><code>watchEffect</code> 的回调在组件更新前执行，首次运行同步收集依赖；<code>watch</code> 明确指定源并延迟到源变化时执行。</li>
+            <li><code>watchEffect</code> 的 <code>onCleanup</code> 在每次副作用重跑前与监听停止时执行，用来取消过期请求、定时器和事件监听。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f97757d7-4885-44b4-8ca9-1db09a9fb8c2"><span class="knowledge-number">VUE3-5.1</span> 生命周期：在固定时机干活</a></h3>
+          <ul class="knowledge-points">
+            <li>生命周期钩子描述组件从创建到销毁各阶段的时机，常见钩子有 <code>onBeforeMount</code>、<code>onMounted</code>、<code>onBeforeUpdate</code>、<code>onUpdated</code>、<code>onBeforeUnmount</code>、<code>onUnmounted</code>。</li>
+            <li><code>onMounted</code> 在组件挂载到 DOM 后调用，适合访问真实 DOM、发起初始化请求、启动定时器或订阅。</li>
+            <li><code>onUpdated</code> 在组件因响应式状态变化重新渲染后调用，适合读取 DOM 更新后的状态；在其中修改响应式状态会再次触发更新，可能形成循环。</li>
+            <li><code>onUnmounted</code> 在组件卸载后调用，适合清除定时器、事件监听和订阅；父子组件的挂载与卸载顺序按先父后子、先子后父进行。</li>
+            <li><code>onBeforeUpdate</code> 在数据变化前、DOM 更新前调用；<code>onBeforeUnmount</code> 在实例销毁前调用，此时实例仍可使用。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/5a00ba6d-16cf-41b4-96a9-50203fba7c01"><span class="knowledge-number">VUE3-6.1</span> 模板 ref：拿到 DOM 和组件实例</a></h3>
+          <ul class="knowledge-points">
+            <li>模板 ref 是在模板中用 <code>ref=&quot;name&quot;</code> 标记元素或组件、在脚本中用同名 ref 接收实例的方式，挂载前值为 <code>null</code>。</li>
+            <li><code>onMounted</code> 之后模板 ref 指向真实 DOM 元素或子组件实例，组件卸载时重新置为 <code>null</code>。</li>
+            <li><code>ref</code> 变量名与模板中的 <code>ref</code> 属性名一致时自动绑定；在 <code>v-for</code> 中绑定模板 ref 得到数组。</li>
+            <li>组件上的模板 ref 访问子组件实例，子组件通过 <code>defineExpose</code> 暴露成员，<code>&lt;script setup&gt;</code> 组件的内部绑定默认对外关闭。</li>
+            <li>需要访问 DOM 时先在 <code>onMounted</code> 之后读取 <code>.value</code>，数据更新后的 DOM 读取放到 <code>nextTick</code> 之后。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/40a87c55-abce-4f81-bb51-5e2afd87a5fc"><span class="knowledge-number">VUE3-7.1</span> props：父传子的只读输入</a></h3>
+          <ul class="knowledge-points">
+            <li>props 是父组件通过模板属性传给子组件的只读数据，子组件通过 <code>defineProps</code> 声明后使用。</li>
+            <li>props 在子组件中保持响应式，父组件的值变化时子组件读取到新值；子组件通过事件把变化意图交给父组件。</li>
+            <li>props 声明可以指定类型、默认值与 <code>required</code>；布尔 prop 不传值时默认为 <code>false</code>，传入空字符串或同名属性时默认为 <code>true</code>。</li>
+            <li>子组件直接修改 props 会触发警告，需要修改时 emit 事件让父组件更新源数据。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/cbabfdd6-c6d4-4e31-946f-9b1aa83cd9e4"><span class="knowledge-number">VUE3-7.2</span> emits：子组件向父组件汇报</a></h3>
+          <ul class="knowledge-points">
+            <li>emits 是子组件向父组件通知事件的声明与触发方式，子组件用 <code>defineEmits</code> 声明事件名，用返回的 <code>emit</code> 函数触发。</li>
+            <li>组件上的事件监听器通过 <code>@事件名</code> 书写，事件名在模板与 emit 中推荐使用 kebab-case，声明时可用 camelCase。</li>
+            <li>事件回调参数按触发时的顺序传入，父组件可以读取载荷或只监听不取参数；emit 的返回值是调用方返回值组成的数组。</li>
+            <li>子组件向父组件传递变化意图时用 emit，父组件接收事件后决定如何修改状态。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c36b6117-f2bd-45ca-a6e7-d68d16d4fdaa"><span class="knowledge-number">VUE3-7.3</span> v-model 与 $attrs：双向绑定和属性透传</a></h3>
+          <ul class="knowledge-points">
+            <li>组件上的 <code>v-model</code> 默认展开为 <code>modelValue</code> prop 与 <code>update:modelValue</code> 事件；带参数的 <code>v-model:title</code> 对应 <code>title</code> prop 与 <code>update:title</code> 事件。</li>
+            <li><code>defineModel</code> 在 <code>&lt;script setup&gt;</code> 中把一对 prop 与事件合成 ref，读取 <code>.value</code> 得到当前值，写入 <code>.value</code> 触发更新事件。</li>
+            <li><code>$attrs</code> 收集没有声明为 prop 的属性与事件监听器；组件只有一个根元素时这些属性默认透传到根元素，<code>inheritAttrs: false</code> 关闭自动透传。</li>
+            <li><code>v-bind=&quot;$attrs&quot;</code> 可以把透传属性绑到内部元素；<code>$attrs</code> 在模板中读取保持最新，放进 <code>computed</code> 或 <code>watch</code> 时依赖收集有限。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/80761026-1aee-4ce8-a02e-329889bcf0f1"><span class="knowledge-number">VUE3-7.4</span> 跨层级通信：provide/inject 与事件总线</a></h3>
+          <ul class="knowledge-points">
+            <li><code>provide</code> 与 <code>inject</code> 用于祖先组件向后代组件传递依赖，后代可以在任意层级按 key 取用，中间组件保持透明。</li>
+            <li><code>provide</code> 和 <code>inject</code> 的绑定保持响应式，提供 <code>ref</code> 或 <code>reactive</code> 时后代读取到的值随源状态变化。</li>
+            <li>组件可以同时提供多个同类型值，使用字符串或 <code>Symbol</code> 作为 key 区分；<code>inject</code> 的第二个参数为缺失时的默认值。</li>
+            <li>事件总线用 <code>on</code> 注册、<code>emit</code> 触发、<code>off</code> 移除，适合解耦的组件通知；事件发出时没有监听者该事件即丢失。</li>
+            <li>父组件通过模板 ref 调用子组件方法，子组件用 <code>defineExpose</code> 暴露成员；跨层级依赖注入优先使用 <code>provide</code> 与 <code>inject</code>。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/965e53ce-67a8-49e8-be50-8d89e1ab9456"><span class="knowledge-number">VUE3-8.1</span> 插槽：让父组件往里填内容</a></h3>
+          <ul class="knowledge-points">
+            <li>插槽是组件的内容出口，父组件在组件标签内传入模板片段，子组件用 <code>&lt;slot&gt;</code> 决定渲染位置。</li>
+            <li>默认插槽省略 <code>name</code>，具名插槽用 <code>name</code> 区分多个出口；父组件用 <code>&lt;template #名字&gt;</code> 填充对应出口。</li>
+            <li>作用域插槽由子组件在 <code>&lt;slot&gt;</code> 上绑定数据，父组件用 <code>#名字=&quot;{ 字段 }&quot;</code> 接收并使用，常用于把列表渲染交给父级定制。</li>
+            <li>子组件在 <code>&lt;slot&gt;</code> 标签内写后备内容，父组件省略对应插槽时渲染后备内容；<code>$slots</code> 可判断父级是否传入该插槽。</li>
+            <li>插槽内容在父组件的编译作用域中求值，读取父组件的状态；子组件的内部状态需要通过作用域插槽的 prop 传出。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/95d9dd29-46dc-477d-946d-fd5e67740f95"><span class="knowledge-number">VUE3-9.1</span> 组合式函数：把逻辑装进 use 函数</a></h3>
+          <ul class="knowledge-points">
+            <li>组合式函数是以 <code>use</code> 开头的普通函数，内部组合 <code>ref</code>、<code>computed</code>、<code>watch</code>、生命周期钩子，返回状态与方法供组件复用。</li>
+            <li>组合式函数在 <code>setup</code> 同步阶段调用，才能使用依赖组件实例的 <code>onMounted</code>、<code>onUnmounted</code> 与 <code>inject</code>。</li>
+            <li>状态声明在组合式函数内部时每个调用方拿到独立实例；声明在模块顶层时多个调用方共享同一份状态。</li>
+            <li>组合式函数创建副作用时同时编写清理逻辑，组件内用 <code>onUnmounted</code>，watch 用返回的停止函数或 <code>onCleanup</code>，需要脱离组件时返回幂等 <code>stop()</code>。</li>
+            <li>纯输入输出的格式化与拼接写成普通函数；依赖组件实例的逻辑才封装成组合式函数。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/49edf00b-5f45-4fbc-b017-9a0ebda429f8"><span class="knowledge-number">VUE3-10.1</span> 模板语法：插值、v-bind 与 v-on</a></h3>
+          <ul class="knowledge-points">
+            <li>模板插值用双大括号显示表达式结果，<code>v-bind</code> 把脚本数据单向绑定到属性或组件 prop，<code>v-on</code> 监听事件并执行处理函数或语句。</li>
+            <li><code>v-bind</code> 简写为 <code>:</code>，<code>v-on</code> 简写为 <code>@</code>；<code>v-bind</code> 支持对象批量绑定，<code>v-on</code> 支持 <code>.prevent</code>、<code>.stop</code>、<code>.once</code>、<code>.self</code> 等修饰符。</li>
+            <li>插值默认转义 HTML，富文本渲染使用 <code>v-html</code>；插值中写表达式，复杂逻辑放在 <code>computed</code> 或方法中。</li>
+            <li>模板中的 ref 自动解包，插值里直接写变量名；<code>v-on</code> 的方法引用在事件触发时接收事件对象，内联调用只传指定参数。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/fb2d2b65-321c-41b5-8463-a28c1cdfcb01"><span class="knowledge-number">VUE3-10.2</span> 单文件组件与 Vite 入口</a></h3>
+          <ul class="knowledge-points">
+            <li>单文件组件把模板、脚本与样式写在同一个 <code>.vue</code> 文件中，<code>&lt;template&gt;</code> 描述结构，<code>&lt;script setup&gt;</code> 写状态与行为，<code>&lt;style scoped&gt;</code> 限定样式作用范围。</li>
+            <li>Vite 的 Vue 插件编译 <code>.vue</code> 文件；入口链为 <code>index.html</code> 提供 <code>#app</code> 挂载点与入口脚本，<code>src/main.js</code> 用 <code>createApp(App).mount(&quot;#app&quot;)</code> 挂载根组件。</li>
+            <li><code>&lt;style scoped&gt;</code> 通过给元素添加唯一属性并改写选择器来限定样式，子组件根元素接收父组件的 scoped 样式，穿透子组件内部使用 <code>:deep()</code>。</li>
+            <li><code>&lt;script setup&gt;</code> 的顶层绑定自动暴露给模板；组件内样式写在 <code>&lt;style scoped&gt;</code> 中，全局样式写在入口或非 scoped 的 style 块中。</li>
+          </ul>
+        </article>
+        <article class="knowledge-item">
+          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c153b536-6ae7-456c-ac63-66a96536649e"><span class="knowledge-number">VUE3-11.1</span> 内置组件：Teleport、Suspense、KeepAlive</a></h3>
+          <ul class="knowledge-points">
+            <li><code>Teleport</code> 把子树渲染到组件 DOM 树之外的指定容器，逻辑父子关系、响应式数据、事件与依赖注入保持原样。</li>
+            <li><code>Suspense</code> 等待默认插槽子树中的异步组件，等待期间显示 <code>fallback</code> 插槽，全部解析后显示默认内容，并触发 <code>pending</code>、<code>resolve</code>、<code>fallback</code> 事件。</li>
+            <li><code>KeepAlive</code> 缓存动态切换的组件实例，<code>include</code> 与 <code>exclude</code> 按组件名匹配，<code>max</code> 限制缓存数量，命中缓存时触发 <code>onActivated</code> 与 <code>onDeactivated</code>。</li>
+            <li><code>Teleport</code> 的目标节点在挂载时存在；<code>Suspense</code> 的默认与 <code>fallback</code> 插槽各接收一个直接子节点；异步错误交给父组件的 <code>errorCaptured</code> 或 <code>onErrorCaptured</code>。</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="knowledge-track" id="vue3-core">
+        <div class="knowledge-track-head">
+          <h2>Vue 3 细节卡</h2>
+          <span class="knowledge-track-count">84 条</span>
+        </div>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3dd48e13-afdc-4c15-a1ca-7786002a6eec"><span class="knowledge-number">VUE3-1.1.1</span> setup 是什么</a></h3>
           <ul class="knowledge-points">
@@ -81,15 +257,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/60837a29-3aed-4412-9652-2fda4de11d45"><span class="knowledge-number">VUE3-1.2</span> script setup：更省事的组件写法</a></h3>
-          <ul class="knowledge-points">
-            <li>script setup 是单文件组件的编译时语法糖，顶层声明的变量、函数与导入的组件自动暴露给模板。</li>
-            <li>script setup 中的代码在组件 setup 阶段执行，每创建一次组件实例执行一次；顶层表达式在每次实例化时运行。</li>
-            <li>script setup 支持顶层 await，使组件成为异步组件，供 Suspense 等待；返回值为空时组件模板仍可渲染。</li>
-            <li>defineOptions 用于声明组件名、inheritAttrs 等选项；defineProps、defineEmits、defineExpose 是编译宏，直接在 script setup 中使用。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/20378c23-b3be-493e-9d99-a85b179f8d82"><span class="knowledge-number">VUE3-1.2.1</span> script setup 是什么</a></h3>
           <ul class="knowledge-points">
             <li><code>&lt;script setup&gt;</code> 是单文件组件的编译期语法糖，标签里的顶层代码会被编译进组件的 <code>setup()</code> 函数。</li>
@@ -118,16 +285,6 @@
             <li>Vue 3.3 起提供 <code>defineOptions</code> 宏，用于在 <code>&lt;script setup&gt;</code> 中声明组件选项；常用它声明 <code>name</code>，覆盖编译器由文件名推断的组件名。</li>
             <li><code>defineOptions</code> 是编译期宏，无需 <code>import</code>，在组件顶层调用一次即可。</li>
             <li>组件名与路由名、模板标签名分别独立，模板中的 <code>&lt;MyButton&gt;</code> 由 <code>import</code> 的变量决定，<code>name</code> 影响调试、递归和缓存匹配。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3c364bf1-8c47-4422-9952-21b2884977c1"><span class="knowledge-number">VUE3-2.1</span> ref：单个值的响应式盒子</a></h3>
-          <ul class="knowledge-points">
-            <li>ref 接收初始值并返回响应式对象，脚本中通过 <code>.value</code> 读取和写入，模板中顶层 ref 自动解包。</li>
-            <li>ref 的值变化时，模板里读取过它的位置与依赖它的 computed、watch 会收到更新通知。</li>
-            <li>ref 可以存放任意类型，包括对象与数组；传入对象时内部用 reactive 做深层代理，修改嵌套属性保持响应。</li>
-            <li>把 ref 放进 reactive 对象或数组时，访问和修改自动解包；ref 作为数组元素时通过索引读取的是 ref 对象本身。</li>
-            <li>模板中只有顶层属性自动解包，文本插值中的 <code>count</code> 直接写名称；在 JavaScript 表达式里修改时使用 <code>count.value</code>。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -176,15 +333,6 @@
             <li>自动解包只对 reactive 对象的属性生效；数组元素中的 ref 不会自动解包，读取数组元素得到的是 ref 对象，仍然要写 <code>.value</code>。</li>
             <li>从 reactive 对象解构 ref 属性时，解构结果是 ref 当前的值，不是 ref 对象；解构结果不会随着 reactive 对象上的 ref 属性被重新赋值而更新。</li>
             <li>在把 ref 存进 reactive 对象之前另行保存的 ref 变量仍是普通 ref，脚本中读写仍要写 <code>.value</code>；通过 reactive 对象属性读取时得到的是值。自动解包只改变通过 reactive 对象属性访问时的写法，ref 对象本身不被改写。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/6168866e-e95b-41d9-ba42-c5743203e719"><span class="knowledge-number">VUE3-2.2</span> reactive：一组状态的对象盒子</a></h3>
-          <ul class="knowledge-points">
-            <li>reactive 接收对象并返回响应式代理，访问属性时收集依赖，属性变化时通知模板与依赖它的逻辑。</li>
-            <li>reactive 只代理对象的属性访问，包含对象、数组、Map 与 Set；传入原始值时不创建代理并给出警告。</li>
-            <li>reactive 是深层代理，默认递归代理嵌套对象；<code>shallowReactive</code> 只代理第一层，修改嵌套对象属性不会触发更新。</li>
-            <li>reactive 的解构与整体替换会断开与代理的连接，使用 <code>toRefs</code> 保持每个属性到原对象的连接。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -243,15 +391,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/75e1a779-8c1f-42c5-ad56-ccf5e3fc2dff"><span class="knowledge-number">VUE3-2.3</span> ref 与 reactive：选型与互相转换</a></h3>
-          <ul class="knowledge-points">
-            <li>ref 适合单个值、需要整体替换的值与回调中传递的变量；reactive 适合字段固定、按属性更新的对象状态。</li>
-            <li><code>toRefs</code> 把 reactive 对象的每个属性转成 ref，解构后各项通过 <code>.value</code> 读写并保持与源对象的连接。</li>
-            <li><code>toRef</code> 将一个属性转成 ref，属性变化时 ref 跟随更新；属性缺失时创建的 ref 写入后作用于源对象。</li>
-            <li>排查响应式丢失时检查是否解构了 reactive、整体替换了 reactive、把 ref 赋给了普通变量，以及是否使用了浅层 API 包装深层对象。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/8be0fe26-9571-414b-ac85-2ab7d0fc91c1"><span class="knowledge-number">VUE3-2.3.1</span> ref 与 reactive 怎么选</a></h3>
           <ul class="knowledge-points">
             <li>选择依据之一是值的形状：单个值用 <code>ref</code>，一组互相关联的字段用 <code>reactive</code>。</li>
@@ -286,15 +425,6 @@
             <li>解构、浅拷贝、JSON 往返和给 reactive 重赋值都会得到普通对象，响应式追踪随之脱离。</li>
             <li>reactive 只接收对象，数组索引处的 ref 保持 ref 身份，读取时通过 <code>.value</code> 取值；ref 套 ref、reactive 里套 ref、<code>toRefs</code> 后再 <code>toRef</code> 会让 <code>.value</code> 层数对不上。</li>
             <li>运行时用 <code>isRef</code>、<code>isReactive</code>、<code>toRaw</code> 验证真实身份，排查速度快于盯页面。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/6ba9a0cc-74f9-450a-8176-9e892e261e25"><span class="knowledge-number">VUE3-3.1</span> computed：算出来的值</a></h3>
-          <ul class="knowledge-points">
-            <li>computed 接收 getter 并返回只读 ref，值由依赖计算得出；依赖变化时在下一次读取时重新计算，依赖不变时复用缓存。</li>
-            <li>computed 的 getter 只声明派生关系，读取哪些响应式数据就追踪哪些依赖，条件分支只收集当前执行路径上的依赖。</li>
-            <li>结果只依赖响应式状态且无需参数时使用 computed；需要传参或由事件触发时使用方法，方法是行为、computed 是值。</li>
-            <li>可写 computed 使用 <code>{ get, set }</code>，set 把写入转换为对源状态的修改；修改派生结果时操作源数据。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -340,16 +470,6 @@
             <li>依赖追踪是自动的：computed 里读了哪些 ref、reactive 字段或 props，就只在这些依赖变化时失效；条件分支只收集当前执行路径上读取到的依赖。</li>
             <li>把派生逻辑放进 computed，可以消除手工同步、临时变量和数据不一致问题。</li>
             <li>computed 的结果只读，修改派生结果时改源数据。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ab043e2d-74b6-4323-9147-82356a5f659b"><span class="knowledge-number">VUE3-4.1</span> watch：盯住变化再做副作用</a></h3>
-          <ul class="knowledge-points">
-            <li><code>watch</code> 监听指定响应式源，值变化时执行回调并接收 <code>newValue</code> 与 <code>oldValue</code>，返回停止函数。</li>
-            <li><code>watch</code> 的源可以是 ref、getter 函数、reactive 对象与多源数组；监听 reactive 对象时默认深度监听，监听具体属性用 getter。</li>
-            <li><code>immediate: true</code> 让回调在首次执行时运行一次，此时 <code>oldValue</code> 为 <code>undefined</code>；<code>deep: true</code> 递归监听对象内部变化。</li>
-            <li><code>flush: &quot;pre&quot;</code> 在组件更新前回调，<code>&quot;post&quot;</code> 在更新后回调，<code>&quot;sync&quot;</code> 同步回调；回调在异步依赖变化时可能收到旧值。</li>
-            <li>在组件内创建的 watcher 随组件卸载自动停止；在异步回调中创建的 watcher 与手动创建的 watcher 用返回的停止函数清理。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -430,14 +550,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c13a7dd5-7eed-4d85-983c-5dc5b7963bb6"><span class="knowledge-number">VUE3-4.2</span> watchEffect：自动收集依赖的副作用</a></h3>
-          <ul class="knowledge-points">
-            <li><code>watchEffect</code> 立即执行一次回调，自动收集回调执行路径中读取到的响应式依赖，依赖变化时重新执行。</li>
-            <li><code>watchEffect</code> 的回调在组件更新前执行，首次运行同步收集依赖；<code>watch</code> 明确指定源并延迟到源变化时执行。</li>
-            <li><code>watchEffect</code> 的 <code>onCleanup</code> 在每次副作用重跑前与监听停止时执行，用来取消过期请求、定时器和事件监听。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/2646d34f-814e-41a1-bd5e-4fed2b8e6669"><span class="knowledge-number">VUE3-4.2.1</span> watchEffect 是什么</a></h3>
           <ul class="knowledge-points">
             <li><code>watchEffect(fn)</code> 注册时立刻执行一次，在执行过程中自动收集读到的每个响应式数据作为依赖；任一依赖变化，整个函数重新执行。</li>
@@ -464,16 +576,6 @@
             <li>清理函数用于取消定时器、abort 请求、解绑事件监听，使副作用成对出现，例如 <code>setTimeout</code> 配 <code>clearTimeout</code>、<code>fetch</code> 配 <code>AbortController</code>、<code>addEventListener</code> 配 <code>removeEventListener</code>。</li>
             <li><code>onCleanup</code> 的注册必须发生在回调的同步执行段；<code>await</code> 之后再调用时它已被移出当前 effect 的执行栈。</li>
             <li>清理函数每轮都会执行，承担每轮收尾工作；只该做一次的收尾放在 <code>onUnmounted</code> 中。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f97757d7-4885-44b4-8ca9-1db09a9fb8c2"><span class="knowledge-number">VUE3-5.1</span> 生命周期：在固定时机干活</a></h3>
-          <ul class="knowledge-points">
-            <li>生命周期钩子描述组件从创建到销毁各阶段的时机，常见钩子有 <code>onBeforeMount</code>、<code>onMounted</code>、<code>onBeforeUpdate</code>、<code>onUpdated</code>、<code>onBeforeUnmount</code>、<code>onUnmounted</code>。</li>
-            <li><code>onMounted</code> 在组件挂载到 DOM 后调用，适合访问真实 DOM、发起初始化请求、启动定时器或订阅。</li>
-            <li><code>onUpdated</code> 在组件因响应式状态变化重新渲染后调用，适合读取 DOM 更新后的状态；在其中修改响应式状态会再次触发更新，可能形成循环。</li>
-            <li><code>onUnmounted</code> 在组件卸载后调用，适合清除定时器、事件监听和订阅；父子组件的挂载与卸载顺序按先父后子、先子后父进行。</li>
-            <li><code>onBeforeUpdate</code> 在数据变化前、DOM 更新前调用；<code>onBeforeUnmount</code> 在实例销毁前调用，此时实例仍可使用。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -537,16 +639,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/5a00ba6d-16cf-41b4-96a9-50203fba7c01"><span class="knowledge-number">VUE3-6.1</span> 模板 ref：拿到 DOM 和组件实例</a></h3>
-          <ul class="knowledge-points">
-            <li>模板 ref 是在模板中用 <code>ref=&quot;name&quot;</code> 标记元素或组件、在脚本中用同名 ref 接收实例的方式，挂载前值为 <code>null</code>。</li>
-            <li><code>onMounted</code> 之后模板 ref 指向真实 DOM 元素或子组件实例，组件卸载时重新置为 <code>null</code>。</li>
-            <li><code>ref</code> 变量名与模板中的 <code>ref</code> 属性名一致时自动绑定；在 <code>v-for</code> 中绑定模板 ref 得到数组。</li>
-            <li>组件上的模板 ref 访问子组件实例，子组件通过 <code>defineExpose</code> 暴露成员，<code>&lt;script setup&gt;</code> 组件的内部绑定默认对外关闭。</li>
-            <li>需要访问 DOM 时先在 <code>onMounted</code> 之后读取 <code>.value</code>，数据更新后的 DOM 读取放到 <code>nextTick</code> 之后。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/03fb86d7-11d6-4609-a153-ccf50addf72d"><span class="knowledge-number">VUE3-6.1.1</span> 模板 ref 是什么</a></h3>
           <ul class="knowledge-points">
             <li>模板 ref 是模板到脚本的官方通道：在元素或组件上写 <code>ref=&quot;名字&quot;</code>，在 <code>&lt;script setup&gt;</code> 里用 <code>const 名字 = ref(null)</code> 接住，组件挂载后指向真实 DOM 元素或组件实例。</li>
@@ -592,15 +684,6 @@
             <li>Vue 的更新是异步批处理的：同一个 tick 内多次修改合并成一次渲染，更新排进微任务队列，<code>nextTick</code> 的回调排在这批更新之后。</li>
             <li>典型场景包括追加列表后聚焦新行输入框、打开弹窗后把焦点移进去、按新内容测量高度、滚动到底部。</li>
             <li><code>nextTick</code> 属于微任务，早于下一个宏任务与浏览器重绘；<code>onMounted</code>、<code>watch</code> 的 <code>flush: &#39;post&#39;</code>、<code>updated</code> 中读取 DOM 时结果已经是最新的。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/40a87c55-abce-4f81-bb51-5e2afd87a5fc"><span class="knowledge-number">VUE3-7.1</span> props：父传子的只读输入</a></h3>
-          <ul class="knowledge-points">
-            <li>props 是父组件通过模板属性传给子组件的只读数据，子组件通过 <code>defineProps</code> 声明后使用。</li>
-            <li>props 在子组件中保持响应式，父组件的值变化时子组件读取到新值；子组件通过事件把变化意图交给父组件。</li>
-            <li>props 声明可以指定类型、默认值与 <code>required</code>；布尔 prop 不传值时默认为 <code>false</code>，传入空字符串或同名属性时默认为 <code>true</code>。</li>
-            <li>子组件直接修改 props 会触发警告，需要修改时 emit 事件让父组件更新源数据。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -655,15 +738,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/cbabfdd6-c6d4-4e31-946f-9b1aa83cd9e4"><span class="knowledge-number">VUE3-7.2</span> emits：子组件向父组件汇报</a></h3>
-          <ul class="knowledge-points">
-            <li>emits 是子组件向父组件通知事件的声明与触发方式，子组件用 <code>defineEmits</code> 声明事件名，用返回的 <code>emit</code> 函数触发。</li>
-            <li>组件上的事件监听器通过 <code>@事件名</code> 书写，事件名在模板与 emit 中推荐使用 kebab-case，声明时可用 camelCase。</li>
-            <li>事件回调参数按触发时的顺序传入，父组件可以读取载荷或只监听不取参数；emit 的返回值是调用方返回值组成的数组。</li>
-            <li>子组件向父组件传递变化意图时用 emit，父组件接收事件后决定如何修改状态。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ae80bbf1-ef22-4cea-9068-d061ee35ffee"><span class="knowledge-number">VUE3-7.2.1</span> 自定义事件是什么</a></h3>
           <ul class="knowledge-points">
             <li>自定义事件是子组件向父组件汇报变化的通知通道：子组件负责说明发生了什么，父组件接到后决定状态如何变化，与 DOM 的 click 事件一样属于通知机制。</li>
@@ -689,15 +763,6 @@
             <li>稳妥约定是脚本声明与 emit 使用 camelCase，模板监听统一写 kebab-case；SFC 编译器把 <code>@save-draft</code> 转成对应的 <code>onSaveDraft</code> 属性，与 emit 的查找键一致。</li>
             <li><code>v-on</code> 的对象写法、动态事件名与手写 render 函数直接使用事件名键，键名由开发者在各端保持一致。</li>
             <li>与 <code>click</code> 等原生事件重名时，组件事件与根元素原生事件使用各自的监听路径。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c36b6117-f2bd-45ca-a6e7-d68d16d4fdaa"><span class="knowledge-number">VUE3-7.3</span> v-model 与 $attrs：双向绑定和属性透传</a></h3>
-          <ul class="knowledge-points">
-            <li>组件上的 <code>v-model</code> 默认展开为 <code>modelValue</code> prop 与 <code>update:modelValue</code> 事件；带参数的 <code>v-model:title</code> 对应 <code>title</code> prop 与 <code>update:title</code> 事件。</li>
-            <li><code>defineModel</code> 在 <code>&lt;script setup&gt;</code> 中把一对 prop 与事件合成 ref，读取 <code>.value</code> 得到当前值，写入 <code>.value</code> 触发更新事件。</li>
-            <li><code>$attrs</code> 收集没有声明为 prop 的属性与事件监听器；组件只有一个根元素时这些属性默认透传到根元素，<code>inheritAttrs: false</code> 关闭自动透传。</li>
-            <li><code>v-bind=&quot;$attrs&quot;</code> 可以把透传属性绑到内部元素；<code>$attrs</code> 在模板中读取保持最新，放进 <code>computed</code> 或 <code>watch</code> 时依赖收集有限。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -759,16 +824,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/80761026-1aee-4ce8-a02e-329889bcf0f1"><span class="knowledge-number">VUE3-7.4</span> 跨层级通信：provide/inject 与事件总线</a></h3>
-          <ul class="knowledge-points">
-            <li><code>provide</code> 与 <code>inject</code> 用于祖先组件向后代组件传递依赖，后代可以在任意层级按 key 取用，中间组件保持透明。</li>
-            <li><code>provide</code> 和 <code>inject</code> 的绑定保持响应式，提供 <code>ref</code> 或 <code>reactive</code> 时后代读取到的值随源状态变化。</li>
-            <li>组件可以同时提供多个同类型值，使用字符串或 <code>Symbol</code> 作为 key 区分；<code>inject</code> 的第二个参数为缺失时的默认值。</li>
-            <li>事件总线用 <code>on</code> 注册、<code>emit</code> 触发、<code>off</code> 移除，适合解耦的组件通知；事件发出时没有监听者该事件即丢失。</li>
-            <li>父组件通过模板 ref 调用子组件方法，子组件用 <code>defineExpose</code> 暴露成员；跨层级依赖注入优先使用 <code>provide</code> 与 <code>inject</code>。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/d270b53e-9a96-4ede-9557-102c72082ba1"><span class="knowledge-number">VUE3-7.4.1</span> provide/inject 的边界</a></h3>
           <ul class="knowledge-points">
             <li><code>provide</code> 和 <code>inject</code> 用于跨层级传值，祖先组件提供值，任意深度的后代按 key 取用，中间组件保持透明。</li>
@@ -805,16 +860,6 @@
             <li>子组件通过 <code>defineExpose</code> 暴露方法，父组件从模板 ref 访问到这些成员。</li>
             <li><code>$parent</code> 依赖组件树的实际层级，中间增加布局、<code>Transition</code> 或 <code>KeepAlive</code> 时父级指向会改变。</li>
             <li>模板 ref 的生命周期清晰：挂载前值为 <code>null</code>，卸载后自动清空，适合一次性动作；状态或事件能够完成同样目标时优先采用状态与事件。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/965e53ce-67a8-49e8-be50-8d89e1ab9456"><span class="knowledge-number">VUE3-8.1</span> 插槽：让父组件往里填内容</a></h3>
-          <ul class="knowledge-points">
-            <li>插槽是组件的内容出口，父组件在组件标签内传入模板片段，子组件用 <code>&lt;slot&gt;</code> 决定渲染位置。</li>
-            <li>默认插槽省略 <code>name</code>，具名插槽用 <code>name</code> 区分多个出口；父组件用 <code>&lt;template #名字&gt;</code> 填充对应出口。</li>
-            <li>作用域插槽由子组件在 <code>&lt;slot&gt;</code> 上绑定数据，父组件用 <code>#名字=&quot;{ 字段 }&quot;</code> 接收并使用，常用于把列表渲染交给父级定制。</li>
-            <li>子组件在 <code>&lt;slot&gt;</code> 标签内写后备内容，父组件省略对应插槽时渲染后备内容；<code>$slots</code> 可判断父级是否传入该插槽。</li>
-            <li>插槽内容在父组件的编译作用域中求值，读取父组件的状态；子组件的内部状态需要通过作用域插槽的 prop 传出。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -858,16 +903,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/95d9dd29-46dc-477d-946d-fd5e67740f95"><span class="knowledge-number">VUE3-9.1</span> 组合式函数：把逻辑装进 use 函数</a></h3>
-          <ul class="knowledge-points">
-            <li>组合式函数是以 <code>use</code> 开头的普通函数，内部组合 <code>ref</code>、<code>computed</code>、<code>watch</code>、生命周期钩子，返回状态与方法供组件复用。</li>
-            <li>组合式函数在 <code>setup</code> 同步阶段调用，才能使用依赖组件实例的 <code>onMounted</code>、<code>onUnmounted</code> 与 <code>inject</code>。</li>
-            <li>状态声明在组合式函数内部时每个调用方拿到独立实例；声明在模块顶层时多个调用方共享同一份状态。</li>
-            <li>组合式函数创建副作用时同时编写清理逻辑，组件内用 <code>onUnmounted</code>，watch 用返回的停止函数或 <code>onCleanup</code>，需要脱离组件时返回幂等 <code>stop()</code>。</li>
-            <li>纯输入输出的格式化与拼接写成普通函数；依赖组件实例的逻辑才封装成组合式函数。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/e4ee053e-5a88-4292-8d08-26eab4665190"><span class="knowledge-number">VUE3-9.1.1</span> 自定义 hooks 是什么</a></h3>
           <ul class="knowledge-points">
             <li>组合式函数（composable）是以 <code>use</code> 开头的普通函数，内部组合 <code>ref</code>、<code>computed</code>、<code>watch</code> 与生命周期钩子，返回状态与操作，DOM 与模板由组件承担。</li>
@@ -905,15 +940,6 @@
           </ul>
         </article>
         <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/49edf00b-5f45-4fbc-b017-9a0ebda429f8"><span class="knowledge-number">VUE3-10.1</span> 模板语法：插值、v-bind 与 v-on</a></h3>
-          <ul class="knowledge-points">
-            <li>模板插值用双大括号显示表达式结果，<code>v-bind</code> 把脚本数据单向绑定到属性或组件 prop，<code>v-on</code> 监听事件并执行处理函数或语句。</li>
-            <li><code>v-bind</code> 简写为 <code>:</code>，<code>v-on</code> 简写为 <code>@</code>；<code>v-bind</code> 支持对象批量绑定，<code>v-on</code> 支持 <code>.prevent</code>、<code>.stop</code>、<code>.once</code>、<code>.self</code> 等修饰符。</li>
-            <li>插值默认转义 HTML，富文本渲染使用 <code>v-html</code>；插值中写表达式，复杂逻辑放在 <code>computed</code> 或方法中。</li>
-            <li>模板中的 ref 自动解包，插值里直接写变量名；<code>v-on</code> 的方法引用在事件触发时接收事件对象，内联调用只传指定参数。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/9486870c-6227-4032-af67-e55c69ad3c18"><span class="knowledge-number">VUE3-10.1.1</span> 模板插值</a></h3>
           <ul class="knowledge-points">
             <li>模板插值用双大括号把表达式结果写进文本节点，例如 <code>{{ path }}</code>、<code>{{ count + 1 }}</code>。</li>
@@ -931,15 +957,6 @@
             <li><code>v-on</code> 的值可以是方法引用、内联语句或对象，<code>@click=&quot;save&quot;</code> 把事件对象作为第一个参数传入，<code>@click=&quot;save(id)&quot;</code> 只传 id。</li>
             <li>修饰符 <code>.prevent</code>、<code>.stop</code>、<code>.once</code>、<code>.self</code> 改写默认行为，<code>.native</code> 在 Vue 3 中已移除；组件上的 <code>@</code> 监听 <code>emits</code> 声明的事件，未声明的事件作为 attrs 落到根元素。</li>
             <li><code>v-bind</code> 与 <code>v-on</code> 可以整体绑定对象，常用于把 <code>$attrs</code> 透传给内部元素。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/fb2d2b65-321c-41b5-8463-a28c1cdfcb01"><span class="knowledge-number">VUE3-10.2</span> 单文件组件与 Vite 入口</a></h3>
-          <ul class="knowledge-points">
-            <li>单文件组件把模板、脚本与样式写在同一个 <code>.vue</code> 文件中，<code>&lt;template&gt;</code> 描述结构，<code>&lt;script setup&gt;</code> 写状态与行为，<code>&lt;style scoped&gt;</code> 限定样式作用范围。</li>
-            <li>Vite 的 Vue 插件编译 <code>.vue</code> 文件；入口链为 <code>index.html</code> 提供 <code>#app</code> 挂载点与入口脚本，<code>src/main.js</code> 用 <code>createApp(App).mount(&quot;#app&quot;)</code> 挂载根组件。</li>
-            <li><code>&lt;style scoped&gt;</code> 通过给元素添加唯一属性并改写选择器来限定样式，子组件根元素接收父组件的 scoped 样式，穿透子组件内部使用 <code>:deep()</code>。</li>
-            <li><code>&lt;script setup&gt;</code> 的顶层绑定自动暴露给模板；组件内样式写在 <code>&lt;style scoped&gt;</code> 中，全局样式写在入口或非 scoped 的 style 块中。</li>
           </ul>
         </article>
         <article class="knowledge-item">
@@ -970,15 +987,6 @@
             <li><code>main.js</code> 的顺序为 <code>createApp(App)</code> 创建应用实例、<code>use(pinia)</code> 安装状态容器、<code>use(router)</code> 安装路由、<code>mount(&#39;#app&#39;)</code> 挂载。</li>
             <li>插件安装顺序由插件依赖决定：某个插件在初始化或守卫执行时读取另一个插件提供的状态时，被依赖的插件先安装；缺少这种依赖时顺序保持灵活。</li>
             <li><code>vite.config.js</code> 注册 <code>@vitejs/plugin-vue</code> 让 <code>.vue</code> 文件可编译，并常配置 <code>@</code> 指向 <code>src</code> 的 alias；环境变量通过 <code>import.meta.env</code> 读取，<code>VITE_</code> 前缀的变量暴露给客户端。</li>
-          </ul>
-        </article>
-        <article class="knowledge-item">
-          <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c153b536-6ae7-456c-ac63-66a96536649e"><span class="knowledge-number">VUE3-11.1</span> 内置组件：Teleport、Suspense、KeepAlive</a></h3>
-          <ul class="knowledge-points">
-            <li><code>Teleport</code> 把子树渲染到组件 DOM 树之外的指定容器，逻辑父子关系、响应式数据、事件与依赖注入保持原样。</li>
-            <li><code>Suspense</code> 等待默认插槽子树中的异步组件，等待期间显示 <code>fallback</code> 插槽，全部解析后显示默认内容，并触发 <code>pending</code>、<code>resolve</code>、<code>fallback</code> 事件。</li>
-            <li><code>KeepAlive</code> 缓存动态切换的组件实例，<code>include</code> 与 <code>exclude</code> 按组件名匹配，<code>max</code> 限制缓存数量，命中缓存时触发 <code>onActivated</code> 与 <code>onDeactivated</code>。</li>
-            <li><code>Teleport</code> 的目标节点在挂载时存在；<code>Suspense</code> 的默认与 <code>fallback</code> 插槽各接收一个直接子节点；异步错误交给父组件的 <code>errorCaptured</code> 或 <code>onErrorCaptured</code>。</li>
           </ul>
         </article>
         <article class="knowledge-item">

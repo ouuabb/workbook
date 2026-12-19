@@ -7,7 +7,8 @@ export const KNOWLEDGE_MAX_BULLETS = 6
 export const KNOWLEDGE_MAX_BULLET_LENGTH = 240
 
 export const KNOWLEDGE_TRACKS = [
-  { id: 'vue3-core', title: 'Vue 3 核心' },
+  { id: 'vue3-nav', title: 'Vue 3 导航卡' },
+  { id: 'vue3-core', title: 'Vue 3 细节卡' },
   { id: 'vue-router4', title: 'Vue Router 4' },
   { id: 'pinia', title: 'Pinia' },
   { id: 'vue2-core', title: 'Vue 2 核心' },
@@ -231,14 +232,14 @@ ${cards}
 <body>
   <main class="container knowledge-page">
     <div class="summary-bar">
-      <span class="summary-text">七条线 · ${total} 条知识点</span>
+      <span class="summary-text">八条线 · ${total} 条知识点</span>
       <a class="btn" href="./">练习首页</a>
     </div>
 
     <h1>知识点索引</h1>
     <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
 
-    <nav class="knowledge-toc" aria-label="七条线">
+    <nav class="knowledge-toc" aria-label="八条线">
         ${toc}
     </nav>
 

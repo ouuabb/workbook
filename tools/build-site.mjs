@@ -11,7 +11,8 @@ const acceptanceRoot = path.join(repoRoot, 'acceptance')
 const manifest = JSON.parse(await readFile(path.join(repoRoot, 'manifest', 'exercises.json'), 'utf8'))
 
 const trackTitles = {
-  'vue3-core': 'Vue 3 核心',
+  'vue3-nav': 'Vue 3 导航卡',
+  'vue3-core': 'Vue 3 细节卡',
   'vue-router4': 'Vue Router 4',
   pinia: 'Pinia',
   'vue2-core': 'Vue 2 核心',
