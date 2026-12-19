@@ -1,6 +1,6 @@
 # 验收单：state-map-state
 
-- 练习：`vuex/stages/02-state/state-map-state`
+- 练习：`vuex/stages/02-state/03-state-map-state`
 - 知识卡：VUEX-2.1 state 与 mapState
 - 验收版本：1
 

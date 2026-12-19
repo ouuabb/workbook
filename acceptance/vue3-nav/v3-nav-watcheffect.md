@@ -1,6 +1,6 @@
 # 验收单：v3-nav-watcheffect
 
-- 练习：`vue3-nav/stages/04-watch/v3-nav-watcheffect`
+- 练习：`vue3-nav/stages/04-watch/08-v3-nav-watcheffect`
 - 知识卡：VUE3-4.2 watchEffect：自动收集依赖的副作用
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：route-params-props
 
-- 练习：`vue-router4/stages/06-advanced/route-params-props`
+- 练习：`vue-router4/stages/06-advanced/14-route-params-props`
 - 知识卡：ROUTER4-6.1 路由传参：params、query、props
 - 验收版本：1
 

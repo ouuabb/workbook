@@ -27,15 +27,14 @@ function escapeCell(value) {
   return String(value).replaceAll('|', '\\|')
 }
 
-async function addDirectory(zip, sourceDir, zipBase, sourceRel, dirMap) {
+async function addDirectory(zip, sourceDir, zipBase) {
   const entries = await readdir(sourceDir, { withFileTypes: true })
   for (const entry of entries) {
     if (excludedNames.has(entry.name)) continue
     const source = path.join(sourceDir, entry.name)
-    const sourceRelChild = sourceRel ? `${sourceRel}/${entry.name}` : entry.name
-    const destination = `${zipBase}/${dirMap.get(sourceRelChild) ?? entry.name}`
+    const destination = `${zipBase}/${entry.name}`
     if (entry.isDirectory()) {
-      await addDirectory(zip, source, destination, sourceRelChild, dirMap)
+      await addDirectory(zip, source, destination)
     } else if (entry.isFile()) {
       zip.addFile(destination, await readFile(source))
     }
@@ -126,18 +125,9 @@ for (const track of Object.keys(trackTitles)) {
     .sort((left, right) => Number(left.order) - Number(right.order))
   if (activeEntries.length === 0) continue
 
-  // 压缩包内用两位序号前缀保证资源管理器按练习顺序排列；slug 与命令保持不变。
-  const dirMap = new Map()
-  const zipActiveEntries = activeEntries.map((entry) => {
-    const dir = `${String(entry.order).padStart(2, '0')}-${entry.slug}`
-    dirMap.set(`tracks/${entry.track}/stages/${entry.stage}/${entry.slug}`, dir)
-    return { ...entry, dir }
-  })
-  const zipDirByKey = new Map(zipActiveEntries.map((entry) => [`${entry.track}/${entry.slug}`, entry.dir]))
-  const zipAllEntries = allEntries.map((entry) => {
-    const dir = zipDirByKey.get(`${entry.track}/${entry.slug}`)
-    return dir ? { ...entry, dir } : entry
-  })
+  // 仓库目录本身已带两位序号前缀，压缩包沿用目录名；slug 与命令保持不变。
+  const zipActiveEntries = activeEntries.map((entry) => ({ ...entry, dir: entry.dir || entry.slug }))
+  const zipAllEntries = allEntries.map((entry) => entry.status === 'active' ? { ...entry, dir: entry.dir || entry.slug } : entry)
 
   const zip = new AdmZip()
   const prefix = track
@@ -166,13 +156,10 @@ for (const track of Object.keys(trackTitles)) {
   }
   for (const entry of zipActiveEntries) {
     const source = path.join(acceptanceRoot, track, `${entry.slug}.md`)
-    const acceptance = (await readFile(source, 'utf8')).replace(
-      `- 练习：\`${entry.track}/stages/${entry.stage}/${entry.slug}\``,
-      `- 练习：\`${entry.track}/stages/${entry.stage}/${entry.dir}\``,
-    )
+    const acceptance = await readFile(source, 'utf8')
     zip.addFile(`${prefix}/acceptance/${track}/${entry.slug}.md`, Buffer.from(acceptance))
   }
-  await addDirectory(zip, path.join(repoRoot, 'tracks', track), `${prefix}/tracks/${track}`, `tracks/${track}`, dirMap)
+  await addDirectory(zip, path.join(repoRoot, 'tracks', track), `${prefix}/tracks/${track}`, `tracks/${track}`)
 
   zip.writeZip(path.join(downloadsRoot, `${track}.zip`))
   console.log(`已生成 ${track}.zip（${activeEntries.length} 个 active 练习）`)

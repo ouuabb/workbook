@@ -1,6 +1,6 @@
 # 验收单：v3-named-slots
 
-- 练习：`vue3-core/stages/08-slots/v3-named-slots`
+- 练习：`vue3-core/stages/08-slots/69-v3-named-slots`
 - 知识卡：VUE3-8.1.2 具名插槽
 - 验收版本：1
 

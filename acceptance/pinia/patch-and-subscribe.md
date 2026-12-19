@@ -1,6 +1,6 @@
 # 验收单：patch-and-subscribe
 
-- 练习：`pinia/stages/05-state-events/patch-and-subscribe`
+- 练习：`pinia/stages/05-state-events/10-patch-and-subscribe`
 - 知识卡：PINIA-5.1 $patch 与 $subscribe
 - 验收版本：1
 

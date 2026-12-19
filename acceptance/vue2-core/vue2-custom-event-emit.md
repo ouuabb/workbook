@@ -1,6 +1,6 @@
 # 验收单：vue2-custom-event-emit
 
-- 练习：`vue2-core/stages/04-components/vue2-custom-event-emit`
+- 练习：`vue2-core/stages/04-components/26-vue2-custom-event-emit`
 - 知识卡：VUE2-4.5 自定义事件与 $emit
 - 验收版本：1
 

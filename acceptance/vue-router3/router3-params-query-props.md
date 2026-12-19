@@ -1,6 +1,6 @@
 # 验收单：router3-params-query-props
 
-- 练习：`vue-router3/stages/06-advanced/router3-params-query-props`
+- 练习：`vue-router3/stages/06-advanced/11-router3-params-query-props`
 - 知识卡：ROUTER3-6.1 传参 params、query 与 props
 - 验收版本：1
 

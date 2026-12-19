@@ -1,6 +1,6 @@
 # 验收单：v3-parent-child-order
 
-- 练习：`vue3-core/stages/05-lifecycle/v3-parent-child-order`
+- 练习：`vue3-core/stages/05-lifecycle/44-v3-parent-child-order`
 - 知识卡：VUE3-5.1.6 父子组件挂载顺序
 - 验收版本：1
 

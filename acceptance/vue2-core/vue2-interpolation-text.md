@@ -1,6 +1,6 @@
 # 验收单：vue2-interpolation-text
 
-- 练习：`vue2-core/stages/01-template/vue2-interpolation-text`
+- 练习：`vue2-core/stages/01-template/01-vue2-interpolation-text`
 - 知识卡：VUE2-1.1 插值表达式与文本输出
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：plugin-and-cross-store
 
-- 练习：`pinia/stages/06-plugins-cross-store/plugin-and-cross-store`
+- 练习：`pinia/stages/06-plugins-cross-store/13-plugin-and-cross-store`
 - 知识卡：PINIA-6.1 Pinia 插件与跨 store
 - 验收版本：1
 

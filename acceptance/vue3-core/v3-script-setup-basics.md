@@ -1,6 +1,6 @@
 # 验收单：v3-script-setup-basics
 
-- 练习：`vue3-core/stages/01-setup/v3-script-setup-basics`
+- 练习：`vue3-core/stages/01-setup/05-v3-script-setup-basics`
 - 知识卡：VUE3-1.2.1 script setup 是什么
 - 验收版本：1
 

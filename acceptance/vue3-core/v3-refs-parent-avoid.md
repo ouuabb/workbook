@@ -1,6 +1,6 @@
 # 验收单：v3-refs-parent-avoid
 
-- 练习：`vue3-core/stages/07-component-communication/v3-refs-parent-avoid`
+- 练习：`vue3-core/stages/07-component-communication/67-v3-refs-parent-avoid`
 - 知识卡：VUE3-7.4.4 $refs 与 $parent 为什么不推荐
 - 验收版本：1
 

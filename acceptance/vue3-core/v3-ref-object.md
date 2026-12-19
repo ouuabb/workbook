@@ -1,6 +1,6 @@
 # 验收单：v3-ref-object
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-object`
+- 练习：`vue3-core/stages/02-reactivity/11-v3-ref-object`
 - 知识卡：VUE3-2.1.4 ref 放对象时内部发生什么
 - 验收版本：1
 

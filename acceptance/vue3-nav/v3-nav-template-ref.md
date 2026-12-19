@@ -1,6 +1,6 @@
 # 验收单：v3-nav-template-ref
 
-- 练习：`vue3-nav/stages/06-template-ref/v3-nav-template-ref`
+- 练习：`vue3-nav/stages/06-template-ref/10-v3-nav-template-ref`
 - 知识卡：VUE3-6.1 模板 ref：拿到 DOM 和组件实例
 - 验收版本：1
 

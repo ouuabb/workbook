@@ -1,6 +1,6 @@
 # 验收单：map-helpers-namespace
 
-- 练习：`vuex/stages/02-state/map-helpers-namespace`
+- 练习：`vuex/stages/02-state/04-map-helpers-namespace`
 - 知识卡：VUEX-2.2 mapState/mapGetters/mapMutations/mapActions 与命名空间写法
 - 验收版本：1
 

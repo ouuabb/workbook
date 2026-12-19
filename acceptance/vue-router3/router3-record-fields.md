@@ -1,6 +1,6 @@
 # 验收单：router3-record-fields
 
-- 练习：`vue-router3/stages/02-routes/router3-record-fields`
+- 练习：`vue-router3/stages/02-routes/02-router3-record-fields`
 - 知识卡：ROUTER3-1.2 Vue Router 3 路由记录字段全解
 - 验收版本：1
 

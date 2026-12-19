@@ -1,6 +1,6 @@
 # 验收单：v3-define-model
 
-- 练习：`vue3-core/stages/07-component-communication/v3-define-model`
+- 练习：`vue3-core/stages/07-component-communication/63-v3-define-model`
 - 知识卡：VUE3-7.3.6 defineModel 是什么
 - 验收版本：1
 

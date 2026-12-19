@@ -1,6 +1,6 @@
 # 验收单：v3-define-props-runtime
 
-- 练习：`vue3-core/stages/07-component-communication/v3-define-props-runtime`
+- 练习：`vue3-core/stages/07-component-communication/51-v3-define-props-runtime`
 - 知识卡：VUE3-7.1.2 defineProps 的运行时声明
 - 验收版本：1
 

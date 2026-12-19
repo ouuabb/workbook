@@ -1,6 +1,6 @@
 # 验收单：vue2-slot-named
 
-- 练习：`vue2-core/stages/08-slots-dynamic/vue2-slot-named`
+- 练习：`vue2-core/stages/08-slots-dynamic/47-vue2-slot-named`
 - 知识卡：VUE2-8.2 具名插槽
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：router3-router-link-route-objects
 
-- 练习：`vue-router3/stages/03-navigation/router3-router-link-route-objects`
+- 练习：`vue-router3/stages/03-navigation/06-router3-router-link-route-objects`
 - 知识卡：ROUTER3-3.2 RouterLink 与 $router/$route 对象
 - 验收版本：1
 

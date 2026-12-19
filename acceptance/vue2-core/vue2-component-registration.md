@@ -1,6 +1,6 @@
 # 验收单：vue2-component-registration
 
-- 练习：`vue2-core/stages/04-components/vue2-component-registration`
+- 练习：`vue2-core/stages/04-components/31-vue2-component-registration`
 - 知识卡：VUE2-4.10 组件注册：全局组件与局部组件
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：in-component-guards
 
-- 练习：`vue-router4/stages/04-guards/in-component-guards`
+- 练习：`vue-router4/stages/04-guards/10-in-component-guards`
 - 知识卡：ROUTER4-4.3 组件内守卫与组合式守卫
 - 验收版本：1
 

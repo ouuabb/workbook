@@ -1,6 +1,6 @@
 # 验收单：vue2-computed-side-effects
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-computed-side-effects`
+- 练习：`vue2-core/stages/03-computed-watch/16-vue2-computed-side-effects`
 - 知识卡：VUE2-3.5 computed 的依赖边界与副作用
 - 验收版本：1
 

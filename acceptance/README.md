@@ -3,8 +3,10 @@
 每个 active 练习在 `acceptance/<track>/<slug>.md` 有一份验收单。练习路径是：
 
 ```text
-tracks/<track>/stages/<stage>/<slug>/
+tracks/<track>/stages/<stage>/<两位序号>-<slug>/
 ```
+
+目录前缀由 manifest 的 `order` 决定，例如 `order: 1` 对应 `01-`；`slug` 仍是练习身份和启动命令使用的名字。
 
 验收单是评审时使用的固定口径，不是参考答案。它只回答三件事：什么必须做到、哪些理解题要问、哪些内容不检查。
 
@@ -13,7 +15,7 @@ tracks/<track>/stages/<stage>/<slug>/
 ```markdown
 # 验收单：<slug>
 
-- 练习：`<track>/stages/<stage>/<slug>`
+- 练习：`<track>/stages/<stage>/<两位序号>-<slug>`
 - 知识卡：<cardNumber> <cardTitle>
 - 验收版本：1
 

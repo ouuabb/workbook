@@ -1,6 +1,6 @@
 # 验收单：install-router-table
 
-- 练习：`vue-router4/stages/01-start/install-router-table`
+- 练习：`vue-router4/stages/01-start/01-install-router-table`
 - 知识卡：ROUTER4-1.1 安装 Vue Router 与路由表
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-ref-dom-node
 
-- 练习：`vue2-core/stages/06-refs/vue2-ref-dom-node`
+- 练习：`vue2-core/stages/06-refs/39-vue2-ref-dom-node`
 - 知识卡：VUE2-6.1 ref 获取 DOM 节点
 - 验收版本：1
 

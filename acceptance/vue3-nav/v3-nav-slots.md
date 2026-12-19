@@ -1,6 +1,6 @@
 # 验收单：v3-nav-slots
 
-- 练习：`vue3-nav/stages/08-slots/v3-nav-slots`
+- 练习：`vue3-nav/stages/08-slots/15-v3-nav-slots`
 - 知识卡：VUE3-8.1 插槽：让父组件往里填内容
 - 验收版本：1
 

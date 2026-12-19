@@ -1,6 +1,6 @@
 # 验收单：modules-dynamic-register
 
-- 练习：`vuex/stages/03-getters-modules/modules-dynamic-register`
+- 练习：`vuex/stages/03-getters-modules/06-modules-dynamic-register`
 - 知识卡：VUEX-3.2 modules、namespaced 与动态模块
 - 验收版本：1
 

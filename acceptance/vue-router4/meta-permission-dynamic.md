@@ -1,6 +1,6 @@
 # 验收单：meta-permission-dynamic
 
-- 练习：`vue-router4/stages/05-meta-scroll/meta-permission-dynamic`
+- 练习：`vue-router4/stages/05-meta-scroll/12-meta-permission-dynamic`
 - 知识卡：ROUTER4-5.2 路由 meta 与权限、动态路由
 - 验收版本：1
 

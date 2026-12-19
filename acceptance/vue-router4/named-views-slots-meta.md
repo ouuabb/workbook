@@ -1,6 +1,6 @@
 # 验收单：named-views-slots-meta
 
-- 练习：`vue-router4/stages/02-routes/named-views-slots-meta`
+- 练习：`vue-router4/stages/02-routes/05-named-views-slots-meta`
 - 知识卡：ROUTER4-2.3 命名视图、RouterView 插槽与 meta 合并
 - 验收版本：1
 

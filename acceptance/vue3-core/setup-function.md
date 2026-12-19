@@ -1,6 +1,6 @@
 # 验收单：setup-function
 
-- 练习：`vue3-core/stages/01-setup/setup-function`
+- 练习：`vue3-core/stages/01-setup/01-setup-function`
 - 知识卡：VUE3-1.1.1 setup 是什么
 - 验收版本：1
 

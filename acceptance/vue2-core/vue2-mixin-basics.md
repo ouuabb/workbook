@@ -1,6 +1,6 @@
 # 验收单：vue2-mixin-basics
 
-- 练习：`vue2-core/stages/09-mixins-filters-plugins/vue2-mixin-basics`
+- 练习：`vue2-core/stages/09-mixins-filters-plugins/51-vue2-mixin-basics`
 - 知识卡：VUE2-9.1 混入 mixin 基础
 - 验收版本：1
 

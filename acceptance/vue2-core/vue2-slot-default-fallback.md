@@ -1,6 +1,6 @@
 # 验收单：vue2-slot-default-fallback
 
-- 练习：`vue2-core/stages/08-slots-dynamic/vue2-slot-default-fallback`
+- 练习：`vue2-core/stages/08-slots-dynamic/46-vue2-slot-default-fallback`
 - 知识卡：VUE2-8.1 插槽基础与后备内容
 - 验收版本：1
 

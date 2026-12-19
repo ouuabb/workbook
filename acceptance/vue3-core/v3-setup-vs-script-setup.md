@@ -1,6 +1,6 @@
 # 验收单：v3-setup-vs-script-setup
 
-- 练习：`vue3-core/stages/01-setup/v3-setup-vs-script-setup`
+- 练习：`vue3-core/stages/01-setup/06-v3-setup-vs-script-setup`
 - 知识卡：VUE3-1.2.2 script setup 与 setup 的区别
 - 验收版本：1
 

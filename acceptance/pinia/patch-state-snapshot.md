@@ -1,6 +1,6 @@
 # 验收单：patch-state-snapshot
 
-- 练习：`pinia/stages/05-state-events/patch-state-snapshot`
+- 练习：`pinia/stages/05-state-events/12-patch-state-snapshot`
 - 知识卡：PINIA-5.3 $patch 与状态快照
 - 验收版本：1
 

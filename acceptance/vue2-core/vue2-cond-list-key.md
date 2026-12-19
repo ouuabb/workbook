@@ -1,6 +1,6 @@
 # 验收单：vue2-cond-list-key
 
-- 练习：`vue2-core/stages/01-template/vue2-cond-list-key`
+- 练习：`vue2-core/stages/01-template/04-vue2-cond-list-key`
 - 知识卡：VUE2-1.4 条件渲染、列表渲染与 key
 - 验收版本：1
 

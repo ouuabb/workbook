@@ -1,6 +1,6 @@
 # 验收单：vue2-replace-immutable
 
-- 练习：`vue2-core/stages/02-reactivity/vue2-replace-immutable`
+- 练习：`vue2-core/stages/02-reactivity/09-vue2-replace-immutable`
 - 知识卡：VUE2-2.2 整体替换与不可变更新
 - 验收版本：1
 

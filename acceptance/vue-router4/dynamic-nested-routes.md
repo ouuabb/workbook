@@ -1,6 +1,6 @@
 # 验收单：dynamic-nested-routes
 
-- 练习：`vue-router4/stages/02-routes/dynamic-nested-routes`
+- 练习：`vue-router4/stages/02-routes/03-dynamic-nested-routes`
 - 知识卡：ROUTER4-2.1 动态路由与嵌套路由
 - 验收版本：1
 

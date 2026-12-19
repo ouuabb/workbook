@@ -1,6 +1,6 @@
 # 验收单：v3-watcheffect-basics
 
-- 练习：`vue3-core/stages/04-watch/v3-watcheffect-basics`
+- 练习：`vue3-core/stages/04-watch/36-v3-watcheffect-basics`
 - 知识卡：VUE3-4.2.1 watchEffect 是什么
 - 验收版本：1
 

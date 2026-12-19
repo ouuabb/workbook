@@ -1,6 +1,6 @@
 # 验收单：plugin-in-depth
 
-- 练习：`pinia/stages/06-plugins-cross-store/plugin-in-depth`
+- 练习：`pinia/stages/06-plugins-cross-store/14-plugin-in-depth`
 - 知识卡：PINIA-6.2 Pinia 插件详解
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-plugin-vue-use
 
-- 练习：`vue2-core/stages/09-mixins-filters-plugins/vue2-plugin-vue-use`
+- 练习：`vue2-core/stages/09-mixins-filters-plugins/54-vue2-plugin-vue-use`
 - 知识卡：VUE2-9.4 插件与 Vue.use
 - 验收版本：1
 

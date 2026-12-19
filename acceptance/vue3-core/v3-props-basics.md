@@ -1,6 +1,6 @@
 # 验收单：v3-props-basics
 
-- 练习：`vue3-core/stages/07-component-communication/v3-props-basics`
+- 练习：`vue3-core/stages/07-component-communication/50-v3-props-basics`
 - 知识卡：VUE3-7.1.1 props 是什么
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：modules-namespaced
 
-- 练习：`vuex/stages/05-modules-store/modules-namespaced`
+- 练习：`vuex/stages/05-modules-store/09-modules-namespaced`
 - 知识卡：VUEX-5.1 modules 与 namespaced
 - 验收版本：1
 

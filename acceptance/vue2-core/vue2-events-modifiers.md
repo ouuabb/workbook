@@ -1,6 +1,6 @@
 # 验收单：vue2-events-modifiers
 
-- 练习：`vue2-core/stages/01-template/vue2-events-modifiers`
+- 练习：`vue2-core/stages/01-template/06-vue2-events-modifiers`
 - 知识卡：VUE2-1.6 事件处理与修饰符
 - 验收版本：1
 

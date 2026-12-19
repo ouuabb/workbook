@@ -1,6 +1,6 @@
 # 验收单：vue2-data-reactivity
 
-- 练习：`vue2-core/stages/02-reactivity/vue2-data-reactivity`
+- 练习：`vue2-core/stages/02-reactivity/08-vue2-data-reactivity`
 - 知识卡：VUE2-2.1 data 与响应式系统边界
 - 验收版本：1
 

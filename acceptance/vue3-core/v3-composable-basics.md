@@ -1,6 +1,6 @@
 # 验收单：v3-composable-basics
 
-- 练习：`vue3-core/stages/09-composables/v3-composable-basics`
+- 练习：`vue3-core/stages/09-composables/72-v3-composable-basics`
 - 知识卡：VUE3-9.1.1 自定义 hooks 是什么
 - 验收版本：1
 

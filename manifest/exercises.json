@@ -13,8 +13,9 @@
       "stage": "01-setup",
       "order": 1,
       "status": "active",
-      "cardHash": "sha256:e7014c258e1e7c23b9b426d5e5677bdcb66e9b015b95517fde18c7a8f96f024c",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:100751b201d3ba1ea4ed091614ed7d7b06a56d5cf965346effdd84341d4791e4",
+      "syncedAt": "2026-12-19",
+      "dir": "01-v3-nav-setup"
     },
     {
       "cardRid": "3dd48e13-afdc-4c15-a1ca-7786002a6eec",
@@ -25,8 +26,9 @@
       "stage": "01-setup",
       "order": 1,
       "status": "active",
-      "cardHash": "sha256:49741e5b619f895fc8ba65525fc30c39d2d2feb492ce965d3a90a8775b6b2251",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:54efaf71f8994df33d441322c5bf86c48fb1a0d4508562e188600f5958d23108",
+      "syncedAt": "2026-12-19",
+      "dir": "01-setup-function"
     },
     {
       "cardRid": "0b83309e-823b-4037-9ea3-c5088ae81921",
@@ -37,8 +39,9 @@
       "stage": "01-setup",
       "order": 2,
       "status": "active",
-      "cardHash": "sha256:49f47ad80d937bdbfd2c0cf06630a73dc48f15a98df95eeec4f9d454b70bcf51",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:83257ade53d2f8702cf4b9124f0de170e3230dcdaabad1352aa1164b23bfe14d",
+      "syncedAt": "2026-12-19",
+      "dir": "02-v3-setup-timing"
     },
     {
       "cardRid": "911d5532-9ba6-4713-ab0f-c28b4032fdca",
@@ -49,8 +52,9 @@
       "stage": "01-setup",
       "order": 3,
       "status": "active",
-      "cardHash": "sha256:4023b27de79437b01dd561b295b75064ed4e96616990c4501a3021ada4c4968b",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:362f318436548842d6092f9e4e4906bde2a4bb963f949e70c1f2dfa56813cc69",
+      "syncedAt": "2026-12-19",
+      "dir": "03-v3-setup-this-undefined"
     },
     {
       "cardRid": "1599b47f-432c-4490-a323-0981418d37a1",
@@ -61,8 +65,9 @@
       "stage": "01-setup",
       "order": 4,
       "status": "active",
-      "cardHash": "sha256:72387da4e4fb99326002c3172c21e40848590ff093c517910be738e9f04b9c08",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:13974c9c957a760b77cc6b90daf353cf2922a0f120d19357d70e019f0213c503",
+      "syncedAt": "2026-12-19",
+      "dir": "04-v3-setup-return-template"
     },
     {
       "cardRid": "60837a29-3aed-4412-9652-2fda4de11d45",
@@ -73,8 +78,9 @@
       "stage": "01-setup",
       "order": 2,
       "status": "active",
-      "cardHash": "sha256:bf5ee3c54a3222c96a67092b53fa78a142ea5290969b7e0ce82cefa2d6be8c94",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:3cadcc1c33c81d2df6450f7fbfdb6b927dac08f231ce6e6e9e8f712c57abfe3d",
+      "syncedAt": "2026-12-19",
+      "dir": "02-v3-nav-script-setup"
     },
     {
       "cardRid": "20378c23-b3be-493e-9d99-a85b179f8d82",
@@ -85,8 +91,9 @@
       "stage": "01-setup",
       "order": 5,
       "status": "active",
-      "cardHash": "sha256:d69650487be408f52f0644ad877c5386f65a90211a0221a034f5b11bbfcc42c0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:f58f9d5a24373c83fbd84f456e392a249147bfd21102f31ee35f98217b0a34c5",
+      "syncedAt": "2026-12-19",
+      "dir": "05-v3-script-setup-basics"
     },
     {
       "cardRid": "31468e14-d45d-439a-99ef-881fd85a4055",
@@ -97,8 +104,9 @@
       "stage": "01-setup",
       "order": 6,
       "status": "active",
-      "cardHash": "sha256:1bc3ad371921c91bf92615268fdb204ad4936b176ec8c3ab856292735a377227",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:56c18a40182fa4ac7c90f714c1c470f66e005d6d8d2b5e4727fd8903e71c0f0f",
+      "syncedAt": "2026-12-19",
+      "dir": "06-v3-setup-vs-script-setup"
     },
     {
       "cardRid": "803700b1-6de7-45d3-a886-79219dc4c8b0",
@@ -109,8 +117,9 @@
       "stage": "01-setup",
       "order": 7,
       "status": "active",
-      "cardHash": "sha256:7c348eb1265824521744487ead1e0326521ecac2304148b6d0f81624ac2b1b9c",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:29018a78d74340366c7d15c1a2895210d28e87f9c130861306b3fb74f1cdef62",
+      "syncedAt": "2026-12-19",
+      "dir": "07-v3-define-options-name"
     },
     {
       "cardRid": "3c364bf1-8c47-4422-9952-21b2884977c1",
@@ -121,8 +130,9 @@
       "stage": "02-reactivity",
       "order": 3,
       "status": "active",
-      "cardHash": "sha256:85ef2907c1813951b82fb240dc12a135c0e9c88d6513c1b151180d93d02ebd9f",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:e24b68c5d323a3cbb9f9be0c31a6ea914ccaed8e44136e91fa96f8ab5e98b183",
+      "syncedAt": "2026-12-19",
+      "dir": "03-v3-nav-ref"
     },
     {
       "cardRid": "8c06f75e-13ad-4cf2-a2b0-a1ee549827f1",
@@ -133,8 +143,9 @@
       "stage": "02-reactivity",
       "order": 8,
       "status": "active",
-      "cardHash": "sha256:9c5001ac8f5f40b5f880293c2819915246fcf44945c5816c148d3f2dae70656d",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:77dc22e87955b341e32e5ba0daa0bc8cf321c05db6c9bd67c6fdb133d32e7b4c",
+      "syncedAt": "2026-12-19",
+      "dir": "08-v3-ref-basics"
     },
     {
       "cardRid": "764c8dae-95aa-4a5c-bfed-123bbc8c8bf3",
@@ -145,8 +156,9 @@
       "stage": "02-reactivity",
       "order": 9,
       "status": "active",
-      "cardHash": "sha256:30f6cc28e2c955f399a36d9bdb50775b3c33cbfe39296a2207d0c7e4a43318e1",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:501de4c500c8a6355ccc49899a8de8285c541c2f8b420ef687a8e12e95ad293c",
+      "syncedAt": "2026-12-19",
+      "dir": "09-v3-ref-value"
     },
     {
       "cardRid": "b0f929a8-fea1-4cf8-8fa9-e654f8c75700",
@@ -157,8 +169,9 @@
       "stage": "02-reactivity",
       "order": 10,
       "status": "active",
-      "cardHash": "sha256:516e125c7dbb74274a8ec3f65e3a8e6380e10ecf98dedbb535102642f1bedadf",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:dca5e9e3fcd9a9919c05eea800d4602ff6ec571943a95f3ed4e1dadb7a950ed0",
+      "syncedAt": "2026-12-19",
+      "dir": "10-v3-ref-template-unwrap"
     },
     {
       "cardRid": "ee13e6f8-2670-4d81-b335-7983058bf677",
@@ -169,8 +182,9 @@
       "stage": "02-reactivity",
       "order": 11,
       "status": "active",
-      "cardHash": "sha256:033f859a5cb890ebe50c3dcc8a66259b479a211256a45e125882be80fa18171d",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:128610367a514c8d5e1bc9079500364201969d3f73ff08f7f074832cc3daab03",
+      "syncedAt": "2026-12-19",
+      "dir": "11-v3-ref-object"
     },
     {
       "cardRid": "c85f8dd8-2053-4cdf-a736-ee4b8d96daa7",
@@ -181,8 +195,9 @@
       "stage": "02-reactivity",
       "order": 12,
       "status": "active",
-      "cardHash": "sha256:214086c8524d3b111bc5eabff191fc6b291619b59ba8cee45c154e7f896f3139",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:587c11c3d420bd4ada6f5aa31a52377e50ecfe0429e23979c3483f9d32c766cd",
+      "syncedAt": "2026-12-19",
+      "dir": "12-v3-ref-in-reactive"
     },
     {
       "cardRid": "6168866e-e95b-41d9-ba42-c5743203e719",
@@ -193,8 +208,9 @@
       "stage": "02-reactivity",
       "order": 4,
       "status": "active",
-      "cardHash": "sha256:09e284f8565b96d7eb1299c70094af3693c19c9d16c956953cc383300c4ba091",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:5efe7c02381097f33e12503875f5523ea9fa201fc40bff2b60c7375795076f82",
+      "syncedAt": "2026-12-19",
+      "dir": "04-v3-nav-reactive"
     },
     {
       "cardRid": "811e1091-bac2-49d2-9db6-ffb328ba2775",
@@ -205,8 +221,9 @@
       "stage": "02-reactivity",
       "order": 13,
       "status": "active",
-      "cardHash": "sha256:a96d2dbaaad3483e762730ac3c6dcbe0fe0c1b81998ec75691bd62415d5fd251",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:083c456f4deccd624f769c6ff7f1e3e6bea071d9655b6687c1c5e5507dbb89e2",
+      "syncedAt": "2026-12-19",
+      "dir": "13-v3-reactive-basics"
     },
     {
       "cardRid": "84ca42fd-7f70-4bdc-b10b-10788c49c11a",
@@ -217,8 +234,9 @@
       "stage": "02-reactivity",
       "order": 14,
       "status": "active",
-      "cardHash": "sha256:2c703406bf269e71024a0ea254b88fa8af97bd0d17ca5d5848c151035cea501b",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:28947f44982c5c16bce6f64c4550551d636fcf2f6b966cff2ffadc81f2abb481",
+      "syncedAt": "2026-12-19",
+      "dir": "14-v3-reactive-object-only"
     },
     {
       "cardRid": "09eff463-1ffa-459e-88a9-fb931751d120",
@@ -229,8 +247,9 @@
       "stage": "02-reactivity",
       "order": 15,
       "status": "active",
-      "cardHash": "sha256:d5d9b7884bff7b2c3ebbe484a75da4a39a95d6f7f78158f3594b5fbc389c6fc3",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:6939c7cc6f6e01339283e39514c606d0b0c8c375781755bff277772995665417",
+      "syncedAt": "2026-12-19",
+      "dir": "15-v3-reactive-deep"
     },
     {
       "cardRid": "903844e4-925b-4f84-bd42-88bdacea1d59",
@@ -241,8 +260,9 @@
       "stage": "02-reactivity",
       "order": 16,
       "status": "active",
-      "cardHash": "sha256:23d69e47192601d45f3e801a25fdd514c37eb214246d335d50c9b183e27e53f8",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:b1d6505626aadcf7dd68a189b213450a232ef54b5865823a28d3eb74a4188399",
+      "syncedAt": "2026-12-19",
+      "dir": "16-v3-reactive-destructure"
     },
     {
       "cardRid": "c0d2f017-9fa4-49ca-870a-f95c6721fe8b",
@@ -253,8 +273,9 @@
       "stage": "02-reactivity",
       "order": 17,
       "status": "active",
-      "cardHash": "sha256:bb8772e71d271cf71a26b81b098e7d5733a01dbb1f4c3c1dc1665adde57c60c3",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:f46e238811257b3446542175d950fdd5bf3d8c37994146be3a0e6b81442afc05",
+      "syncedAt": "2026-12-19",
+      "dir": "17-v3-reactive-replace"
     },
     {
       "cardRid": "1232953e-e590-44dc-b7f1-2b4e17ded531",
@@ -265,8 +286,9 @@
       "stage": "02-reactivity",
       "order": 18,
       "status": "active",
-      "cardHash": "sha256:f63f8082e84f746d84a7a03237908231c6a47381f86b5a3b547120eea35a859a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:43ab58b136f4da5acaecf5301fdc0ad6b99d919c3d3ac543bfe49ba51fac0c0f",
+      "syncedAt": "2026-12-19",
+      "dir": "18-v3-shallow-boundary"
     },
     {
       "cardRid": "75e1a779-8c1f-42c5-ad56-ccf5e3fc2dff",
@@ -277,8 +299,9 @@
       "stage": "02-reactivity",
       "order": 5,
       "status": "active",
-      "cardHash": "sha256:43d809a3a4ca075599e028b4fc4a74dc3a97b6d2c5134f4269b3df7d47de4efa",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:9b754d340137a3c8f70c99affbc4ca55ca987c22d5db08ccd79f82467c1af51b",
+      "syncedAt": "2026-12-19",
+      "dir": "05-v3-nav-ref-reactive"
     },
     {
       "cardRid": "8be0fe26-9571-414b-ac85-2ab7d0fc91c1",
@@ -289,8 +312,9 @@
       "stage": "02-reactivity",
       "order": 19,
       "status": "active",
-      "cardHash": "sha256:101a82cf7ced988c06d7f8705cda0479372e3f61e00ad494be28a8284a460a16",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:912cd2e6c61cb385aa5b0b454fa0b7fdb7846736f480ca727b85f81e82ae44cd",
+      "syncedAt": "2026-12-19",
+      "dir": "19-v3-ref-vs-reactive"
     },
     {
       "cardRid": "de5417c0-b7f5-475c-8526-0e2a4b5c082e",
@@ -301,8 +325,9 @@
       "stage": "02-reactivity",
       "order": 20,
       "status": "active",
-      "cardHash": "sha256:d0e67c96bdafa1817c0b3af7ea1571aa0b96c05a24ab076bbe5409cf80d0dada",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:a30214afd4ac157fedb64ea2bcad25f27352c6afa5bff0e8c54d5bfb2ed49fe1",
+      "syncedAt": "2026-12-19",
+      "dir": "20-v3-to-ref"
     },
     {
       "cardRid": "35f9f39a-2866-4fcc-83ee-2f5546419902",
@@ -313,8 +338,9 @@
       "stage": "02-reactivity",
       "order": 21,
       "status": "active",
-      "cardHash": "sha256:3082d06dbb43fd8efc0841c1fcd78b30ebc5f1e5392bb84875997abc43571fc9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c038d47acf3e791aea98c67221066b57cded6344f6307a96eeee759717c63813",
+      "syncedAt": "2026-12-19",
+      "dir": "21-v3-to-refs"
     },
     {
       "cardRid": "6faba041-ef36-4c6f-846f-7e22bc1e99c7",
@@ -325,8 +351,9 @@
       "stage": "02-reactivity",
       "order": 22,
       "status": "active",
-      "cardHash": "sha256:74046dcc6efc00140618961301bfc688b77a8c277998bdba710d7af4b735e039",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d18bc08ea1ba0d7833c3e38954603d0b834de418b9a3499cdf3eeddd9ba6e5a4",
+      "syncedAt": "2026-12-19",
+      "dir": "22-v3-reactivity-debug"
     },
     {
       "cardRid": "6ba9a0cc-74f9-450a-8176-9e892e261e25",
@@ -337,8 +364,9 @@
       "stage": "03-computed",
       "order": 6,
       "status": "active",
-      "cardHash": "sha256:26a5147d2cb916e75bab51f7d8051254d579aba95f01ea73e7425ee31f6b10f8",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:70f01204612c3545a7ad85f636641a3ebddfe024ee596695e00d550701298303",
+      "syncedAt": "2026-12-19",
+      "dir": "06-v3-nav-computed"
     },
     {
       "cardRid": "bbd0cc51-3919-4263-b22d-2ba61cc3012b",
@@ -349,8 +377,9 @@
       "stage": "03-computed",
       "order": 23,
       "status": "active",
-      "cardHash": "sha256:d331d9b20a3b7f7f7a70c924c1b5718d687f8eafeb43a87a02a4ebfc19ba5697",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:0e35c12edbe6a40a1b08b97fe6e1aff01e002a4e47e720b2620b4633e6f43d90",
+      "syncedAt": "2026-12-19",
+      "dir": "23-v3-computed-basics"
     },
     {
       "cardRid": "439924fd-a467-41ab-85c5-a55f44632b4f",
@@ -361,8 +390,9 @@
       "stage": "03-computed",
       "order": 24,
       "status": "active",
-      "cardHash": "sha256:f003545d4134cd194cda6390eaf7c557563fd7ea8278d6482e224e10c15a200b",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b39c114b53ecfcaab859bdc72ca1a15673da076b3b7bd624cca8fcc91a8ddcc9",
+      "syncedAt": "2026-12-19",
+      "dir": "24-v3-computed-cache"
     },
     {
       "cardRid": "0183960f-8fb1-4937-bef1-a9c7fa9400a0",
@@ -373,8 +403,9 @@
       "stage": "03-computed",
       "order": 25,
       "status": "active",
-      "cardHash": "sha256:89574886e0aae2879123ee831e1a5504161b6b6a4c9d67c2cf4f7d27535d2a58",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:5db5d808cbb7868c7c721127460e6e2157759092e57d1f38f9062b977cc2187b",
+      "syncedAt": "2026-12-19",
+      "dir": "25-v3-computed-vs-method"
     },
     {
       "cardRid": "1a937bb4-b476-4e8f-b3f1-e2271a5fef0f",
@@ -385,8 +416,9 @@
       "stage": "03-computed",
       "order": 26,
       "status": "active",
-      "cardHash": "sha256:430bec0e5c19b98bca3e207b5343d9ea50b682d9a3907e034465d74f6ccb9877",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:30d089208cc53f7fac30c59ac18dbbf0caabf0311f9a616e2f43747193dcd686",
+      "syncedAt": "2026-12-19",
+      "dir": "26-v3-writable-computed"
     },
     {
       "cardRid": "853f26f8-2b0d-4bbc-b326-c2958824789b",
@@ -397,8 +429,9 @@
       "stage": "03-computed",
       "order": 27,
       "status": "active",
-      "cardHash": "sha256:0438bbaac14c65f96f303e3160092b0a8947e9a75d1c4b4ee6f52ab4cf143e7a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:dbcf1322ed79629c63721bc610c0b44ab7d3c1df6cb8c75309e220344f6e7332",
+      "syncedAt": "2026-12-19",
+      "dir": "27-v3-computed-deps"
     },
     {
       "cardRid": "ab043e2d-74b6-4323-9147-82356a5f659b",
@@ -409,8 +442,9 @@
       "stage": "04-watch",
       "order": 7,
       "status": "active",
-      "cardHash": "sha256:542c2ea42faf800fa6dd1c432f6a1e0d5535c5796a6e9fba02453c33eaddd4c4",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:f013ea0339325f028b0eec0518422ffd652f7fca996ee158f6a79db07c537ef0",
+      "syncedAt": "2026-12-19",
+      "dir": "07-v3-nav-watch"
     },
     {
       "cardRid": "c389c71e-9c84-434e-85ed-e57a3b405584",
@@ -421,8 +455,9 @@
       "stage": "04-watch",
       "order": 28,
       "status": "active",
-      "cardHash": "sha256:9426d9980c1389d963a991565f00e96d45e6869376b5387b7694c89feee67e51",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:49aa3710b779f3350e6080c2c7b3dd883989d993b3c0461ebb31fd1b2643e6b7",
+      "syncedAt": "2026-12-19",
+      "dir": "28-v3-watch-basics"
     },
     {
       "cardRid": "28a8c71d-ec3c-4ff4-8039-868b0c5c9df9",
@@ -433,8 +468,9 @@
       "stage": "04-watch",
       "order": 29,
       "status": "active",
-      "cardHash": "sha256:b3295e4dd747a52124260a8292a80f95db25ca3ec1255ce3e6b7eed7c0abb771",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:56ba30170d3b08e3d93b8aa25641967f93b4ffe1f85c346bae7dd18a1a66b4c7",
+      "syncedAt": "2026-12-19",
+      "dir": "29-v3-watch-sources"
     },
     {
       "cardRid": "419a25ca-4275-4bad-8b03-27610be0ddc6",
@@ -445,8 +481,9 @@
       "stage": "04-watch",
       "order": 30,
       "status": "active",
-      "cardHash": "sha256:38807b76302cd845f52050cc809f78570265dee0700ca313f5afc29aa49d7762",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:3caaf31cfef78de9d40669f24d26bffa8b38087a8a5dc813ddb43cd99f26db9b",
+      "syncedAt": "2026-12-19",
+      "dir": "30-v3-watch-new-old"
     },
     {
       "cardRid": "2a4d3303-a5b5-4bbe-b55d-46dfd3bc58e7",
@@ -457,8 +494,9 @@
       "stage": "04-watch",
       "order": 31,
       "status": "active",
-      "cardHash": "sha256:87482929114dfcc5360fd7157bb516a70f1ebcf5113500c958d35e14048f8f61",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:cc96dabfb5a1c362ea3ff653dab9a2cd6f13ea7ee26eb2cf0aa288890f28671d",
+      "syncedAt": "2026-12-19",
+      "dir": "31-v3-watch-immediate"
     },
     {
       "cardRid": "9b4f5204-d7c4-4f97-bb56-476f635ee26b",
@@ -469,8 +507,9 @@
       "stage": "04-watch",
       "order": 32,
       "status": "active",
-      "cardHash": "sha256:d7721bb0d7c4cfeebee790969ac750cefbfc69b457ca096dcac5688a957883c6",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:e377700df2376ba02d8033f7e8ee14691f3e07ca87952aeeb7982ac8e9ee5deb",
+      "syncedAt": "2026-12-19",
+      "dir": "32-v3-watch-deep"
     },
     {
       "cardRid": "f08b6205-bee6-45db-9add-cf38c2c6eb1b",
@@ -481,8 +520,9 @@
       "stage": "04-watch",
       "order": 33,
       "status": "active",
-      "cardHash": "sha256:b2e0a35d35c6bb19e5dd89e769a2e49183ee0841c2461cf9356a65b85ad8d2a1",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:9526b3e263b828a2ca6f9f7c51f868eb35e894627f1934256229e2c895ecc893",
+      "syncedAt": "2026-12-19",
+      "dir": "33-v3-watch-getter"
     },
     {
       "cardRid": "e7b143e4-0b9d-4e58-bb48-8fd0217ee3cf",
@@ -493,8 +533,9 @@
       "stage": "04-watch",
       "order": 34,
       "status": "active",
-      "cardHash": "sha256:53731c7505b6a12c380d1cac1c1ff3a8d7f31d9c72a77d784b38ba6341f30727",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:1e330596b59bd7658c974c7607d9215f67afd6bcd22aee2a9fcceb6a834c01bf",
+      "syncedAt": "2026-12-19",
+      "dir": "34-v3-watch-flush"
     },
     {
       "cardRid": "4b6d8cad-3027-4ad1-b62a-847e472e5f1b",
@@ -505,8 +546,9 @@
       "stage": "04-watch",
       "order": 35,
       "status": "active",
-      "cardHash": "sha256:bedd589bda3350167a20dc801fcfbc76bab419c77b01b911c2b894acc7b704ef",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:db0b73e91b5b8a4e1085866ce2f8a0d03630f07c0748659a3b9864030b0451e4",
+      "syncedAt": "2026-12-19",
+      "dir": "35-v3-watch-stop"
     },
     {
       "cardRid": "c13a7dd5-7eed-4d85-983c-5dc5b7963bb6",
@@ -517,8 +559,9 @@
       "stage": "04-watch",
       "order": 8,
       "status": "active",
-      "cardHash": "sha256:a87857622f3ce5a3db982bfb2902707248b5ae949be9430090ba9ba1f8b739ae",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:b93fddc1671f40f18472a3641d467f4d9d6aa3905edc6014b156375ba3cab34a",
+      "syncedAt": "2026-12-19",
+      "dir": "08-v3-nav-watcheffect"
     },
     {
       "cardRid": "2646d34f-814e-41a1-bd5e-4fed2b8e6669",
@@ -529,8 +572,9 @@
       "stage": "04-watch",
       "order": 36,
       "status": "active",
-      "cardHash": "sha256:40486fbb5439303d1a30f3d524360b13b8060113bcc275b3f1d8f9ac15eb7dbd",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b7cf40330a96cb7c6d22ef3d233c7dfa2f5e0be9d8f933833f8254ba10e10d26",
+      "syncedAt": "2026-12-19",
+      "dir": "36-v3-watcheffect-basics"
     },
     {
       "cardRid": "c8955ef4-93f3-487e-abd6-f5d9bf2bab74",
@@ -541,8 +585,9 @@
       "stage": "04-watch",
       "order": 37,
       "status": "active",
-      "cardHash": "sha256:360e2786bf4a76fbbaef465c86fe3cf89471ad8f23ffcfbe364245b27687d4c8",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:6f1b9f733b8f190ca5a6d2c833103090744a43b0447a360643e9a819b6ab058a",
+      "syncedAt": "2026-12-19",
+      "dir": "37-v3-watcheffect-vs-watch"
     },
     {
       "cardRid": "ea0630d5-833a-40fe-84c2-f1b68f25e3e0",
@@ -553,8 +598,9 @@
       "stage": "04-watch",
       "order": 38,
       "status": "active",
-      "cardHash": "sha256:56b073f58739c4b4c9e61c5e21a8e215d350d8f6b740969f3df2f2d311340ade",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:419485d185746a873455b62d31395bc21307640bab03a34c00cee0ebde48227b",
+      "syncedAt": "2026-12-19",
+      "dir": "38-v3-watcheffect-cleanup"
     },
     {
       "cardRid": "f97757d7-4885-44b4-8ca9-1db09a9fb8c2",
@@ -565,8 +611,9 @@
       "stage": "05-lifecycle",
       "order": 9,
       "status": "active",
-      "cardHash": "sha256:c16bad1a0b3d5dc1992ba65d4db7f5667371cc8ec602bd034a244daadf383add",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:85b25780abf708ab1efa45057f64fb1dc0e6d9188a9ffb7de2be03b36d96179f",
+      "syncedAt": "2026-12-19",
+      "dir": "09-v3-nav-lifecycle"
     },
     {
       "cardRid": "3ff41687-04b6-4b8c-b446-0172bc291459",
@@ -577,8 +624,9 @@
       "stage": "05-lifecycle",
       "order": 39,
       "status": "active",
-      "cardHash": "sha256:3877415179ee6b210b47e78337f7b58a9821400565e5fb08836ed6cff57c1b12",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d5a4e546c3af4d6b553feeaa71c40dc743e5abf26eff5b562a0fffc92294bdd3",
+      "syncedAt": "2026-12-19",
+      "dir": "39-v3-lifecycle-basics"
     },
     {
       "cardRid": "6a2f73cc-c67d-40db-8121-e7332aa0a40f",
@@ -589,8 +637,9 @@
       "stage": "05-lifecycle",
       "order": 40,
       "status": "active",
-      "cardHash": "sha256:dd4994e117e806c51ec79722b95dca596a97460b6a29f805eb0d4e11eab29a94",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:6fc13fc9a41bc434b3193477e0eb20e2b67837af24dcc677d0166dee6e17d145",
+      "syncedAt": "2026-12-19",
+      "dir": "40-v3-onmounted"
     },
     {
       "cardRid": "71cd9e00-68da-43b9-834a-ec03eb1faed0",
@@ -601,8 +650,9 @@
       "stage": "05-lifecycle",
       "order": 41,
       "status": "active",
-      "cardHash": "sha256:84ff200913bb647004bea5c0e4d0cb542fa4911fa37c95220360b2a9526cd1ce",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:f82996ac675d01fff1e981a0357fc1f5afb306d61e10487d6e28fee65193c835",
+      "syncedAt": "2026-12-19",
+      "dir": "41-v3-onupdated"
     },
     {
       "cardRid": "48813eac-32c9-4e16-b8cd-c675e8c69791",
@@ -613,8 +663,9 @@
       "stage": "05-lifecycle",
       "order": 42,
       "status": "active",
-      "cardHash": "sha256:aaebc8f8c3ccdcc9588df0c313ba14e0917dd1d856b058f8bc2bb4442d5e5e75",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:58f1bfe0a1719fe4fd53ca8d32b627a706425b7624fa89144d8043155e5dd316",
+      "syncedAt": "2026-12-19",
+      "dir": "42-v3-onunmounted"
     },
     {
       "cardRid": "f2ad39de-3dda-4050-b6ad-92e80a89719b",
@@ -625,8 +676,9 @@
       "stage": "05-lifecycle",
       "order": 43,
       "status": "active",
-      "cardHash": "sha256:117f59356065980cf7efe438e335e29f8dd450f60da20c3528f6f64261af0f57",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:47dc64e8923b19051597ec8901f0c36e05db95cb8a3482b6ca88c6e3329fa846",
+      "syncedAt": "2026-12-19",
+      "dir": "43-v3-lifecycle-map"
     },
     {
       "cardRid": "b162ec8a-8d4d-47e5-9f4d-fcd2057b9a15",
@@ -637,8 +689,9 @@
       "stage": "05-lifecycle",
       "order": 44,
       "status": "active",
-      "cardHash": "sha256:d56dd67b5e933ca513c9b66d84b03ed37b9bef7c7af09fcaac572a95eec00018",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c3d24bd245f9d14278354cc6e1bbdcbb6317924f9a253cf8ee0335e151fc9a46",
+      "syncedAt": "2026-12-19",
+      "dir": "44-v3-parent-child-order"
     },
     {
       "cardRid": "5a00ba6d-16cf-41b4-96a9-50203fba7c01",
@@ -649,8 +702,9 @@
       "stage": "06-template-ref",
       "order": 10,
       "status": "active",
-      "cardHash": "sha256:5d538e65ce910265e10282a8ca744ec354825042c2c0819ad68a23c361721f3c",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:27c360ff08f57a7eab3e4c43c984f28bf826e0b8de23337748497f2d26e9f177",
+      "syncedAt": "2026-12-19",
+      "dir": "10-v3-nav-template-ref"
     },
     {
       "cardRid": "03fb86d7-11d6-4609-a153-ccf50addf72d",
@@ -661,8 +715,9 @@
       "stage": "06-template-ref",
       "order": 45,
       "status": "active",
-      "cardHash": "sha256:723776702fd5967240930417f9cca2df9d5a9cc6fd361d72057b6ec88a9ccaf9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:5e5b2f8b3888a4bed5423a91ee10b92ffae516239e0384eb82b63a1807f90757",
+      "syncedAt": "2026-12-19",
+      "dir": "45-v3-template-ref-basics"
     },
     {
       "cardRid": "d7f0f614-60e2-4e7d-975b-da220cd48a64",
@@ -673,8 +728,9 @@
       "stage": "06-template-ref",
       "order": 46,
       "status": "active",
-      "cardHash": "sha256:a21c0690636dedf86e5caa7f9c997417edf7e4c0297a792a6ab3ff3956ed3389",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:166fae9632d6f6877e70390425fa606463c166db56ff206a789eabdd5e55e957",
+      "syncedAt": "2026-12-19",
+      "dir": "46-v3-template-ref-dom-api"
     },
     {
       "cardRid": "7e2ed362-5ae8-4f6b-a63f-755f0a44194b",
@@ -685,8 +741,9 @@
       "stage": "06-template-ref",
       "order": 47,
       "status": "active",
-      "cardHash": "sha256:34f98e12b7a39b9c6f30bdfa990d10686f204d64132be79aa32e0d6c7d04cc86",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:9a5d380dfa66eae9dc28ddb79cd6cb12a0bbc5b35e3ca235120b33803e018c45",
+      "syncedAt": "2026-12-19",
+      "dir": "47-v3-template-ref-component"
     },
     {
       "cardRid": "fa0f1647-de51-4871-a41b-4b79753c4986",
@@ -697,8 +754,9 @@
       "stage": "06-template-ref",
       "order": 48,
       "status": "active",
-      "cardHash": "sha256:2a50f9b583da703844850ac3a56a11bd4e50fb7f508849b9ea3aa3ccd436b5be",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:759bbe9e5fe8fde7749b9cef8f7c9d54df2fbf4fcb9fd655189415d919a812e0",
+      "syncedAt": "2026-12-19",
+      "dir": "48-v3-define-expose-boundary"
     },
     {
       "cardRid": "54d9780a-54dc-47b2-81be-2dfdee7f9edd",
@@ -709,8 +767,9 @@
       "stage": "06-template-ref",
       "order": 49,
       "status": "active",
-      "cardHash": "sha256:fd7925455acf50f9801642cf9dd08475da7296adee464042ff8b3c2613935723",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:40b813ede54bbaf47ba7d611d5e771e3ae856efcddc53156a10031e9183f42ff",
+      "syncedAt": "2026-12-19",
+      "dir": "49-v3-nexttick-dom-update"
     },
     {
       "cardRid": "40a87c55-abce-4f81-bb51-5e2afd87a5fc",
@@ -721,8 +780,9 @@
       "stage": "07-component-communication",
       "order": 11,
       "status": "active",
-      "cardHash": "sha256:660e784c149abdf442bc6e10187f0617c7331ef6b1690b7dc0ab77c8f026601d",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:e7a25f0135bb8581eb3fdfb76f306e8424e4d6a0ea4692cbebef334d50d1ed50",
+      "syncedAt": "2026-12-19",
+      "dir": "11-v3-nav-props"
     },
     {
       "cardRid": "9f4d5210-27a6-4f4f-9c74-a17179ce089e",
@@ -733,8 +793,9 @@
       "stage": "07-component-communication",
       "order": 50,
       "status": "active",
-      "cardHash": "sha256:0cfb4f5839bf6b1d970f952c72020f3f574bb241395498e3578962231f033877",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:cc0b1c322693b011b91e11dab5a1bf77a8712a0fa68ea18a598ee081e8bc6c4c",
+      "syncedAt": "2026-12-19",
+      "dir": "50-v3-props-basics"
     },
     {
       "cardRid": "8d1f4d01-a733-4254-a0c8-71b6a2695103",
@@ -745,8 +806,9 @@
       "stage": "07-component-communication",
       "order": 51,
       "status": "active",
-      "cardHash": "sha256:9abf86dc50904699b36f1c824ae16dede0d405e16684d3743b3a964f971d118e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:a2861f94feb6b9375ad162cde0d734c9241f5c93882541b88104da4d9cc64f7c",
+      "syncedAt": "2026-12-19",
+      "dir": "51-v3-define-props-runtime"
     },
     {
       "cardRid": "f300ac2d-49c8-4767-accf-d169575b1d4b",
@@ -757,8 +819,9 @@
       "stage": "07-component-communication",
       "order": 52,
       "status": "active",
-      "cardHash": "sha256:56bce08ef8fb6389928ab07a791a3dfd8a9b0c88325475ee851c455584b20184",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:1793ba26dd0491ceaa1b7cd1d4e44c5fa73688e8480f5cd4e0eb033b1a866b99",
+      "syncedAt": "2026-12-19",
+      "dir": "52-v3-define-props-types"
     },
     {
       "cardRid": "2a84a2fa-927b-4fb0-b0e3-eb831e82b511",
@@ -769,8 +832,9 @@
       "stage": "07-component-communication",
       "order": 53,
       "status": "active",
-      "cardHash": "sha256:2ce610eeef09d99449c8b6e27e4f90b889b5e50f7e9b35ff552ca94b1c5d8e11",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c585ea21ba6df0ab22f4c78b4c70e53c75ad9fc877cecf8e28f23e96a5debc7a",
+      "syncedAt": "2026-12-19",
+      "dir": "53-v3-props-readonly"
     },
     {
       "cardRid": "25009db5-56fc-41cc-a1cc-8c6016a76dec",
@@ -781,8 +845,9 @@
       "stage": "07-component-communication",
       "order": 54,
       "status": "active",
-      "cardHash": "sha256:d09579654d66655d47c7311bd05cf84bc605da29b4abc69305fb992e599b1475",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:bb403ad7efadd7b1fc8e7183e303a9d049995c0ae72fee24461d81d36d734aa4",
+      "syncedAt": "2026-12-19",
+      "dir": "54-v3-props-default-required"
     },
     {
       "cardRid": "cbabfdd6-c6d4-4e31-946f-9b1aa83cd9e4",
@@ -793,8 +858,9 @@
       "stage": "07-component-communication",
       "order": 12,
       "status": "active",
-      "cardHash": "sha256:f8cef39ce6e5484d54bc4a1c6c95e2017991f448440d1011621bdb369e6c8e13",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:bde1a1c196ecabf414f0b987d174aeac97a87851268a6d22b561048efa50c1c6",
+      "syncedAt": "2026-12-19",
+      "dir": "12-v3-nav-emits"
     },
     {
       "cardRid": "ae80bbf1-ef22-4cea-9068-d061ee35ffee",
@@ -805,8 +871,9 @@
       "stage": "07-component-communication",
       "order": 55,
       "status": "active",
-      "cardHash": "sha256:beb441754ac92217724945e790566a4822d58745f3494121b9f2bfee607fe75d",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:7883bc4e78ab6206cc269888578b0692ecaa8b9fd47da5485a947d8b01c9901c",
+      "syncedAt": "2026-12-19",
+      "dir": "55-v3-custom-events"
     },
     {
       "cardRid": "437d1690-d0e0-400d-af76-618bbe95a0c6",
@@ -817,8 +884,9 @@
       "stage": "07-component-communication",
       "order": 56,
       "status": "active",
-      "cardHash": "sha256:b6d01b4785f204014cede4ec7fe55908e945e26ffd032e402e88e399e2f80741",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:91b904eaa32ea7f59700cc9ca3e2ea9f7cc6c8afa7876b5de7ae0ce2f312158c",
+      "syncedAt": "2026-12-19",
+      "dir": "56-v3-define-emits"
     },
     {
       "cardRid": "9d7993c6-7bce-499b-8dd3-1abb7de07172",
@@ -829,8 +897,9 @@
       "stage": "07-component-communication",
       "order": 57,
       "status": "active",
-      "cardHash": "sha256:181d990f04fb118a25e46201ca1ce68a526c86a2cfe86da4e42ae31c93c07ccc",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:cc4262685fef91a609843955499ffb330099448eb306c3f13b6259d7a832c982",
+      "syncedAt": "2026-12-19",
+      "dir": "57-v3-event-name-case"
     },
     {
       "cardRid": "c36b6117-f2bd-45ca-a6e7-d68d16d4fdaa",
@@ -841,8 +910,9 @@
       "stage": "07-component-communication",
       "order": 13,
       "status": "active",
-      "cardHash": "sha256:0a588e11c90f16a30ba6f772d2c7804035b5c0d37dddd01e0f206a05edc9cdcc",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:4f15a86402f00598d7bbeb7933b20109dbf83cd0dea035169fcb0a9d59a7b19c",
+      "syncedAt": "2026-12-19",
+      "dir": "13-v3-nav-v-model-attrs"
     },
     {
       "cardRid": "26937ced-cde2-4ba9-83f4-0e38e9eb2f05",
@@ -853,8 +923,9 @@
       "stage": "07-component-communication",
       "order": 58,
       "status": "active",
-      "cardHash": "sha256:0561c74461216acbea78424ed5a5a221070f182e26e0232ae80ddea645e1430f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:69ad1d74c7a4ae678589ad1004e40e76695e41ff8261b5313bbbd40ce3a99f1a",
+      "syncedAt": "2026-12-19",
+      "dir": "58-v3-component-v-model"
     },
     {
       "cardRid": "1496634e-90c4-4ad8-ae5a-788da3cda4ae",
@@ -865,8 +936,9 @@
       "stage": "07-component-communication",
       "order": 59,
       "status": "active",
-      "cardHash": "sha256:152eb1be012416a69e7a78f447778bb096727737804493bdc727a25e104a0dfd",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:eaf72d6348a33dbc1245cb44e26f47f589d356c885017788e5004e3e268e47ac",
+      "syncedAt": "2026-12-19",
+      "dir": "59-v3-multiple-v-model"
     },
     {
       "cardRid": "17d38c17-7189-47ad-9f18-941c49148218",
@@ -877,8 +949,9 @@
       "stage": "07-component-communication",
       "order": 60,
       "status": "active",
-      "cardHash": "sha256:9ab81f45ad6b66fd469af0feee3bb9ffb12ba35aeaad260fa4292bbece7945f7",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d604eb6d5e8a5a62ff3c57e58a227883305c257b250be2f4407fc896be7b924c",
+      "syncedAt": "2026-12-19",
+      "dir": "60-v3-attrs-basics"
     },
     {
       "cardRid": "6905b7ed-fe94-4a40-86a4-429284d0623b",
@@ -889,8 +962,9 @@
       "stage": "07-component-communication",
       "order": 61,
       "status": "active",
-      "cardHash": "sha256:6c8cc7d06b578136da94f760a6d6fae906f2cf2ffd088a727e8bfb4f9b349c3a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:90a12608c6353e4f084f962c66dc65bc4b63a578521f9b5d9824868e31bec84b",
+      "syncedAt": "2026-12-19",
+      "dir": "61-v3-attrs-non-reactive"
     },
     {
       "cardRid": "ee456c18-0773-499d-b435-4cd7de3b4de4",
@@ -901,8 +975,9 @@
       "stage": "07-component-communication",
       "order": 62,
       "status": "active",
-      "cardHash": "sha256:0938580edd848ac238c8524ba7767ae48797ce8030d25916108d21dfc36705dc",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:ea03f99e6d3dfcdb1113a610391a53ce9ce81f552e1914b76c09e53c69b74b75",
+      "syncedAt": "2026-12-19",
+      "dir": "62-v3-inherit-attrs-bind"
     },
     {
       "cardRid": "325c0dfb-e079-4a57-a6c4-8e3e16bb13e2",
@@ -913,8 +988,9 @@
       "stage": "07-component-communication",
       "order": 63,
       "status": "active",
-      "cardHash": "sha256:6bb3e26173c6fdec3d82e4d70e6aad8af75b292b3d5546cbb3cc5be09df209ad",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:8267ce93361336d72d1afafb31539655e804a51f775f1501c800965e9c503e17",
+      "syncedAt": "2026-12-19",
+      "dir": "63-v3-define-model"
     },
     {
       "cardRid": "80761026-1aee-4ce8-a02e-329889bcf0f1",
@@ -925,8 +1001,9 @@
       "stage": "07-component-communication",
       "order": 14,
       "status": "active",
-      "cardHash": "sha256:40282e03a6dedb0cd3a156f8cb196af4321d54f41b7da9048b2ed9002f657fe5",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:7ac6748882199036630f38a22ef96898ee8c0acca27a3f01a640cddce242c45f",
+      "syncedAt": "2026-12-19",
+      "dir": "14-v3-nav-provide-inject"
     },
     {
       "cardRid": "d270b53e-9a96-4ede-9557-102c72082ba1",
@@ -937,8 +1014,9 @@
       "stage": "07-component-communication",
       "order": 64,
       "status": "active",
-      "cardHash": "sha256:84e65a853100f4504e05b8e2e681423bd6922339765ccca1c167704eb8549bc9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:dc8aef19a63cf7e5c9d77d026e5dada01d65e8b519d0689fff5d07d45217abce",
+      "syncedAt": "2026-12-19",
+      "dir": "64-v3-provide-inject-boundary"
     },
     {
       "cardRid": "9487986a-8d5f-497c-b2a0-dcb8317c7128",
@@ -949,8 +1027,9 @@
       "stage": "07-component-communication",
       "order": 65,
       "status": "active",
-      "cardHash": "sha256:191505c2392dde35e5da7df39c60fade7ad7a353daf7986920867d49ed79db31",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b6ece77f62186f7b6d1c4703fc4d65b01a493be0b4b92b58589189e2b19544fa",
+      "syncedAt": "2026-12-19",
+      "dir": "65-v3-provide-reactive"
     },
     {
       "cardRid": "4a6046fe-252f-467b-a6e4-f7a53279911a",
@@ -961,8 +1040,9 @@
       "stage": "07-component-communication",
       "order": 66,
       "status": "active",
-      "cardHash": "sha256:a5d520dd771969bb39c88cd18b6c60a9366cbbce4927e0acc476f7fc6773efaa",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:4a90c174bf3d9a2d302b0eb60f86e638069d7f628cc0cfc334d7a7a774533edd",
+      "syncedAt": "2026-12-19",
+      "dir": "66-v3-mitt-event-bus"
     },
     {
       "cardRid": "a590efe1-3bc4-4fd2-8450-3370c5a0f909",
@@ -973,8 +1053,9 @@
       "stage": "07-component-communication",
       "order": 67,
       "status": "active",
-      "cardHash": "sha256:a2c7186d6f295706a24932d1e944f84c40b89d30bec2e50f811706910f3ae5ff",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:4e8a8861cab538fdf7e22ab1b11a4a1296d60d625aeb4588d3e64c3640a3df0f",
+      "syncedAt": "2026-12-19",
+      "dir": "67-v3-refs-parent-avoid"
     },
     {
       "cardRid": "965e53ce-67a8-49e8-be50-8d89e1ab9456",
@@ -985,8 +1066,9 @@
       "stage": "08-slots",
       "order": 15,
       "status": "active",
-      "cardHash": "sha256:7f6fed1e1f01b144c24688437948aac323f0d6e477ec1421df59dd64b67394fe",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:aef4409357507a1d423ef41ff8a7b28b5d1b1d164405255ac2a5a10f371a4948",
+      "syncedAt": "2026-12-19",
+      "dir": "15-v3-nav-slots"
     },
     {
       "cardRid": "7f3c831f-2687-4ea5-a2de-276eb7708f5f",
@@ -997,8 +1079,9 @@
       "stage": "08-slots",
       "order": 68,
       "status": "active",
-      "cardHash": "sha256:6b0d07e2ebe9be0b90ff1504a168b6628e2020e2583cab3c600f01cfad2d698f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:719e4c271ecfb75edb69ad3f332f7dba627907e72485a5cab5455860cf5f16c9",
+      "syncedAt": "2026-12-19",
+      "dir": "68-v3-slots-basics"
     },
     {
       "cardRid": "dcd28422-6357-4b81-a7cb-b8296fbd4707",
@@ -1009,8 +1092,9 @@
       "stage": "08-slots",
       "order": 69,
       "status": "active",
-      "cardHash": "sha256:838571cd2ad8d1b61a68f1f68b8e0573d33ed2796f794acd501b7463934f935a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:45fa8ab3da2179967d3a419e0dfc303db20e229d5c17427d7b2fbcf288dc1faa",
+      "syncedAt": "2026-12-19",
+      "dir": "69-v3-named-slots"
     },
     {
       "cardRid": "a0a385ec-06ab-47f2-ba61-8890044a2d10",
@@ -1021,8 +1105,9 @@
       "stage": "08-slots",
       "order": 70,
       "status": "active",
-      "cardHash": "sha256:31da6856c86f2514ee586bdfd644b6435de34bdc8f057fa1719ffd26fbf94ae7",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:f82ae80b0a75404605da3811b8dd46366c1c0ded5f31e51c34302e83978ecf71",
+      "syncedAt": "2026-12-19",
+      "dir": "70-v3-scoped-slots"
     },
     {
       "cardRid": "f5a68827-8327-4c89-b0b3-201591936481",
@@ -1033,8 +1118,9 @@
       "stage": "08-slots",
       "order": 71,
       "status": "active",
-      "cardHash": "sha256:9ebeed1b7f03e365b3181d982ccfe6765f7ad9fe52cef80f4a9f59dd091a063f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:fdd5796f95555d2fc7950c49af92fe3443da55266cd19cd5cb95e542097f6599",
+      "syncedAt": "2026-12-19",
+      "dir": "71-v3-slots-existence"
     },
     {
       "cardRid": "95d9dd29-46dc-477d-946d-fd5e67740f95",
@@ -1045,8 +1131,9 @@
       "stage": "09-composables",
       "order": 16,
       "status": "active",
-      "cardHash": "sha256:5a792bdf091f256457b44656964c003ed508ad63044353d6ef51ba900b8c8bb7",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:06b9c578a7623de8dc0f39da2ac402d35d0a8f02d3f7660a0a9e80968ac9a300",
+      "syncedAt": "2026-12-19",
+      "dir": "16-v3-nav-composables"
     },
     {
       "cardRid": "e4ee053e-5a88-4292-8d08-26eab4665190",
@@ -1057,8 +1144,9 @@
       "stage": "09-composables",
       "order": 72,
       "status": "active",
-      "cardHash": "sha256:b4cc0adb5312aa0b920c246fab121a89fb8c9e3ef29b9deeaa719665a6c62173",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:8d086415234b5ea752190dc2bbc567f124bc9d80c5a0ae8e9c3aee878ef63164",
+      "syncedAt": "2026-12-19",
+      "dir": "72-v3-composable-basics"
     },
     {
       "cardRid": "37d13f47-d895-4e25-bee6-e84980ef2b41",
@@ -1069,8 +1157,9 @@
       "stage": "09-composables",
       "order": 73,
       "status": "active",
-      "cardHash": "sha256:bd6f9ecc8ac44810c229603eb12745cab1cf11b18766354ba1a67ef70fe37a76",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:f0550c684008e966ced3de1376063c0d77549279a74bf777d6a06f6928e8b22e",
+      "syncedAt": "2026-12-19",
+      "dir": "73-v3-composable-timing"
     },
     {
       "cardRid": "448b2173-c6ca-4950-8d4a-366a88414745",
@@ -1081,8 +1170,9 @@
       "stage": "09-composables",
       "order": 74,
       "status": "active",
-      "cardHash": "sha256:eef7837b32b756b852b1c1f844afbb81171a5ed397ef16733662b9cb5002179c",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:940c196d1e9d8652b49d4c4a7bf0dbc6f08d78188f7963cae0f5a6581e6fbc00",
+      "syncedAt": "2026-12-19",
+      "dir": "74-v3-composable-cleanup"
     },
     {
       "cardRid": "bf8a6cc8-5770-4f4e-a97c-b45a8577eafb",
@@ -1093,8 +1183,9 @@
       "stage": "09-composables",
       "order": 75,
       "status": "active",
-      "cardHash": "sha256:68739a78fe78c3dc4a8972ea37d887032849e8a9588476b51dba1faa8b6b5ed2",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:3e0c8c770d0af3647b05c8f3973e0785a45e1db18ba4fed944ce429452da0261",
+      "syncedAt": "2026-12-19",
+      "dir": "75-v3-composable-vs-mixin"
     },
     {
       "cardRid": "49edf00b-5f45-4fbc-b017-9a0ebda429f8",
@@ -1105,8 +1196,9 @@
       "stage": "10-template-and-sfc",
       "order": 17,
       "status": "active",
-      "cardHash": "sha256:1f7efc6387f1c2569cf5b4f49d7d5ebfbf84c143f2c02bb0c9fbc4354c318f4f",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:80943c3fcac508bb4bbc58a7c3e3dabd89d5aed16a0ec0926fe89e25a2fe9680",
+      "syncedAt": "2026-12-19",
+      "dir": "17-v3-nav-template"
     },
     {
       "cardRid": "9486870c-6227-4032-af67-e55c69ad3c18",
@@ -1117,8 +1209,9 @@
       "stage": "10-template-and-sfc",
       "order": 76,
       "status": "active",
-      "cardHash": "sha256:495b3eed163d6665d0ed53a3beed1bbabeebba19b0cb740c0e98ff0726895837",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:528f77dd1d21a3902c5297b65c67233884ecda455e852c194a058df07185ce98",
+      "syncedAt": "2026-12-19",
+      "dir": "76-v3-template-interpolation"
     },
     {
       "cardRid": "66eeeb27-a468-4091-a7f5-67780cff9b00",
@@ -1129,8 +1222,9 @@
       "stage": "10-template-and-sfc",
       "order": 77,
       "status": "active",
-      "cardHash": "sha256:1b35c920e0d487c5e6ecc6c571256bb9a35443e24151d672080f5723f1bb27ef",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:12b795ae77f03f4b4481aa4d8cb926e39e8a36fbf3cb6fb915486cb7147161de",
+      "syncedAt": "2026-12-19",
+      "dir": "77-v3-bind-and-on"
     },
     {
       "cardRid": "fb2d2b65-321c-41b5-8463-a28c1cdfcb01",
@@ -1141,8 +1235,9 @@
       "stage": "10-template-and-sfc",
       "order": 18,
       "status": "active",
-      "cardHash": "sha256:fbf35e46c32e695b8263859aa6ae04baf6f978b74c05df7d49504db7a46058d4",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:aad7db356fb4cb9cf017c7bacaef3ea42b09d50cb7c9fb21afb72cda950d332a",
+      "syncedAt": "2026-12-19",
+      "dir": "18-v3-nav-sfc"
     },
     {
       "cardRid": "cbe20a73-4e79-4a98-b6a6-2bf4cb40df51",
@@ -1153,8 +1248,9 @@
       "stage": "10-template-and-sfc",
       "order": 78,
       "status": "active",
-      "cardHash": "sha256:eb735176779100d5147fb2990e5d19b0595b05d6f9d2c184533857d71334acfd",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:e24073dc9a2fc11637e59603932fc28a322261d3c65cf5e0486473f6629df788",
+      "syncedAt": "2026-12-19",
+      "dir": "78-v3-sfc-three-blocks"
     },
     {
       "cardRid": "00c7d61e-6226-4142-bf65-bcbe0dd0c689",
@@ -1165,8 +1261,9 @@
       "stage": "10-template-and-sfc",
       "order": 79,
       "status": "active",
-      "cardHash": "sha256:519eb1b1118bbe513771a696c91ec3d5d44ab78140ccec453a4f5f849d562c57",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c408162572e2bb2501ee5cc5a1fe1cd8cd52bf326fbb6d48f37aa504d37f4fc2",
+      "syncedAt": "2026-12-19",
+      "dir": "79-v3-scoped-style"
     },
     {
       "cardRid": "32f0c1c6-c362-4188-a280-8099735bb5e0",
@@ -1177,8 +1274,9 @@
       "stage": "10-template-and-sfc",
       "order": 80,
       "status": "active",
-      "cardHash": "sha256:55dcc67cbb0476a8048e8cf92dd343680f967743a4d727ca225e225bec710521",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:66a294196628d5c83e5a68a5f197906c1e2e0d23136db75980560bd3fa0295f0",
+      "syncedAt": "2026-12-19",
+      "dir": "80-v3-vite-entry"
     },
     {
       "cardRid": "c153b536-6ae7-456c-ac63-66a96536649e",
@@ -1189,8 +1287,9 @@
       "stage": "11-builtin-components",
       "order": 19,
       "status": "active",
-      "cardHash": "sha256:9b7196dae7fa24ad15f9ecf0754502d615d10cab8dd39aaf6d4240e50ee493a2",
-      "syncedAt": "2026-12-19"
+      "cardHash": "sha256:fd74f87d1748a5dbe9e7dd8864f74a09506075b39751beced01f14976ef1933e",
+      "syncedAt": "2026-12-19",
+      "dir": "19-v3-nav-builtins"
     },
     {
       "cardRid": "7c64d7ee-eb07-457a-b7eb-ea4e8a99a01b",
@@ -1201,8 +1300,9 @@
       "stage": "11-builtin-components",
       "order": 81,
       "status": "active",
-      "cardHash": "sha256:f095b74c9b70134057933ba05f5bbf18ce1eea64cec2b947413c9693d7f12e81",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:60d107fe7275ce5757bf8474604ed09053fa7208632dcf68d935fb81c09fec25",
+      "syncedAt": "2026-12-19",
+      "dir": "81-v3-teleport"
     },
     {
       "cardRid": "0d7eec72-c525-4fdf-8e78-f068a9d6abc2",
@@ -1213,8 +1313,9 @@
       "stage": "11-builtin-components",
       "order": 82,
       "status": "active",
-      "cardHash": "sha256:f9b00e72c7af5e77ae85c89b5c94e924796ddabceb00e1cdf2c9e415ec6dd0e4",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:96cab781ff91ee6ebc83f9772967597b71dc095db2b6b1a6f0d184c13158b47d",
+      "syncedAt": "2026-12-19",
+      "dir": "82-v3-suspense"
     },
     {
       "cardRid": "b17b3277-8c07-48ea-9fa6-084eb49d3328",
@@ -1225,8 +1326,9 @@
       "stage": "11-builtin-components",
       "order": 83,
       "status": "active",
-      "cardHash": "sha256:5e4092d9f2497a02880cfdb1b2ea67282cacf1b3f2fae221dc2ba4b998d57182",
-      "syncedAt": "2026-12-17"
+      "cardHash": "sha256:092df83b63eb35d635495deee9cf2c7ba39346b37269458572c8f82400c8dc02",
+      "syncedAt": "2026-12-19",
+      "dir": "83-v3-keep-alive"
     },
     {
       "cardRid": "701fb90d-bad7-4ff6-972f-4314425967a6",
@@ -1237,8 +1339,9 @@
       "stage": "12-reactivity-internals",
       "order": 84,
       "status": "active",
-      "cardHash": "sha256:726db3928b1b7fc71f80aabfd27c33814abd8f20fc601a0a14b99bce1d63181a",
-      "syncedAt": "2026-12-18"
+      "cardHash": "sha256:2ddc4e9a0f2e49343c34721d31b16f0ab6eb1fc3cfcaf7290637cb195f3865c3",
+      "syncedAt": "2026-12-19",
+      "dir": "84-v3-reactivity-principle"
     },
     {
       "cardRid": "a736c961-f46b-43b4-b33d-faf116b5ff01",
@@ -1249,8 +1352,9 @@
       "stage": "01-template",
       "order": 1,
       "status": "active",
-      "cardHash": "sha256:9ef5266015d567559cd91523eb48220c68ef0d6739276e35506f88b4c674d657",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:077ea014bfcbe815a1400b3469e205e12ffd8cf211cde177a77569956ab7c797",
+      "syncedAt": "2026-12-19",
+      "dir": "01-vue2-interpolation-text"
     },
     {
       "cardRid": "44ae6cd5-bf59-43b5-8606-dc28f5ecb198",
@@ -1261,8 +1365,9 @@
       "stage": "01-template",
       "order": 2,
       "status": "active",
-      "cardHash": "sha256:44e24cac182fd3841c2f440652f8e4c130abe4b5ff0d92bd38d38a37c61f1829",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:362fe3616725f28a740cd912cdaf24e0664109bd3c647fef13ffff033946162a",
+      "syncedAt": "2026-12-19",
+      "dir": "02-vue2-bind-on"
     },
     {
       "cardRid": "835a9dd8-cddc-4380-b277-41614fea838a",
@@ -1273,8 +1378,9 @@
       "stage": "01-template",
       "order": 3,
       "status": "active",
-      "cardHash": "sha256:216a938ba5e8a5873a12c142ab80c9c2b2bf0f2db62cc08b225b6a4844a98fed",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c2b83859ceaade9c200fd30f6bbc98eeb9b1415318a3f56b1568f70a6d73da37",
+      "syncedAt": "2026-12-19",
+      "dir": "03-vue2-class-style"
     },
     {
       "cardRid": "efa720d3-9d28-44ec-bd6f-c4c49bce71c7",
@@ -1285,8 +1391,9 @@
       "stage": "01-template",
       "order": 4,
       "status": "active",
-      "cardHash": "sha256:929c82b5551b8970751fd8bce716a10aadf9db02b58c8422737c0c00a7f6bb42",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:2a7f68730f5a7c3ccc00717093c02ed963e72e1a92cf2527a104fbadac68d128",
+      "syncedAt": "2026-12-19",
+      "dir": "04-vue2-cond-list-key"
     },
     {
       "cardRid": "9f80e3aa-00df-4e77-9881-7c32d2ebf7d5",
@@ -1297,8 +1404,9 @@
       "stage": "01-template",
       "order": 5,
       "status": "active",
-      "cardHash": "sha256:5c922e52b5c64f9aba1f8c3cd7504b3de2a130690ed33a0ae5418c7a57d3ab34",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:7dd6ff947b68c680d47bdef1b3199d0ddb56e44c0fb3f40d921e6fbb96f090ad",
+      "syncedAt": "2026-12-19",
+      "dir": "05-vue2-v-model-form"
     },
     {
       "cardRid": "71ae92ed-4b94-4831-bcc0-a4a0ed12f786",
@@ -1309,8 +1417,9 @@
       "stage": "01-template",
       "order": 6,
       "status": "active",
-      "cardHash": "sha256:8cbad774d1486bd2249c79a45bfdbcc8fa73fdbb72e4c96b9d5e4bfba351eddb",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:dd23d3b0895a906ab647230caf34ff9ef642d0be7113cac2aa2e0de71c25548d",
+      "syncedAt": "2026-12-19",
+      "dir": "06-vue2-events-modifiers"
     },
     {
       "cardRid": "b5cd36a0-7e8c-4883-aa1a-aaea282d73cc",
@@ -1321,8 +1430,9 @@
       "stage": "01-template",
       "order": 7,
       "status": "active",
-      "cardHash": "sha256:fcd7a53bb0ba03e7d07de543a01330c236e42943541129943617c03363f88b2d",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:fe4a7fa5909054d60ba75ae667bb478b417a4ea90c58aca9c31c58f1809c8f1e",
+      "syncedAt": "2026-12-19",
+      "dir": "07-vue2-custom-directives"
     },
     {
       "cardRid": "156373bb-4254-4aae-9a2d-370c017e5762",
@@ -1333,8 +1443,9 @@
       "stage": "02-reactivity",
       "order": 8,
       "status": "active",
-      "cardHash": "sha256:387983a37320ea119428b60f1f09e6444a6cca30e77ce405916e93d297cf9a25",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:e467b18634e74d60e9e2c0d5c981d8ed24d20d4bbc5469b9183d0ca64dfff25a",
+      "syncedAt": "2026-12-19",
+      "dir": "08-vue2-data-reactivity"
     },
     {
       "cardRid": "d5320ff5-bd9d-41e4-8f83-0edfd7d81a12",
@@ -1345,8 +1456,9 @@
       "stage": "02-reactivity",
       "order": 9,
       "status": "active",
-      "cardHash": "sha256:40941d41877cd2ba63b470599bd0977a50f17e07b0cc8cf8d22b2d2e5ed17698",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:eb50819a0d7e7ddaf256c498eea7cdca341697cb6ce21cb5fd526ee1adca9226",
+      "syncedAt": "2026-12-19",
+      "dir": "09-vue2-replace-immutable"
     },
     {
       "cardRid": "bdc12601-5ca0-4ee7-96ef-bafadc9fe40f",
@@ -1357,8 +1469,9 @@
       "stage": "02-reactivity",
       "order": 10,
       "status": "active",
-      "cardHash": "sha256:94a9e28cbe7721043116e41ee99ec3e65bad144f8bfb0b88167f055cc7d8c5f9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:2766f2abca8cfae7094190fe999ddcd7837777a439b16f1b8f5e24aa9c4b4470",
+      "syncedAt": "2026-12-19",
+      "dir": "10-vue2-change-detection"
     },
     {
       "cardRid": "8bfbc026-5661-4187-a8d4-2ed56f3a21de",
@@ -1369,8 +1482,9 @@
       "stage": "02-reactivity",
       "order": 11,
       "status": "active",
-      "cardHash": "sha256:c1c00e2a7e6b2eb299efceffcb1a8b8380e3c3dea8379413363af7d75f60cf9a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:6980718b9342ac0c5e492e45fef7305fbe968da245b616feeb5e5aedc1ea6203",
+      "syncedAt": "2026-12-19",
+      "dir": "11-vue2-object-freeze"
     },
     {
       "cardRid": "2820bc10-46bd-4e58-879d-6cb000dde9b6",
@@ -1381,8 +1495,9 @@
       "stage": "03-computed-watch",
       "order": 12,
       "status": "active",
-      "cardHash": "sha256:869584d854d41dab7f922974bade4727a2a8fe50b722b5b86003a12ac018e26e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:0222829a46df1f76a1959bfc33345923a73185c95b36876c5203061d0e1014b8",
+      "syncedAt": "2026-12-19",
+      "dir": "12-vue2-computed-basics"
     },
     {
       "cardRid": "c5a3c2c2-aafc-44ad-905e-7e00395b8525",
@@ -1393,8 +1508,9 @@
       "stage": "03-computed-watch",
       "order": 13,
       "status": "active",
-      "cardHash": "sha256:34e44fc49c2071c3b69d22d8c2efb42bdc58fb846fa858e9b41ed22a6e32d037",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:9127453ea2c0cc8f9fc8c694b5d1846260c098844e7ed6fc4c6de1aabf4bebb4",
+      "syncedAt": "2026-12-19",
+      "dir": "13-vue2-computed-cache"
     },
     {
       "cardRid": "75bef880-04a9-4132-9879-e44eae247b46",
@@ -1405,8 +1521,9 @@
       "stage": "03-computed-watch",
       "order": 14,
       "status": "active",
-      "cardHash": "sha256:3e0adc5e1b05d08178f277d33f26eff5c0d2abc86107dec392c2d62488782b62",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:503abf4ea16528fe3d892bbdb838e8c40fe3147f407964983871e5739948a88e",
+      "syncedAt": "2026-12-19",
+      "dir": "14-vue2-computed-vs-method"
     },
     {
       "cardRid": "e718555e-76e2-4d93-8714-d7d6c9cefa2e",
@@ -1417,8 +1534,9 @@
       "stage": "03-computed-watch",
       "order": 15,
       "status": "active",
-      "cardHash": "sha256:9831fc2158d834d647fb7cc1824453109c0bffbfbf020450fb7de55c210b4aec",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:343d48c939a170a0849e565513e8ac27d3468ffcd94bb73ea2be4b2aafa2ca1c",
+      "syncedAt": "2026-12-19",
+      "dir": "15-vue2-writable-computed"
     },
     {
       "cardRid": "995f9734-4e09-46fc-afb5-89d80102a933",
@@ -1429,8 +1547,9 @@
       "stage": "03-computed-watch",
       "order": 16,
       "status": "active",
-      "cardHash": "sha256:403173d83f1a8db6b2eb164caabdccf3dd06d24676f158b990bc4ab2a376909a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:fbd01aae436b3035a2ed427abd99a3cbf6148619870fd36484a711b8e79d9945",
+      "syncedAt": "2026-12-19",
+      "dir": "16-vue2-computed-side-effects"
     },
     {
       "cardRid": "5628d1c7-40eb-4035-8a87-f1356c3a202a",
@@ -1441,8 +1560,9 @@
       "stage": "03-computed-watch",
       "order": 17,
       "status": "active",
-      "cardHash": "sha256:d8d88f180b9d0f8a29adc018d7042bc6e104f48709e1049bd80b6842e3f9326f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:888faad1803396767d8207afff00663859d9ed89426ebdc54a91e93f51413645",
+      "syncedAt": "2026-12-19",
+      "dir": "17-vue2-watch-basics"
     },
     {
       "cardRid": "0b37a9be-b852-4687-9cc4-1278318ea1e6",
@@ -1453,8 +1573,9 @@
       "stage": "03-computed-watch",
       "order": 18,
       "status": "active",
-      "cardHash": "sha256:dc4dfd8409e819253df8033cc317ac56a1f9242880cab299e5a60feec535109e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:44d9abc21225af4cdb216f9aa787c33f5fc80de24c2d8b46e4ee610554a1f40e",
+      "syncedAt": "2026-12-19",
+      "dir": "18-vue2-watch-sources"
     },
     {
       "cardRid": "edc155dc-126e-4d95-9d6f-107aabf79023",
@@ -1465,8 +1586,9 @@
       "stage": "03-computed-watch",
       "order": 19,
       "status": "active",
-      "cardHash": "sha256:2924606639137ef6e348ea66761e8daf24098c910c2beeed1b450bb67c76320d",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:95196ba548c908213799c79d7de73420112655847232af1a30bb582ed626a0c1",
+      "syncedAt": "2026-12-19",
+      "dir": "19-vue2-watch-deep"
     },
     {
       "cardRid": "2ab284a0-d974-4a0d-ae12-d941d2f7734f",
@@ -1477,8 +1599,9 @@
       "stage": "03-computed-watch",
       "order": 20,
       "status": "active",
-      "cardHash": "sha256:5b99fcd602cb2ee142ee9dd3c34a3b19a316ae1a4049382bc390fc7f2cabf1df",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:01a04218ac7f95c09374c0cebbdf937b42bef50f0d2f7d610f63d714f63c666e",
+      "syncedAt": "2026-12-19",
+      "dir": "20-vue2-watch-immediate"
     },
     {
       "cardRid": "a3523555-4797-48c9-afc3-88b2e218df0e",
@@ -1489,8 +1612,9 @@
       "stage": "03-computed-watch",
       "order": 21,
       "status": "active",
-      "cardHash": "sha256:d59e634b075de5eb5aaab3532508fd4d7554ac68b10a2b68121b8912f85c23c8",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c0de424518cef9444010392b8c9de1a7a0aa3fec27fc775afaca62e23080eb8f",
+      "syncedAt": "2026-12-19",
+      "dir": "21-vue2-watch-old-new-async"
     },
     {
       "cardRid": "ef128e31-868f-4476-85d0-dac8f34e23c8",
@@ -1501,8 +1625,9 @@
       "stage": "04-components",
       "order": 22,
       "status": "active",
-      "cardHash": "sha256:ea7cfb0375ee48cdfc1c2fb795e890e689fb9c682487005969d39d25dacd71e0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b0fc3ec382287c1acc51cd8aa6afca2a1e0b20637c8a55dc7de0b886025bc502",
+      "syncedAt": "2026-12-19",
+      "dir": "22-vue2-props-one-way-flow"
     },
     {
       "cardRid": "587f2604-9ba0-40c8-bd30-3f0cba0bda30",
@@ -1513,8 +1638,9 @@
       "stage": "04-components",
       "order": 23,
       "status": "active",
-      "cardHash": "sha256:f0a62d237ff507b265f37c11a655b8b228c680342c53932d255d1d8c0c51a25b",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:a0396e6d212057c096c8e0f2bb4c90cf9612319f4fef6906a3222ab99df5f91f",
+      "syncedAt": "2026-12-19",
+      "dir": "23-vue2-props-type-validation"
     },
     {
       "cardRid": "f9adf0c7-7752-4ea3-804f-29e613169ed2",
@@ -1525,8 +1651,9 @@
       "stage": "04-components",
       "order": 24,
       "status": "active",
-      "cardHash": "sha256:d195e9c8eff4554aa9d42224fdaee840a838319b453575ac1fd1dcb5fb8b787d",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:5ba6fe2655ff404264bf4756ddd4710961a7a539be96cba919fe32cc0c11cb01",
+      "syncedAt": "2026-12-19",
+      "dir": "24-vue2-props-required-default"
     },
     {
       "cardRid": "9d9ff2b9-11e3-421c-bd28-054ed7969db0",
@@ -1537,8 +1664,9 @@
       "stage": "04-components",
       "order": 25,
       "status": "active",
-      "cardHash": "sha256:cb30f61b198e22012f3898c1f46cdf3f615bbced5ba8bb51f04ce33a4cd6e28d",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:9ee7ff53a4c81d0f25552ef5bd463a4808c02fe3751f831b7887504b3f2359b5",
+      "syncedAt": "2026-12-19",
+      "dir": "25-vue2-prop-readonly-emit"
     },
     {
       "cardRid": "741432fb-e38e-47d9-96b9-f764bb9c5048",
@@ -1549,8 +1677,9 @@
       "stage": "04-components",
       "order": 26,
       "status": "active",
-      "cardHash": "sha256:e59c0b03f517fa12d944d9da626bd8c092c0dd45d16baed3ccba3b648e382ddb",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:8f6d1f9f37ec9be273be669002da15d452da6731ed72c63014505854e1d6e0c0",
+      "syncedAt": "2026-12-19",
+      "dir": "26-vue2-custom-event-emit"
     },
     {
       "cardRid": "2aeab453-c4b9-4b5c-b9c0-975895ae3ac4",
@@ -1561,8 +1690,9 @@
       "stage": "04-components",
       "order": 27,
       "status": "active",
-      "cardHash": "sha256:9d02de584f935ddad17cb41c3ad2c435dd199000877027f6c2de1ae9816ac274",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:ba0b169a2364ff618078376d48e4bf13d48b0030ea50f7d2404cdd01ffab7322",
+      "syncedAt": "2026-12-19",
+      "dir": "27-vue2-component-v-model"
     },
     {
       "cardRid": "f89d50a3-b1d8-4f74-9621-66fb857d5aaa",
@@ -1573,8 +1703,9 @@
       "stage": "04-components",
       "order": 28,
       "status": "active",
-      "cardHash": "sha256:de078c9ee4966752c1bf750cfac153f2a8dde7020d2ce44171ef4d424bcc8770",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:785bead7b7fcf6ab3b3708bf14ca1a7696874f0c9f729454a3d76621471fab2e",
+      "syncedAt": "2026-12-19",
+      "dir": "28-vue2-attrs-fallthrough"
     },
     {
       "cardRid": "9fb9b705-eadc-49ef-84f6-58cf229d7ffc",
@@ -1585,8 +1716,9 @@
       "stage": "04-components",
       "order": 29,
       "status": "active",
-      "cardHash": "sha256:05d4ed83bb8c06db2fc77b074b7a7aad88d91d668427ae54924622da3a34941e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:a043b1c4279e82ce99216d1b65637466576c8f35e7fa2f913ce0579dab8cc6a0",
+      "syncedAt": "2026-12-19",
+      "dir": "29-vue2-inherit-attrs-single-root"
     },
     {
       "cardRid": "fbeb7010-0f73-4b42-a9f8-6c0ce9fe83b4",
@@ -1597,8 +1729,9 @@
       "stage": "04-components",
       "order": 30,
       "status": "active",
-      "cardHash": "sha256:e6947db5776617d91d245a476bc2d3aafccf4c40791a05a27ee27b5c3a3c7f63",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:e763281a84b9ffbfd270b51f398c89bb2a00a429cdfa634a1fe1c357780be3b9",
+      "syncedAt": "2026-12-19",
+      "dir": "30-vue2-refs-parent-children"
     },
     {
       "cardRid": "e1cc63ef-35fd-47b1-9216-6283996122b7",
@@ -1609,8 +1742,9 @@
       "stage": "04-components",
       "order": 31,
       "status": "active",
-      "cardHash": "sha256:d721048f1bb1c4c4e717a146f36b7fe946cfa3f4c997bc3e2753e83394785bcc",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:a0a3ea4165fdb0a907d3b66e158eb6da79551ab3e0dd655952e01398cb04d246",
+      "syncedAt": "2026-12-19",
+      "dir": "31-vue2-component-registration"
     },
     {
       "cardRid": "e06ff80c-f841-4fc4-b151-4075967c600c",
@@ -1621,8 +1755,9 @@
       "stage": "05-lifecycle",
       "order": 32,
       "status": "active",
-      "cardHash": "sha256:539fdc4205b85a967ae2f196a4bb54e002589943580a0c414288e96c2da997bd",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:76ff6e6f87318f152bd5c5327b2bfba8be264427db9c406f161c128863e07b38",
+      "syncedAt": "2026-12-19",
+      "dir": "32-vue2-lifecycle-overview"
     },
     {
       "cardRid": "4deb0a93-4f16-4f61-bc63-709b61674bf3",
@@ -1633,8 +1768,9 @@
       "stage": "05-lifecycle",
       "order": 33,
       "status": "active",
-      "cardHash": "sha256:9c6e3dbcc0360aa43203f6c7e751b54e932a56a23ff6810ce028712dd43a1f71",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:240fd9d8b58ce3f3c6a36fb42ecf8fabdc46126dee326378415ecda2388451a0",
+      "syncedAt": "2026-12-19",
+      "dir": "33-vue2-mounted-dom-ready"
     },
     {
       "cardRid": "3e9f1b22-ec83-4173-b780-083821b68e10",
@@ -1645,8 +1781,9 @@
       "stage": "05-lifecycle",
       "order": 34,
       "status": "active",
-      "cardHash": "sha256:1142ed027665209e8030b32b0a229152b139d249601e20bfa172b22fa7659ca0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:2bfdd9d07352306e20e3bc87e609661e188a5c2867d7771e60858e463513382f",
+      "syncedAt": "2026-12-19",
+      "dir": "34-vue2-updated-avoid-loop"
     },
     {
       "cardRid": "ed3776e6-05dd-475a-82fa-71000d7a638c",
@@ -1657,8 +1794,9 @@
       "stage": "05-lifecycle",
       "order": 35,
       "status": "active",
-      "cardHash": "sha256:0c949cce1113c149037a548787377641d10b0001eddfb098120ed033b48c75b9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d6f43df472ae60a6b27c7b19a022f90382d2cc3921c1045de2e25de1ebd031a5",
+      "syncedAt": "2026-12-19",
+      "dir": "35-vue2-before-destroy-cleanup"
     },
     {
       "cardRid": "517dca85-7e18-4b57-8a42-c2a88ba21f18",
@@ -1669,8 +1807,9 @@
       "stage": "05-lifecycle",
       "order": 36,
       "status": "active",
-      "cardHash": "sha256:ca8484a5b4361a57c1ab6be1743d7b91c7dc296fd2eb279a4007063366adf7e2",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d65120441cafdd73b0ad3196e2ff989bf00e3ea26eb7e593113f5e69508fc77d",
+      "syncedAt": "2026-12-19",
+      "dir": "36-vue2-cancel-request-race"
     },
     {
       "cardRid": "6830fdac-8d51-4526-b665-94cc9c756ddd",
@@ -1681,8 +1820,9 @@
       "stage": "05-lifecycle",
       "order": 37,
       "status": "active",
-      "cardHash": "sha256:b745814f1fcbe2828cd82348e29537cc2cfef4bc142338ba865c0d7176ba8ed4",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:96b80b15ab22ea1cdfe38f9cc5232ec633b7bcbf26b7f062db2589059003ab62",
+      "syncedAt": "2026-12-19",
+      "dir": "37-vue2-parent-child-lifecycle-order"
     },
     {
       "cardRid": "803e6cfb-2b6e-4ece-9785-23cef41fa051",
@@ -1693,8 +1833,9 @@
       "stage": "05-lifecycle",
       "order": 38,
       "status": "active",
-      "cardHash": "sha256:5c71190f399c36448ff4032115cf3bcaf81fc904f59e0b24ccdb4e72e5b307b0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:6581059911be9d6b7dd84f85c8808f71bae4c23713babbff01083df8843a11c3",
+      "syncedAt": "2026-12-19",
+      "dir": "38-vue2-next-tick-update-queue"
     },
     {
       "cardRid": "0073ae68-f552-4b56-bcb6-ea30cfb1ae57",
@@ -1705,8 +1846,9 @@
       "stage": "06-refs",
       "order": 39,
       "status": "active",
-      "cardHash": "sha256:dc8e0c643b6e7f852eebe7f764264ca8556f7deb7cabef7e6bd8a7ea5ba73a91",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:7b2eaf54519353b99c7ecce6f21d673be7516f8ef318428e4dd4e1e6aaa718d8",
+      "syncedAt": "2026-12-19",
+      "dir": "39-vue2-ref-dom-node"
     },
     {
       "cardRid": "0eac969c-f24b-49fb-bea7-065269558135",
@@ -1717,8 +1859,9 @@
       "stage": "06-refs",
       "order": 40,
       "status": "active",
-      "cardHash": "sha256:d4c5060245c03f76212e86ed2bfcad7ac1a9deab1a514eadd839b10bb94c2d04",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:4e551587b6a62b3ca95a0789cb8523eb2ee699c45da97ec088e2ac4195286f48",
+      "syncedAt": "2026-12-19",
+      "dir": "40-vue2-ref-component-instance"
     },
     {
       "cardRid": "3ce73de4-3ba5-4b21-b266-4b6271a46035",
@@ -1729,8 +1872,9 @@
       "stage": "06-refs",
       "order": 41,
       "status": "active",
-      "cardHash": "sha256:fefc2b61363c15eed8506ca9930d04246a8a32e00bf0d7cd6f8569e4d3b92b3e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:f44af8567926f44d5a15a367a7489b3175ad61c758abd7c6b80c58efa10f8527",
+      "syncedAt": "2026-12-19",
+      "dir": "41-vue2-ref-encapsulation-boundary"
     },
     {
       "cardRid": "6ab2a3e5-d3ae-41e0-8100-7145fd9caa82",
@@ -1741,8 +1885,9 @@
       "stage": "07-provide-inject",
       "order": 42,
       "status": "active",
-      "cardHash": "sha256:afdea1c7130fe3bb9b3131314a34f4ccfbfc2ab10dd0037dbf5940887ed1d64e",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:10672035966c0a7e98cd603a0f62f3a87d6d5e8cea098015b6f01c881f37800e",
+      "syncedAt": "2026-12-19",
+      "dir": "42-vue2-provide-inject-basic"
     },
     {
       "cardRid": "a944a9b0-1851-4a45-b7bc-369e27421223",
@@ -1753,8 +1898,9 @@
       "stage": "07-provide-inject",
       "order": 43,
       "status": "active",
-      "cardHash": "sha256:7762ec0bbbb043184633942c2c41fdefcce60785909566283b0525c59f58bb67",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:fed2ed4f2dd99fcb0329d9a0a2d3ce15b853c19d6c973a246de5b7c96cda073d",
+      "syncedAt": "2026-12-19",
+      "dir": "43-vue2-provide-reactive-observable"
     },
     {
       "cardRid": "90dd73dd-8bca-405b-9bfb-ba60a64f0d90",
@@ -1765,8 +1911,9 @@
       "stage": "07-provide-inject",
       "order": 44,
       "status": "active",
-      "cardHash": "sha256:5e55f304d802dbc8560658adee8e3eff3e425ed02d4c74f23eb33eae9add36f4",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:414e306a2bc00ff01c841339ece62d325ec224624e74e42b9c3a4b8b90678023",
+      "syncedAt": "2026-12-19",
+      "dir": "44-vue2-event-bus"
     },
     {
       "cardRid": "76273cd7-f89b-478b-9108-bd50f51d2e23",
@@ -1777,8 +1924,9 @@
       "stage": "07-provide-inject",
       "order": 45,
       "status": "active",
-      "cardHash": "sha256:492a46a12a5eacecdc78e9498543233b1c50ead9e67b37b827f4f50cdd54ece3",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b55ad00a0ef5910a4c7e57b0087ddbbb3d07279b882e04c5fba18103e8ad7058",
+      "syncedAt": "2026-12-19",
+      "dir": "45-vue2-inject-defaults-conflicts"
     },
     {
       "cardRid": "89157e63-9644-4921-9a7c-a99a54e1a324",
@@ -1789,8 +1937,9 @@
       "stage": "08-slots-dynamic",
       "order": 46,
       "status": "active",
-      "cardHash": "sha256:f4dcc9ffe6b417561a492dc46801690b8395b31b728b8b408e12ad30a93b96aa",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:7dd23c8abd82a743ed4c1b61ce4e051aa63e50dea69a464a01558d8815ddb7ac",
+      "syncedAt": "2026-12-19",
+      "dir": "46-vue2-slot-default-fallback"
     },
     {
       "cardRid": "f8e0bdfd-8d20-41de-9291-29b5a4c01fad",
@@ -1801,8 +1950,9 @@
       "stage": "08-slots-dynamic",
       "order": 47,
       "status": "active",
-      "cardHash": "sha256:b0d882b77c256125631f069aff6d81cdc832f05542fb5a4f1667336171bab99f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:2d3c08d67babf75886549b5df9b5e52de933d77d6903470dfc06170eebd2963b",
+      "syncedAt": "2026-12-19",
+      "dir": "47-vue2-slot-named"
     },
     {
       "cardRid": "76d68ebf-0817-4cb6-9b28-0d129dbcbb10",
@@ -1813,8 +1963,9 @@
       "stage": "08-slots-dynamic",
       "order": 48,
       "status": "active",
-      "cardHash": "sha256:a30a7b63c97857335e937f5bbeabe2e684da432e6a735efad6472e238baed072",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:385784988e1db9bc1912047ed1e7770be39a8d40335df7b42d3caca00c9bc868",
+      "syncedAt": "2026-12-19",
+      "dir": "48-vue2-slot-scoped"
     },
     {
       "cardRid": "fb467e75-0314-4d5c-bb0e-a3334b167dbd",
@@ -1825,8 +1976,9 @@
       "stage": "08-slots-dynamic",
       "order": 49,
       "status": "active",
-      "cardHash": "sha256:b6af479022fa105968a0fd50045ef9366582ddf37e09201dd0d297189937881f",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:10e53da5a3f5a47793f1922facf6832643182dc08737b9745ddfbac5e882efa1",
+      "syncedAt": "2026-12-19",
+      "dir": "49-vue2-dynamic-component-keep-alive"
     },
     {
       "cardRid": "42c810b1-f7b8-4c38-b4fb-ee7a7292875a",
@@ -1837,8 +1989,9 @@
       "stage": "08-slots-dynamic",
       "order": 50,
       "status": "active",
-      "cardHash": "sha256:c022999bf71975513367d72e77f361c37e9202d2d81aabab62b1c70ed5cb384a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:12bae493207c1a07a7972f9519837796f64640eee746dddb0eaf852d66961118",
+      "syncedAt": "2026-12-19",
+      "dir": "50-vue2-transition-animation"
     },
     {
       "cardRid": "ad2a9f5a-1ed9-481a-a77f-cc5d16a4ee7d",
@@ -1849,8 +2002,9 @@
       "stage": "09-mixins-filters-plugins",
       "order": 51,
       "status": "active",
-      "cardHash": "sha256:8bcb252d433ef1b9bd8c311a530dd693c7c20942e842b4f3e0bb8b0522e48ed8",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b5558aacfc361d07a23b2876c10b3c85716b673008a7df628e9e6954279d8602",
+      "syncedAt": "2026-12-19",
+      "dir": "51-vue2-mixin-basics"
     },
     {
       "cardRid": "843b16a1-2744-49b1-a2ce-7fe9dd90c0ac",
@@ -1861,8 +2015,9 @@
       "stage": "09-mixins-filters-plugins",
       "order": 52,
       "status": "active",
-      "cardHash": "sha256:354c17019257c1e49c039ef7a0b28936cdf5bc22fa93dcd2f3cd12dbafc5081d",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:81e77acb6df642c94245b6bc140475721a1de35dce5018daafec8ea53c368259",
+      "syncedAt": "2026-12-19",
+      "dir": "52-vue2-mixin-merge-rules"
     },
     {
       "cardRid": "b8b9002c-00bb-4387-8439-31d6b8477fea",
@@ -1873,8 +2028,9 @@
       "stage": "09-mixins-filters-plugins",
       "order": 53,
       "status": "active",
-      "cardHash": "sha256:aac698c014f7e315c264a9c5efcfcaefbc84416af728bc9a2ec7de07c6e76dc0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:0bfe82bef5aaa18453965aa3fe0256fcd9e6ccc96c7919319afc18466584fc45",
+      "syncedAt": "2026-12-19",
+      "dir": "53-vue2-filters"
     },
     {
       "cardRid": "a961ee9d-475d-4b30-af81-d1b228f0379f",
@@ -1885,8 +2041,9 @@
       "stage": "09-mixins-filters-plugins",
       "order": 54,
       "status": "active",
-      "cardHash": "sha256:f17395c6ff67a8fe463898a1e41dfdffeb7f72a8b59f598532f97748e339fa67",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:70284f4dfe415ddf2598888b86b81e6182ca276753abaa116e6cf3efa4122456",
+      "syncedAt": "2026-12-19",
+      "dir": "54-vue2-plugin-vue-use"
     },
     {
       "cardRid": "93078807-4bb4-4758-a6dd-87043095e65e",
@@ -1897,8 +2054,9 @@
       "stage": "10-project-practice",
       "order": 55,
       "status": "active",
-      "cardHash": "sha256:43af6047e5d22f7d4820acee9f2b1b9ed9484d78b9cd4fbdc9eafa3e3981c45c",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:a30879c7c32515536893f87324be3680388b2c1e541dc1cf2f79a0ea83b73cec",
+      "syncedAt": "2026-12-19",
+      "dir": "55-vue2-entry-sfc-build"
     },
     {
       "cardRid": "f1cde485-0d89-4950-b88c-6da918fba8c0",
@@ -1909,8 +2067,9 @@
       "stage": "10-project-practice",
       "order": 56,
       "status": "active",
-      "cardHash": "sha256:8fdaca16e992477422d72de035c0085a2b7d8ecd759d0e19fc3ffd31f5ccb3f3",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:aeb9f2df12898e56ec0042c6f11037183cf0d880b638a4fb6533dceb38951c6d",
+      "syncedAt": "2026-12-19",
+      "dir": "56-vue2-fetch-timeout-abort"
     },
     {
       "cardRid": "6c6d1150-fc6e-4e4d-83a9-14c757bf2163",
@@ -1921,8 +2080,9 @@
       "stage": "10-project-practice",
       "order": 57,
       "status": "active",
-      "cardHash": "sha256:8568163fc892f7ec0c6bc53acac1214de315a5eea26062b7363f42729e915010",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:ed2d90d269e633c89332a70eed396e4c64625a863047221988203785e5595790",
+      "syncedAt": "2026-12-19",
+      "dir": "57-vue2-request-mixin-url"
     },
     {
       "cardRid": "14acc6f5-d24e-476a-b0d1-c06bf8f8d978",
@@ -1933,8 +2093,9 @@
       "stage": "01-start",
       "order": 1,
       "status": "active",
-      "cardHash": "sha256:52b9745e5b86c806efb04058ce4d485fd42b0aaf9cb3a23c62efd4d2a97dc555",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:d3d73008d1ffaa69f74e5bcd73990e5b5481d074161b37c377755522985d5e86",
+      "syncedAt": "2026-12-19",
+      "dir": "01-install-router-table"
     },
     {
       "cardRid": "39332406-3391-4375-a565-29c1e3855586",
@@ -1945,8 +2106,9 @@
       "stage": "01-start",
       "order": 2,
       "status": "active",
-      "cardHash": "sha256:f4f21d7e9193a9f09f19da72ae455c0a80a63adb15142426e3b69765b770c594",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:ed97f9cdbb74c5e33bf0ddbb2425d1d110ccfd69057b7acd8337cc4b7ade050d",
+      "syncedAt": "2026-12-19",
+      "dir": "02-create-router-history"
     },
     {
       "cardRid": "36f970c9-3a64-4055-a0ac-06f9efe0e12f",
@@ -1957,8 +2119,9 @@
       "stage": "02-routes",
       "order": 3,
       "status": "active",
-      "cardHash": "sha256:f1e741de5f8943c337d5ed21a8fec4a69852b038de4ba39e734aa80f2894dac8",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:359cb916de220bf97f6012f387d01b5ff72a86577bc54077dae3fd5f3972f2ab",
+      "syncedAt": "2026-12-19",
+      "dir": "03-dynamic-nested-routes"
     },
     {
       "cardRid": "efc0fd33-ced9-4228-953f-171a0c6c63ed",
@@ -1969,8 +2132,9 @@
       "stage": "02-routes",
       "order": 4,
       "status": "active",
-      "cardHash": "sha256:e8beba78be9bc7e8fa4d7d8c5332ff6c2e2d62592d1f715ab94856a1b36e0a9a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:893664ea0bd77500655623d03bdb0fed88afe7dc4413c974b942fdb32b195071",
+      "syncedAt": "2026-12-19",
+      "dir": "04-route-record-fields"
     },
     {
       "cardRid": "f4166e3d-1042-4d88-9533-ea74da860459",
@@ -1981,8 +2145,9 @@
       "stage": "02-routes",
       "order": 5,
       "status": "active",
-      "cardHash": "sha256:cb295f43c1c42790182b1b31059997649db1c226267c315ecbeb0da87ad5d6a7",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c993b01a27ea69cbd1378ded67baed7e776dab8b82dd5bc2a95403f038c204e1",
+      "syncedAt": "2026-12-19",
+      "dir": "05-named-views-slots-meta"
     },
     {
       "cardRid": "bbea48c6-1d89-4400-ab72-95f2a5cb0145",
@@ -1993,8 +2158,9 @@
       "stage": "03-navigation",
       "order": 6,
       "status": "active",
-      "cardHash": "sha256:d09c0c4d49c6478de5fa1098ebc78bb82c746d3c8961a8dd5bd9ce1271a723ad",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:11b2f07fd562587ba537770a148d09b472562d4863bfde274394e4facc5811d4",
+      "syncedAt": "2026-12-19",
+      "dir": "06-programmatic-lazy-loading"
     },
     {
       "cardRid": "f62b2928-0928-4a8d-943f-65e7afb6dc28",
@@ -2005,8 +2171,9 @@
       "stage": "03-navigation",
       "order": 7,
       "status": "active",
-      "cardHash": "sha256:c37b89f0bda4031d0448ebe0e26803ba4f2c1dc05d7b6060be3cf253aa4ac5cb",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:01d567c0645f800c89af33899b48e230cdfb033155bdc080deb592ecdf2c8794",
+      "syncedAt": "2026-12-19",
+      "dir": "07-router-link-and-view"
     },
     {
       "cardRid": "1061a76e-fc78-4902-a4f6-ac5496b5cf85",
@@ -2017,8 +2184,9 @@
       "stage": "04-guards",
       "order": 8,
       "status": "active",
-      "cardHash": "sha256:27f518596ce8d6890c95748973ab5e55af7e9beae007a1d887c6f49f82bcbb9a",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:c62a4c64272dae6c5f151aec3f0a1c578525301ecf58b3e491a03a9972aa2a7e",
+      "syncedAt": "2026-12-19",
+      "dir": "08-guard-types"
     },
     {
       "cardRid": "f6103005-fd31-483e-8217-22b980bd9a57",
@@ -2029,8 +2197,9 @@
       "stage": "04-guards",
       "order": 9,
       "status": "active",
-      "cardHash": "sha256:a0d0d34650692e05b0d6ccea192fc36a6d4c9de9608b55e0bf9cc96fa9131d5b",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:fb26829743516d57a867563eb2124a82b639de6da0abf340ba4ae1d606467a81",
+      "syncedAt": "2026-12-19",
+      "dir": "09-guard-arguments"
     },
     {
       "cardRid": "2e8fcf73-3eca-44a9-ad87-0d557cb667e8",
@@ -2041,8 +2210,9 @@
       "stage": "04-guards",
       "order": 10,
       "status": "active",
-      "cardHash": "sha256:6f124d5dd3e922b6cb815d880c6f6542e4486cadec1b1ae103728bb066188fb0",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:b9495c9d8801375ac2a4628a6b0daefdf2fa6c5886836cce707592915e34bda5",
+      "syncedAt": "2026-12-19",
+      "dir": "10-in-component-guards"
     },
     {
       "cardRid": "598c1beb-2bd4-496a-8a76-08ec04cfadcb",
@@ -2053,8 +2223,9 @@
       "stage": "05-meta-scroll",
       "order": 11,
       "status": "active",
-      "cardHash": "sha256:1d462bfa46e55433320ff84d6e63b77959075c90d9055d2ecca963bd6b4683f9",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:050fd8a60dd5411aec8a5d06796b1d8c10d47d6af2e11c9ccf3e76173a65ea3a",
+      "syncedAt": "2026-12-19",
+      "dir": "11-meta-scroll-404"
     },
     {
       "cardRid": "3c517207-3e6e-48aa-9ce0-49c4805bbd0c",
@@ -2065,8 +2236,9 @@
       "stage": "05-meta-scroll",
       "order": 12,
       "status": "active",
-      "cardHash": "sha256:4c24b35e8333ddf32b0a8a7655739331d4e54ae41192fc437ba3e9d0505af5a2",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:10aa88d554607032b018f4e9d5e5bacc417960532d1b35db6c5c9901ac547998",
+      "syncedAt": "2026-12-19",
+      "dir": "12-meta-permission-dynamic"
     },
     {
       "cardRid": "0fa7a057-8bf8-4f5e-82a0-c0fc065c4ee0",
@@ -2077,8 +2249,9 @@
       "stage": "05-meta-scroll",
       "order": 13,
       "status": "active",
-      "cardHash": "sha256:4fe2cc646d18a2eae8716ee2fe3dec11ee7e7c7b15bb5577bad0b2e9d4a26fd2",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:de1dd00496bd8fc5362a0047801e6edad8c4aacdd8a843c0b9b7c0e0b2a2ef8a",
+      "syncedAt": "2026-12-19",
+      "dir": "13-scroll-behavior"
     },
     {
       "cardRid": "44d9bbe0-1a5a-477c-b97e-cf56fbc61a9b",
@@ -2089,8 +2262,9 @@
       "stage": "06-advanced",
       "order": 14,
       "status": "active",
-      "cardHash": "sha256:2b19f511b541754ec36c2a2a3d6c2e3ddd114f5be8d4adafa0071b7015ad20ee",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:7bf1fc67ce70c462b038a4a7b227c8350c49dd1f653aec74bef92b41b217f629",
+      "syncedAt": "2026-12-19",
+      "dir": "14-route-params-props"
     },
     {
       "cardRid": "d5d9f8e9-875c-48fc-a58a-99aff075e532",
@@ -2101,8 +2275,9 @@
       "stage": "06-advanced",
       "order": 15,
       "status": "active",
-      "cardHash": "sha256:eb633561a86b62dcdf9dd7dcf922ea89906cb6ff40853cc7e8ce6379c0b65a02",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:020e44940c2850208aea435b9a72ff560b5634c48477b3b0e572051126860f00",
+      "syncedAt": "2026-12-19",
+      "dir": "15-router-route-objects"
     },
     {
       "cardRid": "29c0972d-1fc8-426f-bf5d-812422179855",
@@ -2113,8 +2288,9 @@
       "stage": "06-advanced",
       "order": 16,
       "status": "active",
-      "cardHash": "sha256:dbe5a87c206de26f821a503a6a96e0c6e8b0dacd733044c6f99700ec21cced09",
-      "syncedAt": "2026-12-16"
+      "cardHash": "sha256:bf27c6c8fb02414fcc3b5bc3fc7e7fd6df2abd5ccd3fea442a98a4616fd56cad",
+      "syncedAt": "2026-12-19",
+      "dir": "16-history-deploy-fallback"
     },
     {
       "cardRid": "71e69de7-db45-46dd-86f6-623268117d50",
@@ -2124,9 +2300,10 @@
       "track": "pinia",
       "stage": "01-basics",
       "status": "active",
-      "cardHash": "sha256:331853a1ff4ff1ea2a4931da9cc37ddff37c81ce5f6c84a82abc22d39a47dced",
-      "syncedAt": "2026-12-16",
-      "order": 1
+      "cardHash": "sha256:7a41fe041d8209292f099a6fd7cba651c32b06026b29d1ee184b5288c7ab7688",
+      "syncedAt": "2026-12-19",
+      "order": 1,
+      "dir": "01-pinia-shared-state"
     },
     {
       "cardRid": "09a7d020-97b7-458c-9583-63b276e437d2",
@@ -2136,9 +2313,10 @@
       "track": "pinia",
       "stage": "01-basics",
       "status": "active",
-      "cardHash": "sha256:207f2ed0308ad763357719b6ca101af8293601e3bfee50dd673d435f59f4b06c",
-      "syncedAt": "2026-12-16",
-      "order": 2
+      "cardHash": "sha256:1443ccc41e293ef39ffc458f9f2eb5c8b379d330e036e05d5a7b07994fc548da",
+      "syncedAt": "2026-12-19",
+      "order": 2,
+      "dir": "02-install-create-pinia"
     },
     {
       "cardRid": "236850e1-5611-4556-a341-bc895638fa09",
@@ -2148,9 +2326,10 @@
       "track": "pinia",
       "stage": "02-setup-store",
       "status": "active",
-      "cardHash": "sha256:8ce77b9f47d0d19f2072efb5739a0081720ed4fad33afdab693c3760b96c69dd",
-      "syncedAt": "2026-12-16",
-      "order": 3
+      "cardHash": "sha256:5d3116cc44acf8c28c20955424cdede362f9df5d6b9f4b041bb1ada14a69960c",
+      "syncedAt": "2026-12-19",
+      "order": 3,
+      "dir": "03-setup-store-basics"
     },
     {
       "cardRid": "66d1ecc0-43b2-41e9-acda-07bc154fa546",
@@ -2160,9 +2339,10 @@
       "track": "pinia",
       "stage": "02-setup-store",
       "status": "active",
-      "cardHash": "sha256:7337b5a056150ad7f4a5c7e3cbed9b9297ae2e4434a256ba39c00974833b6b5e",
-      "syncedAt": "2026-12-16",
-      "order": 4
+      "cardHash": "sha256:d19fce7e8ba76c3154265a8370bd4193482626bb3043a3a2406b647051aebb2d",
+      "syncedAt": "2026-12-19",
+      "order": 4,
+      "dir": "04-setup-store-boundaries"
     },
     {
       "cardRid": "d343c051-4ff1-444a-aff1-add5d60a8036",
@@ -2172,9 +2352,10 @@
       "track": "pinia",
       "stage": "03-options-store",
       "status": "active",
-      "cardHash": "sha256:da1c608fa025c2a3c972d43c8941ab6aaf9fc33074c3263dbaadea811f2b22e2",
-      "syncedAt": "2026-12-16",
-      "order": 5
+      "cardHash": "sha256:82b4deed3ab611f5152cf762c3f8e4315feac6720aa9410b06e59d61d2c84222",
+      "syncedAt": "2026-12-19",
+      "order": 5,
+      "dir": "05-options-store-basics"
     },
     {
       "cardRid": "bc91d377-b002-49fe-8f23-cc530ff2bb7b",
@@ -2184,9 +2365,10 @@
       "track": "pinia",
       "stage": "03-options-store",
       "status": "active",
-      "cardHash": "sha256:98a7e7dd05da65129277ff91f30ef3e1fc77452faaf8a99ec46344dc62c1976d",
-      "syncedAt": "2026-12-16",
-      "order": 6
+      "cardHash": "sha256:edd0433bbcf920684c9b13963edeadd38a53b8f4aa2e411c7fd170857f46d753",
+      "syncedAt": "2026-12-19",
+      "order": 6,
+      "dir": "06-options-store-this-reset"
     },
     {
       "cardRid": "958ded5b-de06-4202-b9d5-8a0b43b01ac5",
@@ -2196,9 +2378,10 @@
       "track": "pinia",
       "stage": "04-state-getters-actions",
       "status": "active",
-      "cardHash": "sha256:4c3d42c0b4023523a73fcbd21cd37cd5c70c3ec337852591d15f257bf540efdf",
-      "syncedAt": "2026-12-16",
-      "order": 7
+      "cardHash": "sha256:b797261eb4e21b21ab487eb3854e5cc57da5e0f2aa237d3fd1108531d21e4505",
+      "syncedAt": "2026-12-19",
+      "order": 7,
+      "dir": "07-state-getters-actions-refs"
     },
     {
       "cardRid": "7cd67ef1-dd60-4db6-a38d-a7ad6857b956",
@@ -2208,9 +2391,10 @@
       "track": "pinia",
       "stage": "04-state-getters-actions",
       "status": "active",
-      "cardHash": "sha256:9bf07418527d9673db7201df7711c3a2885f839d9ae4c94c7373bea296c5704a",
-      "syncedAt": "2026-12-16",
-      "order": 8
+      "cardHash": "sha256:24a3211d6c151f98442645ef44432b82cf6822356afac9a394bf5489c415f0ac",
+      "syncedAt": "2026-12-19",
+      "order": 8,
+      "dir": "08-getters-and-helpers"
     },
     {
       "cardRid": "0d5a4e8d-f171-4f62-9700-305c36831bb9",
@@ -2220,9 +2404,10 @@
       "track": "pinia",
       "stage": "04-state-getters-actions",
       "status": "active",
-      "cardHash": "sha256:23003a4fe8dc52ca7d131d24279ce7c60e36bde5b08f6842ffcdd2e07858a017",
-      "syncedAt": "2026-12-16",
-      "order": 9
+      "cardHash": "sha256:ccec5bccf0942f1a802e93b6afbcc65d08b231252260c440ae21dcddd64d130d",
+      "syncedAt": "2026-12-19",
+      "order": 9,
+      "dir": "09-store-to-refs-boundary"
     },
     {
       "cardRid": "75bf5240-3d81-4b3f-8c4c-b9d614238e9b",
@@ -2232,9 +2417,10 @@
       "track": "pinia",
       "stage": "05-state-events",
       "status": "active",
-      "cardHash": "sha256:ee8c6c813a5ebacaa3a4782131228021fd2014e2eb154a9eeb151dd224f8698c",
-      "syncedAt": "2026-12-16",
-      "order": 10
+      "cardHash": "sha256:653499e2649bf06e60a311795303f03b47e637f65dcf898129fd9388cc3358bd",
+      "syncedAt": "2026-12-19",
+      "order": 10,
+      "dir": "10-patch-and-subscribe"
     },
     {
       "cardRid": "3bd5b9c3-8735-4fd1-b9d6-6835f60baa69",
@@ -2244,9 +2430,10 @@
       "track": "pinia",
       "stage": "05-state-events",
       "status": "active",
-      "cardHash": "sha256:30fd29018ee0b642360ed598ecb1bce3399207ff5510005b85c4ad017b9e46c8",
-      "syncedAt": "2026-12-16",
-      "order": 11
+      "cardHash": "sha256:3120348c6188092f3b286bca7be2256ac9cdc8f758157e47009c6216756c57f0",
+      "syncedAt": "2026-12-19",
+      "order": 11,
+      "dir": "11-subscribe-and-on-action"
     },
     {
       "cardRid": "e258d808-f980-4b5c-ad9e-9f8db6ee4082",
@@ -2256,9 +2443,10 @@
       "track": "pinia",
       "stage": "05-state-events",
       "status": "active",
-      "cardHash": "sha256:5db5dd8d3caf81930699422bdba9b5843b9249dab1b52994490808c7520a10a6",
-      "syncedAt": "2026-12-16",
-      "order": 12
+      "cardHash": "sha256:8c3dbe66cca39d37cfda144b8ade0b097d1f75204d1e6a7fe8976d4c699c7df0",
+      "syncedAt": "2026-12-19",
+      "order": 12,
+      "dir": "12-patch-state-snapshot"
     },
     {
       "cardRid": "f9f940b2-ee9c-43f9-b494-e047ab061732",
@@ -2268,9 +2456,10 @@
       "track": "pinia",
       "stage": "06-plugins-cross-store",
       "status": "active",
-      "cardHash": "sha256:432c61e61d0b1d1b1c8b7abf100954939f981d9009b0debbf25be4241abce9ce",
-      "syncedAt": "2026-12-16",
-      "order": 13
+      "cardHash": "sha256:95e4d46c7adbfa7e099d5c21ee81badd9f371671e8f047960a3a6f60ea37fb44",
+      "syncedAt": "2026-12-19",
+      "order": 13,
+      "dir": "13-plugin-and-cross-store"
     },
     {
       "cardRid": "93352567-6b51-4235-8742-bae8c9a6dd4d",
@@ -2280,9 +2469,10 @@
       "track": "pinia",
       "stage": "06-plugins-cross-store",
       "status": "active",
-      "cardHash": "sha256:b2b7a727218c61be274159d9c0c63cf57e5ba8c1301b6c49a7638991f5b376d3",
-      "syncedAt": "2026-12-16",
-      "order": 14
+      "cardHash": "sha256:774dfab9c37ca39cc821e1bb8034e81a93c581a928ae8aa6e515200ede51deaf",
+      "syncedAt": "2026-12-19",
+      "order": 14,
+      "dir": "14-plugin-in-depth"
     },
     {
       "cardRid": "306fab9d-2fd6-4969-b7c0-85e70e8dfdd5",
@@ -2292,9 +2482,10 @@
       "track": "pinia",
       "stage": "06-plugins-cross-store",
       "status": "active",
-      "cardHash": "sha256:49c2e4b8513fc78d1ddb8e9201ff34213b66b06b75c3bde6a968eeb46f9ed676",
-      "syncedAt": "2026-12-16",
-      "order": 15
+      "cardHash": "sha256:96bb747e6a87f9721d75e915d6cff80e55279347a84c13a01a6cf0818a38e8e1",
+      "syncedAt": "2026-12-19",
+      "order": 15,
+      "dir": "15-cross-store-cycle-and-flow"
     },
     {
       "cardRid": "59372d50-9682-40fa-9ce1-771f036f9a4d",
@@ -2304,9 +2495,10 @@
       "track": "vue-router3",
       "stage": "01-start",
       "status": "active",
-      "cardHash": "sha256:249dbeb9f962b0403ccdc235576f485807e0557329a82620ec97ece33b8905cd",
-      "syncedAt": "2026-12-16",
-      "order": 1
+      "cardHash": "sha256:b3dce13b61f208d2cee814a71b142e21ff0f246c2d32f8808fa8416f3e384202",
+      "syncedAt": "2026-12-19",
+      "order": 1,
+      "dir": "01-router3-setup-routes"
     },
     {
       "cardRid": "5b9caa49-bfe8-461a-9b54-99948cda7e01",
@@ -2316,9 +2508,10 @@
       "track": "vue-router3",
       "stage": "02-routes",
       "status": "active",
-      "cardHash": "sha256:a53d8044f0abf79b59b1205d7d04eb62c169ba351f6f2a7390e5507477f0638b",
-      "syncedAt": "2026-12-16",
-      "order": 2
+      "cardHash": "sha256:c97eadb3bcf033b153a125f2a5cb6b257328cfb816c0ac56c25e091b3e82fa72",
+      "syncedAt": "2026-12-19",
+      "order": 2,
+      "dir": "02-router3-record-fields"
     },
     {
       "cardRid": "ad58b966-c581-40aa-b258-5c1d30022ed5",
@@ -2328,9 +2521,10 @@
       "track": "vue-router3",
       "stage": "02-routes",
       "status": "active",
-      "cardHash": "sha256:4a4ebae6b25cdc4e384fa8c5826d66e36486fd9bbcd7658fb20d6a00d91c7f86",
-      "syncedAt": "2026-12-16",
-      "order": 3
+      "cardHash": "sha256:acb3ff43ae1721cb0e73b9894790da24b733aad328beec57ba5881f011fe7d8a",
+      "syncedAt": "2026-12-19",
+      "order": 3,
+      "dir": "03-router3-dynamic-nested-routes"
     },
     {
       "cardRid": "3129f6ba-ec1f-472b-bc23-c44b9420ac90",
@@ -2340,9 +2534,10 @@
       "track": "vue-router3",
       "stage": "02-routes",
       "status": "active",
-      "cardHash": "sha256:b85775ddb92724117eb8388367c9ef03d158229f6a8052ff7391944a27d2219f",
-      "syncedAt": "2026-12-16",
-      "order": 4
+      "cardHash": "sha256:3e1a27a23c61684c6ed10902249652f2ee348334b77cc3b620cd9a01a55fe7a3",
+      "syncedAt": "2026-12-19",
+      "order": 4,
+      "dir": "04-router3-named-views-reuse"
     },
     {
       "cardRid": "df5a39b5-e1eb-4449-9276-31ae8fec59b0",
@@ -2352,9 +2547,10 @@
       "track": "vue-router3",
       "stage": "03-navigation",
       "status": "active",
-      "cardHash": "sha256:3aee7526091c540f8729ef4d7c5bbae57acc4bf24331735223565e88cc74605f",
-      "syncedAt": "2026-12-16",
-      "order": 5
+      "cardHash": "sha256:8c929cd8e2ea18bf81632f9db819161b0b6ebd298b268b33fb98259bfca39a28",
+      "syncedAt": "2026-12-19",
+      "order": 5,
+      "dir": "05-router3-programmatic-named-nav"
     },
     {
       "cardRid": "c9abd361-d02d-4e8b-b07f-7aba8116cdb7",
@@ -2364,9 +2560,10 @@
       "track": "vue-router3",
       "stage": "03-navigation",
       "status": "active",
-      "cardHash": "sha256:97db7d4962d4306a3878b62d36c049e259d9bfc889021fc5c05f7a64289d0de0",
-      "syncedAt": "2026-12-16",
-      "order": 6
+      "cardHash": "sha256:8eae18f1ef2e6e219288269eb44ac05fe0589eb050f526bf661f7c99dceb4715",
+      "syncedAt": "2026-12-19",
+      "order": 6,
+      "dir": "06-router3-router-link-route-objects"
     },
     {
       "cardRid": "be240d87-dc3d-4955-bfbf-c23c9706e0e0",
@@ -2376,9 +2573,10 @@
       "track": "vue-router3",
       "stage": "04-guards",
       "status": "active",
-      "cardHash": "sha256:f89b967ef676ddde1dfa8b2297aedb4831fcf26f5d99aeced6a11ed88c871f36",
-      "syncedAt": "2026-12-16",
-      "order": 7
+      "cardHash": "sha256:5cf742b6b00835b65453d67144b103e51a5ec89410e194420f457cff260f60b4",
+      "syncedAt": "2026-12-19",
+      "order": 7,
+      "dir": "07-router3-guard-types"
     },
     {
       "cardRid": "50be307d-fd1f-4a45-9708-26e2be3eb53c",
@@ -2388,9 +2586,10 @@
       "track": "vue-router3",
       "stage": "04-guards",
       "status": "active",
-      "cardHash": "sha256:c3deba66eb6041f0be3f7798c76f391de75c3fd2bbbb8fdabce834ba55613fb3",
-      "syncedAt": "2026-12-16",
-      "order": 8
+      "cardHash": "sha256:f2efb2f94859bdc7d7422303e506f0401230d48bb30ca93d9ee1b0ca67ff4f60",
+      "syncedAt": "2026-12-19",
+      "order": 8,
+      "dir": "08-router3-guard-arguments"
     },
     {
       "cardRid": "9d5ad718-6273-4f12-a382-c02c0f64342e",
@@ -2400,9 +2599,10 @@
       "track": "vue-router3",
       "stage": "05-meta-scroll",
       "status": "active",
-      "cardHash": "sha256:6eac90de1e7afae10ff278b0c6dd928c8fffda6ea6a88690ba7b679f47a52ee2",
-      "syncedAt": "2026-12-16",
-      "order": 9
+      "cardHash": "sha256:4bbe74e5cf55f418714e3b4f3317ae4d071114dff38a874bd7a99f2a8c050d4e",
+      "syncedAt": "2026-12-19",
+      "order": 9,
+      "dir": "09-router3-mode-meta-scroll-404"
     },
     {
       "cardRid": "30c8f1f9-54ff-429c-9502-1806631933de",
@@ -2412,9 +2612,10 @@
       "track": "vue-router3",
       "stage": "06-advanced",
       "status": "active",
-      "cardHash": "sha256:ad2e5fb4684aff834c9b799d8eb99dd030817442b72833c1a163b7db8532d108",
-      "syncedAt": "2026-12-16",
-      "order": 10
+      "cardHash": "sha256:9b05f2a564a98a05e8890b98bfad7fb50c9839f22fda95850f9c742cb2e38fb0",
+      "syncedAt": "2026-12-19",
+      "order": 10,
+      "dir": "10-router3-history-base-addroutes"
     },
     {
       "cardRid": "502f15fe-9a35-4651-a02d-6af2b8e8ef9b",
@@ -2424,9 +2625,10 @@
       "track": "vue-router3",
       "stage": "06-advanced",
       "status": "active",
-      "cardHash": "sha256:481cca5b8c345d458d461ab8950ef35faade43910c8c4630b945f1d06a64962d",
-      "syncedAt": "2026-12-16",
-      "order": 11
+      "cardHash": "sha256:5d600d45d990d5fbbad0864422b7eef0543ba9126c233a29de809b2ce8a09d73",
+      "syncedAt": "2026-12-19",
+      "order": 11,
+      "dir": "11-router3-params-query-props"
     },
     {
       "cardRid": "dc0f6a31-d4ce-4c6b-a62b-d64ae5e705bb",
@@ -2436,9 +2638,10 @@
       "track": "vue-router3",
       "stage": "06-advanced",
       "status": "active",
-      "cardHash": "sha256:8636e69378a731e47f27ba6272bbb23ad64fb22dd0525766f54da5a66a4dd0d7",
-      "syncedAt": "2026-12-16",
-      "order": 12
+      "cardHash": "sha256:b8fdcb7dbc7dcbd9c0a491220a1d4f34a762cc43b21644afa4ee1dcf351719af",
+      "syncedAt": "2026-12-19",
+      "order": 12,
+      "dir": "12-router3-scroll-behavior-keepalive"
     },
     {
       "cardRid": "643d1983-0292-4d13-a647-545ae7af6e6b",
@@ -2448,9 +2651,10 @@
       "track": "vuex",
       "stage": "01-basics",
       "status": "active",
-      "cardHash": "sha256:8add7a212f63089821c9f40a95cd8622e58ddf04ccd9da3a8a911975be56a1da",
-      "syncedAt": "2026-12-16",
-      "order": 1
+      "cardHash": "sha256:35b6789ddc0e7a56370c0c764a2326c76390985f0a9a2491b7bbbde34033b805",
+      "syncedAt": "2026-12-19",
+      "order": 1,
+      "dir": "01-vuex-store-basics"
     },
     {
       "cardRid": "82f1819a-da28-4095-90ee-b00369cbd04c",
@@ -2460,9 +2664,10 @@
       "track": "vuex",
       "stage": "01-basics",
       "status": "active",
-      "cardHash": "sha256:d1e8362b3e7b941fc2f3def3ae78ec648227f95ea512f4f1476afbbcd763651d",
-      "syncedAt": "2026-12-16",
-      "order": 2
+      "cardHash": "sha256:09a48fdc0c5972a47d0fe568190b52609d967d91608f7ae10c5b8e17ed00b144",
+      "syncedAt": "2026-12-19",
+      "order": 2,
+      "dir": "02-flow-strict-plugins"
     },
     {
       "cardRid": "94469c84-36a5-433e-a709-6411a9d9c480",
@@ -2472,9 +2677,10 @@
       "track": "vuex",
       "stage": "02-state",
       "status": "active",
-      "cardHash": "sha256:6605ea5dc705672aff9963c6d3266fd885ad01047ca687010a7b9d3b303f9d9c",
-      "syncedAt": "2026-12-16",
-      "order": 3
+      "cardHash": "sha256:7dd0166a95e108ade65fa7bbe2ce822c7d822ec984f45eb5fb49f5e1f68a6167",
+      "syncedAt": "2026-12-19",
+      "order": 3,
+      "dir": "03-state-map-state"
     },
     {
       "cardRid": "16e59577-6037-43c7-be18-e7780103ab26",
@@ -2484,9 +2690,10 @@
       "track": "vuex",
       "stage": "02-state",
       "status": "active",
-      "cardHash": "sha256:d8c4b09e7c0f761923e1430b46db14910604cfeea9614573cd399667d9d0438f",
-      "syncedAt": "2026-12-16",
-      "order": 4
+      "cardHash": "sha256:cb886b95570559164caa656d9c845ee3eb3ef1f8d7f20fbadf85950b526b89b0",
+      "syncedAt": "2026-12-19",
+      "order": 4,
+      "dir": "04-map-helpers-namespace"
     },
     {
       "cardRid": "6a88e4b0-51af-4a77-bb99-5dd3bcf83b22",
@@ -2496,9 +2703,10 @@
       "track": "vuex",
       "stage": "03-getters-modules",
       "status": "active",
-      "cardHash": "sha256:1e6ef9080d6a96e42bbeaadbba81597dd17e072c57dea73d67b880057c647465",
-      "syncedAt": "2026-12-16",
-      "order": 5
+      "cardHash": "sha256:ec67c3ec29f56029d4ffb462adad30ca608504573ce807b06fb2b7e9506432da",
+      "syncedAt": "2026-12-19",
+      "order": 5,
+      "dir": "05-getters-derived-state"
     },
     {
       "cardRid": "9416bc85-8896-4e8e-ae22-92dfc45dddbf",
@@ -2508,9 +2716,10 @@
       "track": "vuex",
       "stage": "03-getters-modules",
       "status": "active",
-      "cardHash": "sha256:d1e91324c07facaf326d84f9c1ed305d0d9359cb3bf93f7b55afab80d3cc3483",
-      "syncedAt": "2026-12-16",
-      "order": 6
+      "cardHash": "sha256:671ab8b755d7b1af1f8e8937265f525e153be5e81467f621ac29580a12c74c80",
+      "syncedAt": "2026-12-19",
+      "order": 6,
+      "dir": "06-modules-dynamic-register"
     },
     {
       "cardRid": "cacca1bb-3ebb-486b-94ba-e6b20f24b7a6",
@@ -2520,9 +2729,10 @@
       "track": "vuex",
       "stage": "04-mutations-watch",
       "status": "active",
-      "cardHash": "sha256:6c6590d8be2d75d18dc7192caac1d484932476efb103a937d43e2bd54461eafd",
-      "syncedAt": "2026-12-16",
-      "order": 7
+      "cardHash": "sha256:5b05ff3ba943933ad25e117b22e8b068f67e0775c1ba7355cba030a3f527a403",
+      "syncedAt": "2026-12-19",
+      "order": 7,
+      "dir": "07-mutations-actions"
     },
     {
       "cardRid": "56816c95-c2ab-473b-bf42-9a0948a90204",
@@ -2532,9 +2742,10 @@
       "track": "vuex",
       "stage": "04-mutations-watch",
       "status": "active",
-      "cardHash": "sha256:835f775f172e4478ea5d272479afe3da545bec294269bf10ee775171ab441f2a",
-      "syncedAt": "2026-12-16",
-      "order": 8
+      "cardHash": "sha256:86750f93a40c93969b87143f7cebb2297d5838fca6ba87b8c5476068410e87a4",
+      "syncedAt": "2026-12-19",
+      "order": 8,
+      "dir": "08-getter-args-watch-subscribe"
     },
     {
       "cardRid": "e34a115a-8338-4b97-97e2-519c8a077b18",
@@ -2544,9 +2755,10 @@
       "track": "vuex",
       "stage": "05-modules-store",
       "status": "active",
-      "cardHash": "sha256:d5e359f33df65e6ff0928dc451faa87cc4a2249353808c0f9207b1ae6bdfb928",
-      "syncedAt": "2026-12-16",
-      "order": 9
+      "cardHash": "sha256:8850afd6e0a69d07ab8676e957e7a4f5833bf039ad6829bf4e721e67a28ad091",
+      "syncedAt": "2026-12-19",
+      "order": 9,
+      "dir": "09-modules-namespaced"
     },
     {
       "cardRid": "1d6079bf-7385-403d-8109-3779c2914963",
@@ -2556,9 +2768,10 @@
       "track": "vuex",
       "stage": "05-modules-store",
       "status": "active",
-      "cardHash": "sha256:904a0741cabebc8a401adaf89a1c0b107f13b0604773b426941a326c132dfd9b",
-      "syncedAt": "2026-12-16",
-      "order": 10
+      "cardHash": "sha256:418d363ebe241a022150917e9c52494f28be18b890ea38811403b00fff3f52e6",
+      "syncedAt": "2026-12-19",
+      "order": 10,
+      "dir": "10-store-injection-persist"
     },
     {
       "cardRid": "bdcd3cab-4f55-4381-b801-da8f9e16259d",
@@ -2568,9 +2781,10 @@
       "track": "vuex",
       "stage": "06-components-flow",
       "status": "active",
-      "cardHash": "sha256:2c4206d57f4f489642758ec24827245b292dbcdfca409ed42c3c9b80e1b404d8",
-      "syncedAt": "2026-12-16",
-      "order": 11
+      "cardHash": "sha256:50945d7c85f3572376f0f39c925640c8a5afcbc2735e2afd23e785b10729a8b1",
+      "syncedAt": "2026-12-19",
+      "order": 11,
+      "dir": "11-component-usage"
     },
     {
       "cardRid": "35ae2633-4ffd-40fb-a5c2-6499cdb58d24",
@@ -2580,9 +2794,10 @@
       "track": "vuex",
       "stage": "06-components-flow",
       "status": "active",
-      "cardHash": "sha256:d6cbea50f6cd8121cdb30ec921f8b6228b82c4bdf8f471e7575597ac5b00e223",
-      "syncedAt": "2026-12-16",
-      "order": 12
+      "cardHash": "sha256:24631e21e46ed3475519b90d1ebb7eca6173050975fa8ab1a7dbb38e4b2a7f9a",
+      "syncedAt": "2026-12-19",
+      "order": 12,
+      "dir": "12-state-flow"
     },
     {
       "cardRid": "15254b0f-094d-41e2-b6b6-1963d3209252",
@@ -2592,9 +2807,10 @@
       "track": "javascript",
       "stage": "01-basics",
       "status": "active",
-      "cardHash": "sha256:7932bbe8dfebed95b60a21c5e568ced005863c89541f5c658fcd073dead33549",
-      "syncedAt": "2026-12-17",
-      "order": 1
+      "cardHash": "sha256:3edfa1cd2b456b7a0eb8479943ca39aefe020677dce1e3ddd7073f2a04193d5f",
+      "syncedAt": "2026-12-19",
+      "order": 1,
+      "dir": "01-switch-usage"
     }
   ]
 }

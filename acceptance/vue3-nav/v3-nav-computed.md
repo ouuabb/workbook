@@ -1,6 +1,6 @@
 # 验收单：v3-nav-computed
 
-- 练习：`vue3-nav/stages/03-computed/v3-nav-computed`
+- 练习：`vue3-nav/stages/03-computed/06-v3-nav-computed`
 - 知识卡：VUE3-3.1 computed：算出来的值
 - 验收版本：1
 

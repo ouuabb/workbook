@@ -1,6 +1,6 @@
 # 验收单：vue2-entry-sfc-build
 
-- 练习：`vue2-core/stages/10-project-practice/vue2-entry-sfc-build`
+- 练习：`vue2-core/stages/10-project-practice/55-vue2-entry-sfc-build`
 - 知识卡：VUE2-10.1 Vue 2 项目入口与 SFC 构建
 - 验收版本：1
 

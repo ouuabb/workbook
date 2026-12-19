@@ -1,6 +1,6 @@
 # 验收单：vue2-watch-old-new-async
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-watch-old-new-async`
+- 练习：`vue2-core/stages/03-computed-watch/21-vue2-watch-old-new-async`
 - 知识卡：VUE2-3.10 watch 的新旧值、异步与批处理
 - 验收版本：1
 

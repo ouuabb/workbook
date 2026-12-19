@@ -1,6 +1,6 @@
 # 验收单：vue2-mixin-merge-rules
 
-- 练习：`vue2-core/stages/09-mixins-filters-plugins/vue2-mixin-merge-rules`
+- 练习：`vue2-core/stages/09-mixins-filters-plugins/52-vue2-mixin-merge-rules`
 - 知识卡：VUE2-9.2 mixin 的合并规则
 - 验收版本：1
 

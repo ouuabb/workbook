@@ -1,6 +1,6 @@
 # 验收单：v3-watch-stop
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-stop`
+- 练习：`vue3-core/stages/04-watch/35-v3-watch-stop`
 - 知识卡：VUE3-4.1.8 watch 的 stop 与自动停止
 - 验收版本：1
 

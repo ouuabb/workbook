@@ -1,6 +1,6 @@
 # 验收单：v3-watch-getter
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-getter`
+- 练习：`vue3-core/stages/04-watch/33-v3-watch-getter`
 - 知识卡：VUE3-4.1.6 watch 监听对象属性
 - 验收版本：1
 

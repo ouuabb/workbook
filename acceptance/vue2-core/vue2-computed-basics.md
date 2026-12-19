@@ -1,6 +1,6 @@
 # 验收单：vue2-computed-basics
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-computed-basics`
+- 练习：`vue2-core/stages/03-computed-watch/12-vue2-computed-basics`
 - 知识卡：VUE2-3.1 computed 是什么
 - 验收版本：1
 

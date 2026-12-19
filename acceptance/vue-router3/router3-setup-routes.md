@@ -1,6 +1,6 @@
 # 验收单：router3-setup-routes
 
-- 练习：`vue-router3/stages/01-start/router3-setup-routes`
+- 练习：`vue-router3/stages/01-start/01-router3-setup-routes`
 - 知识卡：ROUTER3-1.1 Vue Router 3 安装与路由表
 - 验收版本：1
 

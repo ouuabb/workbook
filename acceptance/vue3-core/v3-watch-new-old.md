@@ -1,6 +1,6 @@
 # 验收单：v3-watch-new-old
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-new-old`
+- 练习：`vue3-core/stages/04-watch/30-v3-watch-new-old`
 - 知识卡：VUE3-4.1.3 watch 的 new 与 old
 - 验收版本：1
 

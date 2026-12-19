@@ -1,6 +1,6 @@
 # 验收单：v3-shallow-boundary
 
-- 练习：`vue3-core/stages/02-reactivity/v3-shallow-boundary`
+- 练习：`vue3-core/stages/02-reactivity/18-v3-shallow-boundary`
 - 知识卡：VUE3-2.2.6 shallowRef 与 shallowReactive 的边界
 - 验收版本：1
 

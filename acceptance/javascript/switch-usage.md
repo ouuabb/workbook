@@ -1,6 +1,6 @@
 # 验收单：switch-usage
 
-- 练习：`javascript/stages/01-basics/switch-usage`
+- 练习：`javascript/stages/01-basics/01-switch-usage`
 - 知识卡：JAVASCRIPT-1.1.1 switch 的使用
 - 验收版本：1
 

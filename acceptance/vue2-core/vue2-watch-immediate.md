@@ -1,6 +1,6 @@
 # 验收单：vue2-watch-immediate
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-watch-immediate`
+- 练习：`vue2-core/stages/03-computed-watch/20-vue2-watch-immediate`
 - 知识卡：VUE2-3.9 watch 的 immediate 与初始化时序
 - 验收版本：1
 

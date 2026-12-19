@@ -1,6 +1,6 @@
 # 验收单：v3-define-options-name
 
-- 练习：`vue3-core/stages/01-setup/v3-define-options-name`
+- 练习：`vue3-core/stages/01-setup/07-v3-define-options-name`
 - 知识卡：VUE3-1.2.3 script setup 的组件名与 defineOptions
 - 验收版本：2
 

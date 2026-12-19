@@ -1,6 +1,6 @@
 # 验收单：v3-composable-cleanup
 
-- 练习：`vue3-core/stages/09-composables/v3-composable-cleanup`
+- 练习：`vue3-core/stages/09-composables/74-v3-composable-cleanup`
 - 知识卡：VUE3-9.1.3 hooks 的清理责任
 - 验收版本：1
 

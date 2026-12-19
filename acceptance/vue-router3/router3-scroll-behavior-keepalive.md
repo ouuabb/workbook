@@ -1,6 +1,6 @@
 # 验收单：router3-scroll-behavior-keepalive
 
-- 练习：`vue-router3/stages/06-advanced/router3-scroll-behavior-keepalive`
+- 练习：`vue-router3/stages/06-advanced/12-router3-scroll-behavior-keepalive`
 - 知识卡：ROUTER3-6.2 scrollBehavior 细节与 keep-alive/过渡下的滚动问题
 - 验收版本：1
 

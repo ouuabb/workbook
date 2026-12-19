@@ -1,6 +1,6 @@
 # 验收单：vue2-inject-defaults-conflicts
 
-- 练习：`vue2-core/stages/07-provide-inject/vue2-inject-defaults-conflicts`
+- 练习：`vue2-core/stages/07-provide-inject/45-vue2-inject-defaults-conflicts`
 - 知识卡：VUE2-7.4 inject 的默认值、命名冲突与调试
 - 验收版本：1
 

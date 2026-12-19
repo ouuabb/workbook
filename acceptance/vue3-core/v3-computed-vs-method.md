@@ -1,6 +1,6 @@
 # 验收单：v3-computed-vs-method
 
-- 练习：`vue3-core/stages/03-computed/v3-computed-vs-method`
+- 练习：`vue3-core/stages/03-computed/25-v3-computed-vs-method`
 - 知识卡：VUE3-3.1.3 computed 与 method 的区别
 - 验收版本：1
 

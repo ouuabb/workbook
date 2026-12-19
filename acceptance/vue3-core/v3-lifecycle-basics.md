@@ -1,6 +1,6 @@
 # 验收单：v3-lifecycle-basics
 
-- 练习：`vue3-core/stages/05-lifecycle/v3-lifecycle-basics`
+- 练习：`vue3-core/stages/05-lifecycle/39-v3-lifecycle-basics`
 - 知识卡：VUE3-5.1.1 生命周期钩子是什么
 - 验收版本：1
 

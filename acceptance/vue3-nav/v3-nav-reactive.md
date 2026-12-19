@@ -1,6 +1,6 @@
 # 验收单：v3-nav-reactive
 
-- 练习：`vue3-nav/stages/02-reactivity/v3-nav-reactive`
+- 练习：`vue3-nav/stages/02-reactivity/04-v3-nav-reactive`
 - 知识卡：VUE3-2.2 reactive：一组状态的对象盒子
 - 验收版本：1
 

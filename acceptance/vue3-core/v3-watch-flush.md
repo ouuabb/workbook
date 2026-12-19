@@ -1,6 +1,6 @@
 # 验收单：v3-watch-flush
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-flush`
+- 练习：`vue3-core/stages/04-watch/34-v3-watch-flush`
 - 知识卡：VUE3-4.1.7 watch 的 flush 时机
 - 验收版本：1
 

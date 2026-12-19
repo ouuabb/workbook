@@ -1,6 +1,6 @@
 # 验收单：v3-nav-script-setup
 
-- 练习：`vue3-nav/stages/01-setup/v3-nav-script-setup`
+- 练习：`vue3-nav/stages/01-setup/02-v3-nav-script-setup`
 - 知识卡：VUE3-1.2 script setup：更省事的组件写法
 - 验收版本：1
 

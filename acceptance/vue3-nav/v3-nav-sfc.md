@@ -1,6 +1,6 @@
 # 验收单：v3-nav-sfc
 
-- 练习：`vue3-nav/stages/10-template-and-sfc/v3-nav-sfc`
+- 练习：`vue3-nav/stages/10-template-and-sfc/18-v3-nav-sfc`
 - 知识卡：VUE3-10.2 单文件组件与 Vite 入口
 - 验收版本：1
 

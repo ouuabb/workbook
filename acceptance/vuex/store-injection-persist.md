@@ -1,6 +1,6 @@
 # 验收单：store-injection-persist
 
-- 练习：`vuex/stages/05-modules-store/store-injection-persist`
+- 练习：`vuex/stages/05-modules-store/10-store-injection-persist`
 - 知识卡：VUEX-5.2 store 与 Vue 实例配合、this.$store、store 注入、组件外使用与持久化
 - 验收版本：1
 

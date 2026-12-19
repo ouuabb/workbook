@@ -1,6 +1,6 @@
 # 验收单：v3-nav-setup
 
-- 练习：`vue3-nav/stages/01-setup/v3-nav-setup`
+- 练习：`vue3-nav/stages/01-setup/01-v3-nav-setup`
 - 知识卡：VUE3-1.1 setup：组件的入口
 - 验收版本：1
 

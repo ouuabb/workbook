@@ -1,6 +1,6 @@
 # 验收单：vue2-watch-deep
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-watch-deep`
+- 练习：`vue2-core/stages/03-computed-watch/19-vue2-watch-deep`
 - 知识卡：VUE2-3.8 watch 的 deep 监听
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-slot-scoped
 
-- 练习：`vue2-core/stages/08-slots-dynamic/vue2-slot-scoped`
+- 练习：`vue2-core/stages/08-slots-dynamic/48-vue2-slot-scoped`
 - 知识卡：VUE2-8.3 作用域插槽
 - 验收版本：1
 

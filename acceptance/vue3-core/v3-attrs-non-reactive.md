@@ -1,6 +1,6 @@
 # 验收单：v3-attrs-non-reactive
 
-- 练习：`vue3-core/stages/07-component-communication/v3-attrs-non-reactive`
+- 练习：`vue3-core/stages/07-component-communication/61-v3-attrs-non-reactive`
 - 知识卡：VUE3-7.3.4 $attrs 为什么不是响应式
 - 验收版本：1
 

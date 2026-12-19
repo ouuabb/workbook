@@ -1,6 +1,6 @@
 # 验收单：v3-reactive-basics
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactive-basics`
+- 练习：`vue3-core/stages/02-reactivity/13-v3-reactive-basics`
 - 知识卡：VUE3-2.2.1 reactive 是什么
 - 验收版本：1
 

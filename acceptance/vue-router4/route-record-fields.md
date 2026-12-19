@@ -1,6 +1,6 @@
 # 验收单：route-record-fields
 
-- 练习：`vue-router4/stages/02-routes/route-record-fields`
+- 练习：`vue-router4/stages/02-routes/04-route-record-fields`
 - 知识卡：ROUTER4-2.2 路由记录字段全解
 - 验收版本：1
 

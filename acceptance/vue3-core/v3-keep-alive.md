@@ -1,6 +1,6 @@
 # 验收单：v3-keep-alive
 
-- 练习：`vue3-core/stages/11-builtin-components/v3-keep-alive`
+- 练习：`vue3-core/stages/11-builtin-components/83-v3-keep-alive`
 - 知识卡：VUE3-11.1.3 KeepAlive 是什么
 - 验收版本：1
 

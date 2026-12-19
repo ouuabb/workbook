@@ -1,6 +1,6 @@
 # 验收单：vue2-event-bus
 
-- 练习：`vue2-core/stages/07-provide-inject/vue2-event-bus`
+- 练习：`vue2-core/stages/07-provide-inject/44-vue2-event-bus`
 - 知识卡：VUE2-7.3 事件总线（EventBus）
 - 验收版本：1
 

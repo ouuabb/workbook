@@ -1,6 +1,6 @@
 # 验收单：v3-reactive-replace
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactive-replace`
+- 练习：`vue3-core/stages/02-reactivity/17-v3-reactive-replace`
 - 知识卡：VUE3-2.2.5 reactive 整体替换为什么丢响应式
 - 验收版本：1
 

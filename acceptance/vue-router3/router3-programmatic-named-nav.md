@@ -1,6 +1,6 @@
 # 验收单：router3-programmatic-named-nav
 
-- 练习：`vue-router3/stages/03-navigation/router3-programmatic-named-nav`
+- 练习：`vue-router3/stages/03-navigation/05-router3-programmatic-named-nav`
 - 知识卡：ROUTER3-3.1 编程式导航与命名路由
 - 验收版本：1
 

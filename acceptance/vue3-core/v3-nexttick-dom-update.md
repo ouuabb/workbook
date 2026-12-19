@@ -1,6 +1,6 @@
 # 验收单：v3-nexttick-dom-update
 
-- 练习：`vue3-core/stages/06-template-ref/v3-nexttick-dom-update`
+- 练习：`vue3-core/stages/06-template-ref/49-v3-nexttick-dom-update`
 - 知识卡：VUE3-6.1.5 nextTick 是什么
 - 验收版本：1
 

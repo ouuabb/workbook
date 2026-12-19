@@ -1,6 +1,6 @@
 # 验收单：vue2-class-style
 
-- 练习：`vue2-core/stages/01-template/vue2-class-style`
+- 练习：`vue2-core/stages/01-template/03-vue2-class-style`
 - 知识卡：VUE2-1.3 class 与 style 绑定
 - 验收版本：1
 

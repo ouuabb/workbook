@@ -1,6 +1,6 @@
 # 验收单：v3-computed-basics
 
-- 练习：`vue3-core/stages/03-computed/v3-computed-basics`
+- 练习：`vue3-core/stages/03-computed/23-v3-computed-basics`
 - 知识卡：VUE3-3.1.1 computed 是什么
 - 验收版本：1
 

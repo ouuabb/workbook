@@ -1,6 +1,6 @@
 # 验收单：vue2-fetch-timeout-abort
 
-- 练习：`vue2-core/stages/10-project-practice/vue2-fetch-timeout-abort`
+- 练习：`vue2-core/stages/10-project-practice/56-vue2-fetch-timeout-abort`
 - 知识卡：VUE2-10.2 fetch、超时与 AbortController
 - 验收版本：1
 

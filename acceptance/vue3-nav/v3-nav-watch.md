@@ -1,6 +1,6 @@
 # 验收单：v3-nav-watch
 
-- 练习：`vue3-nav/stages/04-watch/v3-nav-watch`
+- 练习：`vue3-nav/stages/04-watch/07-v3-nav-watch`
 - 知识卡：VUE3-4.1 watch：盯住变化再做副作用
 - 验收版本：1
 

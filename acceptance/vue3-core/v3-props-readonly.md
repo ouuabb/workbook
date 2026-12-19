@@ -1,6 +1,6 @@
 # 验收单：v3-props-readonly
 
-- 练习：`vue3-core/stages/07-component-communication/v3-props-readonly`
+- 练习：`vue3-core/stages/07-component-communication/53-v3-props-readonly`
 - 知识卡：VUE3-7.1.4 props 是只读的
 - 验收版本：1
 

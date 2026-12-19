@@ -1,6 +1,6 @@
 # 验收单：v3-template-ref-dom-api
 
-- 练习：`vue3-core/stages/06-template-ref/v3-template-ref-dom-api`
+- 练习：`vue3-core/stages/06-template-ref/46-v3-template-ref-dom-api`
 - 知识卡：VUE3-6.1.2 模板 ref 获取 DOM
 - 验收版本：1
 

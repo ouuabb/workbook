@@ -1,6 +1,6 @@
 # 验收单：vue2-custom-directives
 
-- 练习：`vue2-core/stages/01-template/vue2-custom-directives`
+- 练习：`vue2-core/stages/01-template/07-vue2-custom-directives`
 - 知识卡：VUE2-1.7 自定义指令
 - 验收版本：1
 

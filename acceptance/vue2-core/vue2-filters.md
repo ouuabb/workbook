@@ -1,6 +1,6 @@
 # 验收单：vue2-filters
 
-- 练习：`vue2-core/stages/09-mixins-filters-plugins/vue2-filters`
+- 练习：`vue2-core/stages/09-mixins-filters-plugins/53-vue2-filters`
 - 知识卡：VUE2-9.3 过滤器 filters
 - 验收版本：1
 

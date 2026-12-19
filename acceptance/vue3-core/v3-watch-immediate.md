@@ -1,6 +1,6 @@
 # 验收单：v3-watch-immediate
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-immediate`
+- 练习：`vue3-core/stages/04-watch/31-v3-watch-immediate`
 - 知识卡：VUE3-4.1.4 watch 的 immediate
 - 验收版本：1
 

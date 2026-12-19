@@ -1,6 +1,6 @@
 # 验收单：vue2-bind-on
 
-- 练习：`vue2-core/stages/01-template/vue2-bind-on`
+- 练习：`vue2-core/stages/01-template/02-vue2-bind-on`
 - 知识卡：VUE2-1.2 v-bind 与 v-on 的属性/事件绑定
 - 验收版本：1
 

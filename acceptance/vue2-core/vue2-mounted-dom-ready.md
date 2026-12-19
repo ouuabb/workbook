@@ -1,6 +1,6 @@
 # 验收单：vue2-mounted-dom-ready
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-mounted-dom-ready`
+- 练习：`vue2-core/stages/05-lifecycle/33-vue2-mounted-dom-ready`
 - 知识卡：VUE2-5.2 mounted 与 DOM 就绪
 - 验收版本：1
 

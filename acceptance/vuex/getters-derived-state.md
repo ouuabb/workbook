@@ -1,6 +1,6 @@
 # 验收单：getters-derived-state
 
-- 练习：`vuex/stages/03-getters-modules/getters-derived-state`
+- 练习：`vuex/stages/03-getters-modules/05-getters-derived-state`
 - 知识卡：VUEX-3.1 getters 与派生状态
 - 验收版本：1
 

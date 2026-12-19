@@ -1,6 +1,6 @@
 # 验收单：v3-ref-in-reactive
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-in-reactive`
+- 练习：`vue3-core/stages/02-reactivity/12-v3-ref-in-reactive`
 - 知识卡：VUE3-2.1.5 ref 在 reactive 里自动解包
 - 验收版本：2
 

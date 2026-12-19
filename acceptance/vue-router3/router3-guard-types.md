@@ -1,6 +1,6 @@
 # 验收单：router3-guard-types
 
-- 练习：`vue-router3/stages/04-guards/router3-guard-types`
+- 练习：`vue-router3/stages/04-guards/07-router3-guard-types`
 - 知识卡：ROUTER3-4.1 三类守卫
 - 验收版本：1
 

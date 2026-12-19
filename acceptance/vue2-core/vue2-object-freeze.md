@@ -1,6 +1,6 @@
 # 验收单：vue2-object-freeze
 
-- 练习：`vue2-core/stages/02-reactivity/vue2-object-freeze`
+- 练习：`vue2-core/stages/02-reactivity/11-vue2-object-freeze`
 - 知识卡：VUE2-2.4 Object.freeze 与不可变快照
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：history-deploy-fallback
 
-- 练习：`vue-router4/stages/06-advanced/history-deploy-fallback`
+- 练习：`vue-router4/stages/06-advanced/16-history-deploy-fallback`
 - 知识卡：ROUTER4-6.3 history 部署、base、404、重定向、alias 与导航失败回退
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-prop-readonly-emit
 
-- 练习：`vue2-core/stages/04-components/vue2-prop-readonly-emit`
+- 练习：`vue2-core/stages/04-components/25-vue2-prop-readonly-emit`
 - 知识卡：VUE2-4.4 prop 只读与子组件回传
 - 验收版本：1
 

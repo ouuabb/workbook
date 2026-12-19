@@ -1,6 +1,6 @@
 # 验收单：v3-custom-events
 
-- 练习：`vue3-core/stages/07-component-communication/v3-custom-events`
+- 练习：`vue3-core/stages/07-component-communication/55-v3-custom-events`
 - 知识卡：VUE3-7.2.1 自定义事件是什么
 - 验收版本：1
 

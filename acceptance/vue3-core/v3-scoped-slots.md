@@ -1,6 +1,6 @@
 # 验收单：v3-scoped-slots
 
-- 练习：`vue3-core/stages/08-slots/v3-scoped-slots`
+- 练习：`vue3-core/stages/08-slots/70-v3-scoped-slots`
 - 知识卡：VUE3-8.1.3 作用域插槽
 - 验收版本：1
 

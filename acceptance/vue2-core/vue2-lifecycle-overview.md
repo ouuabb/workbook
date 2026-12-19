@@ -1,6 +1,6 @@
 # 验收单：vue2-lifecycle-overview
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-lifecycle-overview`
+- 练习：`vue2-core/stages/05-lifecycle/32-vue2-lifecycle-overview`
 - 知识卡：VUE2-5.1 生命周期总览
 - 验收版本：1
 

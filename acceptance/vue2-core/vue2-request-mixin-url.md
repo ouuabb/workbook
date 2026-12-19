@@ -1,6 +1,6 @@
 # 验收单：vue2-request-mixin-url
 
-- 练习：`vue2-core/stages/10-project-practice/vue2-request-mixin-url`
+- 练习：`vue2-core/stages/10-project-practice/57-vue2-request-mixin-url`
 - 知识卡：VUE2-10.3 请求 mixin 与 URL 组装
 - 验收版本：1
 

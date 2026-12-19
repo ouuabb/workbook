@@ -1,6 +1,6 @@
 # 验收单：v3-to-refs
 
-- 练习：`vue3-core/stages/02-reactivity/v3-to-refs`
+- 练习：`vue3-core/stages/02-reactivity/21-v3-to-refs`
 - 知识卡：VUE3-2.3.3 toRefs 是什么
 - 验收版本：1
 

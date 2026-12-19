@@ -1,6 +1,6 @@
 # 验收单：programmatic-lazy-loading
 
-- 练习：`vue-router4/stages/03-navigation/programmatic-lazy-loading`
+- 练习：`vue-router4/stages/03-navigation/06-programmatic-lazy-loading`
 - 知识卡：ROUTER4-3.1 编程式导航与懒加载
 - 验收版本：1
 

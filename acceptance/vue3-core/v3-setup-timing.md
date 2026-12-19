@@ -1,6 +1,6 @@
 # 验收单：v3-setup-timing
 
-- 练习：`vue3-core/stages/01-setup/v3-setup-timing`
+- 练习：`vue3-core/stages/01-setup/02-v3-setup-timing`
 - 知识卡：VUE3-1.1.2 setup 的执行时机
 - 验收版本：1
 

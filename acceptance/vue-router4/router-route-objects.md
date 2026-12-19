@@ -1,6 +1,6 @@
 # 验收单：router-route-objects
 
-- 练习：`vue-router4/stages/06-advanced/router-route-objects`
+- 练习：`vue-router4/stages/06-advanced/15-router-route-objects`
 - 知识卡：ROUTER4-6.2 路由对象（$router/$route、useRouter/useRoute、resolve）
 - 验收版本：1
 

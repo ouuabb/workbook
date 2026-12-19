@@ -1,6 +1,6 @@
 # 验收单：v3-reactive-destructure
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactive-destructure`
+- 练习：`vue3-core/stages/02-reactivity/16-v3-reactive-destructure`
 - 知识卡：VUE3-2.2.4 reactive 解构为什么丢响应式
 - 验收版本：1
 

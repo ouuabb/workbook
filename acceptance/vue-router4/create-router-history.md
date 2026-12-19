@@ -1,6 +1,6 @@
 # 验收单：create-router-history
 
-- 练习：`vue-router4/stages/01-start/create-router-history`
+- 练习：`vue-router4/stages/01-start/02-create-router-history`
 - 知识卡：ROUTER4-1.2 createRouter 与 history 模式
 - 验收版本：1
 

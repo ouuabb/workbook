@@ -1,6 +1,6 @@
 # 验收单：v3-watch-sources
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-sources`
+- 练习：`vue3-core/stages/04-watch/29-v3-watch-sources`
 - 知识卡：VUE3-4.1.2 watch 的四种源
 - 验收版本：1
 

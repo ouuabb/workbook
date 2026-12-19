@@ -1,6 +1,6 @@
 # 验收单：v3-nav-template
 
-- 练习：`vue3-nav/stages/10-template-and-sfc/v3-nav-template`
+- 练习：`vue3-nav/stages/10-template-and-sfc/17-v3-nav-template`
 - 知识卡：VUE3-10.1 模板语法：插值、v-bind 与 v-on
 - 验收版本：1
 

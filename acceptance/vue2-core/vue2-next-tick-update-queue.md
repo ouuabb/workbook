@@ -1,6 +1,6 @@
 # 验收单：vue2-next-tick-update-queue
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-next-tick-update-queue`
+- 练习：`vue2-core/stages/05-lifecycle/38-vue2-next-tick-update-queue`
 - 知识卡：VUE2-5.7 $nextTick 与更新队列
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-provide-reactive-observable
 
-- 练习：`vue2-core/stages/07-provide-inject/vue2-provide-reactive-observable`
+- 练习：`vue2-core/stages/07-provide-inject/43-vue2-provide-reactive-observable`
 - 知识卡：VUE2-7.2 让 provide 的值保持响应式
 - 验收版本：1
 

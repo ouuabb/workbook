@@ -1,6 +1,6 @@
 # 验收单：state-flow
 
-- 练习：`vuex/stages/06-components-flow/state-flow`
+- 练习：`vuex/stages/06-components-flow/12-state-flow`
 - 知识卡：VUEX-6.2 项目状态流
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：v3-ref-template-unwrap
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-template-unwrap`
+- 练习：`vue3-core/stages/02-reactivity/10-v3-ref-template-unwrap`
 - 知识卡：VUE3-2.1.3 ref 在模板里自动解包
 - 验收版本：1
 

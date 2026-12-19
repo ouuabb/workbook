@@ -1,6 +1,6 @@
 # 验收单：vue2-ref-encapsulation-boundary
 
-- 练习：`vue2-core/stages/06-refs/vue2-ref-encapsulation-boundary`
+- 练习：`vue2-core/stages/06-refs/41-vue2-ref-encapsulation-boundary`
 - 知识卡：VUE2-6.3 ref 的封装边界与替代方案
 - 验收版本：1
 

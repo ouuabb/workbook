@@ -1,6 +1,6 @@
 # 验收单：vue2-refs-parent-children
 
-- 练习：`vue2-core/stages/04-components/vue2-refs-parent-children`
+- 练习：`vue2-core/stages/04-components/30-vue2-refs-parent-children`
 - 知识卡：VUE2-4.9 $refs 与 $parent/$children
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-ref-component-instance
 
-- 练习：`vue2-core/stages/06-refs/vue2-ref-component-instance`
+- 练习：`vue2-core/stages/06-refs/40-vue2-ref-component-instance`
 - 知识卡：VUE2-6.2 ref 获取组件实例
 - 验收版本：1
 

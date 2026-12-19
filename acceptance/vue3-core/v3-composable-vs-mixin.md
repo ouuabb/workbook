@@ -1,6 +1,6 @@
 # 验收单：v3-composable-vs-mixin
 
-- 练习：`vue3-core/stages/09-composables/v3-composable-vs-mixin`
+- 练习：`vue3-core/stages/09-composables/75-v3-composable-vs-mixin`
 - 知识卡：VUE3-9.1.4 hooks 与 mixin 的区别
 - 验收版本：1
 

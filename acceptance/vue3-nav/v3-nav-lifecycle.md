@@ -1,6 +1,6 @@
 # 验收单：v3-nav-lifecycle
 
-- 练习：`vue3-nav/stages/05-lifecycle/v3-nav-lifecycle`
+- 练习：`vue3-nav/stages/05-lifecycle/09-v3-nav-lifecycle`
 - 知识卡：VUE3-5.1 生命周期：在固定时机干活
 - 验收版本：1
 

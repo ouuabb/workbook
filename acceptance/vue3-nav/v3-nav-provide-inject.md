@@ -1,6 +1,6 @@
 # 验收单：v3-nav-provide-inject
 
-- 练习：`vue3-nav/stages/07-component-communication/v3-nav-provide-inject`
+- 练习：`vue3-nav/stages/07-component-communication/14-v3-nav-provide-inject`
 - 知识卡：VUE3-7.4 跨层级通信：provide/inject 与事件总线
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：router3-named-views-reuse
 
-- 练习：`vue-router3/stages/02-routes/router3-named-views-reuse`
+- 练习：`vue-router3/stages/02-routes/04-router3-named-views-reuse`
 - 知识卡：ROUTER3-2.2 命名视图、嵌套 RouterView 与组件复用
 - 验收版本：1
 

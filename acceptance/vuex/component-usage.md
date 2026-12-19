@@ -1,6 +1,6 @@
 # 验收单：component-usage
 
-- 练习：`vuex/stages/06-components-flow/component-usage`
+- 练习：`vuex/stages/06-components-flow/11-component-usage`
 - 知识卡：VUEX-6.1 组件里怎么用 Vuex
 - 验收版本：1
 

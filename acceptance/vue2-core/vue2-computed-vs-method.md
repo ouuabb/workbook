@@ -1,6 +1,6 @@
 # 验收单：vue2-computed-vs-method
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-computed-vs-method`
+- 练习：`vue2-core/stages/03-computed-watch/14-vue2-computed-vs-method`
 - 知识卡：VUE2-3.3 computed 与 method 的取舍
 - 验收版本：1
 

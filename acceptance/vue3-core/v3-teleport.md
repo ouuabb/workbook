@@ -1,6 +1,6 @@
 # 验收单：v3-teleport
 
-- 练习：`vue3-core/stages/11-builtin-components/v3-teleport`
+- 练习：`vue3-core/stages/11-builtin-components/81-v3-teleport`
 - 知识卡：VUE3-11.1.1 Teleport 是什么
 - 验收版本：1
 

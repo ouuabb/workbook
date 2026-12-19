@@ -1,6 +1,6 @@
 # 验收单：v3-template-ref-basics
 
-- 练习：`vue3-core/stages/06-template-ref/v3-template-ref-basics`
+- 练习：`vue3-core/stages/06-template-ref/45-v3-template-ref-basics`
 - 知识卡：VUE3-6.1.1 模板 ref 是什么
 - 验收版本：1
 

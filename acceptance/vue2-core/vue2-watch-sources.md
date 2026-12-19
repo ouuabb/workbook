@@ -1,6 +1,6 @@
 # 验收单：vue2-watch-sources
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-watch-sources`
+- 练习：`vue2-core/stages/03-computed-watch/18-vue2-watch-sources`
 - 知识卡：VUE2-3.7 watch 的监听源：路径、函数与数组
 - 验收版本：1
 

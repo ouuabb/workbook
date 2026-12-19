@@ -1,6 +1,6 @@
 # 验收单：v3-reactivity-debug
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactivity-debug`
+- 练习：`vue3-core/stages/02-reactivity/22-v3-reactivity-debug`
 - 知识卡：VUE3-2.3.4 响应式丢失怎么排查
 - 验收版本：1
 

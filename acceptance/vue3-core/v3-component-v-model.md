@@ -1,6 +1,6 @@
 # 验收单：v3-component-v-model
 
-- 练习：`vue3-core/stages/07-component-communication/v3-component-v-model`
+- 练习：`vue3-core/stages/07-component-communication/58-v3-component-v-model`
 - 知识卡：VUE3-7.3.1 v-model 在组件上展开成什么
 - 验收版本：1
 

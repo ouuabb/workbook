@@ -1,6 +1,6 @@
 # 验收单：vue2-watch-basics
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-watch-basics`
+- 练习：`vue2-core/stages/03-computed-watch/17-vue2-watch-basics`
 - 知识卡：VUE2-3.6 watch 的基本用法
 - 验收版本：1
 

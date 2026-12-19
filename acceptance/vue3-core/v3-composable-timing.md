@@ -1,6 +1,6 @@
 # 验收单：v3-composable-timing
 
-- 练习：`vue3-core/stages/09-composables/v3-composable-timing`
+- 练习：`vue3-core/stages/09-composables/73-v3-composable-timing`
 - 知识卡：VUE3-9.1.2 hooks 的调用时机
 - 验收版本：1
 

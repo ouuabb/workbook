@@ -1,6 +1,6 @@
 # 验收单：vue2-before-destroy-cleanup
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-before-destroy-cleanup`
+- 练习：`vue2-core/stages/05-lifecycle/35-vue2-before-destroy-cleanup`
 - 知识卡：VUE2-5.4 beforeDestroy 与资源清理
 - 验收版本：1
 

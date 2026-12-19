@@ -1,6 +1,6 @@
 # 验收单：getter-args-watch-subscribe
 
-- 练习：`vuex/stages/04-mutations-watch/getter-args-watch-subscribe`
+- 练习：`vuex/stages/04-mutations-watch/08-getter-args-watch-subscribe`
 - 知识卡：VUEX-4.2 getters 传参、依赖与缓存；store.watch/subscribe/subscribeAction
 - 验收版本：1
 

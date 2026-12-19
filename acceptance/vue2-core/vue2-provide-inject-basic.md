@@ -1,6 +1,6 @@
 # 验收单：vue2-provide-inject-basic
 
-- 练习：`vue2-core/stages/07-provide-inject/vue2-provide-inject-basic`
+- 练习：`vue2-core/stages/07-provide-inject/42-vue2-provide-inject-basic`
 - 知识卡：VUE2-7.1 provide / inject 跨层注入
 - 验收版本：1
 

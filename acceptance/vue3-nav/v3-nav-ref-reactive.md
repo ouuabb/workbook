@@ -1,6 +1,6 @@
 # 验收单：v3-nav-ref-reactive
 
-- 练习：`vue3-nav/stages/02-reactivity/v3-nav-ref-reactive`
+- 练习：`vue3-nav/stages/02-reactivity/05-v3-nav-ref-reactive`
 - 知识卡：VUE3-2.3 ref 与 reactive：选型与互相转换
 - 验收版本：1
 

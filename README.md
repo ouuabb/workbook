@@ -55,7 +55,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
   src/App.vue
 ```
 
-仓库里的目录名用稳定的 `slug`，不用会变化的卡片编号。发布到 zip 时会在目录名前加两位序号，便于按练习顺序浏览；启动命令仍使用 `slug`。一个练习的所有代码都在自己的目录里，不 import 其它练习的代码。
+仓库里的练习目录名带两位序号前缀，例如 `01-setup-function`，便于按练习顺序浏览；`slug`（如 `setup-function`）是稳定的练习身份，启动命令仍使用 `slug`，不随目录前缀变化。一个练习的所有代码都在自己的目录里，不 import 其它练习的代码。
 
 ## 练习说明
 
@@ -80,7 +80,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 
 卡住时先重读知识卡的最小示例和常见错误，再请评审者按验收单检查；不要跳过验收直接往下做。
 
-压缩包里的练习目录名前带了两位序号，和 `INDEX.md` 的“序号”对应；启动命令仍使用题目 README 里写好的 slug。
+压缩包里的练习目录名沿用了仓库中的两位序号前缀，和 `INDEX.md` 的“序号”对应；启动命令仍使用题目 README 里写好的 slug。
 
 ## 运行
 

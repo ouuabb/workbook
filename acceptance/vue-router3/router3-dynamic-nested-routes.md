@@ -1,6 +1,6 @@
 # 验收单：router3-dynamic-nested-routes
 
-- 练习：`vue-router3/stages/02-routes/router3-dynamic-nested-routes`
+- 练习：`vue-router3/stages/02-routes/03-router3-dynamic-nested-routes`
 - 知识卡：ROUTER3-2.1 动态路由与嵌套路由
 - 验收版本：1
 

@@ -272,7 +272,7 @@ for (const entry of manifest.exercises) {
   const relativeDir = ['tracks', entry.track, 'stages', entry.stage, entry.dir || entry.slug].join('/')
   const exerciseDir = path.join(repoRoot, relativeDir)
   const cardUrl = `${cardBaseUrl}/${entry.cardRid}`
-  const exerciseUrl = `${repoBaseUrl}/tree/${branch}/${relativeId}`
+  const exerciseUrl = `${repoBaseUrl}/tree/${branch}/${relativeDir}`
 
   if (!(await exists(exerciseDir))) {
     errors.push(`${label}：练习目录不存在 ${relativeDir}`)

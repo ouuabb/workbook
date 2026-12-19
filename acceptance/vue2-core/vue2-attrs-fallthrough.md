@@ -1,6 +1,6 @@
 # 验收单：vue2-attrs-fallthrough
 
-- 练习：`vue2-core/stages/04-components/vue2-attrs-fallthrough`
+- 练习：`vue2-core/stages/04-components/28-vue2-attrs-fallthrough`
 - 知识卡：VUE2-4.7 $attrs 与透传属性
 - 验收版本：1
 

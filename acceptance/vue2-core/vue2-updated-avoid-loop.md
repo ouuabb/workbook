@@ -1,6 +1,6 @@
 # 验收单：vue2-updated-avoid-loop
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-updated-avoid-loop`
+- 练习：`vue2-core/stages/05-lifecycle/34-vue2-updated-avoid-loop`
 - 知识卡：VUE2-5.3 updated 与避免更新循环
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-computed-cache
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-computed-cache`
+- 练习：`vue2-core/stages/03-computed-watch/13-vue2-computed-cache`
 - 知识卡：VUE2-3.2 computed 的缓存机制
 - 验收版本：1
 

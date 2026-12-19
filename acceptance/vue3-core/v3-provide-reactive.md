@@ -1,6 +1,6 @@
 # 验收单：v3-provide-reactive
 
-- 练习：`vue3-core/stages/07-component-communication/v3-provide-reactive`
+- 练习：`vue3-core/stages/07-component-communication/65-v3-provide-reactive`
 - 知识卡：VUE3-7.4.2 provide 的值如何保持响应式
 - 验收版本：1
 

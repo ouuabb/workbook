@@ -1,6 +1,6 @@
 # 验收单：v3-reactive-object-only
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactive-object-only`
+- 练习：`vue3-core/stages/02-reactivity/14-v3-reactive-object-only`
 - 知识卡：VUE3-2.2.2 reactive 只能接收对象
 - 验收版本：1
 

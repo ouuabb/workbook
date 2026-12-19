@@ -1,6 +1,6 @@
 # 验收单：v3-mitt-event-bus
 
-- 练习：`vue3-core/stages/07-component-communication/v3-mitt-event-bus`
+- 练习：`vue3-core/stages/07-component-communication/66-v3-mitt-event-bus`
 - 知识卡：VUE3-7.4.3 mitt 事件总线
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：v3-define-props-types
 
-- 练习：`vue3-core/stages/07-component-communication/v3-define-props-types`
+- 练习：`vue3-core/stages/07-component-communication/52-v3-define-props-types`
 - 知识卡：VUE3-7.1.3 defineProps 的类型声明
 - 验收版本：1
 

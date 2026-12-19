@@ -1,6 +1,6 @@
 # 验收单：v3-nav-emits
 
-- 练习：`vue3-nav/stages/07-component-communication/v3-nav-emits`
+- 练习：`vue3-nav/stages/07-component-communication/12-v3-nav-emits`
 - 知识卡：VUE3-7.2 emits：子组件向父组件汇报
 - 验收版本：1
 

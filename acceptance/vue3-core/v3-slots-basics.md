@@ -1,6 +1,6 @@
 # 验收单：v3-slots-basics
 
-- 练习：`vue3-core/stages/08-slots/v3-slots-basics`
+- 练习：`vue3-core/stages/08-slots/68-v3-slots-basics`
 - 知识卡：VUE3-8.1.1 插槽是什么
 - 验收版本：1
 

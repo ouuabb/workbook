@@ -1,6 +1,6 @@
 # 验收单：vue2-cancel-request-race
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-cancel-request-race`
+- 练习：`vue2-core/stages/05-lifecycle/36-vue2-cancel-request-race`
 - 知识卡：VUE2-5.5 取消请求与竞态处理
 - 验收版本：1
 

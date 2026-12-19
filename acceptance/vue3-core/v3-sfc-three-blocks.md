@@ -1,6 +1,6 @@
 # 验收单：v3-sfc-three-blocks
 
-- 练习：`vue3-core/stages/10-template-and-sfc/v3-sfc-three-blocks`
+- 练习：`vue3-core/stages/10-template-and-sfc/78-v3-sfc-three-blocks`
 - 知识卡：VUE3-10.2.1 单文件组件的三块
 - 验收版本：1
 

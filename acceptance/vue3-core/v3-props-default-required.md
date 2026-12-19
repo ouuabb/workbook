@@ -1,6 +1,6 @@
 # 验收单：v3-props-default-required
 
-- 练习：`vue3-core/stages/07-component-communication/v3-props-default-required`
+- 练习：`vue3-core/stages/07-component-communication/54-v3-props-default-required`
 - 知识卡：VUE3-7.1.5 props 的默认值与必填
 - 验收版本：1
 

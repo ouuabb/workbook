@@ -1,6 +1,6 @@
 # 验收单：v3-template-interpolation
 
-- 练习：`vue3-core/stages/10-template-and-sfc/v3-template-interpolation`
+- 练习：`vue3-core/stages/10-template-and-sfc/76-v3-template-interpolation`
 - 知识卡：VUE3-10.1.1 模板插值
 - 验收版本：1
 

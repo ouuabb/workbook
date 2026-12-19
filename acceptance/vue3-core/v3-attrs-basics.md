@@ -1,6 +1,6 @@
 # 验收单：v3-attrs-basics
 
-- 练习：`vue3-core/stages/07-component-communication/v3-attrs-basics`
+- 练习：`vue3-core/stages/07-component-communication/60-v3-attrs-basics`
 - 知识卡：VUE3-7.3.3 $attrs 是什么
 - 验收版本：1
 

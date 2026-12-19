@@ -1,6 +1,6 @@
 # 验收单：v3-define-expose-boundary
 
-- 练习：`vue3-core/stages/06-template-ref/v3-define-expose-boundary`
+- 练习：`vue3-core/stages/06-template-ref/48-v3-define-expose-boundary`
 - 知识卡：VUE3-6.1.4 defineExpose 与组件封装边界
 - 验收版本：1
 

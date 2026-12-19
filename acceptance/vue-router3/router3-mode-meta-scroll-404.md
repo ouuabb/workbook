@@ -1,6 +1,6 @@
 # 验收单：router3-mode-meta-scroll-404
 
-- 练习：`vue-router3/stages/05-meta-scroll/router3-mode-meta-scroll-404`
+- 练习：`vue-router3/stages/05-meta-scroll/09-router3-mode-meta-scroll-404`
 - 知识卡：ROUTER3-5.1 mode、meta、scroll 与 404
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：v3-reactive-deep
 
-- 练习：`vue3-core/stages/02-reactivity/v3-reactive-deep`
+- 练习：`vue3-core/stages/02-reactivity/15-v3-reactive-deep`
 - 知识卡：VUE3-2.2.3 reactive 的深层代理
 - 验收版本：1
 

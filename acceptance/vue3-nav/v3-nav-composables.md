@@ -1,6 +1,6 @@
 # 验收单：v3-nav-composables
 
-- 练习：`vue3-nav/stages/09-composables/v3-nav-composables`
+- 练习：`vue3-nav/stages/09-composables/16-v3-nav-composables`
 - 知识卡：VUE3-9.1 组合式函数：把逻辑装进 use 函数
 - 验收版本：1
 

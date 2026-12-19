@@ -1,6 +1,6 @@
 # 验收单：scroll-behavior
 
-- 练习：`vue-router4/stages/05-meta-scroll/scroll-behavior`
+- 练习：`vue-router4/stages/05-meta-scroll/13-scroll-behavior`
 - 知识卡：ROUTER4-5.3 scrollBehavior 细节
 - 验收版本：1
 

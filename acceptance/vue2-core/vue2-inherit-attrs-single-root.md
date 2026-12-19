@@ -1,6 +1,6 @@
 # 验收单：vue2-inherit-attrs-single-root
 
-- 练习：`vue2-core/stages/04-components/vue2-inherit-attrs-single-root`
+- 练习：`vue2-core/stages/04-components/29-vue2-inherit-attrs-single-root`
 - 知识卡：VUE2-4.8 inheritAttrs 与多根节点限制
 - 验收版本：1
 

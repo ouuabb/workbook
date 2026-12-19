@@ -1,6 +1,6 @@
 # 验收单：v3-onunmounted
 
-- 练习：`vue3-core/stages/05-lifecycle/v3-onunmounted`
+- 练习：`vue3-core/stages/05-lifecycle/42-v3-onunmounted`
 - 知识卡：VUE3-5.1.4 onUnmounted 与清理
 - 验收版本：1
 

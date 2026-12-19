@@ -1,6 +1,6 @@
 # 验收单：v3-nav-v-model-attrs
 
-- 练习：`vue3-nav/stages/07-component-communication/v3-nav-v-model-attrs`
+- 练习：`vue3-nav/stages/07-component-communication/13-v3-nav-v-model-attrs`
 - 知识卡：VUE3-7.3 v-model 与 $attrs：双向绑定和属性透传
 - 验收版本：1
 

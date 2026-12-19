@@ -1,6 +1,6 @@
 # 验收单：v3-provide-inject-boundary
 
-- 练习：`vue3-core/stages/07-component-communication/v3-provide-inject-boundary`
+- 练习：`vue3-core/stages/07-component-communication/64-v3-provide-inject-boundary`
 - 知识卡：VUE3-7.4.1 provide/inject 的边界
 - 验收版本：1
 

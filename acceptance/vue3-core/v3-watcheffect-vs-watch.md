@@ -1,6 +1,6 @@
 # 验收单：v3-watcheffect-vs-watch
 
-- 练习：`vue3-core/stages/04-watch/v3-watcheffect-vs-watch`
+- 练习：`vue3-core/stages/04-watch/37-v3-watcheffect-vs-watch`
 - 知识卡：VUE3-4.2.2 watchEffect 与 watch 的区别
 - 验收版本：1
 

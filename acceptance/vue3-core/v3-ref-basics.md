@@ -1,6 +1,6 @@
 # 验收单：v3-ref-basics
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-basics`
+- 练习：`vue3-core/stages/02-reactivity/08-v3-ref-basics`
 - 知识卡：VUE3-2.1.1 ref 是什么
 - 验收版本：1
 

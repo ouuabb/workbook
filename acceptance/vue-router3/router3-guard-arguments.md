@@ -1,6 +1,6 @@
 # 验收单：router3-guard-arguments
 
-- 练习：`vue-router3/stages/04-guards/router3-guard-arguments`
+- 练习：`vue-router3/stages/04-guards/08-router3-guard-arguments`
 - 知识卡：ROUTER3-4.2 守卫参数 to/from/next 全解
 - 验收版本：1
 

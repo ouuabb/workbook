@@ -1,6 +1,6 @@
 # 验收单：v3-reactivity-principle
 
-- 练习：`vue3-core/stages/12-reactivity-internals/v3-reactivity-principle`
+- 练习：`vue3-core/stages/12-reactivity-internals/84-v3-reactivity-principle`
 - 知识卡：VUE3-12.1.1 Vue 3 响应式原理是什么
 - 验收版本：1
 

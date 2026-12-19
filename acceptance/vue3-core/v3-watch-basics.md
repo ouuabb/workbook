@@ -1,6 +1,6 @@
 # 验收单：v3-watch-basics
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-basics`
+- 练习：`vue3-core/stages/04-watch/28-v3-watch-basics`
 - 知识卡：VUE3-4.1.1 watch 是什么
 - 验收版本：1
 

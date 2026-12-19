@@ -1,6 +1,6 @@
 # 验收单：vue2-parent-child-lifecycle-order
 
-- 练习：`vue2-core/stages/05-lifecycle/vue2-parent-child-lifecycle-order`
+- 练习：`vue2-core/stages/05-lifecycle/37-vue2-parent-child-lifecycle-order`
 - 知识卡：VUE2-5.6 父子组件的生命周期顺序
 - 验收版本：1
 

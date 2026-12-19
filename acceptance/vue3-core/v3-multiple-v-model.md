@@ -1,6 +1,6 @@
 # 验收单：v3-multiple-v-model
 
-- 练习：`vue3-core/stages/07-component-communication/v3-multiple-v-model`
+- 练习：`vue3-core/stages/07-component-communication/59-v3-multiple-v-model`
 - 知识卡：VUE3-7.3.2 多个 v-model 与自定义 v-model 名
 - 验收版本：1
 

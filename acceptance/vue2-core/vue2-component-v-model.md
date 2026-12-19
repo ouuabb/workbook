@@ -1,6 +1,6 @@
 # 验收单：vue2-component-v-model
 
-- 练习：`vue2-core/stages/04-components/vue2-component-v-model`
+- 练习：`vue2-core/stages/04-components/27-vue2-component-v-model`
 - 知识卡：VUE2-4.6 组件上的 v-model
 - 验收版本：1
 

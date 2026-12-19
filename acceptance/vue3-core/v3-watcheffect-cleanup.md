@@ -1,6 +1,6 @@
 # 验收单：v3-watcheffect-cleanup
 
-- 练习：`vue3-core/stages/04-watch/v3-watcheffect-cleanup`
+- 练习：`vue3-core/stages/04-watch/38-v3-watcheffect-cleanup`
 - 知识卡：VUE3-4.2.3 watchEffect 的清理函数
 - 验收版本：1
 

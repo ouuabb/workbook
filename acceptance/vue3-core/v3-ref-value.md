@@ -1,6 +1,6 @@
 # 验收单：v3-ref-value
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-value`
+- 练习：`vue3-core/stages/02-reactivity/09-v3-ref-value`
 - 知识卡：VUE3-2.1.2 ref 的 .value 规则
 - 验收版本：1
 

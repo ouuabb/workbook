@@ -1,6 +1,6 @@
 # 验收单：vue2-writable-computed
 
-- 练习：`vue2-core/stages/03-computed-watch/vue2-writable-computed`
+- 练习：`vue2-core/stages/03-computed-watch/15-vue2-writable-computed`
 - 知识卡：VUE2-3.4 可写 computed（getter/setter）
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：router3-history-base-addroutes
 
-- 练习：`vue-router3/stages/06-advanced/router3-history-base-addroutes`
+- 练习：`vue-router3/stages/06-advanced/10-router3-history-base-addroutes`
 - 知识卡：ROUTER3-5.2 history 模式部署、base、404、addRoutes 与动态路由
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：cross-store-cycle-and-flow
 
-- 练习：`pinia/stages/06-plugins-cross-store/cross-store-cycle-and-flow`
+- 练习：`pinia/stages/06-plugins-cross-store/15-cross-store-cycle-and-flow`
 - 知识卡：PINIA-6.3 跨 store、循环依赖与项目状态流
 - 验收版本：1
 

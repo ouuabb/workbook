@@ -1,6 +1,6 @@
 # 验收单：v3-nav-props
 
-- 练习：`vue3-nav/stages/07-component-communication/v3-nav-props`
+- 练习：`vue3-nav/stages/07-component-communication/11-v3-nav-props`
 - 知识卡：VUE3-7.1 props：父传子的只读输入
 - 验收版本：1
 

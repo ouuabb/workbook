@@ -1,6 +1,6 @@
 # 验收单：setup-store-boundaries
 
-- 练习：`pinia/stages/02-setup-store/setup-store-boundaries`
+- 练习：`pinia/stages/02-setup-store/04-setup-store-boundaries`
 - 知识卡：PINIA-2.2 Setup Store 边界与 Options 对照
 - 验收版本：1
 

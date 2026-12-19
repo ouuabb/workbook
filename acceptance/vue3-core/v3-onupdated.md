@@ -1,6 +1,6 @@
 # 验收单：v3-onupdated
 
-- 练习：`vue3-core/stages/05-lifecycle/v3-onupdated`
+- 练习：`vue3-core/stages/05-lifecycle/41-v3-onupdated`
 - 知识卡：VUE3-5.1.3 onUpdated
 - 验收版本：1
 

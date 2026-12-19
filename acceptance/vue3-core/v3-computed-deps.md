@@ -1,6 +1,6 @@
 # 验收单：v3-computed-deps
 
-- 练习：`vue3-core/stages/03-computed/v3-computed-deps`
+- 练习：`vue3-core/stages/03-computed/27-v3-computed-deps`
 - 知识卡：VUE3-3.1.5 computed 的依赖追踪边界
 - 验收版本：1
 

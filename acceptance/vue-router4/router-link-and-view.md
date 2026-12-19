@@ -1,6 +1,6 @@
 # 验收单：router-link-and-view
 
-- 练习：`vue-router4/stages/03-navigation/router-link-and-view`
+- 练习：`vue-router4/stages/03-navigation/07-router-link-and-view`
 - 知识卡：ROUTER4-3.2 RouterLink 与 RouterView 组件 API
 - 验收版本：1
 

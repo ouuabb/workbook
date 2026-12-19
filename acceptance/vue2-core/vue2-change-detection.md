@@ -1,6 +1,6 @@
 # 验收单：vue2-change-detection
 
-- 练习：`vue2-core/stages/02-reactivity/vue2-change-detection`
+- 练习：`vue2-core/stages/02-reactivity/10-vue2-change-detection`
 - 知识卡：VUE2-2.3 数组与对象的变更检测
 - 验收版本：1
 

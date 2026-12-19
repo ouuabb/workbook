@@ -1,6 +1,6 @@
 # 验收单：v3-nav-ref
 
-- 练习：`vue3-nav/stages/02-reactivity/v3-nav-ref`
+- 练习：`vue3-nav/stages/02-reactivity/03-v3-nav-ref`
 - 知识卡：VUE3-2.1 ref：单个值的响应式盒子
 - 验收版本：1
 

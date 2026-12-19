@@ -1,6 +1,6 @@
 # 验收单：v3-setup-return-template
 
-- 练习：`vue3-core/stages/01-setup/v3-setup-return-template`
+- 练习：`vue3-core/stages/01-setup/04-v3-setup-return-template`
 - 知识卡：VUE3-1.1.4 setup 的返回值如何暴露给模板
 - 验收版本：1
 

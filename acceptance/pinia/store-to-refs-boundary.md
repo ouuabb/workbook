@@ -1,6 +1,6 @@
 # 验收单：store-to-refs-boundary
 
-- 练习：`pinia/stages/04-state-getters-actions/store-to-refs-boundary`
+- 练习：`pinia/stages/04-state-getters-actions/09-store-to-refs-boundary`
 - 知识卡：PINIA-4.3 storeToRefs 与响应式边界
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-v-model-form
 
-- 练习：`vue2-core/stages/01-template/vue2-v-model-form`
+- 练习：`vue2-core/stages/01-template/05-vue2-v-model-form`
 - 知识卡：VUE2-1.5 v-model 与表单控件
 - 验收版本：1
 

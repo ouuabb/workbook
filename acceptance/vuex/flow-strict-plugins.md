@@ -1,6 +1,6 @@
 # 验收单：flow-strict-plugins
 
-- 练习：`vuex/stages/01-basics/flow-strict-plugins`
+- 练习：`vuex/stages/01-basics/02-flow-strict-plugins`
 - 知识卡：VUEX-1.2 Vuex 单向数据流、严格模式、开发环境与插件
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：v3-setup-this-undefined
 
-- 练习：`vue3-core/stages/01-setup/v3-setup-this-undefined`
+- 练习：`vue3-core/stages/01-setup/03-v3-setup-this-undefined`
 - 知识卡：VUE3-1.1.3 setup 里的 this 为什么是 undefined
 - 验收版本：2
 

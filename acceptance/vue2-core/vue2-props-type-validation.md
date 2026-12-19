@@ -1,6 +1,6 @@
 # 验收单：vue2-props-type-validation
 
-- 练习：`vue2-core/stages/04-components/vue2-props-type-validation`
+- 练习：`vue2-core/stages/04-components/23-vue2-props-type-validation`
 - 知识卡：VUE2-4.2 props 的声明、类型与校验
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：pinia-shared-state
 
-- 练习：`pinia/stages/01-basics/pinia-shared-state`
+- 练习：`pinia/stages/01-basics/01-pinia-shared-state`
 - 知识卡：PINIA-1.1 Pinia 是什么
 - 验收版本：1
 

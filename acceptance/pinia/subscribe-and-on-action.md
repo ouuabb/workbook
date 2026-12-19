@@ -1,6 +1,6 @@
 # 验收单：subscribe-and-on-action
 
-- 练习：`pinia/stages/05-state-events/subscribe-and-on-action`
+- 练习：`pinia/stages/05-state-events/11-subscribe-and-on-action`
 - 知识卡：PINIA-5.2 $subscribe 与 $onAction
 - 验收版本：1
 

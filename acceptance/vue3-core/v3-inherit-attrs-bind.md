@@ -1,6 +1,6 @@
 # 验收单：v3-inherit-attrs-bind
 
-- 练习：`vue3-core/stages/07-component-communication/v3-inherit-attrs-bind`
+- 练习：`vue3-core/stages/07-component-communication/62-v3-inherit-attrs-bind`
 - 知识卡：VUE3-7.3.5 inheritAttrs 与 v-bind="$attrs"
 - 验收版本：1
 

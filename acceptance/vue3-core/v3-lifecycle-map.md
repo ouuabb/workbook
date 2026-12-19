@@ -1,6 +1,6 @@
 # 验收单：v3-lifecycle-map
 
-- 练习：`vue3-core/stages/05-lifecycle/v3-lifecycle-map`
+- 练习：`vue3-core/stages/05-lifecycle/43-v3-lifecycle-map`
 - 知识卡：VUE3-5.1.5 组合式生命周期与选项式的对应
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：meta-scroll-404
 
-- 练习：`vue-router4/stages/05-meta-scroll/meta-scroll-404`
+- 练习：`vue-router4/stages/05-meta-scroll/11-meta-scroll-404`
 - 知识卡：ROUTER4-5.1 meta、scrollBehavior 与 404
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：vue2-dynamic-component-keep-alive
 
-- 练习：`vue2-core/stages/08-slots-dynamic/vue2-dynamic-component-keep-alive`
+- 练习：`vue2-core/stages/08-slots-dynamic/49-vue2-dynamic-component-keep-alive`
 - 知识卡：VUE2-8.4 动态组件与 keep-alive
 - 验收版本：1
 

@@ -1,6 +1,6 @@
 # 验收单：options-store-this-reset
 
-- 练习：`pinia/stages/03-options-store/options-store-this-reset`
+- 练习：`pinia/stages/03-options-store/06-options-store-this-reset`
 - 知识卡：PINIA-3.2 Options Store 的 this、state 重置与 action 互调
 - 验收版本：1
 

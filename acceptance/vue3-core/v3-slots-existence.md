@@ -1,6 +1,6 @@
 # 验收单：v3-slots-existence
 
-- 练习：`vue3-core/stages/08-slots/v3-slots-existence`
+- 练习：`vue3-core/stages/08-slots/71-v3-slots-existence`
 - 知识卡：VUE3-8.1.4 $slots 判断插槽是否存在
 - 验收版本：1
 

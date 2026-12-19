@@ -1,6 +1,6 @@
 # 验收单：v3-bind-and-on
 
-- 练习：`vue3-core/stages/10-template-and-sfc/v3-bind-and-on`
+- 练习：`vue3-core/stages/10-template-and-sfc/77-v3-bind-and-on`
 - 知识卡：VUE3-10.1.2 v-bind 与 v-on
 - 验收版本：1
 

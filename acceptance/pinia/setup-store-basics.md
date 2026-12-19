@@ -1,6 +1,6 @@
 # 验收单：setup-store-basics
 
-- 练习：`pinia/stages/02-setup-store/setup-store-basics`
+- 练习：`pinia/stages/02-setup-store/03-setup-store-basics`
 - 知识卡：PINIA-2.1 Setup Store 怎么写
 - 验收版本：1
 

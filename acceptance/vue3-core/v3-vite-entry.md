@@ -1,6 +1,6 @@
 # 验收单：v3-vite-entry
 
-- 练习：`vue3-core/stages/10-template-and-sfc/v3-vite-entry`
+- 练习：`vue3-core/stages/10-template-and-sfc/80-v3-vite-entry`
 - 知识卡：VUE3-10.2.3 Vite 项目入口
 - 验收版本：1
 

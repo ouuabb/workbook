@@ -1,6 +1,6 @@
 # 验收单：vue2-props-one-way-flow
 
-- 练习：`vue2-core/stages/04-components/vue2-props-one-way-flow`
+- 练习：`vue2-core/stages/04-components/22-vue2-props-one-way-flow`
 - 知识卡：VUE2-4.1 props 是什么与单向数据流
 - 验收版本：1
 

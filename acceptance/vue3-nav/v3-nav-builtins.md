@@ -1,6 +1,6 @@
 # 验收单：v3-nav-builtins
 
-- 练习：`vue3-nav/stages/11-builtin-components/v3-nav-builtins`
+- 练习：`vue3-nav/stages/11-builtin-components/19-v3-nav-builtins`
 - 知识卡：VUE3-11.1 内置组件：Teleport、Suspense、KeepAlive
 - 验收版本：1
 

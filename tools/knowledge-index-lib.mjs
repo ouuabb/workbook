@@ -49,7 +49,7 @@ export function getExerciseRelativeDir(entry) {
 }
 
 export function getKnowledgeIndexPath(repoRoot, entry) {
-  return path.join(repoRoot, 'tracks', entry.track, 'stages', entry.stage, entry.slug, KNOWLEDGE_INDEX_FILENAME)
+  return path.join(repoRoot, 'tracks', entry.track, 'stages', entry.stage, entry.dir || entry.slug, KNOWLEDGE_INDEX_FILENAME)
 }
 
 export function getKnowledgeIndexTitle(entry) {

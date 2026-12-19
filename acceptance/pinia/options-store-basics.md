@@ -1,6 +1,6 @@
 # 验收单：options-store-basics
 
-- 练习：`pinia/stages/03-options-store/options-store-basics`
+- 练习：`pinia/stages/03-options-store/05-options-store-basics`
 - 知识卡：PINIA-3.1 Options Store 怎么写
 - 验收版本：1
 

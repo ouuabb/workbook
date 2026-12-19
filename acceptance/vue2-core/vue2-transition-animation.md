@@ -1,6 +1,6 @@
 # 验收单：vue2-transition-animation
 
-- 练习：`vue2-core/stages/08-slots-dynamic/vue2-transition-animation`
+- 练习：`vue2-core/stages/08-slots-dynamic/50-vue2-transition-animation`
 - 知识卡：VUE2-8.5 过渡与动画
 - 验收版本：1
 

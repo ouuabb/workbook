@@ -1,6 +1,6 @@
 # 验收单：v3-event-name-case
 
-- 练习：`vue3-core/stages/07-component-communication/v3-event-name-case`
+- 练习：`vue3-core/stages/07-component-communication/57-v3-event-name-case`
 - 知识卡：VUE3-7.2.3 事件名与 v-on 的大小写
 - 验收版本：1
 

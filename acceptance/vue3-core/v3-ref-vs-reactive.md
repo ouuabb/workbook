@@ -1,6 +1,6 @@
 # 验收单：v3-ref-vs-reactive
 
-- 练习：`vue3-core/stages/02-reactivity/v3-ref-vs-reactive`
+- 练习：`vue3-core/stages/02-reactivity/19-v3-ref-vs-reactive`
 - 知识卡：VUE3-2.3.1 ref 与 reactive 怎么选
 - 验收版本：1
 

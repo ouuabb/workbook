@@ -1,6 +1,6 @@
 # 验收单：install-create-pinia
 
-- 练习：`pinia/stages/01-basics/install-create-pinia`
+- 练习：`pinia/stages/01-basics/02-install-create-pinia`
 - 知识卡：PINIA-1.2 安装创建与初始化
 - 验收版本：1
 

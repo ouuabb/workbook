@@ -1,6 +1,6 @@
 # 验收单：v3-template-ref-component
 
-- 练习：`vue3-core/stages/06-template-ref/v3-template-ref-component`
+- 练习：`vue3-core/stages/06-template-ref/47-v3-template-ref-component`
 - 知识卡：VUE3-6.1.3 模板 ref 获取组件实例
 - 验收版本：1
 

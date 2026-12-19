@@ -1,6 +1,6 @@
 # 验收单：v3-watch-deep
 
-- 练习：`vue3-core/stages/04-watch/v3-watch-deep`
+- 练习：`vue3-core/stages/04-watch/32-v3-watch-deep`
 - 知识卡：VUE3-4.1.5 watch 的 deep
 - 验收版本：1
 

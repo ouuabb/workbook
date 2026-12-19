@@ -1,6 +1,6 @@
 # 验收单：state-getters-actions-refs
 
-- 练习：`pinia/stages/04-state-getters-actions/state-getters-actions-refs`
+- 练习：`pinia/stages/04-state-getters-actions/07-state-getters-actions-refs`
 - 知识卡：PINIA-4.1 state、getters、actions 与 storeToRefs
 - 验收版本：1
 

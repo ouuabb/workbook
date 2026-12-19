@@ -1,6 +1,6 @@
 # 验收单：getters-and-helpers
 
-- 练习：`pinia/stages/04-state-getters-actions/getters-and-helpers`
+- 练习：`pinia/stages/04-state-getters-actions/08-getters-and-helpers`
 - 知识卡：PINIA-4.2 getters 与 helpers
 - 验收版本：1
 

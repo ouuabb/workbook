@@ -1,6 +1,6 @@
 # 验收单：vuex-store-basics
 
-- 练习：`vuex/stages/01-basics/vuex-store-basics`
+- 练习：`vuex/stages/01-basics/01-vuex-store-basics`
 - 知识卡：VUEX-1.1 Vuex 是什么
 - 验收版本：1
 

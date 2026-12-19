@@ -1,6 +1,6 @@
 # 验收单：v3-suspense
 
-- 练习：`vue3-core/stages/11-builtin-components/v3-suspense`
+- 练习：`vue3-core/stages/11-builtin-components/82-v3-suspense`
 - 知识卡：VUE3-11.1.2 Suspense 是什么
 - 验收版本：1
 

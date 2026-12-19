@@ -1,6 +1,6 @@
 # 验收单：mutations-actions
 
-- 练习：`vuex/stages/04-mutations-watch/mutations-actions`
+- 练习：`vuex/stages/04-mutations-watch/07-mutations-actions`
 - 知识卡：VUEX-4.1 mutations 与 actions
 - 验收版本：1
 
