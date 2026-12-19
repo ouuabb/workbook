@@ -3,5 +3,6 @@
 </script>
 
 <template>
+  <!-- TODO：实现后显示 异步内容已加载 -->
   <p>待实现</p>
 </template>

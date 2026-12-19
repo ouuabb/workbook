@@ -7,7 +7,7 @@
 ## 任务
 
 1. 在 `src/ListPanel.vue` 中定义 `items` prop，使用具名插槽 `header`、默认作用域插槽 `:items="items"` 与具名插槽 `footer`。
-2. 默认插槽为空时显示后备内容；`footer` 插槽在父级传入时显示。
+2. 默认插槽为空时显示后备内容“暂无内容”；`footer` 插槽在父级传入时显示，用 `v-if="$slots.footer"` 控制页脚区域。
 3. 在 `src/App.vue` 中传入自定义标题、用 `#default="{ items }"` 渲染列表、传入页脚按钮；标题与列表内容来自父组件。
 
 ## 自检

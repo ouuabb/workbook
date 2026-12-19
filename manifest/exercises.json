@@ -13,7 +13,7 @@
       "stage": "01-setup",
       "order": 1,
       "status": "active",
-      "cardHash": "sha256:100751b201d3ba1ea4ed091614ed7d7b06a56d5cf965346effdd84341d4791e4",
+      "cardHash": "sha256:62134a65d7b52ec2b858f353229fae6cbfb2f6ba53b0380c6aa41621476f2bcd",
       "syncedAt": "2026-12-19",
       "dir": "01-v3-nav-setup"
     },
@@ -78,7 +78,7 @@
       "stage": "01-setup",
       "order": 2,
       "status": "active",
-      "cardHash": "sha256:3cadcc1c33c81d2df6450f7fbfdb6b927dac08f231ce6e6e9e8f712c57abfe3d",
+      "cardHash": "sha256:fb8f8e1f928f27272114652756afb1e80a9d60fb4ed71492ff095920adf82c8e",
       "syncedAt": "2026-12-19",
       "dir": "02-v3-nav-script-setup"
     },
@@ -364,7 +364,7 @@
       "stage": "03-computed",
       "order": 6,
       "status": "active",
-      "cardHash": "sha256:70f01204612c3545a7ad85f636641a3ebddfe024ee596695e00d550701298303",
+      "cardHash": "sha256:0995179e0ae350317b6721c251f7d78185c62b3e43933bfd036dcb5f5cd68c24",
       "syncedAt": "2026-12-19",
       "dir": "06-v3-nav-computed"
     },
@@ -442,7 +442,7 @@
       "stage": "04-watch",
       "order": 7,
       "status": "active",
-      "cardHash": "sha256:f013ea0339325f028b0eec0518422ffd652f7fca996ee158f6a79db07c537ef0",
+      "cardHash": "sha256:15fb8fbf8a6d66fdfc7c6c485a5b6ae8df4d7662f61428c6e92a6ad9227946c6",
       "syncedAt": "2026-12-19",
       "dir": "07-v3-nav-watch"
     },
@@ -468,7 +468,7 @@
       "stage": "04-watch",
       "order": 29,
       "status": "active",
-      "cardHash": "sha256:56ba30170d3b08e3d93b8aa25641967f93b4ffe1f85c346bae7dd18a1a66b4c7",
+      "cardHash": "sha256:6eea320ccfb5f05d4e9687fcbd0648fd745dcc54ba668325d1e462d4583dc9c9",
       "syncedAt": "2026-12-19",
       "dir": "29-v3-watch-sources"
     },
@@ -559,7 +559,7 @@
       "stage": "04-watch",
       "order": 8,
       "status": "active",
-      "cardHash": "sha256:b93fddc1671f40f18472a3641d467f4d9d6aa3905edc6014b156375ba3cab34a",
+      "cardHash": "sha256:fe5e64909e8ae0e29b4ef373f3ae0295c7ad38701c067edaab6c7fecdcf9d691",
       "syncedAt": "2026-12-19",
       "dir": "08-v3-nav-watcheffect"
     },
@@ -910,7 +910,7 @@
       "stage": "07-component-communication",
       "order": 13,
       "status": "active",
-      "cardHash": "sha256:4f15a86402f00598d7bbeb7933b20109dbf83cd0dea035169fcb0a9d59a7b19c",
+      "cardHash": "sha256:b38439c0520947916500b1d28d230f7159915290a620e7e81f0425261f3f554f",
       "syncedAt": "2026-12-19",
       "dir": "13-v3-nav-v-model-attrs"
     },
@@ -1287,7 +1287,7 @@
       "stage": "11-builtin-components",
       "order": 19,
       "status": "active",
-      "cardHash": "sha256:fd74f87d1748a5dbe9e7dd8864f74a09506075b39751beced01f14976ef1933e",
+      "cardHash": "sha256:ff9086452232143a720ef3fea90926bf85881a93de651c93f49f6fa1c0fca0a5",
       "syncedAt": "2026-12-19",
       "dir": "19-v3-nav-builtins"
     },

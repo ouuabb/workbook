@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const count = ref(0)
 function add() {
-  count.value += 1
+  // TODO：让 count 加一
 }
 </script>
 
@@ -12,11 +12,11 @@ function add() {
     <section class="panel">
       <p class="eyebrow">VUE3-10.1 · 模板语法</p>
       <h1>模板语法：插值、v-bind 与 v-on</h1>
-      <p :class="{ even: count % 2 === 0 }" :style="{ color: count % 2 === 0 ? 'green' : 'orange' }">
-        计数：{{ count }}，两倍：{{ count * 2 }}
-      </p>
+      <!-- TODO：给下面这个 p 绑定 :class 与 :style，并在插值中显示 count 与 count * 2 -->
+      <p>计数：待实现</p>
       <button type="button" @click="add">加一</button>
-      <a href="#" @click.prevent="count = 0">重置链接</a>
+      <!-- TODO：用 @click.prevent 阻止链接跳转并把 count 重置为 0 -->
+      <a href="#">重置链接</a>
     </section>
   </main>
 </template>

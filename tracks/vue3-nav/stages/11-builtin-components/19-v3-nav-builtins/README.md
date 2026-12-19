@@ -6,9 +6,9 @@
 
 ## 任务
 
-1. 在 `src/App.vue` 中用 `showModal` 控制弹窗，把弹窗内容放进 `<Teleport to="body">`，弹窗元素带 `modal` 类。
-2. 实现两个标签页 `TabA` 与 `TabB`（各含一个输入框），用 `<KeepAlive>` 包住 `<component :is="current" />`；切换标签后返回时输入内容保留。
-3. 用 `defineAsyncComponent` 加载 `AsyncPanel.vue`（在 `onMounted` 前导出异步 setup），并用 `<Suspense>` 包裹，`#fallback` 显示“加载中…”。
+1. 在 `src/App.vue` 中用 `showModal` 控制弹窗，把弹窗内容放进 `<Teleport to="body">`，弹窗元素保留 `modal` 类。
+2. `TabA`、`TabB` 已提供（各含一个输入框）；用 `<KeepAlive>` 包住 `<component :is="current" />`，切换标签后返回时输入内容保留。
+3. 用 `defineAsyncComponent` 加载 `AsyncPanel.vue`，在 `AsyncPanel.vue` 顶层用 `await` 模拟异步，并用 `<Suspense>` 包裹，`#fallback` 显示“加载中…”。
 
 ## 自检
 

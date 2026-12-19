@@ -6,14 +6,15 @@
 
 ## 任务
 
-1. 新建 `src/composables/useCounter.js`，导出 `useCounter(initial = 0)`，返回 `count`、`increment`、`reset`、`double`。
+1. 补全 `src/composables/useCounter.js`，导出 `useCounter(initial = 0)`，返回 `count`、`increment`、`reset`、`double`；其中 `double` 用 `computed` 从 `count` 派生。
 2. 在 `src/App.vue` 中调用两次 `useCounter`（初始值分别为 0 和 10），分别显示两个计数与各自的两倍值。
 3. 两组按钮独立操作各自的计数器，互不干扰。
 
 ## 自检
 
-- 左侧计数 0、右侧 10；点击左侧“加一”后左侧变 1，右侧保持 10。
-- 点击右侧“重置”后右侧恢复 10。
+- 初始左侧计数 0、两倍 0；右侧计数 10、两倍 20。
+- 点击左侧“加一”后左侧计数变 1、两倍变 2，右侧保持 10、两倍 20。
+- 点击右侧“重置”后右侧恢复 10、两倍 20。
 
 ## 理解题
 

@@ -7,7 +7,7 @@
 ## 任务
 
 1. 在 `src/App.vue` 中用 `ref` 声明 `theme`，用 `provide` 提供 `theme` 与 `toggleTheme`。
-2. 创建 `Grandchild` 插槽展示并注入 `theme`，点击按钮调用 `toggleTheme`。
+2. 在 `Grandchild` 组件中注入 `theme` 并展示，点击按钮调用 `toggleTheme`。
 3. 页面显示当前主题；点击按钮在 `light` 与 `dark` 之间切换。
 
 ## 自检

@@ -7,8 +7,8 @@
 ## 任务
 
 1. 在 `src/App.vue` 中，用 `show = ref(true)` 控制子组件 `Child` 的显示。
-2. 在 `Child` 中注册 `onMounted`、`onUpdated`、`onUnmounted`，把对应记录推入父组件传入的 `logs` 数组。
-3. 点击“切换子组件”显示或隐藏 Child；Child 接受 `label` prop，点击 Child 内按钮把 `label` 改为新值以触发更新。
+2. 在 `Child` 中注册 `onMounted`、`onUpdated`、`onUnmounted`，通过 `emit('log', ...)` 把对应记录交给父组件，由父组件的 `@log` 处理函数推入 `logs` 数组。
+3. 点击“切换子组件”显示或隐藏 Child；Child 接受 `label` prop，点击 Child 内按钮在 `A` 与 `B` 之间切换，并通过 `update:label` 事件通知父组件修改 `label`，以此触发更新。
 
 ## 自检
 

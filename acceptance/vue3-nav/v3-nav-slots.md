@@ -8,7 +8,7 @@
 
 - [B1] 页面显示自定义标题 `自定义标题` 与三条列表项。
 - [B2] 页面显示页脚按钮 `关闭`。
-- [C1] ListPanel 使用 `<slot name="header">`、带 `:items="items"` 的默认插槽与 `<slot name="footer">`；App 用 `#default="{ items }"` 接收作用域数据。
+- [C1] ListPanel 使用 `<slot name="header">`、带 `:items="items"` 且含后备内容“暂无内容”的默认插槽，以及用 `v-if="$slots.footer"` 控制的 `<slot name="footer">`；App 用 `#default="{ items }"` 接收作用域数据。
 
 ## 理解题
 

@@ -6,10 +6,10 @@
 
 ## 必过项
 
-- [B1] 点击“打开弹窗”后 `document.body` 下存在 `.modal`，点击“关闭弹窗”后移除。
+- [B1] 点击“打开弹窗”后 `document.body` 下存在 `.modal` 且不在 `#app` 内，点击“关闭弹窗”后移除。
 - [B2] 在 TabA 输入 `abc` 后切到 TabB 再切回 TabA，输入框值为 `abc`。
 - [B3] 页面首次显示 `加载中…`，随后显示 `异步内容已加载`。
-- [C1] 使用 `<Teleport to="body">`、`<KeepAlive>` 与 `<Suspense>`，异步组件用 `defineAsyncComponent` 定义。
+- [C1] 使用 `<Teleport to="body">`、`<KeepAlive>` 与 `<Suspense>`，异步组件用 `defineAsyncComponent` 定义，`AsyncPanel.vue` 使用顶层 `await`。
 
 ## 理解题
 

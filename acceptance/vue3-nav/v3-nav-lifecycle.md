@@ -7,9 +7,10 @@
 ## 必过项
 
 - [B1] 初始日志包含 `mounted`。
-- [B2] 点击 Child 的更新按钮后日志追加 `updated`。
+- [B2] 点击 Child 的更新按钮后 `label` 从 `A` 变为 `B`，日志追加 `updated`。
 - [B3] 点击“切换子组件”隐藏后日志追加 `unmounted`；再次显示后追加 `mounted`。
 - [C1] 在 Child 中使用 `onMounted`、`onUpdated`、`onUnmounted` 三个钩子。
+- [C2] Child 通过 props 接收 `label`，通过 `emit('log', ...)` 与 `emit('update:label', ...)` 通知父组件。
 
 ## 理解题
 
