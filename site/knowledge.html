@@ -542,18 +542,19 @@
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/4b6d8cad-3027-4ad1-b62a-847e472e5f1b"><span class="knowledge-number">VUE3-4.1.8</span> watch 的 stop 与自动停止</a></h3>
           <ul class="knowledge-points">
-            <li>watch 返回一个停止函数；在 <code>setup</code>、<code>&lt;script setup&gt;</code> 顶层创建的 watcher 绑定当前组件实例，组件卸载时框架自动调用停止函数。</li>
-            <li>需要提前停止时调用 <code>stop()</code>；停止不可逆，watcher 被移出依赖列表，恢复监听需要重新 <code>watch</code> 一次。</li>
+            <li><code>watch</code> 返回停止句柄（Vue 3.5 类型名为 <code>WatchHandle</code>）：可直接调用停止，也可用 <code>.stop()</code>、<code>.pause()</code>、<code>.resume()</code>；<code>watchEffect</code> 返回同样的句柄。</li>
+            <li>在 <code>setup</code>、<code>&lt;script setup&gt;</code> 顶层创建的 watcher 绑定当前组件实例，组件卸载时框架自动调用停止句柄；在异步回调、<code>setTimeout</code>、事件处理器里创建的 watcher 由调用方保存句柄并在 <code>onUnmounted</code> 中停止。</li>
+            <li>需要提前停止时调用句柄；停止不可逆，watcher 被移出依赖列表，恢复监听需要重新 <code>watch</code> 一次。</li>
             <li>常见用法是先停、再程序性写入、最后重建，例如保存草稿时先停掉脏检查 watcher 再灌回 store 数据。</li>
-            <li>在异步回调、<code>setTimeout</code>、事件处理器里创建的 watcher 独立于组件作用域，由调用方保存 stop 并在 <code>onUnmounted</code> 里调用。</li>
-            <li><code>watchEffect</code> 同样返回停止函数；<code>effectScope</code> 中的一组 watcher 通过一次 <code>scope.stop()</code> 全部停止。</li>
+            <li><code>pause()</code> 暂时挂起触发并保留依赖，暂停期间源变化先挂起；<code>resume()</code> 恢复时若有待处理变化就补跑一次，没有变化则继续等待。</li>
+            <li><code>effectScope</code> 中的一组 watcher 通过一次 <code>scope.stop()</code> 全部停止。</li>
           </ul>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/2646d34f-814e-41a1-bd5e-4fed2b8e6669"><span class="knowledge-number">VUE3-4.2.1</span> watchEffect 是什么</a></h3>
           <ul class="knowledge-points">
             <li><code>watchEffect(fn)</code> 注册时立刻执行一次，在执行过程中自动收集读到的每个响应式数据作为依赖；任一依赖变化，整个函数重新执行。</li>
-            <li>调用处只传入一个函数，依赖由执行时的读取决定；它只关心「现在是什么」，适合副作用跟着一组状态走，例如同步主题到 <code>&lt;html&gt;</code>、写 localStorage、写地址栏。</li>
+            <li>调用处只传入一个函数，依赖由执行时的读取决定；回调按需接收 <code>onCleanup</code> 参数注册清理，只关心「现在是什么」，适合副作用跟着一组状态走，例如同步主题到 <code>&lt;html&gt;</code>、写 localStorage、写地址栏。</li>
             <li>watchEffect 注册即执行发生在 setup 阶段，此时模板尚未挂载、模板 ref 是 <code>null</code>；读取 DOM 或比较新旧值交给 watch。</li>
             <li>computed 返回一个值、保持纯函数并缓存结果；watchEffect 通过每次重跑回调执行副作用。</li>
           </ul>
@@ -563,9 +564,10 @@
           <ul class="knowledge-points">
             <li>watch 显式指定监听源；watchEffect 靠回调执行时读到的响应式数据自动收集依赖。</li>
             <li>watchEffect 注册即执行一次；watch 默认惰性，源变化后才执行，首次执行需要 <code>immediate: true</code>。</li>
-            <li>watch 回调拿到 new 与 old；watchEffect 的回调围绕当前状态；watch 的源固定，watchEffect 每轮执行时重新收集依赖，条件分支没读到的字段依赖会被清掉。</li>
+            <li>watch 回调收到 new 与 old；watchEffect 回调按需收到 <code>onCleanup</code>，围绕当前状态执行；watch 的源固定，watchEffect 每轮执行时重新收集依赖，条件分支没读到的字段依赖会被清掉。</li>
             <li>需要稳定触发条件、防抖、去重或比较新旧值时用 watch；需要一组状态任意变化都同步一次时用 watchEffect。</li>
             <li>watchEffect 每次重跑整个函数，依赖越深开销越大；watch 只在源变化时执行回调。</li>
+            <li>直接监听 <code>reactive</code> 对象时默认深层监听；<code>ref</code> 包着的对象内部字段变化需要显式 <code>deep: true</code>，能写成 getter 时优先精确监听字段。</li>
           </ul>
         </article>
         <article class="knowledge-item">

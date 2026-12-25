@@ -9,8 +9,9 @@ export default {
     const runs = ref(0)
     let stopWatch = null
 
-    // TODO: 补全 startWatch / stopWatch / restartWatch。
-    // startWatch 里 watch count，回调更新 log 与 runs，并把返回值保存到 stopWatch。
+    // TODO: 补全 startWatch / stopIt / restart / pauseWatch / resumeWatch。
+    // startWatch 里 watch count，回调更新 log 与 runs，并把返回的停止句柄保存到 stopWatch；
+    // pauseWatch 与 resumeWatch 分别调用它的 pause() 与 resume()。
 
     function startWatch() {
       // TODO
@@ -24,7 +25,15 @@ export default {
       // TODO
     }
 
-    return { count, log, runs, startWatch, stopIt, restart }
+    function pauseWatch() {
+      // TODO
+    }
+
+    function resumeWatch() {
+      // TODO
+    }
+
+    return { count, log, runs, startWatch, stopIt, restart, pauseWatch, resumeWatch }
   },
 }
 </script>
@@ -38,6 +47,8 @@ export default {
       <div class="controls">
         <button @click="count += 1">count + 1</button>
         <button @click="startWatch">开始监听</button>
+        <button @click="pauseWatch">暂停监听</button>
+        <button @click="resumeWatch">恢复监听</button>
         <button @click="stopIt">停止监听</button>
         <button @click="restart">重建</button>
       </div>

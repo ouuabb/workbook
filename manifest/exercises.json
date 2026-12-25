@@ -546,8 +546,8 @@
       "stage": "04-watch",
       "order": 35,
       "status": "active",
-      "cardHash": "sha256:db0b73e91b5b8a4e1085866ce2f8a0d03630f07c0748659a3b9864030b0451e4",
-      "syncedAt": "2026-12-19",
+      "cardHash": "sha256:9c726b6813f604f400aa6b1762ca0f308508c11fcba428a0016d2215ae3dd45b",
+      "syncedAt": "2026-12-25",
       "dir": "35-v3-watch-stop"
     },
     {
@@ -572,8 +572,8 @@
       "stage": "04-watch",
       "order": 36,
       "status": "active",
-      "cardHash": "sha256:b7cf40330a96cb7c6d22ef3d233c7dfa2f5e0be9d8f933833f8254ba10e10d26",
-      "syncedAt": "2026-12-19",
+      "cardHash": "sha256:2ef9f954037ef70b0f8040b29900f520852bf12c10734ab6c17fd4a40154077e",
+      "syncedAt": "2026-12-25",
       "dir": "36-v3-watcheffect-basics"
     },
     {
@@ -585,8 +585,8 @@
       "stage": "04-watch",
       "order": 37,
       "status": "active",
-      "cardHash": "sha256:6f1b9f733b8f190ca5a6d2c833103090744a43b0447a360643e9a819b6ab058a",
-      "syncedAt": "2026-12-19",
+      "cardHash": "sha256:137d9a2dda533a35732bd8e112b1020c7fb804a8d6b837bd9a006b10ef693755",
+      "syncedAt": "2026-12-25",
       "dir": "37-v3-watcheffect-vs-watch"
     },
     {
