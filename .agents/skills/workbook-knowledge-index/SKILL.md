@@ -11,6 +11,8 @@ description: 为 Workbook 单点练习新增或更新“知识索引.md”：从
 
 知识索引既不是题目，也不是验收单，也不是知识卡按栏目的压缩版。README 的理解题继续保留；知识索引是另一份知识内容。
 
+背诵卡线（`vue3-recitation`）是例外：它的 `知识索引.md` 直接保存线上背诵卡的完整正文，不做提炼改写；下方“3～6 条、每条不超过 240 个字符”的要点规则只适用于其余线。
+
 ## 唯一事实来源
 
 1. 在 `manifest/exercises.json` 找到 active 练习，记录 `cardNumber`、`cardTitle`、`cardRid`、`track`、`stage`、`slug`。

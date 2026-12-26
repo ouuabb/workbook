@@ -75,6 +75,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 ## 知识索引
 
 - 每个 active 练习目录有一份 `知识索引.md`，保留从线上知识卡“概念”部分提炼的核心结论，并纳入其他部分中属于主干的关键机制、区别和边界；全部用正向结论句表达，通常 3～6 条，按卡片复杂度决定。
+- `vue3-recitation` 背诵卡线例外：它的 `知识索引.md` 直接保留线上背诵卡正文，不做提炼改写，改卡后按卡片当前正文整体同步。
 - 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按九条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
 - 规范在 [.agents/skills/workbook-knowledge-index/SKILL.md](.agents/skills/workbook-knowledge-index/SKILL.md)；新增或修改练习时先按它写。
 - 检查：`npm run check:knowledge`；生成页面：`npm run build:knowledge`；整站构建会顺带生成页面。

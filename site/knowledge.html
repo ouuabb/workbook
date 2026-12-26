@@ -15,7 +15,7 @@
     </div>
 
     <h1>知识点索引</h1>
-    <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
+    <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：常规线从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界；背诵卡线直接保留线上背诵卡正文，方便背诵和复习。</p>
 
     <nav class="knowledge-toc" aria-label="九条线">
         <a href="#vue3-nav">Vue 3 导航卡 <span class="knowledge-toc-count">19</span></a>
@@ -1044,242 +1044,233 @@
         </div>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/71acf750-682c-42c9-b7cb-9827fb308744"><span class="knowledge-number">VUE3R-0.1</span> 副作用</a></h3>
-          <ul class="knowledge-points">
-            <li>副作用是函数运行时对函数外部造成的影响，比如修改外部变量、改 DOM、写 localStorage、发请求、启动定时器。</li>
-            <li>只算出返回值、不影响外部的函数是纯函数。</li>
-            <li>Vue 中 computed 负责纯计算，watch 和 watchEffect 负责在响应式数据变化后执行副作用。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>副作用是指函数运行时对函数外部造成的影响。比如修改外部变量、改 DOM、写 localStorage、发请求、启动定时器。只算出返回值、不影响外部的函数叫纯函数。</p>
+          <p>Vue 中，computed 负责纯计算；watch 和 watchEffect 负责在响应式数据变化后执行副作用。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/191b3291-e549-4312-a187-3ccba4c749c6"><span class="knowledge-number">VUE3R-1.1</span> setup 已校对</a></h3>
-          <ul class="knowledge-points">
-            <li>setup 是组合式 API 的入口，用于声明响应式状态、计算属性、监听器和生命周期钩子，并返回模板需要的成员。</li>
-            <li>setup 接收 props 和 context 两个参数；context 包含 attrs（透传属性集合）、slots（父组件传入的插槽集合）、emit（触发自定义事件）和 expose（暴露组件成员）。</li>
-            <li>Vue 初始化组件时先解析 props 和 context，再同步调用 setup；此时组件实例还没建立、模板还没挂载，需要 DOM 的逻辑放到 onMounted。</li>
-            <li>Vue 把 setup 当普通函数直接调用；严格模式下 this 是 undefined；setup 每个组件实例只执行一次，KeepAlive 缓存后再次激活也不会重跑。</li>
-            <li>setup 返回的对象提供给模板使用；返回的 ref 在模板里自动解包，脚本里仍要写 .value。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>setup 是组合式 API 的入口，用于声明响应式状态、计算属性、监听器和生命周期钩子，并返回模板需要的成员。</p>
+          <p>setup 接收 props 和上下文对象（context）两个参数，context 包含 attrs、slots、emit、expose。attrs 收集透传属性，slots 提供父组件传入的插槽集合，emit 触发自定义事件，expose 暴露组件成员。</p>
+          <p>Vue 在初始化组件时，先解析 props 和 context，再同步调用 setup；此时组件实例还没建立，模板还没挂载。需要 DOM 的逻辑放到 onMounted。Vue 调用 setup 时是把它当普通函数直接调用，不是通过组件实例调用；严格模式下普通函数直接调用时没有绑定 this，所以 setup 里的 this 是 undefined。setup 每个组件实例只执行一次，被 KeepAlive 缓存后再次激活也不会重跑。</p>
+          <p>setup 返回的对象会提供给模板使用；返回的 ref 在模板里自动解包，脚本里仍要写 .value。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c66e5614-3748-40ad-8500-69ab17b9d5d3"><span class="knowledge-number">VUE3R-1.2</span> script setup</a></h3>
-          <ul class="knowledge-points">
-            <li>script setup 是 setup 函数的语法糖，所有代码都会编译进 setup 函数；顶层声明的变量、函数和导入的组件直接暴露给模板，省去 return 和注册 components。</li>
-            <li>defineProps、defineEmits、defineExpose、defineOptions、defineModel 是编译宏，可以直接在顶层调用，无需 import。</li>
-            <li>script setup 每个组件实例执行一次，一个组件最多一个，可以与普通 script 共存，普通 script 用来写 ES 模块导出（export const、export function、export default，其中 export default 导出的对象作为组件选项）。</li>
-            <li>script setup 与普通 setup() 能力相同，只是写法不同；script setup 省去 return，顶层 await 会变成异步 setup，需要 Suspense；组件默认封闭，父组件通过模板 ref 只能访问 defineExpose 暴露的成员。</li>
-            <li>script setup 的组件名默认由文件名推断，index.vue 会取目录名或退化成 Index；Vue 3.3 起用 defineOptions 声明任意组件选项，name 最常用，覆盖推断名，供 DevTools、递归自引用和 KeepAlive 过滤使用。</li>
-            <li>Vue 3.3 前可以在普通 script 的 export default 中声明组件选项。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>script setup 是 setup 函数的语法糖，script setup 的所有代码都会编译进 setup 函数；其中，顶层代码（直接写在 script setup 最外层、组件初始化时直接执行的代码）里声明的变量、函数和导入的组件会直接暴露给模板去使用，不需要写 return 或注册 components。</p>
+          <p>defineProps（声明 props）、defineEmits（声明自定义事件）、defineExpose（暴露组件成员）、defineOptions（声明组件选项）、defineModel（声明 v-model 双向绑定）是编译宏，可以直接在顶层调用，不需要 import。</p>
+          <p>script setup 每个组件实例执行一次，一个组件最多一个，可以与普通 script 共存，用来写 ES 模块导出（export const、export function、export default，其中 export default 导出的对象作为组件选项）。</p>
+          <p>script setup 与普通 setup() 能力相同，只是写法不同：script setup 不需要 return，顶层 await 会变成异步 setup，需要 Suspense；组件默认封闭，父组件通过模板 ref 只能访问 defineExpose 暴露的成员。</p>
+          <p>script setup 的组件名默认由文件名推断，index.vue 会取目录名或退化成 Index；Vue 3.3 起用 defineOptions 声明任意组件选项，name 最常用，覆盖推断名，供 DevTools、递归自引用和 KeepAlive 过滤使用；Vue 3.3 前可在普通 script 的 export default 中声明。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/8d627f2e-6539-4047-b3b4-203032fbeb2e"><span class="knowledge-number">VUE3R-2.1</span> ref</a></h3>
-          <ul class="knowledge-points">
-            <li>ref 返回带 .value 属性的 ref 对象，.value 通过 getter/setter 读写；读取 .value 时收集依赖，写入 .value 时触发更新。</li>
-            <li>脚本里读写 ref 一律使用 .value；模板只解包顶层 ref，ref 放在数组、普通对象嵌套或 reactive 数组的元素里仍要写 .value，reactive 对象属性上的 ref 会自动解包。</li>
-            <li>触发更新是通知并调度，DOM 随后更新；模板渲染、computed、watch 的 getter、watchEffect 的 getter 中读取会收集依赖，普通事件回调中的读取发生在依赖收集之外。</li>
-            <li>ref 用于基本类型；基本类型本身没有可被监听读写的属性，所以 ref 返回对象把值存在 .value 中，通过 getter/setter 接管读写。</li>
-            <li>ref 也可以保存对象、数组；这时 .value 保存经过 reactive 处理的代理对象，与原对象共享底层数据，toRaw 可以取回原始对象；修改 .value 的内部属性或整体替换 .value 都会触发更新；原对象本身保持非响应式，直接修改原对象不会触发更新。</li>
-            <li>从 reactive 对象解构 ref 属性会得到当前值快照；原 ref 变量在脚本里仍用 .value 读写。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>ref 是用来声明响应式状态的函数，返回一个带 .value 属性的 ref 对象。.value 通过 getter/setter 读写：读取 .value 时收集依赖，写入 .value 时触发更新。脚本里读写 ref 一律使用 .value，模板顶层的 ref 会自动解包。</p>
+          <blockquote><p>读取 .value 时收集依赖，意思是组件渲染、computed、watchEffect 或 watch 的 getter 在执行时读到这个 .value，Vue 就记下这段逻辑依赖它；在普通事件回调里读取不会收集依赖。写入 .value 时触发更新，意思是给 .value 赋新值后，Vue 通知依赖它的逻辑重新执行，比如组件重新渲染、computed 重新计算、watch 执行回调；触发更新是通知并调度，不是立刻同步修改 DOM。比如模板渲染 count 时读了 count.value，渲染逻辑就登记为 count 的依赖；之后执行 count.value = 1，渲染逻辑就被通知重新执行。</p></blockquote>
+          <p>ref 用于基本类型数据。基本类型本身不是对象，没有可被监听读写的属性，所以 ref 返回一个对象，把值存在对象的 .value 属性里，并通过 .value 的 getter/setter 接管读写。ref 也可以用于对象、数组等引用类型数据；这时 .value 保存的是经过 reactive 处理的代理对象，和直接用 reactive 声明的代理对象一致：不复制原对象，与原对象共享底层数据，修改内部属性或整体替换 .value 都会触发更新，原对象本身保持非响应式；toRaw 可以取回原始对象。</p>
+          <p>模板只解包顶层绑定；ref 放在数组、普通对象嵌套或 reactive 数组的元素里仍要写 .value。reactive 对象的属性上的 ref 会自动解包（例如 state = reactive({ count: ref(0) }) 后，state.count 直接得到 0，不用写 .value；写 state.count = 1 也会更新到对应的 ref 上）。从 reactive 对象解构 ref 属性得到的是当前值快照，不会随后续更新而变化；原来保存的 ref 变量在脚本里仍要写 .value。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/dd2e4143-58b5-481c-a4a4-21434553fecd"><span class="knowledge-number">VUE3R-2.2</span> reactive</a></h3>
-          <ul class="knowledge-points">
-            <li>reactive 用于声明引用类型（Object、Array、Map、Set、WeakMap、WeakSet）的响应式状态，返回 Proxy 代理对象；只有通过代理对象读写属性时才收集、触发依赖，直接读写原对象不会收集或触发依赖。</li>
-            <li>代理对象不复制原对象，通过代理读写属性时实际读写的是原对象上的属性；传入基本类型会原样返回并给出警告；默认深层代理，嵌套对象在访问时再包一层代理，代理对象越多内存开销越大。</li>
-            <li>reactive 对象解构会失去响应式，因为解构拿到当前值快照；用 toRefs 把每个属性转成指向原属性的 ref 再解构，读写仍指向原对象。</li>
-            <li>Proxy 代理的是对象属性的读写；把保存代理的变量整体赋成新的 reactive 对象时，普通变量赋值不被追踪，已登记依赖仍在旧代理上，其他响应式变化引起重渲染后才读取新对象。</li>
-            <li>需要整体替换并触发更新时，用 ref 保存对象；逐属性修改时在原对象上用 Object.assign。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>reactive 是用于声明引用类型（Object、Array、Map、Set、WeakMap、WeakSet）响应式状态的函数，返回一个 Proxy 代理对象；只有通过这个代理对象读写属性时，才收集、触发依赖，直接读写原对象不会。代理对象不复制原对象，通过代理对象读写属性时，实际读写的是原对象上的属性。</p>
+          <p>reactive 的代理目标包括 Object、Array、Map、Set、WeakMap、WeakSet；传入基本类型会原样返回并给出警告；它默认是深层代理，嵌套对象在访问时再包一层代理，所以内部字段变化也能触发更新；代理对象越多，内存开销越大。</p>
+          <p>reactive 对象解构会失去响应式，因为解构拿到的是当前值快照；如果要在解构后保留响应式，可以用 toRefs 把 reactive 对象转成一个普通对象（每个属性都是指向原对象对应属性的 ref），再解构这个普通对象；这些 ref 的读写仍指向原对象，解构后响应式仍然保留。</p>
+          <p>reactive 返回的代理不能整体替换成另一个 reactive 对象（把原来保存代理的变量重新赋值成新的 reactive 对象）：赋值后变量确实指向新对象，但这次普通变量赋值不会被 Vue 响应式系统追踪，不会触发重新渲染，已登记的依赖仍在旧代理对象上。等之后其他响应式数据变化导致组件重新渲染时，模板会重新读取变量，这时才会读到新对象；需要整体替换并触发更新时，用 ref 保存这个对象（const state = ref({ ... })，脚本里读写 state.value，模板顶层写 state 会自动解包；替换时写 state.value = 新对象），或在原对象上用 Object.assign 修改属性。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/62f1b976-86fb-436e-ae85-01675e83ab7e"><span class="knowledge-number">VUE3R-2.3</span> ref 与 reactive</a></h3>
-          <ul class="knowledge-points">
-            <li>ref 可以保存任意值，脚本里用 .value 读写；reactive 用于声明引用类型响应式状态，直接读写属性。</li>
-            <li>整体替换对象时用 ref，例如请求返回对象后整体赋值，需要替换整个对象时重新创建 reactive 代理；直接修改对象属性时用 reactive。</li>
-            <li>toRef(obj, &#39;key&#39;) 返回一个 ref，.value 直接读写 obj 上的 key 属性，不复制值；obj 是 reactive 对象时读取收集依赖、写入触发更新，obj 是普通对象时 ref 仍与 obj 属性保持同步，读写停留在普通数据层面，依赖追踪与更新派发只在响应式源上发生。</li>
-            <li>toRefs(obj) 返回一个普通对象，把源对象每个属性包成 ref，常用于组合式函数返回多个状态；源对象整体替换后，已有 ref 仍指向旧对象；源是普通对象时，toRefs 包出的 ref 停留在普通数据层面，依赖追踪与更新派发只在响应式源上发生。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>ref 与 reactive 都是声明响应式状态的函数：ref 可以保存任意值，脚本里用 .value 读写；reactive 用于声明引用类型（Object、Array、Map、Set、WeakMap、WeakSet）响应式状态，直接读写属性。</p>
+          <p>reactive 返回的代理不能整体替换，适合直接读写对象属性、通过修改属性更新数据；整体替换时用 ref，比如请求返回对象后整体赋值（user.value = await getUser()）。</p>
+          <p>toRef(obj, &#39;key&#39;) 返回一个 ref，它的 .value 直接读写 obj 上的 key 属性，不复制值。obj 是 reactive 对象时，ref 和源属性保持同步，读写会收集依赖、触发更新；obj 是普通对象时，ref 仍和 obj 上的属性保持同步（改 count.value 会改到 obj.count），但读写不会收集依赖、不会触发更新。</p>
+          <p>toRefs(obj) 返回一个普通对象，把源对象的每个属性都这样包成 ref，常用于组合式函数返回多个状态；源对象整体替换后，之前得到的 toRef 和 toRefs 仍指向旧对象；源是普通对象时，这些 ref 同样不会触发更新。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f2e3416f-d2cb-4d9f-85d2-4a194802b4c5"><span class="knowledge-number">VUE3R-3.1</span> computed</a></h3>
-          <ul class="knowledge-points">
-            <li>computed 根据响应式数据算出一个值并返回 ref，首次读取时计算并缓存结果。</li>
-            <li>依赖不变时重复读取直接复用缓存，依赖变化后下次读取才重新计算，缓存不按时间过期。</li>
-            <li>computed 适合无参数纯派生，需要传参或事件触发时用 method，每次调用都执行。</li>
-            <li>computed 读取时立即执行并同步返回，计算函数写成异步可能导致结果不可靠。</li>
-            <li>依赖是本次计算实际读到的数据，条件分支没走到的字段不算依赖。</li>
-            <li>computed 默认只读，传 get 和 set 后可写，set 把值写回真正的响应式数据。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>computed 是计算属性，根据响应式数据算出一个值，返回一个 ref；首次读取时计算并缓存结果，依赖不变时重复读取复用缓存，依赖变化后下次读取重新计算。</p>
+          <p>computed 有两种写法：传回调 computed(() =&gt; 算出来的值)，回调就是 get，返回只读 ref；传配置对象 computed({ get() { return 算出来的值 }, set(value) { 把 value 写回源状态 } })，get 返回算出来的值，set 接收写入的新值并把它写回真正的那份响应式数据，否则界面会在下一次计算时回到旧值。</p>
+          <p>computed 适合没有参数、结果只依赖响应式状态的计算；需要传参或由事件触发时用 method，method 每次调用都执行。computed 在被读取时立即执行回调并同步返回结果，异步可能导致计算结果不准确。</p>
+          <p>computed 的依赖是本次执行实际读到的响应式数据，条件分支没走到的字段不算依赖；缓存是否失效看依赖是否变化，不按时间过期。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/928e49ee-370a-4059-a1bc-87bdff07c6d1"><span class="knowledge-number">VUE3R-4.1</span> watch</a></h3>
-          <ul class="knowledge-points">
-            <li>watch 是侦听器，用于在响应式数据变化后执行副作用；source 可写 ref、reactive 对象、getter 函数或由它们组成的数组，默认惰性，immediate: true 才在建立时执行一次。</li>
-            <li>getter 只追踪函数里实际读到的响应式数据，返回值变化才触发；getter 返回数组时默认只比较引用，内容变化要 deep: true 或直接返回具体元素；数组源任意一项变化都会触发。</li>
-            <li>直接监听 reactive 对象默认深层监听；监听 ref 里包着的对象时，内部字段变化要写 deep: true；getter 能精确指定字段，优先于 deep 监听整个对象。</li>
-            <li>回调收到 (newValue, oldValue, onCleanup)；oldValue 是上一次回调时源的值，reactive 对象或 deep 监听时 old 与 new 常是同一个引用。</li>
-            <li>flush 默认 pre 在组件更新前执行，post 在 DOM 更新后执行，sync 每次源变化立即执行；pre 和 post 会合并同一 tick 内的多次变化。onCleanup 注册的清理函数在下一次回调前和停止时执行。</li>
-            <li>watch 返回 WatchHandle，可直接调用或 .stop()，Vue 3.5 起还有 .pause() 和 .resume()；pause 只暂停触发，resume 时暂停期间有变化会补跑一次，stop 不可逆；setup 顶层同步创建的 watcher 随组件卸载自动停止，组件外或异步回调里创建的要自己保存返回值并在 onUnmounted 中停止，也可以用 effectScope 把一组 watcher 纳入作用域统一 stop。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>watch 是侦听器，用于在响应式数据变化后执行副作用。</p>
+          <p>watch 显式指定监听源，源可以是 ref、reactive 对象、getter 函数，或由它们组成的数组。getter 是一个返回要监听值的函数，可以返回字段值、数组或计算结果；例如 ref 里写 () =&gt; form.value.url，reactive 里写 () =&gt; form.url。它只追踪函数里实际读到的响应式数据，返回值变了才触发回调；getter 返回数组时，整个数组当作一个值来监听，默认只比较引用，数组内容变化需要 deep: true，或直接返回具体元素才会触发。数组源把多个源放在一起，任意一项变化都会触发回调，回调收到的新值和旧值都是按源顺序排列的数组。直接监听 reactive 对象默认深层监听；监听 ref 里包着的对象时，内部字段变化要写 deep: true。getter 能精确指定字段，优先于 deep 监听整个对象。</p>
+          <p>watch(source, callback, options) 的第三个参数是配置对象，deep、immediate、flush 都是这个对象里的选项。watch 默认是惰性的：刚建立时不执行回调，只收集依赖；等被监听的源变化后，才执行回调。要让回调在建立时先执行一次，在配置对象里写 immediate: true。回调收到 (newValue, oldValue, onCleanup)，可以比较新旧值；oldValue 是上一次回调时源的值，不是变化前瞬间的快照，reactive 对象或 deep 监听时 old 与 new 常是同一个引用，要自己保存快照。flush 默认是 &#39;pre&#39;，在组件更新前执行；&#39;post&#39; 在 DOM 更新后执行，要读取更新后的 DOM 时用；&#39;sync&#39; 每次源变化立即执行。&#39;pre&#39; 和 &#39;post&#39; 会把同一 tick 内的多次变化合并成一次回调，&#39;sync&#39; 不做合并。</p>
+          <p>onCleanup 注册的清理函数在下一次回调前和 watcher 停止时执行，用来取消定时器、请求和事件监听。</p>
+          <p>watch 返回 WatchHandle：可以直接调用停止，也可以用 .stop()；Vue 3.5 起还有 .pause() 和 .resume()，pause 只暂停触发，resume 时如果暂停期间有变化会补跑一次，stop 不可逆。在 setup 顶层同步创建的 watcher 会随组件卸载自动停止；在组件外或异步回调里创建的 watcher 需要自己保存返回的停止函数并在 onUnmounted 里停止；effectScope 可以把一组 watcher 放进作用域统一 stop。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/fca77fd3-4f3a-4e0a-87b1-fa44ddd70b8a"><span class="knowledge-number">VUE3R-4.2</span> watchEffect</a></h3>
-          <ul class="knowledge-points">
-            <li>watchEffect 是侦听器，不返回值、不缓存结果，只执行副作用；computed 负责返回值和缓存。</li>
-            <li>watchEffect 注册时立即执行一次，自动收集同步执行段里读到的响应式数据作为依赖；依赖变化时整个函数重跑，重跑前清除上一轮依赖再收集本轮实际读到的依赖。</li>
-            <li>依赖是执行时实际读到的数据，条件分支没走到的字段不算依赖；只有同步执行段的读取会被追踪，await 之后的读取不算。</li>
-            <li>watchEffect 回调没有新旧值，按需接收 onCleanup；onCleanup 注册的清理函数在下一次重跑前和 watcher 停止时执行，注册要放在同步执行段。</li>
-            <li>需要比较新旧值、精确指定源、防抖或去重时用 watch，需要一组状态任意变化都同步当前结果时用 watchEffect。</li>
-            <li>watchEffect 注册即执行发生在 setup 阶段，此时模板还没挂载，读取 DOM 的副作用放到 onMounted；返回 WatchHandle，可直接调用或 .stop()，Vue 3.5 起支持 .pause() 和 .resume()。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>watchEffect 是侦听器，用于在响应式数据变化后执行副作用。它不返回值、不缓存结果，只执行副作用；computed 负责返回值和缓存。</p>
+          <p>它把副作用写成函数，自动收集函数执行时读到的响应式数据作为依赖。注册时立即执行一次；之后任意一个依赖变化，整个函数重新执行；每次重跑前先清除上一轮依赖，再重新收集本轮实际读到的依赖。依赖是执行时实际读到的数据，条件分支没走到的字段不算依赖；只有同步执行段里的读取会被追踪，await 之后的读取不算。</p>
+          <p>watchEffect 的回调没有新旧值，只关注当前状态，并按需接收 onCleanup。onCleanup 注册的清理函数在下一次重跑前和 watcher 停止时执行，注册要放在回调的同步执行段，用来取消定时器、请求和事件监听。</p>
+          <p>和 watch 相比，watchEffect 不用指定监听源，也不接收 new 和 old；需要比较新旧值、精确指定源、防抖或去重时用 watch，需要一组状态任意变化都同步当前结果时用 watchEffect。</p>
+          <p>watchEffect 注册即执行发生在 setup 阶段，此时模板还没挂载；读取 DOM 的副作用放到 onMounted。它返回 WatchHandle：可以直接调用停止，也可以用 .stop()；Vue 3.5 起支持 .pause() 和 .resume()。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f2f06e29-e8f4-4b2f-a342-07492b16672e"><span class="knowledge-number">VUE3R-4.3</span> watch 与 watchEffect 背诵卡</a></h3>
-          <ul class="knowledge-points">
-            <li>watch 和 watchEffect 都用来在响应式数据变化后执行副作用；需要根据数据算出一个值给模板读时用 computed，它负责纯计算和缓存。</li>
-            <li>watch 显式指定监听源，源可以是 ref、getter、reactive 对象或它们的数组；watchEffect 不写监听源，自动收集回调执行时实际读到的响应式依赖，条件分支没走到的字段不算依赖。</li>
-            <li>watch 默认惰性，建立时只收集依赖，源变化后才执行回调，首次执行要写 immediate: true；watchEffect 注册时立即执行一次，之后依赖变化就重跑整个回调。</li>
-            <li>watch 回调收到 (newValue, oldValue, onCleanup)，可以比较新旧值；watchEffect 回调没有新旧值，只关注当前状态，按需收到 onCleanup。</li>
-            <li>onCleanup 注册的清理函数在下一次副作用重跑前和 watcher 停止时执行，注册要放在回调的同步执行段，用来取消定时器、请求和事件监听。</li>
-            <li>两者都返回 WatchHandle，可直接调用或 .stop()；Vue 3.5 起还有 .pause() 和 .resume()，暂停期间有变化 resume 时补跑一次，stop 不可逆；setup 顶层创建随卸载自动停止，异步回调创建要自己保存并在 onUnmounted 停止。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>watch 和 watchEffect 都用来在响应式数据变化后执行副作用；需要根据数据算出一个值给模板读时用 computed，它负责纯计算和缓存。</p>
+          <p>watch 显式指定监听源，源可以是 ref、getter、reactive 对象或它们的数组；watchEffect 不写监听源，自动收集回调执行时实际读到的响应式依赖，条件分支没走到的字段不算依赖。</p>
+          <p>watch 默认是惰性的，建立时只收集依赖，源变化后才执行回调，首次执行要写 immediate: true；watchEffect 注册时立即执行一次，之后依赖变化就重跑整个回调。</p>
+          <p>watch 回调收到 (newValue, oldValue, onCleanup)，可以比较新旧值；watchEffect 回调没有新旧值，只关注当前状态，按需收到 onCleanup。</p>
+          <p>onCleanup 注册的清理函数会在下一次副作用重跑前执行，也会在 watcher 停止时执行；注册要放在回调的同步执行段，用来取消定时器、请求和事件监听。</p>
+          <p>两者都返回 WatchHandle：可以直接调用停止，也可以用 .stop()；Vue 3.5 起还有 .pause() 和 .resume()。pause 只是暂停触发，resume 时如果暂停期间有变化会补跑一次，stop 是不可逆的。在 setup 顶层创建的 watcher 会随组件卸载自动停止；在异步回调里创建的 watcher 要自己保存返回值，在 onUnmounted 里停止。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/93bc726c-6282-4714-b78b-efc072c9fd55"><span class="knowledge-number">VUE3R-5.1</span> 生命周期</a></h3>
+          <div class="knowledge-card-body">
+          <p>生命周期钩子是在组件生命周期的固定阶段注册并执行的函数，用于在挂载、更新、卸载等时机运行代码。</p>
+          <p>组合式 API 钩子：</p>
           <ul class="knowledge-points">
-            <li>生命周期钩子是在组件生命周期固定阶段注册并执行的函数；组合式钩子在 setup 阶段同步注册并绑定当前组件实例，同一钩子可注册多次并按注册顺序执行；Options API 的 beforeCreate、created 对应 setup，beforeMount、mounted、beforeUpdate、updated、beforeUnmount、unmounted、errorCaptured、activated、deactivated 对应同名 onXxx 钩子。</li>
-            <li>挂载：onBeforeMount 在响应式状态就绪、DOM 创建前执行；onMounted 在同步子组件和自身 DOM 挂载完成后执行（异步组件或 Suspense 内的组件树除外）。</li>
-            <li>onMounted 只在客户端运行，每个实例一次，KeepAlive 重新激活时只触发 onActivated；onBeforeUpdate 在 DOM 更新前执行、DOM 仍为旧状态，可安全修改状态。</li>
-            <li>onUpdated 在组件因响应式状态变化更新完 DOM 后执行，首次挂载时跳过，在回调里修改状态会再次触发更新；onBeforeUnmount 在实例卸载前执行，实例功能完整；onUnmounted 在组件卸载完成后执行，子组件已卸载，相关响应式作用已停止。</li>
-            <li>onActivated 和 onDeactivated 作用于 KeepAlive 缓存组件插入和移出，首次挂载也触发 onActivated，卸载也触发 onDeactivated，影响缓存树后代；onErrorCaptured 捕获后代错误，接收 (err, instance, info)，返回 false 可阻止向上传递，错误来源包括渲染、事件处理、生命周期、setup、侦听器、指令和过渡钩子。</li>
-            <li>onRenderTracked、onRenderTriggered 仅开发模式用于调试渲染依赖；onServerPrefetch 只在服务端渲染时执行，用于预取数据，返回 Promise 时服务端会等待。</li>
+          <li>挂载：onBeforeMount、onMounted</li>
+          <li>更新：onBeforeUpdate、onUpdated</li>
+          <li>卸载：onBeforeUnmount、onUnmounted</li>
+          <li>KeepAlive：onActivated、onDeactivated</li>
+          <li>错误捕获：onErrorCaptured</li>
+          <li>调试：onRenderTracked、onRenderTriggered</li>
+          <li>服务端：onServerPrefetch</li>
           </ul>
+          <p>钩子对应：</p>
+          <ul class="knowledge-points">
+          <li>beforeCreate、created 对应 setup 本身</li>
+          <li>beforeMount→onBeforeMount，mounted→onMounted</li>
+          <li>beforeUpdate→onBeforeUpdate，updated→onUpdated</li>
+          <li>beforeUnmount→onBeforeUnmount，unmounted→onUnmounted</li>
+          <li>errorCaptured→onErrorCaptured，activated→onActivated，deactivated→onDeactivated</li>
+          </ul>
+          <p>onBeforeMount 在响应式状态就绪、DOM 创建前执行；onMounted 在同步子组件和自身 DOM 挂载完成后执行（异步组件或 Suspense 内的组件树除外），只在客户端运行，每个实例一次，KeepAlive 重新激活不触发。onBeforeUpdate 在 DOM 更新前执行，此时 DOM 仍为旧状态，可以安全修改状态；onUpdated 在组件因响应式状态变化更新完 DOM 后执行，首次挂载不触发，在回调里修改状态会再次触发更新。</p>
+          <p>onBeforeUnmount 在实例卸载前执行，实例功能完整；onUnmounted 在组件卸载完成后执行，子组件已卸载，相关响应式作用已停止。onActivated、onDeactivated 分别作用于 KeepAlive 缓存组件的插入和移出；onActivated 首次挂载也会触发，onDeactivated 组件卸载也会触发，两者影响范围包括缓存树中的后代组件。onErrorCaptured 捕获后代组件错误，接收 (err, instance, info)，返回 false 可阻止错误继续向上传递；错误来源包括渲染、事件处理、生命周期、setup、侦听器、指令和过渡钩子。</p>
+          <p>onRenderTracked、onRenderTriggered 仅开发模式用于调试渲染依赖；onServerPrefetch 只在服务端渲染时执行，用于预取数据，返回 Promise 时服务端会等待。组合式生命周期钩子在 setup 阶段同步注册并绑定当前组件实例；同一钩子可注册多次，按注册顺序执行。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/ce9e9575-02ac-4f77-bc0c-28a6a65c6697"><span class="knowledge-number">VUE3R-5.2</span> 父子组件顺序</a></h3>
+          <div class="knowledge-card-body">
+          <p>父子组件的钩子执行顺序：</p>
           <ul class="knowledge-points">
-            <li>挂载顺序：父 onBeforeMount → 子 onBeforeMount → 子 onMounted → 父 onMounted。</li>
-            <li>更新顺序：父 onBeforeUpdate → 子 onBeforeUpdate → 子 onUpdated → 父 onUpdated。</li>
-            <li>卸载顺序：父 onBeforeUnmount → 子 onBeforeUnmount → 子 onUnmounted → 父 onUnmounted。</li>
-            <li>顺序按组件树逐层递归执行（针对同步子组件）；父组件 onMounted 执行时子组件已完成挂载，父组件 onBeforeUnmount 执行时子组件尚未卸载。</li>
+          <li>挂载：父 onBeforeMount → 子 onBeforeMount → 子 onMounted → 父 onMounted</li>
+          <li>更新：父 onBeforeUpdate → 子 onBeforeUpdate → 子 onUpdated → 父 onUpdated</li>
+          <li>卸载：父 onBeforeUnmount → 子 onBeforeUnmount → 子 onUnmounted → 父 onUnmounted</li>
           </ul>
+          <p>以上顺序按组件树逐层递归执行（针对同步子组件）。父组件 onMounted 执行时子组件已完成挂载；父组件 onBeforeUnmount 执行时子组件尚未卸载。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/d2c72bac-e429-42ea-84f1-17c7cd9b16bb"><span class="knowledge-number">VUE3R-6.1</span> 模板 ref</a></h3>
-          <ul class="knowledge-points">
-            <li>模板 ref 在模板元素或组件上写 ref=&quot;xxx&quot;，脚本声明同名 const xxx = ref(null)；挂载完成后 .value 是对应的 DOM 元素或组件实例，元素移除后变回 null。</li>
-            <li>v-for 中的模板 ref 会收集成数组，顺序不一定与源数组一致，也可以用函数 ref 接收；元素上的模板 ref 要等组件挂载完成后才能使用。</li>
-            <li>数据变化后要等 nextTick 或放在 flush: post 的回调里读取新 DOM；Vue 异步批量更新，同一 tick 内多次修改只渲染一次。</li>
-            <li>nextTick 在本次 DOM 更新完成后 resolve 并返回 Promise；onMounted、onUpdated 和 flush: post 回调中 DOM 已是新值，v-if 生效后取 ref 需等 nextTick，它只等 DOM 更新，不等异步请求。</li>
-            <li>组件上的模板 ref 得到组件实例，可以调用方法、读取数据、获取属性；script setup 组件默认封闭，子组件要用 defineExpose 暴露方法，未暴露时实例仍保留 $el、$props、$parent 等内建属性。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>模板 ref 用来获取模板中的元素或组件实例：在模板中给元素或组件写 ref=&quot;xxx&quot;，脚本里声明同名的 const xxx = ref(null)；挂载完成后 xxx.value 就是对应的 DOM 元素或组件实例，元素被移除后会变回 null。v-for 中的模板 ref 会收集成数组，顺序不保证与源数组一致，也可以用函数 ref 接收。</p>
+          <p>元素上的模板 ref 要等组件挂载完成后才能使用；数据变化后要等 nextTick 或放在 flush: &#39;post&#39; 的回调里。组件上的模板 ref 得到组件实例，因此可以调用组件方法、读取组件数据、获取组件属性；script setup 组件默认封闭，子组件要用 defineExpose（script setup 顶层编译宏）暴露方法，父组件才能调用；未暴露时实例仍保留 $el、$props、$parent 等内建属性。卸载或 v-if 切走后旧引用会失效。</p>
+          <p>Vue 异步批量更新 DOM，同一 tick 内多次修改只渲染一次；nextTick 在本次 DOM 更新完成后 resolve 并返回 Promise，数据刚改完时 DOM 还是旧值，await nextTick() 后才是新值。onMounted、onUpdated 和 flush: &#39;post&#39; 的回调中 DOM 已是新值，v-if 生效后要取 ref 需等 nextTick。nextTick 只等待 DOM 更新，不等待异步请求。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/31ed5884-d5ae-46e1-b07f-b982d431e371"><span class="knowledge-number">VUE3R-7.1</span> props</a></h3>
-          <ul class="knowledge-points">
-            <li>props 是父子组件通信方式：父组件通过模板属性传入，子组件用 defineProps 声明；传响应式数据供子组件使用，传函数则用于父组件获取子组件数据；脚本用 camelCase 声明读取，模板用 kebab-case 传入。</li>
-            <li>单向数据流：父组件数据变化自动传给子组件，子组件想改值时发出事件通知父组件修改，再由父组件传回新值。</li>
-            <li>props 只读，直接修改会在开发环境警告且不会写回父级；对象和数组内部字段仍可被修改，但会污染父级状态。</li>
-            <li>defineProps 有运行时和类型两种写法，二选一；对象写法支持 type、required、default、validator，类型写法用泛型和 withDefaults；type、required、validator 只在开发环境提示，不是安全校验。</li>
-            <li>数组和对象默认值必须写成返回新数组或新对象的函数，每次调用生成新值；required 为 true 只产生警告，不会阻止渲染；default 只在 prop 为 undefined 时生效，显式传 null 不会触发。</li>
-            <li>Boolean 类型不传时按 false 处理，default 为 true 时不传会得到 true；默认值本身不是响应式数据，不随其他 prop 变化，派生值用 computed；解构 props 得到当前值快照，保持响应用 props.xxx 或 toRefs(props)。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>props 是一种组件间通信方式，适用于父子之间：如果传递的是响应式数据，就是交给子组件使用；如果传递的是函数，就是父组件想拿到子组件的数据。子组件用 defineProps 声明要接收的字段，父组件通过模板属性传入；脚本里用 camelCase 声明和读取 prop，模板里用 kebab-case 传入。</p>
+          <p>单向数据流：父组件的数据变了，会自动传给子组件；子组件想改变这个值时，会发出事件通知父组件，由父组件修改自己的数据，再把新值传给子组件。props 是只读的，直接修改会在开发环境警告且不会写回父级；对象和数组内部字段仍可被修改，但会污染父级状态。</p>
+          <p>defineProps 有运行时声明和类型声明两种写法，两者二选一：对象写法支持 type（构造器）、required、default、validator，类型写法用泛型和 withDefaults。type、required、validator 只在开发环境提示，不是安全校验；数组和对象的默认值必须写成返回新数组或新对象的函数，每次调用都会生成新值；如果直接写 [] 或 {}，所有子组件会共用同一个数组或对象。</p>
+          <p>解构 props 得到的是当前值的快照；保持响应式用 props.xxx 读取，或用 toRefs(props) 解构。</p>
+          <p>required 为 true 只会产生警告，不会阻止渲染；default 只在 prop 为 undefined 时生效，显式传 null 不会触发；Boolean 类型不传时按 false 处理，default 为 true 时不传会得到 true。默认值是声明的一部分，本身不是响应式数据，不随其他 prop 变化，派生值用 computed。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c11b5f6d-ef3d-4dff-8461-6054c2740693"><span class="knowledge-number">VUE3R-7.2</span> emits</a></h3>
-          <ul class="knowledge-points">
-            <li>自定义事件用于子向父通信：子组件用 defineEmits 或 emits 选项声明事件名，父组件用 @ 加事件名监听，子组件通过 emit 触发，事件本身不会自动修改父级状态。</li>
-            <li>defineEmits 在 script setup 顶层调用并返回 emit 函数；运行时声明可以写事件名数组或带校验函数的对象，也可以使用 TypeScript 类型声明，运行时声明与类型声明二选一（数组、对象、类型共三种写法）。Options API 通过 emits 选项声明，可写事件名数组或带校验函数的对象。</li>
-            <li>类型写法只做编译期检查，运行时校验用对象写法的 validator，无校验的事件可写 null；校验函数只在开发环境执行，返回 false 只警告，不会阻止事件发出。</li>
-            <li>已声明的事件会被组件消费，未声明的事件监听落入 $attrs。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>自定义事件是一种组件间通信方式，适用于子向父。子组件用 defineEmits 或 emits 选项声明事件名，父组件通过 @ 加事件名监听；子组件通过 emit 触发，事件本身不会自动修改父级状态。defineEmits 在 script setup 顶层调用，返回 emit 函数。</p>
+          <p>defineEmits 可以写事件名数组、带校验函数的对象或 TypeScript 类型，三种声明二选一；类型写法只做编译期检查，运行时校验用对象写法的 validator，无校验的事件可写 null。校验函数只在开发环境执行，返回 false 只警告，不会阻止事件发出；已声明的事件会被组件消费，未声明的监听落入 $attrs。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/3613be37-4ed7-40f1-b14e-87be219bd85f"><span class="knowledge-number">VUE3R-7.3</span> v-model 与 $attrs</a></h3>
-          <ul class="knowledge-points">
-            <li>v-model 是组件双向绑定的语法糖，默认由 modelValue prop 和 update:modelValue 事件组成；父组件 v-model 展开成向下传值和向上更新事件，子组件通过 props 接收并 emit 新值。</li>
-            <li>v-model:first 使用 first 与 update:first，一个组件可以有多个互不干扰的 v-model；修饰符收集成 firstModifiers 之类的 prop，需要子组件声明对应 prop 并自行处理。</li>
-            <li>defineModel 是 script setup 顶层的编译宏，Vue 3.4 起推荐；它把 modelValue 与 update:modelValue 合并成一个可读写的 ref，不传名称对应默认模型，传入名称如 defineModel(&quot;title&quot;) 对应 title 与 update:title。</li>
-            <li>defineModel 第二个参数可以传 prop 选项、{ get, set }，也可以同时传两类选项；对象、数组默认值用工厂函数。</li>
-            <li>$attrs 收集父级传下来但没有声明成 prop 的属性和事件监听器，包含 class 和 style；单根组件默认自动落到根元素并与自身 class、style 合并，inheritAttrs: false 只关闭自动落点，$attrs 内容仍在，可用 v-bind=&quot;$attrs&quot; 手动绑定，多根组件不会自动透传。</li>
-            <li>$attrs 不是响应式对象，模板里读取时能跟随父级更新，但放进 computed 或 watch 收集不到依赖；需要响应式时把字段声明成 prop 再监听；script setup 用 useAttrs 获取同一个对象。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>v-model 是组件双向绑定的语法糖，默认由 modelValue 这个 prop 和 update:modelValue 事件组成；父组件的 v-model 会展开成向下传值和向上更新事件，子组件通过 props 接收并 emit 新值。</p>
+          <p>带参数的 v-model:first 使用 first 与 update:first，一个组件可以有多个互不干扰的 v-model；修饰符会收集成 firstModifiers 之类的 prop，需要子组件声明对应的 prop 并自行处理。defineModel 是 script setup 顶层的编译宏，Vue 3.4 起推荐；它把 modelValue 与 update:modelValue 合并成一个可读写的 ref，不传名称对应默认模型，传入名称如 defineModel(&#39;title&#39;) 对应 title 与 update:title；第二个参数可传 prop 选项或 { get, set }，对象、数组默认值用工厂函数。</p>
+          <p>$attrs 收集父级传下来但没有声明成 prop 的属性与事件监听器，包含 class 和 style；组件只有一个根元素时这些属性默认自动落到根元素，并与组件自身的 class、style 合并，这就是属性透传。inheritAttrs: false 只关闭自动落点，$attrs 内容仍在，需要用 v-bind=&quot;$attrs&quot; 手动绑定；多根组件不会自动透传。在 script setup 里用 useAttrs 获取同一个对象。</p>
+          <p>$attrs 不是响应式对象，模板里读取时能跟随父级更新，但放进 computed 或 watch 无法收集依赖；需要响应式时把字段声明成 prop 再监听。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/df5b4eb6-d97f-47d4-a856-3e245f7decc9"><span class="knowledge-number">VUE3R-7.4</span> provide/inject</a></h3>
-          <ul class="knowledge-points">
-            <li>provide 和 inject 是跨层级依赖注入 API：祖先 provide 提供数据，任意深度后代按 key inject；key 可用字符串或 Symbol，同一 key 后提供的覆盖先提供的，inject 在没有对应 provider 时可给默认值。</li>
-            <li>作用范围是当前组件子树，兄弟组件和父级注入不到；provide/inject 在 setup 同步阶段调用；父子两层优先用 props 和 emit，多层共享依赖用 provide/inject，全局状态用状态库。</li>
-            <li>provide 本身不会把普通值变成响应式；提供方应提供 reactive 对象、ref 或 computed，后代读取字段或 .value 时才会建立依赖，再包一层 readonly 可以让后代只读。</li>
-            <li>mitt 是发布订阅事件总线：on 注册监听，emit 触发，off 移除；emit 一次只传一个载荷，多个字段包成对象；它不保存状态，事件发出时没有监听者就丢失。</li>
-            <li>组件卸载时要 off 掉注册的回调，off 需用注册时的同一函数引用；$refs 和 $parent 绕过 props 和 emit 的显式数据流，依赖组件树结构，重构时容易失效。</li>
-            <li>Vue 3 更推荐模板 ref 加 defineExpose 暴露方法，持续数据同步仍走 props 与事件。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>provide 和 inject 是 Vue 的跨层级依赖注入 API，用于祖先组件向后代传值：祖先提供数据，任意深度的后代按 key 注入；key 可用字符串或 Symbol，同一 key 后提供的会覆盖先提供的；inject 在没有对应 provider 时可给默认值。作用范围是当前组件子树，兄弟组件和父级注入不到；provide/inject 在 setup 同步阶段调用。父子两层优先用 props 和 emit，多层共享依赖用 provide/inject，全局状态用状态库。</p>
+          <p>provide 本身不会把普通值变成响应式；提供方应提供 reactive 对象、ref 或 computed，后代读取字段或 .value 时才会建立依赖；再包一层 readonly 可以让后代只读。</p>
+          <p>mitt 是发布订阅事件总线：on 注册监听，emit 触发，off 移除；emit 一次只传一个载荷，多个字段包成对象；它不保存状态，事件发出时没有监听者就丢失；组件卸载时要 off 掉注册的回调，off 需用注册时的同一函数引用。</p>
+          <p>$refs 和 $parent 能直接拿到组件实例，但绕过了 props 和 emit 的显式数据流，依赖组件树结构，重构时容易失效；Vue 3 更推荐模板 ref 加 defineExpose 暴露方法，持续数据同步仍走 props 与事件。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/f64c49ce-7d58-4683-953f-84faa9c5c5e7"><span class="knowledge-number">VUE3R-8.1</span> 插槽</a></h3>
-          <ul class="knowledge-points">
-            <li>插槽是组件预留的内容出口，子组件决定内容放在哪里，父组件决定放什么；插槽内容在父组件模板作用域里编译，读取父组件数据并带父组件 scope 样式作用域。</li>
-            <li>子组件的 scoped 样式默认不命中插槽内容，需要用 :slotted() 才能作用于插槽内容。</li>
-            <li>默认插槽用 &lt;slot /&gt; 声明（name 为 default），父组件直接写在子组件标签里的顶层内容会传给默认插槽，也可以写 &lt;template #default&gt;；具名插槽用 &lt;slot name=&quot;header&quot; /&gt; 和 &lt;template #header&gt; 配对。</li>
-            <li>组件可以同时有默认和具名插槽；出口位置由名字决定，与父组件中 template 的书写顺序无关；父组件没有填写的出口显示子组件的后备内容。</li>
-            <li>默认插槽和具名插槽都能通过 slot 上绑定的属性把子组件内部数据传给父组件，父组件用 #name=&quot;props&quot; 接收整个对象或解构所需字段；只有 slot 上显式绑定的字段会暴露给父级。</li>
-            <li>$slots 是本次渲染收到的插槽函数集合，用来判断父组件有没有传某个插槽；script setup 用 useSlots 获取，解构后长期保存会失效；$slots 不是响应式数据，判断插槽存在用 v-if 直接读 $slots，插槽存在不代表内容非空。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>插槽是组件预留的内容出口，子组件决定内容放在哪里，父组件决定放什么；插槽内容在父组件的模板作用域里编译，读取的是父组件的数据，并带父组件的 scope 样式作用域；子组件的 scoped 样式默认不命中插槽内容，需要用 :slotted() 才能作用于插槽内容。</p>
+          <p>插槽分为默认插槽和具名插槽：&lt;slot /&gt; 不写 name 就是默认插槽（name 为 default），父组件直接写在子组件标签里的顶层内容会传给默认插槽，也可以写 &lt;template #default&gt;；具名插槽用 &lt;slot name=&quot;header&quot; /&gt; 声明出口，父组件用 &lt;template #header&gt; 填充。组件可以同时有默认插槽和具名插槽；出口位置由名字决定，与父组件中 template 的书写顺序无关；父组件没有填写的出口显示子组件的后备内容。</p>
+          <p>作用域插槽不是另一种插槽，默认插槽和具名插槽都能通过 slot 上绑定的属性把子组件内部数据传给父组件：父组件用 #name=&quot;props&quot; 接收整个对象或解构所需字段；只有 slot 上显式绑定的字段会暴露给父级，插槽数据由子组件提供，展示形式由父组件决定。</p>
+          <p>$slots 是本次渲染收到的插槽函数集合，用来判断父组件有没有传某个插槽；在 script setup 里用 useSlots 获取，不能解构后长期保存。$slots 不是响应式数据，判断插槽存在要用 v-if 直接读 $slots，插槽存在不代表内容非空。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/cb619617-2f76-4e8c-91b9-bba6b2b0cd36"><span class="knowledge-number">VUE3R-9.1</span> 组合式函数</a></h3>
-          <ul class="knowledge-points">
-            <li>组合式函数是以 use 开头的普通函数，内部组合 ref、computed、watch 和生命周期钩子，返回状态与操作；它不是组件、不产生 DOM，可以继续调用其他组合式函数。</li>
-            <li>依赖组件实例的组合式函数必须在 setup 的同步执行阶段调用，也就是写在 script setup 顶层；放进事件回调、定时器或 await 之后会丢失实例上下文，内部的 onUnmounted 等钩子注册不上；需要注册生命周期钩子的组合式函数应放在 script setup 顶层或 setup 同步阶段调用。</li>
-            <li>只创建 ref、computed 的纯状态工厂可在组件实例外运行，setup 同步调用时机对其没有约束；状态建在模块顶层时所有调用方共享同一份，建在函数体内时每个调用方得到独立实例。</li>
-            <li>返回 reactive 对象时用 toRefs 或让调用方读取属性，防止外部解构丢响应式。</li>
-            <li>组合式函数创建了副作用就由它自己负责清理，例如定时器、事件监听、请求和 watch；清理代码与创建代码放在同一个函数里，并保证 stop 幂等，组件外场景可以用 onScopeDispose 或返回 stop。</li>
-            <li>与 mixin 相比，组合式函数通过 import 显式引入、通过返回值显式接线，来源和冲突更容易追踪；mixin 通过 this 隐式合并，同名项可能覆盖，新代码更推荐组合式函数。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>组合式函数是以 use 开头的普通函数，内部组合 ref、computed、watch 和生命周期钩子，返回状态与操作；它不是组件、不产生 DOM，适合把依赖响应式系统或组件实例的逻辑抽出来复用。组合式函数可以继续调用其他组合式函数。</p>
+          <p>依赖组件实例的组合式函数必须在 setup 的同步执行阶段调用，也就是写在 script setup 顶层；放进 onMounted、事件回调、定时器或 await 之后会丢失实例上下文，内部的 onUnmounted 等钩子无法注册。只创建 ref、computed 的纯状态工厂不依赖组件实例，不受 setup 同步调用时机限制。</p>
+          <p>状态建在模块顶层时所有调用方共享同一份，建在函数体内时每个调用方得到独立实例。返回 reactive 对象时，用 toRefs 或让调用方读取属性，避免外部解构丢响应式。</p>
+          <p>组合式函数创建了副作用就由它自己负责清理，例如定时器、事件监听、请求和 watch；清理代码与创建代码放在同一个函数里，并保证 stop 幂等，组件外场景可以用 onScopeDispose 或返回 stop。</p>
+          <p>与 mixin 相比，组合式函数通过 import 显式引入、通过返回值显式接线，来源和冲突更容易追踪；mixin 通过 this 隐式合并，同名项可能覆盖，新代码更推荐组合式函数。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/010be917-8ad4-4e9a-9f1e-d852c6483783"><span class="knowledge-number">VUE3R-10.1</span> 模板语法</a></h3>
-          <ul class="knowledge-points">
-            <li>模板语法是把脚本数据写进页面的写法，主要包括插值、v-bind 和 v-on；插值用双大括号写入表达式结果，只接受表达式，不接受语句。</li>
-            <li>插值默认转义 HTML，v-html 按原样 HTML 渲染内容；null 和 undefined 渲染为空字符串，布尔值按 String 值渲染为 true 或 false；属性绑定要用 v-bind，属性值里写双大括号不会生效；插值里的 ref 会自动解包。</li>
-            <li>v-bind 把脚本值单向绑定到属性或组件 prop，简写为冒号；class 和 style 支持对象、数组写法，v-bind 也可以绑定整个对象或动态参数。</li>
-            <li>v-on 监听事件，简写为 @；值可以是方法引用、内联语句或对象，@click=&quot;save&quot; 会把事件对象传给 save，@click=&quot;save()&quot; 立即无参调用，@click=&quot;save(id)&quot; 只传 id，需要事件对象时显式传 $event。</li>
-            <li>.prevent、.stop、.once、.self 等修饰符改写默认行为；组件上的 @ 监听声明过的事件，未声明的事件监听会落入 $attrs。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>模板语法是 Vue 把脚本数据写进页面的写法，主要包括插值、v-bind 和 v-on。插值用双大括号把表达式结果写入文本，只接受表达式，不接受语句；插值默认转义 HTML，v-html 按原样 HTML 渲染内容；null、undefined、false 渲染为空字符串，属性绑定要用 v-bind，不能在属性值里写双大括号。插值里的 ref 会自动解包。</p>
+          <p>v-bind 把脚本值单向绑定到属性或组件 prop，简写为冒号；class 和 style 支持对象、数组写法，v-bind 也可以绑定整个对象或动态参数。</p>
+          <p>v-on 监听事件，简写为 @；值可以是方法引用、内联语句或对象，@click=&#39;save&#39; 会把事件对象传给 save，@click=&#39;save()&#39; 会立即无参调用，@click=&#39;save(id)&#39; 只传 id，需要事件对象时显式传 $event；.prevent、.stop、.once、.self 等修饰符改写默认行为。组件上的 @ 监听声明过的事件，未声明的事件监听会落入 $attrs。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/5259403d-9f1a-44f8-85e7-dc93640c67fd"><span class="knowledge-number">VUE3R-10.2</span> 单文件组件与 Vite</a></h3>
-          <ul class="knowledge-points">
-            <li>单文件组件把模板、逻辑和样式放在一个 .vue 文件：template 描述结构，script setup 写状态与行为，style scoped 写组件样式，三个块可按需省略；浏览器不识别 .vue，由 Vite 的 Vue 插件编译。</li>
-            <li>script setup 的顶层绑定自动暴露给模板，省去 return；defineProps、defineEmits、defineExpose、defineOptions 是编译宏，无需 import；一个 SFC 最多一个 template 和一个 script setup，普通 script 可以共存，模板使用的组件要 import 或全局注册。</li>
-            <li>没有 scoped 的 style 默认全局生效；scoped 样式由编译器给元素加唯一属性并改写选择器，限定在当前组件，仍进入全局样式表且不提高优先级。</li>
-            <li>子组件根元素会带父组件作用域，插槽内容在父组件作用域编译并带父组件的 scope 属性，子组件的 scoped 样式默认不命中插槽内容，需要用 :slotted()；组件内部要穿透用 :deep()，全局样式用 :global()。</li>
-            <li>Vite 入口由 index.html 的挂载点和 main.js 组成：index.html 用 type=&quot;module&quot; 引入入口脚本，挂载点 id 与 mount(&quot;#app&quot;) 一致；createApp(App) 创建应用，use 安装插件，mount(&quot;#app&quot;) 挂载根组件。</li>
-            <li>插件安装顺序遵循依赖，被依赖的插件先安装；vite.config.js 注册 Vue 插件并配置别名，客户端环境变量通过 import.meta.env 访问，只有 VITE_ 前缀会暴露。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>单文件组件是一种把模板、逻辑和样式放在一个 .vue 文件里的组件格式：template 描述结构，script setup 写状态与行为，style scoped 写组件样式；三个块可按需省略；浏览器不识别 .vue，由 Vite 的 Vue 插件编译成组件。</p>
+          <p>script setup 的顶层绑定会自动暴露给模板，不需要 return；defineProps、defineEmits、defineExpose、defineOptions 是编译宏，不需要 import。一个 SFC 最多一个 template 和一个 script setup，普通 script 可以与之共存。模板中使用的组件需要 import 或全局注册。</p>
+          <p>没有 scoped 的 style 默认全局生效；scoped 样式由编译器给元素加唯一属性并改写选择器，限定在当前组件，仍进入全局样式表且不提高优先级。子组件根元素会带父组件作用域，插槽内容在父组件作用域编译并带父组件的 scope 属性，子组件的 scoped 样式默认不命中插槽内容，需要用 :slotted()；组件内部要穿透用 :deep()，全局样式用 :global()。</p>
+          <p>Vite 入口由 index.html 的挂载点和 main.js 组成：index.html 用 type=&quot;module&quot; 引入入口脚本，挂载点 id 与 mount(&#39;#app&#39;) 一致；createApp(App) 创建应用，use 安装插件，mount(&#39;#app&#39;) 挂载根组件；插件安装顺序遵循依赖，被依赖的插件先安装；vite.config.js 注册 Vue 插件并配置别名，客户端环境变量通过 import.meta.env 访问，只有 VITE_ 前缀会暴露。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/70763c59-6a35-4ed3-9f6d-ef156243a740"><span class="knowledge-number">VUE3R-11.1</span> 内置组件</a></h3>
-          <ul class="knowledge-points">
-            <li>Vue 3 提供 Teleport、Suspense 和 KeepAlive 三个内置组件，分别用于跨树渲染、协调异步依赖和缓存组件实例。</li>
-            <li>Teleport 把模板中的一部分 DOM 渲染到组件树之外的指定容器，但不改变组件逻辑父子关系、数据流和样式作用域；to 接受 CSS 选择器或真实 DOM 元素，目标在挂载时必须已经存在，多个 Teleport 指向同一目标时按挂载顺序追加，disabled 为 true 时留在原位置。</li>
-            <li>Suspense 用来协调组件树中的异步依赖：默认插槽的异步 setup 组件或 defineAsyncComponent 创建的异步组件解析完成前显示 fallback，完成后显示默认内容；default 与 fallback 插槽各只接受一个直接子节点；它目前是实验特性，异步错误由父组件的 errorCaptured 或 onErrorCaptured 捕获。</li>
-            <li>KeepAlive 用来缓存动态切换时被移走的组件实例，再次显示时保留原来的状态和 DOM；直接子节点需解析为组件实例；include 和 exclude 支持逗号分隔字符串、正则或数组，按组件 name 匹配，同时出现时 exclude 优先；max 限制缓存数量并按最近最少使用淘汰。</li>
-            <li>被 KeepAlive 缓存移走的组件触发 onDeactivated，重新显示触发 onActivated，onUnmounted 只在真正销毁时触发；首次挂载也会触发 onActivated，后代组件同样会收到。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>Vue 3 提供 Teleport、Suspense 和 KeepAlive 三个内置组件，分别用于跨树渲染、协调异步依赖和缓存组件实例。</p>
+          <p>Teleport 把模板中的一部分 DOM 渲染到组件树之外的指定容器，但不改变组件逻辑父子关系、数据流和样式作用域；to 接受 CSS 选择器或真实 DOM 元素，目标在挂载时必须已经存在，多个 Teleport 指向同一目标时按挂载顺序追加，disabled 为 true 时留在原位置。</p>
+          <p>Suspense 用来协调组件树中的异步依赖：默认插槽的异步 setup 组件或异步组件解析完成前显示 fallback，完成后显示默认内容；default 与 fallback 插槽各只接受一个直接子节点；它目前是实验特性，异步错误由父组件的 errorCaptured 或 onErrorCaptured 捕获。</p>
+          <p>KeepAlive 用来缓存动态切换时被移走的组件实例，再次显示时保留原来的状态和 DOM；直接子节点需解析为组件实例；include 和 exclude 支持逗号分隔字符串、正则或数组，按组件 name 匹配，同时出现时 exclude 优先；max 限制缓存数量并按最近最少使用淘汰。</p>
+          <p>被 KeepAlive 缓存移走的组件触发 onDeactivated，重新显示触发 onActivated，onUnmounted 只在真正销毁时触发；首次挂载也会触发 onActivated，后代组件同样会收到。</p>
+          </div>
         </article>
         <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="https://cordis.234.wiki/cards/c9e5a55c-a902-4b03-9cf1-3d1e8e1b996e"><span class="knowledge-number">VUE3R-12.1</span> Vue 3 响应式原理</a></h3>
-          <ul class="knowledge-points">
-            <li>响应式系统建立响应式数据与副作用的联系：读取数据时记录依赖，数据变化时只重新执行读过它的副作用；组件渲染、computed、watch 都是 effect 的使用者。</li>
-            <li>核心是 effect、reactive、track/trigger 和调度器：effect 创建后立即执行第一次 run 收集读到的数据；track 只在当前有 activeEffect 时登记依赖，在 effect 外读取建立不了订阅。</li>
-            <li>reactive 通过 Proxy 的 get 调用 track、set 和 delete 调用 trigger，数组和 Map/Set 的迭代键也会被追踪；track 维护 target → key → effect 的依赖图，trigger 取出订阅者重新执行。</li>
-            <li>effect 重跑前会清理上一轮依赖，再收集这一轮实际读到的 key，所以条件分支切换后旧依赖不会继续触发；activeEffect 通过栈维护，嵌套 effect 结束后恢复外层 effect。</li>
-            <li>调度器决定 effect 何时重跑：组件渲染 effect 进入更新队列批量执行，computed 标记需要重算，watch 决定回调与清理时机；ref 通过 .value 的 getter/setter 完成同样的 track/trigger，reactive 用缓存的 Proxy 支持深层读取。</li>
-            <li>官方 effect 还支持 scheduler、stop、onCleanup 和 effectScope。</li>
-          </ul>
+          <div class="knowledge-card-body">
+          <p>Vue 3 的响应式系统是建立响应式数据与副作用联系的机制：读取数据时记录依赖，数据变化时只重新执行读过它的副作用；组件渲染、computed、watch 都是 effect 的使用者。</p>
+          <p>核心是 effect、reactive、track/trigger 和调度器：effect 创建后立即执行第一次 run，收集读到的数据；track 只在当前有 activeEffect 时登记依赖，在 effect 外读取建立不了订阅；reactive 通过 Proxy 的 get 调用 track、set 和 delete 调用 trigger，数组和 Map/Set 的迭代键也会被追踪；track 维护 target -&gt; key -&gt; effect 的依赖图，trigger 取出订阅者重新执行。</p>
+          <p>effect 重跑前会清理上一轮依赖，再收集这一轮实际读到的 key，所以条件分支切换后旧依赖不会继续触发；activeEffect 通过栈维护，嵌套 effect 结束后恢复外层 effect。</p>
+          <p>调度器决定 effect 何时重跑：组件渲染 effect 进入更新队列批量执行，computed 标记需要重算，watch 决定回调与清理时机；ref 通过 .value 的 getter/setter 完成同样的 track/trigger，reactive 用缓存的 Proxy 支持深层读取。官方 effect 还支持 scheduler、stop、onCleanup 和 effectScope。</p>
+          </div>
         </article>
       </section>
 

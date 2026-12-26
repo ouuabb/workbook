@@ -48,5 +48,8 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
-const bulletCount = items.reduce((total, item) => total + item.bullets.length, 0)
-console.log(`知识索引检查通过：${entries.length} 个练习，${bulletCount} 条知识点。`)
+const knowledgeCount = items.reduce(
+  (total, item) => total + (item.bullets.length || item.blocks.length),
+  0,
+)
+console.log(`知识索引检查通过：${entries.length} 个练习，${knowledgeCount} 条知识点。`)

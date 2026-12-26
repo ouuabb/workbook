@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 export const KNOWLEDGE_INDEX_FILENAME = '知识索引.md'
+export const RECITATION_TRACK = 'vue3-recitation'
 export const KNOWLEDGE_MIN_BULLETS = 3
 export const KNOWLEDGE_MAX_BULLETS = 6
 export const KNOWLEDGE_MAX_BULLET_LENGTH = 240
@@ -57,6 +58,25 @@ export function getKnowledgeIndexTitle(entry) {
   return `# ${entry.cardNumber} ${entry.cardTitle}`
 }
 
+export function parseKnowledgeCardBody(body) {
+  const blocks = []
+  const paragraphs = body
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+  for (const paragraph of paragraphs) {
+    const lines = paragraph.split('\n').map((line) => line.trimEnd())
+    if (lines.every((line) => line.startsWith('- '))) {
+      blocks.push({ type: 'list', items: lines.map((line) => line.slice(2).trim()) })
+    } else if (lines.every((line) => line.startsWith('>'))) {
+      blocks.push({ type: 'quote', lines: lines.map((line) => line.replace(/^>\s?/, '')) })
+    } else {
+      blocks.push({ type: 'paragraph', lines })
+    }
+  }
+  return blocks
+}
+
 export function validateKnowledgeIndexText(entry, text) {
   const errors = []
   const expectedTitle = getKnowledgeIndexTitle(entry)
@@ -67,6 +87,15 @@ export function validateKnowledgeIndexText(entry, text) {
   }
   if (lines[1] !== '') {
     errors.push('标题后必须空一行')
+  }
+
+  // 背诵卡线的 知识索引 保存线上背诵卡正文，不改写成要点。
+  if (entry.track === RECITATION_TRACK) {
+    const body = lines.slice(2).join('\n').replace(/\n+$/, '')
+    if (body.trim() === '') {
+      errors.push('背诵卡正文不能为空')
+    }
+    return { bullets: [], blocks: parseKnowledgeCardBody(body), errors }
   }
 
   const bullets = []
@@ -157,7 +186,7 @@ export async function loadKnowledgeIndexes(repoRoot, manifest, options = {}) {
     if (result.errors.length > 0) {
       errors.push({ entry, file, messages: result.errors })
     }
-    items.push({ entry, bullets: result.bullets })
+    items.push({ entry, bullets: result.bullets, blocks: result.blocks ?? [] })
   }
 
   return { entries, items, errors }
@@ -182,6 +211,19 @@ export function renderInlineText(value) {
   }).join('')
 }
 
+export function renderCardBlocks(blocks) {
+  return blocks.map((block) => {
+    if (block.type === 'list') {
+      const items = block.items.map((item) => `          <li>${renderInlineText(item)}</li>`).join('\n')
+      return `          <ul class="knowledge-points">\n${items}\n          </ul>`
+    }
+    if (block.type === 'quote') {
+      return `          <blockquote><p>${block.lines.map(renderInlineText).join('<br>')}</p></blockquote>`
+    }
+    return `          <p>${block.lines.map(renderInlineText).join('<br>')}</p>`
+  }).join('\n')
+}
+
 export function renderKnowledgePage(manifest, items) {
   const itemsByTrack = new Map(KNOWLEDGE_TRACKS.map((track) => [track.id, []]))
   for (const item of items) {
@@ -201,14 +243,15 @@ export function renderKnowledgePage(manifest, items) {
 
   const sections = KNOWLEDGE_TRACKS.map((track) => {
     const bucket = itemsByTrack.get(track.id)
-    const cards = bucket.map(({ entry, bullets }) => {
+    const cards = bucket.map(({ entry, bullets, blocks }) => {
       const cardUrl = `${cardBaseUrl}/${entry.cardRid}`
       const points = bullets.map((bullet) => `            <li>${renderInlineText(bullet)}</li>`).join('\n')
+      const body = blocks && blocks.length > 0
+        ? `          <div class="knowledge-card-body">\n${renderCardBlocks(blocks)}\n          </div>`
+        : `          <ul class="knowledge-points">\n${points}\n          </ul>`
       return `        <article class="knowledge-item">
           <h3 class="knowledge-title"><a href="${escapeHtml(cardUrl)}"><span class="knowledge-number">${escapeHtml(entry.cardNumber)}</span> ${renderInlineText(entry.cardTitle)}</a></h3>
-          <ul class="knowledge-points">
-${points}
-          </ul>
+${body}
         </article>`
     }).join('\n')
 
@@ -238,7 +281,7 @@ ${cards}
     </div>
 
     <h1>知识点索引</h1>
-    <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界，方便背诵和复习。</p>
+    <p class="lead">每个练习目录里的 <code>知识索引.md</code> 汇总在这里：常规线从线上知识卡提炼核心结论，覆盖概念主干、关键机制和边界；背诵卡线直接保留线上背诵卡正文，方便背诵和复习。</p>
 
     <nav class="knowledge-toc" aria-label="九条线">
         ${toc}
