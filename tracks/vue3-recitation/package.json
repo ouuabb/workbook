@@ -1,0 +1,40 @@
+{
+  "name": "workbook-vue3-recitation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "ex:side-effects": "node ../../tools/run-exercise.mjs vue3-recitation side-effects",
+    "ex:setup-basics": "node ../../tools/run-exercise.mjs vue3-recitation setup-basics",
+    "ex:script-setup-macros": "node ../../tools/run-exercise.mjs vue3-recitation script-setup-macros",
+    "ex:ref-value": "node ../../tools/run-exercise.mjs vue3-recitation ref-value",
+    "ex:reactive-proxy": "node ../../tools/run-exercise.mjs vue3-recitation reactive-proxy",
+    "ex:ref-vs-reactive": "node ../../tools/run-exercise.mjs vue3-recitation ref-vs-reactive",
+    "ex:computed-basics": "node ../../tools/run-exercise.mjs vue3-recitation computed-basics",
+    "ex:watch-basics": "node ../../tools/run-exercise.mjs vue3-recitation watch-basics",
+    "ex:watch-effect": "node ../../tools/run-exercise.mjs vue3-recitation watch-effect",
+    "ex:watch-vs-watcheffect": "node ../../tools/run-exercise.mjs vue3-recitation watch-vs-watcheffect",
+    "ex:lifecycle-hooks": "node ../../tools/run-exercise.mjs vue3-recitation lifecycle-hooks",
+    "ex:parent-child-lifecycle": "node ../../tools/run-exercise.mjs vue3-recitation parent-child-lifecycle",
+    "ex:template-ref": "node ../../tools/run-exercise.mjs vue3-recitation template-ref",
+    "ex:props-flow": "node ../../tools/run-exercise.mjs vue3-recitation props-flow",
+    "ex:emits-declare": "node ../../tools/run-exercise.mjs vue3-recitation emits-declare",
+    "ex:v-model-attrs": "node ../../tools/run-exercise.mjs vue3-recitation v-model-attrs",
+    "ex:provide-inject": "node ../../tools/run-exercise.mjs vue3-recitation provide-inject",
+    "ex:slots-basics": "node ../../tools/run-exercise.mjs vue3-recitation slots-basics",
+    "ex:composables-basics": "node ../../tools/run-exercise.mjs vue3-recitation composables-basics",
+    "ex:template-syntax": "node ../../tools/run-exercise.mjs vue3-recitation template-syntax",
+    "ex:sfc-vite": "node ../../tools/run-exercise.mjs vue3-recitation sfc-vite",
+    "ex:builtin-components": "node ../../tools/run-exercise.mjs vue3-recitation builtin-components",
+    "ex:reactivity-internals": "node ../../tools/run-exercise.mjs vue3-recitation reactivity-internals"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.0"
+  }
+}

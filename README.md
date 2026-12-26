@@ -7,8 +7,8 @@
 - 两边只互相放一个稳定链接。
 - 不建综合项目、不提供参考答案、不写自动评分测试。
 - 每个 active 练习在 `acceptance/` 有一份固定验收单，验收单不放进 zx 数据库。
-- 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部八条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
-- Vue 3 分为两条线：`vue3-nav` 是 19 个导航卡组块练习（`v3-nav-*`），先练整族写法；`vue3-core` 是 84 个细节卡单点练习，按章节补全机制与边界。
+- 每节课要掌握什么，先看本题目录的 `知识索引.md`；全部九条线的结论汇总在 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)。
+- Vue 3 分为三条线：`vue3-nav` 是 19 个导航卡组块练习（`v3-nav-*`），先练整族写法；`vue3-core` 是 84 个细节卡单点练习，按章节补全机制与边界；`vue3-recitation` 是 23 个背诵卡单点练习，覆盖副作用、setup、响应式、计算属性、侦听器、生命周期、组件通信、模板语法、单文件组件与 Vite、内置组件和响应式原理等知识块。
 
 ## 当前进度
 
@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | `vue3-nav` | 已完成 | `v3-nav-setup` |
 | `vue3-core` | 已完成 | `setup-function` |
+| `vue3-recitation` | 已完成 | `side-effects` |
 | `pinia` | 已完成 | `pinia-shared-state` |
 | `vue-router4` | 已完成 | `install-router-table` |
 | `vue2-core` | 已完成 | `vue2-interpolation-text` |
@@ -29,7 +30,7 @@
 workbook/
   .agents/skills/workbook-knowledge-index/SKILL.md  知识索引的写作与维护规范
   manifest/exercises.json      卡片与练习的唯一映射清单
-  tracks/                      八条独立线，每条线一个 package.json；每个练习含 知识索引.md、README.md 和 理解题.md
+  tracks/                      九条独立线，每条线一个 package.json；每个练习含 知识索引.md、README.md 和 理解题.md
   acceptance/                  每条练习一份固定验收单
   tools/run-exercise.mjs       启动单个练习
   tools/verify-exercises.mjs   校验一对一、链接、验收单、目录和卡片快照
@@ -39,7 +40,7 @@ workbook/
   tools/build-index.mjs        生成 INDEX.md
   tools/build-site.mjs         打包各条线的压缩包并重建知识点索引页
   INDEX.md                     按线浏览的纯文本索引，自动生成
-  site/knowledge.html          按八条线汇总的知识点索引页，自动生成
+  site/knowledge.html          按九条线汇总的知识点索引页，自动生成
   workbench/                   本地练习工作台（额外练习方式，不影响现有命令）
 ```
 
@@ -74,7 +75,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 ## 知识索引
 
 - 每个 active 练习目录有一份 `知识索引.md`，保留从线上知识卡“概念”部分提炼的核心结论，并纳入其他部分中属于主干的关键机制、区别和边界；全部用正向结论句表达，通常 3～6 条，按卡片复杂度决定。
-- 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按八条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
+- 汇总页是 [知识点索引](https://ouuabb.github.io/workbook/knowledge.html)，按九条线展示全部结论；页面完全由各练习的 `知识索引.md` 生成。
 - 规范在 [.agents/skills/workbook-knowledge-index/SKILL.md](.agents/skills/workbook-knowledge-index/SKILL.md)；新增或修改练习时先按它写。
 - 检查：`npm run check:knowledge`；生成页面：`npm run build:knowledge`；整站构建会顺带生成页面。
 
@@ -89,6 +90,7 @@ tracks/vue3-core/stages/01-setup/setup-function/
 ```bash
 npm install --prefix tracks/vue3-nav
 npm install --prefix tracks/vue3-core
+npm install --prefix tracks/vue3-recitation
 npm install --prefix tracks/vue2-core
 npm install --prefix tracks/pinia
 npm install --prefix tracks/vue-router4
@@ -102,6 +104,7 @@ npm install --prefix tracks/javascript
 ```bash
 npm run ex -- vue3-nav v3-nav-setup
 npm run ex -- vue3-core setup-function
+npm run ex -- vue3-recitation side-effects
 npm run ex -- vue2-core vue2-interpolation-text
 npm run ex -- pinia pinia-shared-state
 npm run ex -- vue-router4 install-router-table
@@ -153,8 +156,8 @@ npm run workbench -- --port 6174
 
 工作台提供：
 
-- 首页就是完整的练习汇总页：不分开左右栏，只列八条线的练习数与进度；点一条线进入这条线自己的索引页，里面按阶段列出全部练习；
-- 汇总页顶部可以搜索八条线的全部练习；
+- 首页就是完整的练习汇总页：不分开左右栏，只列九条线的练习数与进度；点一条线进入这条线自己的索引页，里面按阶段列出全部练习；
+- 汇总页顶部可以搜索九条线的全部练习；
 - 点练习后进入工作区：顶部有位置、“选题”、进度，以及“编辑 / 文档 / 预览”页签，文档页签内再分知识索引、README、理解题、验收单；
 - 点“选题”打开可搜索、按线筛选的练习列表，直接跳到任意一题，不按顺序翻页；
 - 编辑时实时自动保存；切换文件、切换练习或返回索引时会等待当前修改保存完成，保存失败会留在当前题；

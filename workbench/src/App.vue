@@ -20,6 +20,7 @@ const docTabs = [
 const trackDescriptions = {
   'vue3-nav': '先练 19 个导航卡组块，按族掌握整族写法。',
   'vue3-core': '按章节深入 84 个细节卡，补全机制与边界。',
+  'vue3-recitation': '按 23 个核心知识点背诵 Vue 3 的 API、边界与写法。',
   'vue-router4': '路由表、动态路由、守卫与数据获取。',
   pinia: 'Store、state / getters / actions、插件与跨 store。',
   'vue2-core': '选项式 API、组件通信、生命周期与混入。',
@@ -687,7 +688,7 @@ onBeforeUnmount(() => {
       <section v-if="!selected && !currentTrackData" class="wb-home">
         <header class="wb-home-head">
           <h1>练习</h1>
-          <p>八条线，{{ meta.exercises.length }} 个单点练习</p>
+          <p>九条线，{{ meta.exercises.length }} 个单点练习</p>
         </header>
 
         <div class="wb-search-wrap">

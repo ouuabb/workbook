@@ -15,6 +15,7 @@ const uiDir = path.join(workbenchDir, 'dist')
 const TRACKS = [
   { id: 'vue3-nav', title: 'Vue 3 导航卡' },
   { id: 'vue3-core', title: 'Vue 3 细节卡' },
+  { id: 'vue3-recitation', title: 'Vue 3 背诵卡' },
   { id: 'vue-router4', title: 'Vue Router 4' },
   { id: 'pinia', title: 'Pinia' },
   { id: 'vue2-core', title: 'Vue 2 核心' },

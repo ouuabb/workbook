@@ -2,7 +2,7 @@
 
 > 自动生成，不要手改；运行 `npm run index` 重新生成。
 
-当前共 216 个 active 练习。
+当前共 239 个 active 练习。
 
 ## vue3-nav
 
@@ -116,6 +116,34 @@
 | 82 | [VUE3-11.1.2 Suspense 是什么](https://cordis.234.wiki/cards/0d7eec72-c525-4fdf-8e78-f068a9d6abc2) | 11-builtin-components | [v3-suspense](tracks/vue3-core/stages/11-builtin-components/82-v3-suspense/README.md) |
 | 83 | [VUE3-11.1.3 KeepAlive 是什么](https://cordis.234.wiki/cards/b17b3277-8c07-48ea-9fa6-084eb49d3328) | 11-builtin-components | [v3-keep-alive](tracks/vue3-core/stages/11-builtin-components/83-v3-keep-alive/README.md) |
 | 84 | [VUE3-12.1.1 Vue 3 响应式原理是什么](https://cordis.234.wiki/cards/701fb90d-bad7-4ff6-972f-4314425967a6) | 12-reactivity-internals | [v3-reactivity-principle](tracks/vue3-core/stages/12-reactivity-internals/84-v3-reactivity-principle/README.md) |
+
+## vue3-recitation
+
+| 序号 | 知识卡 | 阶段 | 练习 |
+| --- | --- | --- | --- |
+| 1 | [VUE3R-0.1 副作用](https://cordis.234.wiki/cards/71acf750-682c-42c9-b7cb-9827fb308744) | 00-basics | [side-effects](tracks/vue3-recitation/stages/00-basics/01-side-effects/README.md) |
+| 2 | [VUE3R-1.1 setup 已校对](https://cordis.234.wiki/cards/191b3291-e549-4312-a187-3ccba4c749c6) | 01-setup | [setup-basics](tracks/vue3-recitation/stages/01-setup/02-setup-basics/README.md) |
+| 3 | [VUE3R-1.2 script setup](https://cordis.234.wiki/cards/c66e5614-3748-40ad-8500-69ab17b9d5d3) | 01-setup | [script-setup-macros](tracks/vue3-recitation/stages/01-setup/03-script-setup-macros/README.md) |
+| 4 | [VUE3R-2.1 ref](https://cordis.234.wiki/cards/8d627f2e-6539-4047-b3b4-203032fbeb2e) | 02-reactivity | [ref-value](tracks/vue3-recitation/stages/02-reactivity/04-ref-value/README.md) |
+| 5 | [VUE3R-2.2 reactive](https://cordis.234.wiki/cards/dd2e4143-58b5-481c-a4a4-21434553fecd) | 02-reactivity | [reactive-proxy](tracks/vue3-recitation/stages/02-reactivity/05-reactive-proxy/README.md) |
+| 6 | [VUE3R-2.3 ref 与 reactive](https://cordis.234.wiki/cards/62f1b976-86fb-436e-ae85-01675e83ab7e) | 02-reactivity | [ref-vs-reactive](tracks/vue3-recitation/stages/02-reactivity/06-ref-vs-reactive/README.md) |
+| 7 | [VUE3R-3.1 computed](https://cordis.234.wiki/cards/f2e3416f-d2cb-4d9f-85d2-4a194802b4c5) | 03-computed | [computed-basics](tracks/vue3-recitation/stages/03-computed/07-computed-basics/README.md) |
+| 8 | [VUE3R-4.1 watch](https://cordis.234.wiki/cards/928e49ee-370a-4059-a1bc-87bdff07c6d1) | 04-watch | [watch-basics](tracks/vue3-recitation/stages/04-watch/08-watch-basics/README.md) |
+| 9 | [VUE3R-4.2 watchEffect](https://cordis.234.wiki/cards/fca77fd3-4f3a-4e0a-87b1-fa44ddd70b8a) | 04-watch | [watch-effect](tracks/vue3-recitation/stages/04-watch/09-watch-effect/README.md) |
+| 10 | [VUE3R-4.3 watch 与 watchEffect 背诵卡](https://cordis.234.wiki/cards/f2f06e29-e8f4-4b2f-a342-07492b16672e) | 04-watch | [watch-vs-watcheffect](tracks/vue3-recitation/stages/04-watch/10-watch-vs-watcheffect/README.md) |
+| 11 | [VUE3R-5.1 生命周期](https://cordis.234.wiki/cards/93bc726c-6282-4714-b78b-efc072c9fd55) | 05-lifecycle | [lifecycle-hooks](tracks/vue3-recitation/stages/05-lifecycle/11-lifecycle-hooks/README.md) |
+| 12 | [VUE3R-5.2 父子组件顺序](https://cordis.234.wiki/cards/ce9e9575-02ac-4f77-bc0c-28a6a65c6697) | 05-lifecycle | [parent-child-lifecycle](tracks/vue3-recitation/stages/05-lifecycle/12-parent-child-lifecycle/README.md) |
+| 13 | [VUE3R-6.1 模板 ref](https://cordis.234.wiki/cards/d2c72bac-e429-42ea-84f1-17c7cd9b16bb) | 06-template-ref | [template-ref](tracks/vue3-recitation/stages/06-template-ref/13-template-ref/README.md) |
+| 14 | [VUE3R-7.1 props](https://cordis.234.wiki/cards/31ed5884-d5ae-46e1-b07f-b982d431e371) | 07-components | [props-flow](tracks/vue3-recitation/stages/07-components/14-props-flow/README.md) |
+| 15 | [VUE3R-7.2 emits](https://cordis.234.wiki/cards/c11b5f6d-ef3d-4dff-8461-6054c2740693) | 07-components | [emits-declare](tracks/vue3-recitation/stages/07-components/15-emits-declare/README.md) |
+| 16 | [VUE3R-7.3 v-model 与 $attrs](https://cordis.234.wiki/cards/3613be37-4ed7-40f1-b14e-87be219bd85f) | 07-components | [v-model-attrs](tracks/vue3-recitation/stages/07-components/16-v-model-attrs/README.md) |
+| 17 | [VUE3R-7.4 provide/inject](https://cordis.234.wiki/cards/df5b4eb6-d97f-47d4-a856-3e245f7decc9) | 07-components | [provide-inject](tracks/vue3-recitation/stages/07-components/17-provide-inject/README.md) |
+| 18 | [VUE3R-8.1 插槽](https://cordis.234.wiki/cards/f64c49ce-7d58-4683-953f-84faa9c5c5e7) | 08-slots | [slots-basics](tracks/vue3-recitation/stages/08-slots/18-slots-basics/README.md) |
+| 19 | [VUE3R-9.1 组合式函数](https://cordis.234.wiki/cards/cb619617-2f76-4e8c-91b9-bba6b2b0cd36) | 09-composables | [composables-basics](tracks/vue3-recitation/stages/09-composables/19-composables-basics/README.md) |
+| 20 | [VUE3R-10.1 模板语法](https://cordis.234.wiki/cards/010be917-8ad4-4e9a-9f1e-d852c6483783) | 10-template | [template-syntax](tracks/vue3-recitation/stages/10-template/20-template-syntax/README.md) |
+| 21 | [VUE3R-10.2 单文件组件与 Vite](https://cordis.234.wiki/cards/5259403d-9f1a-44f8-85e7-dc93640c67fd) | 10-template | [sfc-vite](tracks/vue3-recitation/stages/10-template/21-sfc-vite/README.md) |
+| 22 | [VUE3R-11.1 内置组件](https://cordis.234.wiki/cards/70763c59-6a35-4ed3-9f6d-ef156243a740) | 11-builtins | [builtin-components](tracks/vue3-recitation/stages/11-builtins/22-builtin-components/README.md) |
+| 23 | [VUE3R-12.1 Vue 3 响应式原理](https://cordis.234.wiki/cards/c9e5a55c-a902-4b03-9cf1-3d1e8e1b996e) | 12-reactivity-internals | [reactivity-internals](tracks/vue3-recitation/stages/12-reactivity-internals/23-reactivity-internals/README.md) |
 
 ## vue-router4
 
