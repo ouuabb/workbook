@@ -27,7 +27,7 @@ const stepLabels = {
   accept: '对验收单',
 }
 const statusLabels = { todo: '未开始', doing: '在做', done: '已通过', review: '待复习' }
-const baseQuestions = ['这一步在干什么？', '为什么要这样写？', '有哪些容易混淆的地方？']
+const baseQuestions = ['这一步要做什么？', '这里为什么这样写？', '容易踩什么坑？']
 
 const messages = ref([])
 const question = ref('')
@@ -49,8 +49,12 @@ const errorLogs = computed(() =>
 )
 const quickQuestions = computed(() => {
   const list = [...baseQuestions]
-  if (errorLogs.value.length > 0) list.push('这个报错什么意思？')
+  if (errorLogs.value.length > 0) list.push('这个报错怎么回事？')
   return list
+})
+const lastMessageId = computed(() => {
+  const list = messages.value
+  return list.length > 0 ? list[list.length - 1].id : 0
 })
 
 function getStorage() {
@@ -136,6 +140,7 @@ async function submit() {
       text: data.answer || '',
       sources: Array.isArray(data.sources) ? data.sources : [],
       warnings: Array.isArray(data.warnings) ? data.warnings : [],
+      suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
     })
     scrollBottom()
   } catch (error) {
@@ -291,6 +296,21 @@ onBeforeUnmount(() => {
           >
             {{ source.cardNumber || source.name }}{{ source.role === 'anchor' ? '（本题）' : '' }}{{ source.truncated ? '（节选）' : '' }}
           </a>
+        </div>
+        <div
+          v-if="message.role === 'assistant' && !asking && message.id === lastMessageId && message.suggestions?.length"
+          class="coach-quick coach-followups"
+        >
+          <button
+            v-for="item in message.suggestions"
+            :key="item"
+            type="button"
+            class="coach-quick-btn"
+            :disabled="!ready"
+            @click="quickAsk(item)"
+          >
+            {{ item }}
+          </button>
         </div>
       </article>
 

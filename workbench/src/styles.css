@@ -2685,6 +2685,10 @@ select:focus-visible {
   color: var(--text-muted);
 }
 
+.coach-followups {
+  margin-top: 8px;
+}
+
 .coach-error {
   flex: none;
   margin: 0 16px 8px;

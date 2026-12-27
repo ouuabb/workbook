@@ -51,7 +51,14 @@ test('历史记录持久化、恢复并限制提问上下文条数', () => {
 
   saveCoachHistory(storage, key, [
     { id: 1, role: 'user', text: 'a', junk: 1 },
-    { id: 2, role: 'assistant', text: 'b', sources: [{ rid: 'r1' }], warnings: ['w'] },
+    {
+      id: 2,
+      role: 'assistant',
+      text: 'b',
+      sources: [{ rid: 'r1' }],
+      warnings: ['w'],
+      suggestions: ['再展开讲讲'],
+    },
     null,
     { id: 3, role: 'system', text: 'x' },
   ])
@@ -59,6 +66,7 @@ test('历史记录持久化、恢复并限制提问上下文条数', () => {
   assert.equal(loaded.length, 2)
   assert.equal(loaded[0].junk, undefined)
   assert.equal(loaded[1].sources[0].rid, 'r1')
+  assert.deepEqual(loaded[1].suggestions, ['再展开讲讲'])
 
   const history = buildRequestHistory(
     Array.from({ length: 8 }, (_, index) => ({

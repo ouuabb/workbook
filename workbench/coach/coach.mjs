@@ -1,4 +1,10 @@
 import { CoachError } from './errors.mjs'
+import {
+  COACH_SYSTEM_PROMPT,
+  buildSuggestions,
+  detectIntent,
+  intentGuidance,
+} from './persona.mjs'
 import { FLOW_STEP_LABELS, PROGRESS_LABELS } from './state.mjs'
 import { clipToTokens, estimateTextTokens } from './tokens.mjs'
 import { cardHash } from './zx.mjs'
@@ -18,32 +24,11 @@ export const COACH_LIMITS = {
   toolCardChars: 16_000,
 }
 
-const SYSTEM_PROMPT = `你是 Workbook 练习的实时讲解员，陪练习者走完当前这道单点练习。
-
-依据规则（必须遵守）：
-1. 回答中的事实与知识点只能来自知识卡片。当前练习对应的“锚点知识卡”已经提供（超长时为节选，内容末尾会标“已截断”），可以直接引用；其他卡片必须先用工具读到全文后才能作为依据。
-2. 搜索结果只是候选，只能看到摘要，不能直接当作依据；要引用某张卡，必须先调用 get_card 取得全文。
-3. 不要假定学习者已经掌握前置概念。回答前判断讲清这个问题还需要哪些概念：可能是前置机制、易混区别、边界条件或关联知识；主动调用 search_cards 搜索候选卡片，需要时用 relations 查看关联，再用 get_card 取全文。搜索和关系是补充知识来源的主要路径之一，可以多搜几次，但不要超过本次取卡上限。
-4. 不得使用模型自己的知识补充卡片里没有的内容。取卡后仍没有覆盖的，明确写“知识库未覆盖”，并简要说明搜索过哪些关键词。
-5. 每处关键结论都要标出来源卡片编号（例如 VUE3-1.1.1）；只能引用已经取得全文的卡片，不能编造卡号或标题。每个关键结论所标的卡号必须确实包含该结论，不能只引本题卡号来支撑卡片里没有的内容。
-6. 回答要还原完整的知识点，而不是只回一句话：把概念定义、为什么这样设计或工作、最小示例、边界与常见错误讲清楚，并把这套知识落到学习者当前的练习上。
-7. 解题边界：不直接替学习者完成本题 TODO，也不要在“下一步”里给出可以直接照抄的本题完整代码。给出思路、关键写法要点和可自行核对的检查项；知识卡里的最小示例可以在“知识点还原”中用于讲解，但要说明它对应本题哪一步、哪里由学习者自己补全。只有学习者明确说“给我看完整答案/对照答案”时才可给出本题完整代码，且仍不直接写文件。
-8. 理解题由学习者自己作答：不要逐题代写标准答案或关键点；用知识点机制解释即可，必要时提示回答方向或针对学习者的作答点评。
-9. 学习者正在本地工作台的练习页里，上下文包含当前步骤、打开的文件和预览控制台。引导时优先指向工作台里的操作（开始本题、预览、文档页签、理解题、验收单），不要默认让学习者另开终端运行 npm run ex 或 npm install；只有工作台无法完成或学习者说自己在终端操作时才给终端命令。
-
-回答格式（用中文，直接、清楚，不要客套）：
-【知识点还原】
-用完整段落讲清这个知识点（概念、机制、最小示例、边界）。
-【对应你当前这一步】
-结合当前文件、报错或学习进度，指出学习者现在卡在哪里、这段内容与代码怎么对应。
-【下一步】
-一个最小可执行的下一步动作或一个需要学习者回答的核对问题。
-最后附一行来源：卡片编号列表；没有引用任何卡时写“来源：无”。`
-
-const GROUNDING_SYSTEM_PROMPT = `你是讲解回答中【知识点还原】部分的卡片依据核查员。
-只能依据用户提供的卡片节选核查该部分的知识性结论，不要使用你自己的知识。
-不要核查【对应你当前这一步】和【下一步】里关于当前练习文件、代码、进度、操作或界面状态的描述，这些来自学习者的本地上下文，不在你的核查范围。
-找出【知识点还原】中无法由卡片节选支持的关键知识性结论，只列简短要点，不要改写完整回答。
+const GROUNDING_SYSTEM_PROMPT = `你是讲解回答的依据核查员。
+只能依据用户提供的卡片节选和练习上下文节选核查回答，不要使用你自己的知识。
+知识性结论只能由卡片支持；关于当前练习文件、代码、进度、操作或界面状态的描述可以由练习上下文支持。
+面向学习者的操作引导和下一步建议（如开始本题、预览、文档页签、理解题、验收单、控制台、编辑、提问）、鼓励和反问句不要列为问题；只核查关于概念、机制、API、代码行为的事实性陈述。
+找出既不能由卡片也不能由练习上下文支持的关键结论，只列简短要点，不要改写完整回答。
 不确定的内容不要列为问题。只输出 JSON：{"unsupported":["..."]}；没有问题时输出 {"unsupported":[]}。`
 
 const TOOL_DEFS = [
@@ -115,7 +100,9 @@ function computeTokenBudgets({ contextWindow, maxOutputTokens, question }) {
   const historyTokens = Math.min(3000, Math.max(300, Math.floor(inputTokens * 0.06)))
   const toolTokens = Math.min(12000, Math.max(1500, Math.floor(inputTokens * 0.25)))
   const fixed =
-    estimateTextTokens(SYSTEM_PROMPT) + estimateTextTokens(JSON.stringify(TOOL_DEFS)) + 512
+    estimateTextTokens(COACH_SYSTEM_PROMPT) +
+    estimateTextTokens(JSON.stringify(TOOL_DEFS)) +
+    512
   const questionTokens = estimateTextTokens(question) + 64
   const materialsTokens = Math.max(
     1200,
@@ -167,6 +154,33 @@ function formatLogs(clientLogs = [], serverLogs = '') {
   return clip(lines.slice(-60).join('\n'), 4000)
 }
 
+function summarizeSituation({ files, activeFile, clientLogs, serverLogs }) {
+  const lines = []
+  if (activeFile) lines.push(`当前打开文件：${activeFile}`)
+  const active = Array.isArray(files) ? files.find((file) => file?.path === activeFile) : null
+  if (active && typeof active.content === 'string') {
+    const todos = []
+    active.content.split(/\r?\n/).forEach((line, index) => {
+      if (/TODO|待实现/.test(line)) {
+        todos.push(`第 ${index + 1} 行：${clip(line.trim(), 140)}`)
+      }
+    })
+    if (todos.length > 0) lines.push(`当前文件里的待办：${todos.slice(0, 4).join('；')}`)
+  }
+  const errors = []
+  for (const log of clientLogs) {
+    if (log?.level === 'error' && String(log?.text || '').trim()) {
+      errors.push(String(log.text).trim())
+    }
+  }
+  for (const line of String(serverLogs || '').split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (trimmed && /error|错误|failed|失败/i.test(trimmed)) errors.push(trimmed)
+  }
+  if (errors.length > 0) lines.push(`最近一条报错：${clip(errors[errors.length - 1], 300)}`)
+  return lines
+}
+
 function buildContextMessage({
   entry,
   docs,
@@ -181,6 +195,7 @@ function buildContextMessage({
   drift,
   question,
   budgets,
+  intentHint,
 }) {
   const parts = []
   parts.push(`当前练习：${entry.track}/${entry.slug}（${entry.stage}）`)
@@ -194,6 +209,10 @@ function buildContextMessage({
     parts.push(
       '注意：线上锚点知识卡与练习清单快照 cardHash 不一致，说明卡片已更新或改名。以线上最新卡为准，并提醒学习者练习侧的说明可能滞后。',
     )
+  }
+  const situation = summarizeSituation({ files, activeFile, clientLogs, serverLogs })
+  if (situation.length > 0) {
+    parts.push('当前状态摘要：', ...situation)
   }
 
   parts.push('', '===== 练习材料（本地）=====')
@@ -245,6 +264,9 @@ function buildContextMessage({
     anchorText,
   )
   parts.push('', '===== 学习者的问题 =====', question)
+  if (intentHint) {
+    parts.push('', '===== 这次讲解的侧重点 =====', intentHint)
+  }
   return parts.join('\n')
 }
 
@@ -296,24 +318,28 @@ function unfetchedCitations(text, manifest, fetched) {
   return citedCardNumbers(text, manifest).filter((number) => !available.has(number))
 }
 
-function describeToolResult(name, result, index, total) {
-  const prefix = `${name || '工具'}（${index}/${total}）`
-  if (result?.error) return `${prefix} 未成功：${clip(result.error, 120)}`
+function describeToolResult(name, result) {
+  if (result?.error) return '这次没查到直接的依据，我换个方式再想想…'
   if (name === 'search_cards') {
-    return `已搜索候选卡：${Array.isArray(result.cards) ? result.cards.length : 0} 张`
+    const count = Array.isArray(result.cards) ? result.cards.length : 0
+    return count > 0
+      ? `找到 ${count} 条可能的线索，我看看有没有用…`
+      : '这次没搜到直接的卡片，我换个说法再找找…'
   }
   if (name === 'get_card') {
-    return `已取卡片：${result.cardNumber || result.name || result.rid || ''}${
-      result.truncated ? '（节选）' : ''
-    }`
+    if (result.alreadyFetched) return '这张卡刚才已经看过了，我接着想…'
+    return result.truncated ? '这张卡比较长，我先看它的节选…' : '找到一张相关的知识点，我看一下…'
   }
   if (name === 'relations') {
-    return `已查关联卡：${Array.isArray(result.relations) ? result.relations.length : 0} 条`
+    const count = Array.isArray(result.neighborRids) ? result.neighborRids.length : 0
+    return count > 0
+      ? `看到 ${count} 张可能相关的卡片，我挑一下…`
+      : '没有找到更多关联卡片，我接着想…'
   }
-  return `${prefix} 完成`
+  return '我接着想…'
 }
 
-async function checkGrounding({ answer, cards, callModel, signal, emit }) {
+async function checkGrounding({ answer, cards, contextText, callModel, signal, emit }) {
   const excerpts = cards
     .map(
       (card) =>
@@ -324,10 +350,13 @@ async function checkGrounding({ answer, cards, callModel, signal, emit }) {
     { role: 'system', content: GROUNDING_SYSTEM_PROMPT },
     {
       role: 'user',
-      content: `待核查回答（仅知识点还原）：\n${answer}\n\n卡片节选：\n${excerpts}\n\n只输出 JSON：{"unsupported":["..."]}；没有问题时输出 {"unsupported":[]}。`,
+      content: `待核查回答：\n${answer}\n\n卡片节选：\n${excerpts}\n\n练习上下文节选：\n${clipToTokens(
+        contextText,
+        1600,
+      )}\n\n只输出 JSON：{"unsupported":["..."]}；没有问题时输出 {"unsupported":[]}。`,
     },
   ]
-  emit({ type: 'status', text: '正在核查回答的卡片依据…' })
+  emit({ type: 'status', text: '我再核对一下有没有讲偏…' })
   try {
     const response = await callModel(messages, [], { signal })
     const text = String(response?.content || '').trim()
@@ -340,15 +369,6 @@ async function checkGrounding({ answer, cards, callModel, signal, emit }) {
     if (error?.status === 499 || signal?.aborted) throw new CoachError(499, '已取消')
     return []
   }
-}
-
-function knowledgeSection(answer) {
-  const text = String(answer ?? '')
-  const start = text.indexOf('【知识点还原】')
-  if (start < 0) return text
-  const rest = text.slice(start + '【知识点还原】'.length)
-  const end = rest.search(/\n\s*【(?:对应你当前这一步|下一步)】/)
-  return (end >= 0 ? rest.slice(0, end) : rest).trim()
 }
 
 export async function askCoach({
@@ -397,6 +417,16 @@ export async function askCoach({
   const cleanQuestion = String(question ?? '').trim()
   if (!cleanQuestion) throw new CoachError(400, '问题不能为空')
   if (cleanQuestion.length > 8000) throw new CoachError(413, '问题过长，请控制在 8000 字以内')
+  const hasClientError = clientLogs.some(
+    (log) => log?.level === 'error' && String(log?.text || '').trim(),
+  )
+  const hasServerError = /\b(?:error|failed)\b|错误|报错|失败/i.test(String(serverLogs || ''))
+  const hasError = hasClientError || hasServerError
+  const intent = detectIntent(cleanQuestion, {
+    flowStep,
+    hasError,
+    hasHistory: Array.isArray(history) && history.length > 0,
+  })
   const budgets = computeTokenBudgets({ contextWindow, maxOutputTokens, question: cleanQuestion })
 
   const historySource = (Array.isArray(history) ? history : []).slice(-maxHistoryMessages)
@@ -417,7 +447,7 @@ export async function askCoach({
     .filter((item) => item.content)
 
   ensureActive()
-  emit({ type: 'status', text: '正在读取本题的锚点知识卡…' })
+  emit({ type: 'status', text: '我先看一下这道题对应的知识卡…' })
   const anchorCard = await zx.getCard(entry.cardRid)
   if (anchorCard.rid !== entry.cardRid) {
     throw new CoachError(502, 'zx 返回的卡片与请求的 rid 不一致')
@@ -440,7 +470,7 @@ export async function askCoach({
     ? clipToTokens(anchorContent, budgets.anchorTokens)
     : clip(anchorContent, COACH_LIMITS.anchorChars)
   const anchorTruncated = anchorText !== anchorContent
-  emit({ type: 'status', text: '锚点知识卡已就绪，正在准备讲解…' })
+  emit({ type: 'status', text: '知识点找到了，让我想想怎么讲清楚…' })
 
   const fetched = new Map()
   function addCard(card, role) {
@@ -574,7 +604,7 @@ export async function askCoach({
   }
 
   const messages = [
-    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'system', content: COACH_SYSTEM_PROMPT },
     ...priorMessages,
     {
       role: 'user',
@@ -592,6 +622,7 @@ export async function askCoach({
         drift,
         question: cleanQuestion,
         budgets,
+        intentHint: intentGuidance(intent),
       }),
     },
   ]
@@ -609,7 +640,10 @@ export async function askCoach({
   while (rounds < maxRounds) {
     ensureActive()
     rounds += 1
-    emit({ type: 'status', text: rounds === 1 ? '正在查卡和思考…' : `第 ${rounds} 轮：继续查卡和思考…` })
+    emit({
+      type: 'status',
+      text: rounds === 1 ? '我在想怎么讲清楚…' : '我再翻一下相关的知识点…',
+    })
     let streamedThisRound = false
     const message = await callModel(messages, TOOL_DEFS, {
       signal,
@@ -638,10 +672,7 @@ export async function askCoach({
             error: `每轮最多执行 ${maxToolCallsPerRound} 个工具调用，本次调用已忽略；请合并检索后继续。`,
           }
         } else {
-          emit({
-            type: 'status',
-            text: `正在执行 ${name || '工具'}（${index + 1}/${toolCalls.length}）…`,
-          })
+          emit({ type: 'status', text: '我翻一下相关的知识卡…' })
           try {
             result = await runTool(name, call?.function?.arguments ?? '')
           } catch (error) {
@@ -665,7 +696,7 @@ export async function askCoach({
           tool_call_id: call?.id || '',
           content,
         })
-        emit({ type: 'status', text: describeToolResult(name, result, index + 1, toolCalls.length) })
+        emit({ type: 'status', text: describeToolResult(name, result) })
       }
       continue
     }
@@ -675,7 +706,7 @@ export async function askCoach({
 
   if (!finalText) {
     ensureActive()
-    emit({ type: 'status', text: '正在基于已取得的知识卡整理回答…' })
+    emit({ type: 'status', text: '我把这些知识点串起来讲给你听…' })
     messages.push({
       role: 'user',
       content:
@@ -711,7 +742,7 @@ export async function askCoach({
     ensureActive()
     repairs += 1
     emit({ type: 'reset' })
-    emit({ type: 'status', text: '正在修正引用…' })
+    emit({ type: 'status', text: '刚才有个出处没对上，我修正一下…' })
     const available = [...fetched.values()]
       .map((card) => (card.cardNumber ? card.cardNumber : card.name))
       .filter(Boolean)
@@ -748,14 +779,17 @@ export async function askCoach({
 
   if (verifyGrounding && fetched.size > 0) {
     const problems = await checkGrounding({
-      answer: knowledgeSection(finalText),
+      answer: finalText,
       cards: [...fetched.values()],
+      contextText: messages[1]?.content || '',
       callModel,
       signal,
       emit,
     })
     if (problems.length > 0) {
-      warnings.push(`语义自检提示：回答中可能有卡片未直接支持的内容：${problems.join('；')}`)
+      warnings.push(
+        `语义自检提示：回答中可能有卡片和练习上下文都未支持的内容：${problems.join('；')}`,
+      )
     }
   }
 
@@ -774,6 +808,8 @@ export async function askCoach({
       cited: Boolean(card.cardNumber && cited.has(card.cardNumber)),
     })),
     warnings,
+    intent,
+    suggestions: buildSuggestions({ intent, question: cleanQuestion, hasError }),
     finishReason: finishReason || undefined,
     rounds,
     tools: toolLog,

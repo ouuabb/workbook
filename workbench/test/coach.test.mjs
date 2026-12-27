@@ -551,7 +551,7 @@ test('流式回答会推送阶段状态、增量并重置工具轮次内容', as
     callModel: model,
     onEvent: (event) => events.push(event),
   })
-  assert.ok(events.some((event) => event.type === 'status' && event.text.includes('锚点知识卡')))
+  assert.ok(events.some((event) => event.type === 'status' && event.text.includes('知识卡')))
   assert.ok(events.some((event) => event.type === 'delta' && event.text.includes('先看看候选卡')))
   assert.ok(events.some((event) => event.type === 'reset'))
   const deltas = events
@@ -632,4 +632,34 @@ test('语义自检返回问题时给出警告', async () => {
   assert.equal(model.calls.length, 2)
   assert.ok(result.warnings.some((warning) => warning.includes('语义自检提示')))
   assert.match(result.warnings.join(''), /生命周期钩子/)
+})
+
+test('讲解结果带意图、动态追问建议和当前状态摘要', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content:
+      '先看你现在写的 count：ref 在 JS 代码里要通过 .value 读写（VUE3-1.1.1），模板里会自动解包。你能指出 count 那一行哪里不对吗？',
+  }))
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: '为什么不行？',
+    files: [
+      {
+        path: 'src/App.vue',
+        content: '<script setup>\n// TODO\nconst count = {}\n</script>',
+      },
+    ],
+    activeFile: 'src/App.vue',
+    clientLogs: [{ level: 'error', text: 'TypeError: count is not reactive' }],
+    zx: makeZx(),
+    callModel: model,
+  })
+  assert.equal(result.intent, 'debug')
+  assert.ok(Array.isArray(result.suggestions) && result.suggestions.length >= 2)
+  const prompt = model.calls[0].messages[1].content
+  assert.match(prompt, /第 2 行：\/\/ TODO/)
+  assert.match(prompt, /TypeError: count is not reactive/)
+  assert.match(prompt, /报错\/卡住/)
 })

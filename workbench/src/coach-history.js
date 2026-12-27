@@ -21,6 +21,9 @@ export function normalizeStoredHistory(value) {
         ? { sources: item.sources.filter((source) => source && typeof source === 'object') }
         : {}),
       ...(Array.isArray(item.warnings) ? { warnings: item.warnings.map(String) } : {}),
+      ...(Array.isArray(item.suggestions)
+        ? { suggestions: item.suggestions.map(String).slice(0, 3) }
+        : {}),
     }))
 }
 
