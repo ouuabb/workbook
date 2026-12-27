@@ -155,6 +155,8 @@ npm run workbench
 npm run workbench -- --port 6174
 ```
 
+要使用“智能讲解”，按 [workbench/README.md](workbench/README.md) 的“新电脑首次使用”准备本机配置：把 `workbench/config.example.json` 复制到仓库外的 `~/.workbook-workbench/config.json`（Windows 为 `%USERPROFILE%\.workbook-workbench\config.json`），填入自己的模型接口和 zx 只读 Key。真实 Key 只放在本机配置或环境变量里，不要提交到 Git；仓库里的模板只含占位符。
+
 工作台提供：
 
 - 首页就是完整的练习汇总页：不分开左右栏，只列九条线的练习数与进度；点一条线进入这条线自己的索引页，里面按阶段列出全部练习；
@@ -166,7 +168,8 @@ npm run workbench -- --port 6174
 - 当前练习的 README、理解题在文档页签中展示；理解题可直接点“编辑”切到编辑页签修改，README、知识索引、验收单只读展示；
 - 当前练习 `index.html`、`理解题.md` 与 `src/` 文件的编辑和自动保存（`Ctrl+S` 可手动触发）；
 - 进入练习时会自动启动当前练习的 Vite 预览，点“预览”页签查看；运行前会先保存未保存的修改，保存后由 Vite 热更新；预览页签带控制台，显示页面内的 console 输出和运行时错误；
-- 进度标记存在浏览器 `localStorage`，不会改仓库，也没有自动评分。
+- “讲解”侧栏需要先配置模型接口和 zx 接口；配置、可选参数和新电脑上手步骤见 [workbench/README.md](workbench/README.md)。
+- 练习进度和步骤保存在本机服务的 `~/.workbook-workbench/state.json`，不写回仓库。
 
 预览仍然使用各条线自己的 `node_modules`，所以需要先按上面的“运行”部分安装对应线的依赖。工作台只监听 `127.0.0.1`，不会部署到 GitHub Pages；`workbench/dist` 是构建物，不提交。
 

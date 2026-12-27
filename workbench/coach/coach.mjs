@@ -6,6 +6,15 @@ export const COACH_LIMITS = {
   maxCards: 6,
   maxRounds: 8,
   maxAnswerRepairs: 1,
+  maxToolCallsPerRound: 6,
+  maxToolChars: 60_000,
+  maxHistoryMessages: 6,
+  historyChars: 2_500,
+  docsChars: 7_000,
+  filesChars: 18_000,
+  minFileChars: 800,
+  anchorChars: 32_000,
+  toolCardChars: 16_000,
 }
 
 const SYSTEM_PROMPT = `你是 Workbook 练习的实时讲解员，陪练习者走完当前这道单点练习。
@@ -154,14 +163,19 @@ function buildContextMessage({
   ]
   for (const [label, content] of sections) {
     if (!content || !String(content).trim()) continue
-    parts.push(`--- ${label} ---`, clip(content, 10000))
+    parts.push(`--- ${label} ---`, clip(content, COACH_LIMITS.docsChars))
   }
 
-  if (files.length > 0) {
+  const visibleFiles = files.filter((file) => file.path !== '理解题.md')
+  if (visibleFiles.length > 0) {
     parts.push('', '===== 练习文件 =====')
-    for (const file of files) {
+    const perFile = Math.max(
+      COACH_LIMITS.minFileChars,
+      Math.floor(COACH_LIMITS.filesChars / visibleFiles.length),
+    )
+    for (const file of visibleFiles) {
       const marker = file.path === activeFile ? '（当前打开）' : ''
-      parts.push(`--- 文件 ${file.path}${marker} ---`, clip(file.content, 12000))
+      parts.push(`--- 文件 ${file.path}${marker} ---`, clip(file.content, perFile))
     }
   }
 
@@ -173,7 +187,7 @@ function buildContextMessage({
   parts.push(
     '',
     `===== 锚点知识卡全文（${anchorCard.name}，rid=${anchorCard.rid}，rev=${anchorCard.rev ?? '?'}）=====`,
-    clip(anchorCard.content, 40000),
+    clip(anchorCard.content, COACH_LIMITS.anchorChars),
   )
   parts.push('', '===== 学习者的问题 =====', question)
   return parts.join('\n')
@@ -183,7 +197,14 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+function stripCode(text) {
+  return String(text ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`\n]*`/g, ' ')
+}
+
 function citedCardNumbers(text, manifest) {
+  const source = stripCode(text)
   const found = new Set()
   for (const item of manifest.exercises) {
     const number = String(item.cardNumber || '')
@@ -191,11 +212,23 @@ function citedCardNumbers(text, manifest) {
     const pattern = new RegExp(
       `(^|[^A-Za-z0-9._-])${escapeRegExp(number)}(?![A-Za-z0-9._-])`,
     )
-    if (pattern.test(text)) found.add(number)
+    if (pattern.test(source)) found.add(number)
   }
-  const tokenPattern = /(^|[^A-Za-z0-9._-])([A-Z][A-Z0-9]*-[0-9][0-9A-Za-z.]*)(?![A-Za-z0-9._-])/g
-  for (const match of text.matchAll(tokenPattern)) {
-    found.add(match[2])
+  const prefixes = new Set()
+  for (const item of manifest.exercises) {
+    const number = String(item.cardNumber || '')
+    const cut = number.lastIndexOf('-')
+    if (cut > 0) prefixes.add(number.slice(0, cut))
+  }
+  if (prefixes.size > 0) {
+    const alternatives = [...prefixes]
+      .sort((left, right) => right.length - left.length)
+      .map(escapeRegExp)
+    const pattern = new RegExp(
+      `(^|[^A-Za-z0-9._-])(${alternatives.join('|')}-[0-9][0-9A-Za-z.]*)(?![A-Za-z0-9._-])`,
+      'g',
+    )
+    for (const match of source.matchAll(pattern)) found.add(match[2])
   }
   return [...found]
 }
@@ -219,6 +252,7 @@ export async function askCoach({
   progress = 'todo',
   flowStep = 'read',
   question,
+  history = [],
   zx,
   callModel,
   limits = {},
@@ -226,10 +260,22 @@ export async function askCoach({
   const maxCards = limits.maxCards ?? COACH_LIMITS.maxCards
   const maxRounds = limits.maxRounds ?? COACH_LIMITS.maxRounds
   const maxAnswerRepairs = limits.maxAnswerRepairs ?? COACH_LIMITS.maxAnswerRepairs
+  const maxToolCallsPerRound = limits.maxToolCallsPerRound ?? COACH_LIMITS.maxToolCallsPerRound
+  const maxToolChars = limits.maxToolChars ?? COACH_LIMITS.maxToolChars
+  const toolCardChars = limits.toolCardChars ?? COACH_LIMITS.toolCardChars
+  const maxHistoryMessages = limits.maxHistoryMessages ?? COACH_LIMITS.maxHistoryMessages
+  const historyChars = limits.historyChars ?? COACH_LIMITS.historyChars
 
   const cleanQuestion = String(question ?? '').trim()
   if (!cleanQuestion) throw new CoachError(400, '问题不能为空')
   if (cleanQuestion.length > 8000) throw new CoachError(413, '问题过长，请控制在 8000 字以内')
+  const priorMessages = (Array.isArray(history) ? history : [])
+    .slice(-maxHistoryMessages)
+    .map((item) => ({
+      role: item?.role === 'assistant' ? 'assistant' : 'user',
+      content: clip(String(item?.content ?? '').trim(), historyChars),
+    }))
+    .filter((item) => item.content)
 
   const anchorCard = await zx.getCard(entry.cardRid)
   if (anchorCard.rid !== entry.cardRid) {
@@ -328,7 +374,7 @@ export async function askCoach({
           cardTitle: record.cardTitle,
           name: card.name,
           rev: card.rev,
-          content: clip(card.content, 30000),
+          content: clip(card.content, toolCardChars),
         }
       } catch (error) {
         return { error: error.message || String(error) }
@@ -365,6 +411,7 @@ export async function askCoach({
 
   const messages = [
     { role: 'system', content: SYSTEM_PROMPT },
+    ...priorMessages,
     {
       role: 'user',
       content: buildContextMessage({
@@ -384,28 +431,46 @@ export async function askCoach({
   ]
 
   let finalText = ''
+  let finishReason = ''
   let rounds = 0
+  let toolChars = 0
+  const budgetError = {
+    error: `本次提问的工具结果总量上限（${maxToolChars} 字符）已用完，请基于已经取得全文的卡片直接回答；需要引用其他卡片时先说明知识库未覆盖。`,
+  }
   while (rounds < maxRounds) {
     rounds += 1
     const message = await callModel(messages, TOOL_DEFS)
     if (!message || typeof message !== 'object') {
       throw new CoachError(502, '模型返回空响应')
     }
+    if (message.finishReason) finishReason = String(message.finishReason)
     const toolCalls = Array.isArray(message.tool_calls) ? message.tool_calls : []
     if (toolCalls.length > 0) {
       messages.push({ role: 'assistant', content: message.content || '', tool_calls: toolCalls })
-      for (const call of toolCalls) {
+      for (const [index, call] of toolCalls.entries()) {
         const name = call?.function?.name || ''
         let result
-        try {
-          result = await runTool(name, call?.function?.arguments ?? '')
-        } catch (error) {
-          result = { error: error.message || String(error) }
+        if (index >= maxToolCallsPerRound) {
+          result = {
+            error: `每轮最多执行 ${maxToolCallsPerRound} 个工具调用，本次调用已忽略；请合并检索后继续。`,
+          }
+        } else {
+          try {
+            result = await runTool(name, call?.function?.arguments ?? '')
+          } catch (error) {
+            result = { error: error.message || String(error) }
+          }
+        }
+        let content = JSON.stringify(result)
+        if (toolChars + content.length > maxToolChars) {
+          content = JSON.stringify(budgetError)
+        } else {
+          toolChars += content.length
         }
         messages.push({
           role: 'tool',
           tool_call_id: call?.id || '',
-          content: JSON.stringify(result),
+          content,
         })
       }
       continue
@@ -422,6 +487,7 @@ export async function askCoach({
     })
     const last = await callModel(messages, [])
     finalText = String(last?.content || '').trim()
+    finishReason = String(last?.finishReason || finishReason || '')
     rounds += 1
   }
   if (!finalText) throw new CoachError(502, '模型没有给出回答')
@@ -449,13 +515,22 @@ export async function askCoach({
     const fixed = await callModel(messages, [])
     const fixedText = String(fixed?.content || '').trim()
     if (fixedText) finalText = fixedText
+    if (fixed?.finishReason) finishReason = String(fixed.finishReason)
     rounds += 1
     badCitations = unfetchedCitations(finalText, manifest, fetched)
   }
   if (badCitations.length > 0) {
     warnings.push(`回答中仍出现未取得全文的卡号：${badCitations.join('、')}，这些引用不能作为依据。`)
   }
+  if (finishReason === 'length') {
+    warnings.push(
+      '回答因模型输出长度上限被截断（finish_reason=length）；可调大 model.maxTokens 或缩小问题与上下文后重试。',
+    )
+  } else if (finishReason === 'content_filter') {
+    warnings.push('模型输出被内容策略截断（finish_reason=content_filter），回答可能不完整。')
+  }
 
+  const cited = new Set(citedCardNumbers(finalText, manifest))
   return {
     answer: finalText,
     sources: [...fetched.values()].map((card) => ({
@@ -466,8 +541,10 @@ export async function askCoach({
       url: card.url,
       role: card.role,
       rev: card.rev,
+      cited: Boolean(card.cardNumber && cited.has(card.cardNumber)),
     })),
     warnings,
+    finishReason: finishReason || undefined,
     rounds,
     tools: toolLog,
   }

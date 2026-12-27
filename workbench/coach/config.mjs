@@ -5,6 +5,10 @@ import { CoachError } from './errors.mjs'
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '')
 const trimSlash = (value) => value.replace(/\/+$/, '')
+const positiveNumber = (value) => {
+  const number = Number(value)
+  return Number.isFinite(number) && number > 0 ? number : undefined
+}
 
 export function dataDir(env = process.env) {
   const custom = text(env.WORKBENCH_DATA_DIR)
@@ -46,6 +50,19 @@ export async function loadCoachConfig(env = process.env) {
           ),
         )
       : {}
+  const retryInput =
+    fileModel.retry && typeof fileModel.retry === 'object' && !Array.isArray(fileModel.retry)
+      ? fileModel.retry
+      : {}
+  const retry = {}
+  if (Number.isSafeInteger(retryInput.maxRetries) && retryInput.maxRetries >= 0) {
+    retry.maxRetries = retryInput.maxRetries
+  }
+  for (const key of ['initialDelayMs', 'maxDelayMs', 'jitterRatio']) {
+    if (typeof retryInput[key] === 'number' && Number.isFinite(retryInput[key])) {
+      retry[key] = retryInput[key]
+    }
+  }
 
   const model = {
     baseUrl: trimSlash(
@@ -65,6 +82,14 @@ export async function loadCoachConfig(env = process.env) {
       text(file.modelName) ||
       'deepseek-chat',
     headers,
+    maxTokens:
+      positiveNumber(env.WORKBENCH_LLM_MAX_TOKENS) ??
+      positiveNumber(fileModel.maxTokens) ??
+      8192,
+    contextWindow:
+      positiveNumber(env.WORKBENCH_LLM_CONTEXT_WINDOW) ??
+      positiveNumber(fileModel.contextWindow),
+    retry,
   }
   const zx = {
     baseUrl: trimSlash(

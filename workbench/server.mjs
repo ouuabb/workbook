@@ -542,6 +542,15 @@ async function handleApi(req, res, url) {
     const activeFile = bundle.files.some((file) => file.path === requestedFile)
       ? requestedFile
       : pickDefaultFile(bundle.files)
+    const history = Array.isArray(body.history)
+      ? body.history
+          .slice(-COACH_LIMITS.maxHistoryMessages)
+          .map((item) => ({
+            role: item?.role === 'assistant' ? 'assistant' : 'user',
+            content: typeof item?.content === 'string' ? item.content.slice(0, COACH_LIMITS.historyChars) : '',
+          }))
+          .filter((item) => item.content.trim() !== '')
+      : []
     const state = await getState()
     const key = `${entry.track}/${entry.slug}`
     const progress = state.progress[key] || 'todo'
@@ -561,6 +570,7 @@ async function handleApi(req, res, url) {
       progress,
       flowStep,
       question,
+      history,
       zx,
       callModel,
     })

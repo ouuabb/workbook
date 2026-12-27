@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue'
-import { marked } from 'marked'
+import { renderAnswer } from '../markdown.js'
 
 const props = defineProps({
   exercise: { type: Object, required: true },
@@ -42,24 +42,6 @@ const quickQuestions = computed(() => {
   return list
 })
 
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-}
-
-function renderAnswer(text) {
-  const escaped = escapeHtml(text)
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-  try {
-    return marked.parse(escaped, { breaks: true, gfm: true })
-  } catch {
-    return escaped.replaceAll('\n', '<br>')
-  }
-}
-
 function scrollBottom() {
   nextTick(() => {
     if (listEl.value) listEl.value.scrollTop = listEl.value.scrollHeight
@@ -83,12 +65,21 @@ async function submit() {
   if (!text || asking.value || !ready.value) return
   asking.value = true
   askError.value = ''
+  const history = messages.value
+    .filter(
+      (message) =>
+        (message.role === 'user' || message.role === 'assistant') &&
+        String(message.text || '').trim(),
+    )
+    .slice(-6)
+    .map((message) => ({ role: message.role, content: message.text }))
+  const userMessage = { id: ++messageId, role: 'user', text }
   try {
     const saved = await props.ensureSaved?.()
     if (saved === false) {
       throw new Error('当前修改还没有保存成功，请先处理保存问题再提问。')
     }
-    messages.value.push({ id: ++messageId, role: 'user', text })
+    messages.value.push(userMessage)
     question.value = ''
     scrollBottom()
     const response = await fetch('/api/coach/ask', {
@@ -98,6 +89,7 @@ async function submit() {
         track: props.exercise.track,
         slug: props.exercise.slug,
         question: text,
+        history,
         activeFile: props.activeFile,
         consoleLogs: props.consoleLogs.slice(-30).map((log) => ({
           level: log.level,
@@ -115,6 +107,9 @@ async function submit() {
       warnings: Array.isArray(data.warnings) ? data.warnings : [],
     })
   } catch (error) {
+    const index = messages.value.findIndex((message) => message.id === userMessage.id)
+    if (index >= 0) messages.value.splice(index, 1)
+    if (!question.value.trim()) question.value = text
     askError.value = error.message || '讲解失败'
   } finally {
     asking.value = false
@@ -138,11 +133,21 @@ onMounted(loadStatus)
         <strong>智能讲解</strong>
         <p class="coach-sub">{{ exercise.cardNumber }} {{ exercise.cardTitle }}</p>
       </div>
-      <span
-        v-if="statusInfo && !statusInfo.ready"
-        class="coach-badge warn"
-      >未配置</span>
-      <span v-else-if="statusInfo?.ready" class="coach-badge">已就绪</span>
+      <div class="coach-head-side">
+        <span
+          v-if="statusInfo && !statusInfo.ready"
+          class="coach-badge warn"
+        >未配置</span>
+        <span v-else-if="statusInfo?.ready" class="coach-badge">已就绪</span>
+        <button
+          type="button"
+          class="coach-refresh"
+          :disabled="asking"
+          @click="loadStatus"
+        >
+          刷新配置
+        </button>
+      </div>
     </header>
 
     <p v-if="statusError" class="coach-error">{{ statusError }}</p>
@@ -193,10 +198,10 @@ onMounted(loadStatus)
         <div v-if="message.warnings?.length" class="coach-warnings">
           <p v-for="(warning, index) in message.warnings" :key="index">{{ warning }}</p>
         </div>
-        <div v-if="message.sources?.length" class="coach-sources">
+        <div v-if="message.sources?.some((source) => source.cited)" class="coach-sources">
           <span class="coach-sources-label">依据卡片</span>
           <a
-            v-for="source in message.sources"
+            v-for="source in message.sources.filter((item) => item.cited)"
             :key="source.rid"
             :href="source.url"
             target="_blank"

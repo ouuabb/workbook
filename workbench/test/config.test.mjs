@@ -42,6 +42,7 @@ test('讲解只读取工作台自己的配置与环境变量，不读取 DSH 设
     })
 
     assert.equal(config.model.apiKey, 'sk-test')
+    assert.equal(config.model.maxTokens, 8192)
     assert.equal(config.zx.baseUrl, '')
     assert.equal(config.zx.apiKey, '')
     const status = coachStatus(config)
@@ -56,7 +57,14 @@ test('zx 配置直接来自工作台配置或环境变量', async () => {
     await fs.writeFile(
       configFile,
       JSON.stringify({
-        model: { baseUrl: 'https://model.example/v1', apiKey: 'sk-test', model: 'test-model' },
+        model: {
+          baseUrl: 'https://model.example/v1',
+          apiKey: 'sk-test',
+          model: 'test-model',
+          maxTokens: 4096,
+          contextWindow: 64000,
+          retry: { maxRetries: 2, initialDelayMs: 100, jitterRatio: 0 },
+        },
         zx: { baseUrl: 'https://zx.example/', apiKey: 'zxk-file' },
       }),
     )
@@ -67,6 +75,9 @@ test('zx 配置直接来自工作台配置或环境变量', async () => {
     })
     assert.equal(fromFile.zx.baseUrl, 'https://zx.example')
     assert.equal(fromFile.zx.apiKey, 'zxk-file')
+    assert.equal(fromFile.model.maxTokens, 4096)
+    assert.equal(fromFile.model.contextWindow, 64000)
+    assert.deepEqual(fromFile.model.retry, { maxRetries: 2, initialDelayMs: 100, jitterRatio: 0 })
     assert.equal(coachStatus(fromFile).ready, true)
 
     const fromEnv = await loadCoachConfig({

@@ -79,21 +79,33 @@ export function createZxClient(zxConfig, { fetchImpl = fetch } = {}) {
 
   async function relations(rid, dir = 'both', limit = 30) {
     const direction = ['out', 'in', 'both'].includes(dir) ? dir : 'both'
-    const params = new URLSearchParams({
-      rid,
-      dir: direction,
-      limit: String(limit),
-      offset: '0',
-    })
-    const data = await get(`/api/relations?${params.toString()}`)
-    if (!Array.isArray(data?.relations)) {
-      throw new CoachError(502, 'zx 关系响应格式异常：缺少 relations 数组')
+    const directions = direction === 'both' ? ['out', 'in'] : [direction]
+    const relations = []
+    const seen = new Set()
+    for (const current of directions) {
+      const params = new URLSearchParams({
+        rid,
+        dir: current,
+        limit: String(limit),
+        offset: '0',
+      })
+      const data = await get(`/api/relations?${params.toString()}`)
+      if (!Array.isArray(data?.relations)) {
+        throw new CoachError(502, 'zx 关系响应格式异常：缺少 relations 数组')
+      }
+      for (const relation of data.relations) {
+        const item = {
+          fromRid: relation.fromRid,
+          toRid: relation.toRid,
+          type: relation.type,
+        }
+        const key = `${item.fromRid}\u0000${item.type}\u0000${item.toRid}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        relations.push(item)
+      }
     }
-    return data.relations.map((relation) => ({
-      fromRid: relation.fromRid,
-      toRid: relation.toRid,
-      type: relation.type,
-    }))
+    return relations
   }
 
   return { baseUrl, getCard, searchCards, relations }

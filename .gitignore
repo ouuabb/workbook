@@ -5,3 +5,8 @@ dist/
 .vite/
 
 site/downloads/
+
+# 工作台本机配置（默认在仓库外 ~/.workbook-workbench，这里防止误放进仓库）
+workbench/config.json
+workbench/config.local.json
+workbench/.env

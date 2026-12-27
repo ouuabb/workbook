@@ -7,7 +7,9 @@ function makeFetch(requests) {
   return async (url, init) => {
     requests.push({ url, init })
     return new Response(
-      JSON.stringify({ choices: [{ message: { role: 'assistant', content: 'OK' } }] }),
+      JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'OK' }, finish_reason: 'stop' }],
+      }),
       { status: 200 },
     )
   }
@@ -73,4 +75,111 @@ test('非 opencode 地址不会自动添加会话头', async () => {
   )
   await callModel([{ role: 'user', content: 'hi' }])
   assert.equal(requests[0].init.headers['x-opencode-session'], undefined)
+})
+
+test('临时失败按有界退避重试，非重试状态立即失败', async () => {
+  let calls = 0
+  const fetchImpl = async () => {
+    calls += 1
+    if (calls < 3) {
+      return new Response(JSON.stringify({ error: { message: 'busy' } }), { status: 503 })
+    }
+    return new Response(
+      JSON.stringify({
+        choices: [{ message: { content: 'OK' }, finish_reason: 'stop' }],
+      }),
+      { status: 200 },
+    )
+  }
+  const delays = []
+  const callModel = createModelClient(
+    {
+      baseUrl: 'https://api.deepseek.com',
+      apiKey: 'k',
+      model: 'm',
+      retry: { maxRetries: 3, initialDelayMs: 100, maxDelayMs: 1000, jitterRatio: 0 },
+    },
+    {
+      fetchImpl,
+      sleep: async (ms) => {
+        delays.push(ms)
+      },
+    },
+  )
+  const message = await callModel([{ role: 'user', content: 'hi' }])
+  assert.equal(calls, 3)
+  assert.deepEqual(delays, [100, 200])
+  assert.equal(message.content, 'OK')
+  assert.equal(message.finishReason, 'stop')
+
+  let authCalls = 0
+  const authModel = createModelClient(
+    {
+      baseUrl: 'https://api.deepseek.com',
+      apiKey: 'k',
+      model: 'm',
+      retry: { maxRetries: 3, initialDelayMs: 100, jitterRatio: 0 },
+    },
+    {
+      fetchImpl: async () => {
+        authCalls += 1
+        return new Response(JSON.stringify({ error: { message: 'denied' } }), { status: 401 })
+      },
+      sleep: async () => {
+        throw new Error('should not sleep')
+      },
+    },
+  )
+  await assert.rejects(() => authModel([{ role: 'user', content: 'hi' }]), /HTTP 401/)
+  assert.equal(authCalls, 1)
+})
+
+test('重试次数有上限，网络错误也会重试', async () => {
+  let calls = 0
+  const callModel = createModelClient(
+    {
+      baseUrl: 'https://api.deepseek.com',
+      apiKey: 'k',
+      model: 'm',
+      retry: { maxRetries: 2, initialDelayMs: 10, maxDelayMs: 20, jitterRatio: 0 },
+    },
+    {
+      fetchImpl: async () => {
+        calls += 1
+        throw new Error('network down')
+      },
+      sleep: async () => {},
+    },
+  )
+  await assert.rejects(
+    () => callModel([{ role: 'user', content: 'hi' }]),
+    /模型请求失败：network down/,
+  )
+  assert.equal(calls, 3)
+})
+
+test('输出上限默认设置并按上下文窗口收缩，finish_reason 回传', async () => {
+  const requests = []
+  const callModel = createModelClient(
+    { baseUrl: 'https://api.deepseek.com', apiKey: 'k', model: 'm' },
+    { fetchImpl: makeFetch(requests) },
+  )
+  await callModel([{ role: 'user', content: 'hi' }])
+  assert.equal(JSON.parse(requests[0].init.body).max_tokens, 8192)
+
+  const requests2 = []
+  const bounded = createModelClient(
+    {
+      baseUrl: 'https://api.deepseek.com',
+      apiKey: 'k',
+      model: 'm',
+      maxTokens: 4096,
+      contextWindow: 8000,
+    },
+    { fetchImpl: makeFetch(requests2) },
+  )
+  const message = await bounded([{ role: 'user', content: 'x'.repeat(40000) }])
+  const cap = JSON.parse(requests2[0].init.body).max_tokens
+  assert.ok(cap >= 1024 && cap < 4096)
+  assert.equal(message.finishReason, 'stop')
 })

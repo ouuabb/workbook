@@ -309,3 +309,185 @@ test('锚点卡片身份不一致时直接报错', async () => {
     /线上卡片身份与练习清单不一致/,
   )
 })
+
+test('UTF-8、SHA-256、ISO-8601 等技术词不会触发引用修正', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content:
+      '【知识点还原】编码用 UTF-8，校验用 SHA-256，时间按 ISO-8601 表示（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: '这些标准怎么写？',
+    zx: makeZx(),
+    callModel: model,
+  })
+  assert.equal(model.calls.length, 1)
+  assert.equal(result.warnings.length, 0)
+})
+
+test('历史问答会随本次提问带入模型上下文', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+  await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: '那它为什么先执行？',
+    history: [
+      { role: 'user', content: 'setup 是什么？' },
+      { role: 'assistant', content: 'setup 是组合式 API 的入口（VUE3-1.1.1）。' },
+    ],
+    zx: makeZx(),
+    callModel: model,
+  })
+  const sent = model.calls[0].messages
+  assert.deepEqual(
+    sent.slice(1, 3).map((message) => [message.role, message.content]),
+    [
+      ['user', 'setup 是什么？'],
+      ['assistant', 'setup 是组合式 API 的入口（VUE3-1.1.1）。'],
+    ],
+  )
+  assert.match(sent[3].content, /那它为什么先执行？/)
+})
+
+test('理解题.md 不会以文件副本形式重复进入提示词', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+  await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    docs: { understanding: 'UNIQUE-理解题正文', knowledge: '知识索引' },
+    files: [
+      { path: '理解题.md', content: 'DUPLICATE-FILE-COPY' },
+      { path: 'src/App.vue', content: 'APP' },
+    ],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+  const prompt = model.calls[0].messages[1].content
+  assert.equal(prompt.split('UNIQUE-理解题正文').length - 1, 1)
+  assert.doesNotMatch(prompt, /DUPLICATE-FILE-COPY/)
+})
+
+test('每轮工具调用数有上限，超出的调用返回错误而不执行', async () => {
+  const manifest = makeManifest()
+  let toolRuns = 0
+  const zx = makeZx()
+  const originalSearch = zx.searchCards
+  zx.searchCards = async (...args) => {
+    toolRuns += 1
+    return originalSearch(...args)
+  }
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) {
+      return {
+        role: 'assistant',
+        content: '',
+        tool_calls: [
+          {
+            id: 't1',
+            type: 'function',
+            function: { name: 'search_cards', arguments: JSON.stringify({ query: 'ref' }) },
+          },
+          {
+            id: 't2',
+            type: 'function',
+            function: { name: 'search_cards', arguments: JSON.stringify({ query: 'setup' }) },
+          },
+        ],
+      }
+    }
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx,
+    callModel: model,
+    limits: { maxToolCallsPerRound: 1 },
+  })
+  assert.equal(toolRuns, 1)
+  const toolMessages = model.calls[1].messages.filter((message) => message.role === 'tool')
+  assert.equal(toolMessages.length, 2)
+  assert.match(toolMessages[1].content, /每轮最多执行 1 个工具调用/)
+  assert.equal(result.tools.length, 1)
+})
+
+test('工具结果总量超限时返回错误并要求基于已取卡片回答', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) return toolCall('t1', 'search_cards', { query: 'ref' })
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+    limits: { maxToolChars: 10 },
+  })
+  const toolMessage = model.calls[1].messages.find((message) => message.role === 'tool')
+  assert.match(toolMessage.content, /工具结果总量上限/)
+  assert.equal(result.answer.includes('VUE3-1.1.1'), true)
+})
+
+test('模型因长度截断时在 warnings 中提示', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    finishReason: 'length',
+  }))
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+  assert.ok(result.warnings.some((warning) => warning.includes('finish_reason=length')))
+  assert.equal(result.finishReason, 'length')
+})
+
+test('sources 标记回答中实际引用的卡片', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) return toolCall('t1', 'get_card', { rid: prereq.rid })
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+  assert.deepEqual(
+    result.sources.map((source) => [source.rid, source.cited]),
+    [
+      [anchor.rid, true],
+      [prereq.rid, false],
+    ],
+  )
+})

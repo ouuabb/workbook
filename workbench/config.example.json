@@ -1,0 +1,12 @@
+{
+  "model": {
+    "baseUrl": "https://api.deepseek.com",
+    "apiKey": "sk-REPLACE_WITH_YOUR_MODEL_API_KEY",
+    "model": "deepseek-chat",
+    "headers": {}
+  },
+  "zx": {
+    "baseUrl": "https://your-zx-site.example.com",
+    "apiKey": "zxk_REPLACE_WITH_YOUR_READ_ONLY_KEY"
+  }
+}

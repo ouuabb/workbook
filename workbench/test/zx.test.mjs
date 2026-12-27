@@ -64,3 +64,30 @@ test('cardHash 与清单快照算法一致', () => {
   assert.match(cardHash('name', 'content'), /^sha256:[0-9a-f]{64}$/)
   assert.notEqual(cardHash('name', 'content'), cardHash('name', 'content2'))
 })
+
+test('relations both 分别查询出边和入边并去重', async () => {
+  const requests = []
+  const outgoing = { fromRid: 'r1', toRid: 'r2', type: 'references' }
+  const incoming = { fromRid: 'r3', toRid: 'r1', type: 'references' }
+  const duplicate = { fromRid: 'r1', toRid: 'r2', type: 'references' }
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url)
+    requests.push(parsed)
+    const data =
+      parsed.searchParams.get('dir') === 'in'
+        ? { relations: [incoming, duplicate] }
+        : { relations: [outgoing] }
+    return new Response(JSON.stringify(data), { status: 200 })
+  }
+  const zx = createZxClient({ baseUrl: 'https://zx.test', apiKey: 'k' }, { fetchImpl })
+
+  const relations = await zx.relations('r1', 'both')
+  assert.deepEqual(
+    requests.map((request) => request.searchParams.get('dir')),
+    ['out', 'in'],
+  )
+  assert.deepEqual(relations, [outgoing, incoming])
+
+  await zx.relations('r1', 'in')
+  assert.equal(requests.at(-1).searchParams.get('dir'), 'in')
+})
