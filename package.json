@@ -12,7 +12,8 @@
     "build:site": "node tools/build-site.mjs && node tools/build-knowledge-page.mjs",
     "workbench": "node workbench/start.mjs",
     "workbench:build": "node workbench/build.mjs",
-    "workbench:install": "npm install --prefix workbench"
+    "workbench:install": "npm install --prefix workbench",
+    "workbench:test": "npm test --prefix workbench"
   },
   "devDependencies": {
     "adm-zip": "^0.6.1"

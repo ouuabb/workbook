@@ -1,0 +1,311 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import { askCoach } from '../coach/coach.mjs'
+import { cardHash } from '../coach/zx.mjs'
+
+const anchor = {
+  rid: 'rid-anchor',
+  type: 'knowledge-card',
+  name: 'VUE3-1.1.1 setup 是什么',
+  content: '## 概念\nsetup 是组合式 API 的入口。\n## 最小示例\nconst count = ref(0)',
+  rev: 2,
+  public: true,
+}
+const prereq = {
+  rid: 'rid-prereq',
+  type: 'knowledge-card',
+  name: 'VUE3-1.0.1 ref 是什么',
+  content: '## 概念\nref 创建一个响应式引用，JS 里 .value 读写。',
+  rev: 1,
+  public: true,
+}
+
+function makeManifest(overrides = {}) {
+  return {
+    cardBaseUrl: 'https://zx.example/cards',
+    exercises: [
+      {
+        track: 'vue3-core',
+        slug: 'setup-function',
+        stage: '01-setup',
+        order: 1,
+        status: 'active',
+        cardNumber: 'VUE3-1.1.1',
+        cardTitle: 'setup 是什么',
+        cardRid: 'rid-anchor',
+        cardHash: cardHash(anchor.name, anchor.content),
+        ...overrides,
+      },
+      {
+        track: 'vue3-core',
+        slug: 'ref-basics',
+        stage: '01-setup',
+        order: 2,
+        status: 'active',
+        cardNumber: 'VUE3-1.0.1',
+        cardTitle: 'ref 是什么',
+        cardRid: 'rid-prereq',
+        cardHash: cardHash(prereq.name, prereq.content),
+      },
+      {
+        track: 'vue3-core',
+        slug: 'other',
+        stage: '01-setup',
+        order: 3,
+        status: 'active',
+        cardNumber: 'VUE3-9.9.9',
+        cardTitle: 'other',
+        cardRid: 'rid-other',
+        cardHash: 'sha256:other',
+      },
+    ],
+  }
+}
+
+function makeZx() {
+  return {
+    async getCard(rid) {
+      if (rid === anchor.rid) return { ...anchor }
+      if (rid === prereq.rid) return { ...prereq }
+      throw new Error(`找不到卡片：${rid}`)
+    },
+    async searchCards() {
+      return [
+        {
+          rid: prereq.rid,
+          name: prereq.name,
+          type: 'knowledge-card',
+          public: true,
+          preview: 'ref 创建一个响应式引用',
+        },
+      ]
+    },
+    async relations() {
+      return []
+    },
+  }
+}
+
+function makeModel(responder) {
+  const calls = []
+  async function callModel(messages, tools = []) {
+    calls.push({ messages: JSON.parse(JSON.stringify(messages)), tools })
+    return responder({ calls, messages, tools })
+  }
+  callModel.calls = calls
+  return callModel
+}
+
+function toolCall(id, name, args) {
+  return {
+    role: 'assistant',
+    content: '',
+    tool_calls: [{ id, type: 'function', function: { name, arguments: JSON.stringify(args) } }],
+  }
+}
+
+test('先检索候选再取全文，最终回答引用锚点卡和补充卡', async () => {
+  const manifest = makeManifest()
+  const entry = manifest.exercises[0]
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) return toolCall('t1', 'search_cards', { query: 'ref' })
+    if (calls.length === 2) return toolCall('t2', 'get_card', { rid: prereq.rid })
+    return {
+      role: 'assistant',
+      content:
+        '【知识点还原】setup 是入口，ref 是响应式引用（VUE3-1.1.1、VUE3-1.0.1）。\n【对应你当前这一步】这里的 count 需要 .value。\n【下一步】把 count 用 ref 包起来。\n来源：VUE3-1.1.1、VUE3-1.0.1',
+    }
+  })
+
+  const result = await askCoach({
+    manifest,
+    entry,
+    docs: { readme: 'README 内容', knowledge: '知识索引', understanding: '理解题', acceptance: '验收单' },
+    files: [{ path: 'src/App.vue', content: '<script setup>const count = ref(0)</script>' }],
+    activeFile: 'src/App.vue',
+    question: '为什么这里要写 count.value？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.match(result.answer, /VUE3-1\.0\.1/)
+  assert.deepEqual(
+    result.sources.map((source) => [source.rid, source.role]),
+    [
+      [anchor.rid, 'anchor'],
+      [prereq.rid, 'supplement'],
+    ],
+  )
+  assert.equal(result.sources[1].url, 'https://zx.example/cards/rid-prereq')
+  assert.deepEqual(
+    result.tools.map((tool) => tool.name),
+    ['search_cards', 'get_card'],
+  )
+  assert.equal(model.calls.length, 3)
+
+  const firstPrompt = model.calls[0].messages[1].content
+  assert.match(firstPrompt, /setup 是组合式 API 的入口/)
+  assert.match(firstPrompt, /README 内容/)
+  assert.match(firstPrompt, /const count = ref\(0\)/)
+  assert.match(firstPrompt, /为什么这里要写 count\.value/)
+})
+
+test('搜索候选不算依据，只有取过全文的卡片进入 sources', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) return toolCall('t1', 'search_cards', { query: 'ref' })
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.deepEqual(result.sources.map((source) => source.rid), [anchor.rid])
+  assert.equal(result.tools.length, 1)
+})
+
+test('引用未取全文的卡片时自动修正回答', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) {
+      return {
+        role: 'assistant',
+        content: '【知识点还原】这个知识点也见 VUE3-9.9.9。\n来源：VUE3-9.9.9',
+      }
+    }
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.equal(model.calls.length, 2)
+  assert.doesNotMatch(result.answer, /VUE3-9\.9\.9/)
+  assert.equal(result.warnings.length, 0)
+})
+
+test('修正后仍引用未取全文卡片时给出警告', async () => {
+  const manifest = makeManifest()
+  const bad = {
+    role: 'assistant',
+    content: '【知识点还原】也见 VUE3-9.9.9。\n来源：VUE3-9.9.9',
+  }
+  const model = makeModel(() => bad)
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.equal(model.calls.length, 2)
+  assert.ok(result.warnings.some((warning) => warning.includes('VUE3-9.9.9')))
+})
+
+test('回答编造清单之外的卡号也会触发修正', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) {
+      return {
+        role: 'assistant',
+        content: '【知识点还原】详见 VUE3-9.9.8。\n来源：VUE3-9.9.8',
+      }
+    }
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.equal(model.calls.length, 2)
+  assert.doesNotMatch(result.answer, /VUE3-9\.9\.8/)
+  assert.equal(result.warnings.length, 0)
+})
+
+test('卡片与清单快照不一致时给出更新提示', async () => {
+  const manifest = makeManifest({ cardHash: 'sha256:stale' })
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+
+  assert.ok(result.warnings.some((warning) => warning.includes('卡片已更新')))
+})
+
+test('达到取卡上限与轮数上限后仍能给出回答', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls, tools }) => {
+    if (tools.length > 0) return toolCall('t1', 'get_card', { rid: prereq.rid })
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+    limits: { maxRounds: 1, maxCards: 1 },
+  })
+
+  assert.deepEqual(result.sources.map((source) => source.rid), [anchor.rid])
+  assert.ok(model.calls.length >= 2)
+  const toolMessage = model.calls[1].messages.find(
+    (message) => message.role === 'tool' && message.content.includes('最多取 1 张'),
+  )
+  assert.ok(toolMessage, '第二次模型调用应能看到取卡上限提示')
+  assert.equal(result.answer.includes('VUE3-1.1.1'), true)
+})
+
+test('锚点卡片身份不一致时直接报错', async () => {
+  const manifest = makeManifest({ cardTitle: '另一个标题' })
+  await assert.rejects(
+    () =>
+      askCoach({
+        manifest,
+        entry: manifest.exercises[0],
+        question: 'setup 是什么？',
+        zx: makeZx(),
+        callModel: async () => ({ role: 'assistant', content: 'x' }),
+      }),
+    /线上卡片身份与练习清单不一致/,
+  )
+})

@@ -2253,3 +2253,460 @@ select:focus-visible {
     padding: 0 14px 16px;
   }
 }
+
+/* ---------- 练习步骤条 ---------- */
+
+.wb-flow {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.wb-flow-steps {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wb-flow-steps::-webkit-scrollbar {
+  display: none;
+}
+
+.wb-flow-step {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wb-flow-step:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.wb-flow-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.wb-flow-step.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: var(--surface-hover);
+}
+
+.wb-flow-step.active .wb-flow-index {
+  color: var(--bg);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.wb-flow-step.done .wb-flow-index {
+  color: var(--text-muted);
+  background: var(--line-soft);
+  border-color: var(--line-soft);
+}
+
+.wb-flow-start {
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 550;
+  background: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wb-flow-start:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.wb-flow-start:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.wb-flow-error {
+  flex: none;
+  padding: 6px 20px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--danger);
+  white-space: pre-wrap;
+  background: var(--danger-bg);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.wb-work-row {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wb-work-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wb-pick.active {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+  border-color: var(--text-primary);
+}
+
+/* ---------- 智能讲解 ---------- */
+
+.coach-panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(400px, 42vw);
+  min-height: 0;
+  background: var(--bg);
+  border-left: 1px solid var(--line-soft);
+}
+
+.coach-head {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 16px 8px;
+}
+
+.coach-head-main {
+  min-width: 0;
+}
+
+.coach-head strong {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-heading);
+}
+
+.coach-sub {
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coach-badge {
+  flex: none;
+  padding: 1px 6px;
+  font-size: 10px;
+  color: var(--ok-fg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.coach-badge.warn {
+  color: var(--warn-fg);
+}
+
+.coach-config {
+  flex: none;
+  padding: 10px 12px;
+  margin: 0 16px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+  border-radius: 8px;
+}
+
+.coach-config p {
+  margin: 0 0 4px;
+}
+
+.coach-config p:last-child {
+  margin-bottom: 0;
+}
+
+.coach-config-path {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.coach-config-missing {
+  color: var(--warn-fg);
+}
+
+.coach-config .coach-quick-btn {
+  margin-top: 6px;
+}
+
+.coach-context {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.coach-context span {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--surface-hover);
+  border-radius: 4px;
+}
+
+.coach-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.coach-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.coach-empty p {
+  margin: 0 0 10px;
+}
+
+.coach-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coach-quick-btn {
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--text-body);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.coach-quick-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--text-faint);
+}
+
+.coach-quick-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.coach-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.coach-msg.user {
+  align-items: flex-end;
+}
+
+.coach-msg-role {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.coach-msg-text {
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--surface-hover);
+  border-radius: 8px;
+}
+
+.coach-msg.user .coach-msg-text {
+  color: var(--bg);
+  background: var(--text-primary);
+}
+
+.coach-msg-text.markdown {
+  padding: 8px 10px;
+  white-space: normal;
+}
+
+.coach-msg-text.markdown > :first-child {
+  margin-top: 0;
+}
+
+.coach-msg-text.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.coach-msg-text.markdown h1,
+.coach-msg-text.markdown h2,
+.coach-msg-text.markdown h3 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.coach-msg-text.markdown h1 {
+  font-size: 15px;
+}
+
+.coach-msg-text.markdown p {
+  margin: 0 0 8px;
+}
+
+.coach-msg-text.markdown ul,
+.coach-msg-text.markdown ol {
+  padding-left: 18px;
+  margin: 0 0 8px;
+}
+
+.coach-msg-text.markdown pre {
+  padding: 8px 10px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.coach-msg-text.markdown code {
+  font-size: 11px;
+}
+
+.coach-warnings {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--warn-fg);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+.coach-warnings p {
+  margin: 0;
+}
+
+.coach-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.coach-sources-label {
+  color: var(--text-muted);
+}
+
+.coach-sources a {
+  color: var(--text-body);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.coach-sources a:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.coach-asking {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.coach-error {
+  flex: none;
+  margin: 0 16px 8px;
+  font-size: 12px;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.coach-form {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.coach-form textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-body);
+  resize: none;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  outline: none;
+}
+
+.coach-form textarea:focus {
+  border-color: var(--text-faint);
+}
+
+.coach-form .btn {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .wb-work-row.with-coach .wb-work-main {
+    display: none;
+  }
+
+  .coach-panel {
+    width: 100%;
+    border-left: 0;
+  }
+}

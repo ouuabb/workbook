@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { marked } from 'marked'
 import CodeEditor from './components/CodeEditor.vue'
+import CoachPanel from './components/CoachPanel.vue'
 
 const PROGRESS_KEY = 'workbook-workbench-progress-v1'
 const progressOptions = [
@@ -15,6 +16,14 @@ const docTabs = [
   { key: 'readme', label: 'README' },
   { key: 'understanding', label: '理解题' },
   { key: 'acceptance', label: '验收单' },
+]
+const flowSteps = [
+  { key: 'read', label: '读知识索引' },
+  { key: 'task', label: '找任务' },
+  { key: 'code', label: '改代码' },
+  { key: 'check', label: '预览自检' },
+  { key: 'answer', label: '答理解题' },
+  { key: 'accept', label: '对验收单' },
 ]
 
 const trackDescriptions = {
@@ -58,12 +67,18 @@ const showConsole = ref(true)
 const saving = ref(false)
 const saveMessage = ref('')
 const progress = ref(loadProgress())
+const flows = ref({})
+const coachOpen = ref(false)
+const preparing = ref(false)
+const prepareError = ref('')
 
 let loadSeq = 0
 let previewSeq = 0
 let previewLogId = 0
 let autosaveTimer = 0
 let saveChain = Promise.resolve(true)
+let progressChain = Promise.resolve()
+let prepareSeq = 0
 
 function loadProgress() {
   try {
@@ -172,6 +187,14 @@ const donePercent = computed(() => {
   return total ? Math.round((progressCounts.value.done / total) * 100) : 0
 })
 
+const currentFlow = computed(() =>
+  selected.value ? flows.value[statusKey(selected.value)]?.step || 'read' : 'read',
+)
+
+const currentFlowIndex = computed(() =>
+  flowSteps.findIndex((step) => step.key === currentFlow.value),
+)
+
 const isDirty = computed(() => fileContent.value !== savedContent.value)
 
 const saveState = computed(() => {
@@ -210,6 +233,122 @@ function setStatus(value) {
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress.value))
   } catch {
     // 浏览器禁用 localStorage 时，进度只在当前页面保留。
+  }
+  queueProgressSave({ progress: progress.value })
+}
+
+function queueProgressSave(patch) {
+  const body = JSON.stringify(patch)
+  progressChain = progressChain.then(async () => {
+    try {
+      await fetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      })
+    } catch {
+      // 本地服务不可用时，进度仍保留在当前页面和 localStorage。
+    }
+  })
+  return progressChain
+}
+
+async function loadServerState() {
+  try {
+    const response = await fetch('/api/progress')
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) return
+    let nextProgress = data.progress && typeof data.progress === 'object' ? data.progress : {}
+    const nextFlows = data.flows && typeof data.flows === 'object' ? data.flows : {}
+    if (Object.keys(nextProgress).length === 0) {
+      const legacy = loadProgress()
+      if (Object.keys(legacy).length > 0) {
+        nextProgress = legacy
+        queueProgressSave({ progress: legacy })
+      }
+    }
+    progress.value = nextProgress
+    flows.value = nextFlows
+  } catch {
+    // 服务端不可用时继续使用 localStorage 中的进度。
+  }
+}
+
+function setFlowStep(step) {
+  if (!selected.value) return
+  const key = statusKey(selected.value)
+  flows.value = { ...flows.value, [key]: { step } }
+  queueProgressSave({ flows: { [key]: { step } } })
+}
+
+async function goFlowStep(step) {
+  if (!selected.value) return
+  setFlowStep(step)
+  if (step === 'read') {
+    workspaceTab.value = 'docs'
+    docTab.value = 'knowledge'
+  } else if (step === 'task') {
+    workspaceTab.value = 'docs'
+    docTab.value = 'readme'
+  } else if (step === 'code') {
+    workspaceTab.value = 'edit'
+  } else if (step === 'check') {
+    workspaceTab.value = 'preview'
+    if (!preview.value && !previewLoading.value && exercise.value?.previewReady) {
+      runPreview({ switchTab: false })
+    }
+  } else if (step === 'answer') {
+    workspaceTab.value = 'docs'
+    docTab.value = 'understanding'
+  } else if (step === 'accept') {
+    workspaceTab.value = 'docs'
+    docTab.value = 'acceptance'
+  }
+}
+
+async function startExercise() {
+  if (!selected.value || !exercise.value || preparing.value) return
+  const targetExercise = selected.value
+  const seq = ++prepareSeq
+  preparing.value = true
+  prepareError.value = ''
+  try {
+    const saved = await saveFile()
+    if (seq !== prepareSeq || selected.value !== targetExercise) return
+    if (!saved) throw new Error('当前修改保存失败，请先处理保存问题再开始。')
+    const response = await fetch('/api/exercise/prepare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ track: targetExercise.track, slug: targetExercise.slug }),
+    })
+    const data = await response.json().catch(() => ({}))
+    if (seq !== prepareSeq || selected.value !== targetExercise) return
+    if (!response.ok) throw new Error(data.error || '准备本题失败')
+    if (data.state) {
+      progress.value = { ...progress.value, ...(data.state.progress || {}) }
+      flows.value = { ...flows.value, ...(data.state.flows || {}) }
+    }
+    if (data.preview?.url) {
+      previewSeq += 1
+      previewLoading.value = false
+      previewError.value = ''
+      preview.value = { url: data.preview.url }
+      clearPreviewLogs()
+    }
+    const todo = Array.isArray(data.todoFiles)
+      ? data.todoFiles.find((file) => files.value.some((item) => item.path === file))
+      : ''
+    const target = todo || data.activeFile
+    if (target && files.value.some((file) => file.path === target)) {
+      workspaceTab.value = 'edit'
+      await openFile(target)
+    }
+  } catch (error) {
+    if (seq === prepareSeq && selected.value === targetExercise) {
+      prepareError.value = error.message || '准备本题失败'
+    }
+  } finally {
+    if (seq === prepareSeq) preparing.value = false
   }
 }
 
@@ -315,6 +454,9 @@ function clearExercise() {
   workspaceTab.value = 'edit'
   docTab.value = 'knowledge'
   saveMessage.value = ''
+  prepareError.value = ''
+  prepareSeq += 1
+  preparing.value = false
 }
 
 async function ensureSaved() {
@@ -366,6 +508,9 @@ async function selectExercise(item) {
   loadingExercise.value = true
   exerciseError.value = ''
   saveMessage.value = ''
+  prepareError.value = ''
+  prepareSeq += 1
+  preparing.value = false
   exercise.value = null
   files.value = []
   activeFile.value = ''
@@ -585,6 +730,7 @@ onMounted(async () => {
   window.addEventListener('beforeunload', onBeforeUnload)
   window.addEventListener('message', onPreviewMessage)
   await loadMeta()
+  await loadServerState()
   const parts = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean)
   if (parts.length === 2) {
     const match = meta.value.exercises.find((item) => item.track === parts[0] && item.slug === parts[1])
@@ -667,6 +813,15 @@ onBeforeUnmount(() => {
             重试
           </button>
           <button type="button" class="wb-pick" @click="openPicker">选题</button>
+          <button
+            type="button"
+            class="wb-pick wb-coach-toggle"
+            :class="{ active: coachOpen }"
+            :aria-pressed="coachOpen"
+            @click="coachOpen = !coachOpen"
+          >
+            讲解
+          </button>
           <select
             class="wb-status"
             :value="statusOf(selected)"
@@ -780,6 +935,35 @@ onBeforeUnmount(() => {
           <div v-if="loadingExercise" class="wb-empty">正在加载练习…</div>
           <div v-else-if="exerciseError" class="wb-empty wb-error">{{ exerciseError }}</div>
           <template v-else-if="exercise">
+            <div class="wb-flow">
+              <div class="wb-flow-steps" role="tablist" aria-label="练习步骤">
+                <button
+                  v-for="(step, index) in flowSteps"
+                  :key="step.key"
+                  type="button"
+                  class="wb-flow-step"
+                  :class="{
+                    active: currentFlow === step.key,
+                    done: index < currentFlowIndex,
+                  }"
+                  @click="goFlowStep(step.key)"
+                >
+                  <span class="wb-flow-index">{{ index + 1 }}</span>
+                  {{ step.label }}
+                </button>
+              </div>
+              <button
+                type="button"
+                class="wb-flow-start"
+                :disabled="preparing"
+                @click="startExercise"
+              >
+                {{ preparing ? '正在准备…' : '开始本题' }}
+              </button>
+            </div>
+            <p v-if="prepareError" class="wb-flow-error">{{ prepareError }}</p>
+            <div class="wb-work-row" :class="{ 'with-coach': coachOpen }">
+              <div class="wb-work-main">
             <section v-if="workspaceTab === 'edit'" class="wb-panel wb-edit">
               <div class="wb-files" role="tablist" aria-label="练习文件">
                 <button
@@ -904,6 +1088,18 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </section>
+              </div>
+              <CoachPanel
+                v-if="coachOpen"
+                :key="`${selected.track}/${selected.slug}`"
+                :exercise="exercise"
+                :active-file="activeFile"
+                :flow-step="currentFlow"
+                :status="statusOf(selected)"
+                :console-logs="previewLogs"
+                :ensure-saved="ensureSaved"
+              />
+            </div>
           </template>
         </div>
       </template>

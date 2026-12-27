@@ -6,6 +6,11 @@ import path from 'node:path'
 import net from 'node:net'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { loadCoachConfig, coachStatus } from './coach/config.mjs'
+import { createZxClient } from './coach/zx.mjs'
+import { askCoach, COACH_LIMITS } from './coach/coach.mjs'
+import { createModelClient } from './coach/model.mjs'
+import { getState, updateState } from './coach/state.mjs'
 
 const workbenchDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(workbenchDir, '..')
@@ -136,6 +141,107 @@ async function collectFiles(dir, base, out) {
   }
 }
 
+function pickDefaultFile(list) {
+  for (const name of ['src/App.vue', 'src/main.js', 'src/main.ts', 'index.html']) {
+    if (list.some((file) => file.path === name)) return name
+  }
+  return list[0]?.path || ''
+}
+
+async function readExerciseBundle(entry) {
+  const dir = exerciseDir(entry)
+  const docs = {
+    readme: await readText(path.join(dir, 'README.md')),
+    understanding: await readText(path.join(dir, '理解题.md')),
+    knowledge: await readText(path.join(dir, '知识索引.md')),
+    acceptance: await readText(path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)),
+  }
+  const files = [{ path: 'index.html', content: await readText(path.join(dir, 'index.html')) }]
+  const srcFiles = []
+  await collectFiles(path.join(dir, 'src'), 'src', srcFiles)
+  files.push(...srcFiles)
+  files.push({ path: '理解题.md', content: docs.understanding })
+  return { dir, docs, files }
+}
+
+function childEnv() {
+  const env = { ...process.env }
+  for (const name of ['WORKBENCH_LLM_API_KEY', 'WORKBENCH_ZX_API_KEY', 'DEEPSEEK_API_KEY']) {
+    delete env[name]
+  }
+  return env
+}
+
+function runCommand(command, args, { cwd, timeoutMs = 180000, maxLog = 6000 } = {}) {
+  return new Promise((resolve) => {
+    let output = ''
+    let settled = false
+    let child
+    try {
+      child = spawn(command, args, {
+        cwd,
+        env: childEnv(),
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true,
+        detached: process.platform !== 'win32',
+      })
+    } catch (error) {
+      resolve({ ok: false, log: String(error?.message || error) })
+      return
+    }
+    const append = (chunk) => {
+      output = `${output}${chunk}`.slice(-maxLog)
+    }
+    child.stdout?.on('data', append)
+    child.stderr?.on('data', append)
+    function finish(ok) {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve({ ok, log: output.trim() })
+    }
+    const timer = setTimeout(() => {
+      output = `${output}\n命令执行超时`.slice(-maxLog)
+      if (process.platform === 'win32') {
+        try {
+          const killer = spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], {
+            stdio: 'ignore',
+          })
+          killer.once('error', () => {
+            try {
+              child.kill('SIGKILL')
+            } catch {
+              // 进程已经退出。
+            }
+          })
+        } catch {
+          try {
+            child.kill('SIGKILL')
+          } catch {
+            // 进程已经退出。
+          }
+        }
+      } else {
+        try {
+          process.kill(-child.pid, 'SIGKILL')
+        } catch {
+          try {
+            child.kill('SIGKILL')
+          } catch {
+            // 进程已经退出。
+          }
+        }
+      }
+      finish(false)
+    }, timeoutMs)
+    child.once('error', (error) => {
+      output = `${output}\n${error.message}`.slice(-maxLog)
+      finish(false)
+    })
+    child.once('exit', (code) => finish(code === 0))
+  })
+}
+
 function getViteBin(entry) {
   return path.join(repoRoot, 'tracks', entry.track, 'node_modules', 'vite', 'bin', 'vite.js')
 }
@@ -241,7 +347,7 @@ async function startPreviewLocked(entry) {
       cwd: path.join(repoRoot, 'tracks', entry.track),
       stdio: ['ignore', 'pipe', 'pipe'],
       env: {
-        ...process.env,
+        ...childEnv(),
         WORKBOOK_PREVIEW_TRACK: entry.track,
         WORKBOOK_PREVIEW_ROOT: dir,
         WORKBOOK_PREVIEW_CONFIG: trackConfigFile,
@@ -251,6 +357,7 @@ async function startPreviewLocked(entry) {
   let logs = ''
   const appendLog = (chunk) => {
     logs = `${logs}${chunk}`.slice(-6000)
+    if (preview?.child === child) preview.logs = logs
   }
   child.stdout.on('data', appendLog)
   child.stderr.on('data', appendLog)
@@ -287,6 +394,7 @@ async function startPreviewLocked(entry) {
     url: `http://127.0.0.1:${previewPort}/`,
     track: entry.track,
     slug: entry.slug,
+    logs,
   }
   return { url: preview.url, port: preview.port }
 }
@@ -300,8 +408,13 @@ async function readJsonBody(req) {
     chunks.push(chunk)
   }
   try {
-    return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}
-  } catch {
+    const value = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      throw new HttpError(400, '请求体必须是 JSON 对象')
+    }
+    return value
+  } catch (error) {
+    if (error instanceof HttpError) throw error
     throw new HttpError(400, '请求体必须是合法 JSON')
   }
 }
@@ -351,17 +464,7 @@ async function handleApi(req, res, url) {
     const manifest = await readManifest()
     const entry = findExercise(manifest, url.searchParams.get('track') || '', url.searchParams.get('slug') || '')
     const dir = exerciseDir(entry)
-    const docs = {
-      readme: await readText(path.join(dir, 'README.md')),
-      understanding: await readText(path.join(dir, '理解题.md')),
-      knowledge: await readText(path.join(dir, '知识索引.md')),
-      acceptance: await readText(path.join(repoRoot, 'acceptance', entry.track, `${entry.slug}.md`)),
-    }
-    const files = [{ path: 'index.html', content: await readText(path.join(dir, 'index.html')) }]
-    const srcFiles = []
-    await collectFiles(path.join(dir, 'src'), 'src', srcFiles)
-    files.push(...srcFiles)
-    files.push({ path: '理解题.md', content: docs.understanding })
+    const { docs, files } = await readExerciseBundle(entry)
     sendJson(res, 200, {
       exercise: {
         ...publicEntry(entry),
@@ -405,6 +508,133 @@ async function handleApi(req, res, url) {
   if (req.method === 'POST' && url.pathname === '/api/preview/stop') {
     await withPreviewLock(() => stopPreviewLocked())
     sendJson(res, 200, { ok: true })
+    return
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/coach/status') {
+    const config = await loadCoachConfig()
+    sendJson(res, 200, { ...coachStatus(config), limits: COACH_LIMITS })
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/coach/ask') {
+    const body = await readJsonBody(req)
+    const manifest = await readManifest()
+    const entry = findExercise(manifest, body.track || '', body.slug || '')
+    const config = await loadCoachConfig()
+    const status = coachStatus(config)
+    if (!status.ready) {
+      throw new HttpError(
+        503,
+        `讲解功能尚未配置：缺少 ${status.missing.join('、')}。请在 ${status.configPath} 中配置 model 与 zx，或设置对应环境变量（见 workbench/README.md）。`,
+      )
+    }
+    const question = typeof body.question === 'string' ? body.question.trim() : ''
+    if (!question) throw new HttpError(400, '问题不能为空')
+    const clientLogs = Array.isArray(body.consoleLogs)
+      ? body.consoleLogs.slice(-40).map((log) => ({
+          level: String(log?.level || 'log').slice(0, 20),
+          text: String(log?.text ?? '').slice(0, 2000),
+        }))
+      : []
+    const bundle = await readExerciseBundle(entry)
+    const requestedFile = normalizeRel(body.activeFile)
+    const activeFile = bundle.files.some((file) => file.path === requestedFile)
+      ? requestedFile
+      : pickDefaultFile(bundle.files)
+    const state = await getState()
+    const key = `${entry.track}/${entry.slug}`
+    const progress = state.progress[key] || 'todo'
+    const flowStep = state.flows[key]?.step || 'read'
+    const serverLogs =
+      preview && preview.track === entry.track && preview.slug === entry.slug ? preview.logs || '' : ''
+    const zx = createZxClient(config.zx)
+    const callModel = createModelClient(config.model)
+    const result = await askCoach({
+      manifest,
+      entry,
+      docs: bundle.docs,
+      files: bundle.files,
+      activeFile,
+      clientLogs,
+      serverLogs,
+      progress,
+      flowStep,
+      question,
+      zx,
+      callModel,
+    })
+    sendJson(res, 200, result)
+    return
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/progress') {
+    sendJson(res, 200, await getState())
+    return
+  }
+
+  if (req.method === 'PUT' && url.pathname === '/api/progress') {
+    const body = await readJsonBody(req)
+    if (body.progress === undefined && body.flows === undefined) {
+      throw new HttpError(400, '需要提供 progress 或 flows')
+    }
+    const patch = {}
+    if (body.progress !== undefined) patch.progress = body.progress
+    if (body.flows !== undefined) patch.flows = body.flows
+    sendJson(res, 200, await updateState(patch))
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/exercise/prepare') {
+    const body = await readJsonBody(req)
+    const manifest = await readManifest()
+    const entry = findExercise(manifest, body.track || '', body.slug || '')
+    const result = await withPreviewLock(async () => {
+      let installed = false
+      let installLog = ''
+      if (!existsSync(getViteBin(entry))) {
+        const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+        const run = await runCommand(npm, [
+          'install',
+          '--prefix',
+          path.join(repoRoot, 'tracks', entry.track),
+          '--no-audit',
+          '--no-fund',
+        ])
+        installLog = run.log
+        if (!run.ok) {
+          throw new HttpError(500, `该线路依赖安装失败：\n${run.log || 'npm install 未成功'}`)
+        }
+        installed = true
+        if (!existsSync(getViteBin(entry))) {
+          throw new HttpError(
+            500,
+            `依赖安装命令已结束，但仍找不到 vite：tracks/${entry.track}/node_modules/vite/bin/vite.js`,
+          )
+        }
+      }
+      const previewStarted = await startPreviewLocked(entry)
+      const bundle = await readExerciseBundle(entry)
+      const todoFiles = bundle.files
+        .filter((file) => /TODO/.test(file.content))
+        .map((file) => file.path)
+      const state = await getState()
+      const key = `${entry.track}/${entry.slug}`
+      const current = state.progress[key] || 'todo'
+      const next = await updateState({
+        progress: { [key]: current === 'done' ? 'done' : 'doing' },
+        flows: { [key]: { step: 'code' } },
+      })
+      return {
+        installed,
+        installLog: installLog.slice(-4000),
+        preview: previewStarted,
+        todoFiles,
+        activeFile: todoFiles[0] || pickDefaultFile(bundle.files),
+        state: next,
+      }
+    })
+    sendJson(res, 200, result)
     return
   }
 
@@ -470,14 +700,19 @@ const server = http.createServer(async (req, res) => {
       await serveStatic(req, res, url)
     }
   } catch (error) {
-    const status = error instanceof HttpError ? error.status : 500
+    const status =
+      error instanceof HttpError
+        ? error.status
+        : Number.isInteger(error?.status) && error.status >= 400 && error.status <= 599
+          ? error.status
+          : 500
     if (!res.headersSent) {
       if (req.url?.startsWith('/api/')) sendJson(res, status, { error: error.message || '服务器内部错误' })
       else sendText(res, status, error.message || '服务器内部错误')
     } else {
       res.end()
     }
-    if (status >= 500) console.error(error)
+    if (status >= 500 && error?.name !== 'CoachError') console.error(error)
   }
 })
 
