@@ -16,11 +16,6 @@ export function configPath(env = process.env) {
   return custom ? path.resolve(custom) : path.join(dataDir(env), 'config.json')
 }
 
-function dshZxSettingsPath(env = process.env) {
-  const home = text(env.DSH_HOME) || path.join(os.homedir(), '.dsh')
-  return path.join(home, 'zx-notes', 'settings.json')
-}
-
 async function readJsonFile(file, { strict = false } = {}) {
   let raw
   try {
@@ -41,7 +36,6 @@ async function readJsonFile(file, { strict = false } = {}) {
 
 export async function loadCoachConfig(env = process.env) {
   const file = (await readJsonFile(configPath(env), { strict: true })) || {}
-  const dsh = (await readJsonFile(dshZxSettingsPath(env))) || {}
   const fileModel = file.model && typeof file.model === 'object' ? file.model : {}
   const fileZx = file.zx && typeof file.zx === 'object' ? file.zx : {}
   const headers =
@@ -76,14 +70,12 @@ export async function loadCoachConfig(env = process.env) {
     baseUrl: trimSlash(
       text(env.WORKBENCH_ZX_BASE_URL) ||
         text(fileZx.baseUrl) ||
-        text(file.zxBaseUrl) ||
-        text(dsh.baseUrl),
+        text(file.zxBaseUrl),
     ),
     apiKey:
       text(env.WORKBENCH_ZX_API_KEY) ||
       text(fileZx.apiKey) ||
-      text(file.zxApiKey) ||
-      text(dsh.apiKey),
+      text(file.zxApiKey),
   }
   return {
     model,

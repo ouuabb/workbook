@@ -57,7 +57,7 @@ npm test --prefix workbench
 | `WORKBENCH_LLM_BASE_URL` / `WORKBENCH_LLM_API_KEY` / `WORKBENCH_LLM_MODEL` | 模型接口地址、Key、模型名；Key 也可以来自 `DEEPSEEK_API_KEY` |
 | `WORKBENCH_ZX_BASE_URL` / `WORKBENCH_ZX_API_KEY` | zx 站点地址与只读 API Key |
 
-zx Key 需要能读知识卡和查询关系；没有在本配置里写 `zx` 时，会尝试读取 DSH 插件的 `~/.dsh/zx-notes/settings.json`。Key 只保存在本机，由工作台服务端使用，不会返回浏览器。
+zx Key 需要能读知识卡和查询关系；zx 地址和 Key 只从本工作台的配置文件或环境变量读取，不读取其他程序的配置。Key 只保存在本机，由工作台服务端使用，不会返回浏览器。
 
 讲解面板未配置时会在侧栏显示配置文件路径；写好配置后点“重新读取配置”即可，不必刷新整个工作台。
 
