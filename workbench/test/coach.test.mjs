@@ -89,9 +89,9 @@ function makeZx() {
 
 function makeModel(responder) {
   const calls = []
-  async function callModel(messages, tools = []) {
-    calls.push({ messages: JSON.parse(JSON.stringify(messages)), tools })
-    return responder({ calls, messages, tools })
+  async function callModel(messages, tools = [], options = {}) {
+    calls.push({ messages: JSON.parse(JSON.stringify(messages)), tools, options })
+    return responder({ calls, messages, tools, options })
   }
   callModel.calls = calls
   return callModel
@@ -295,18 +295,41 @@ test('达到取卡上限与轮数上限后仍能给出回答', async () => {
   assert.equal(result.answer.includes('VUE3-1.1.1'), true)
 })
 
-test('锚点卡片身份不一致时直接报错', async () => {
+test('锚点卡片改名但编号一致时按漂移处理并给出警告', async () => {
   const manifest = makeManifest({ cardTitle: '另一个标题' })
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+  })
+  assert.equal(result.answer.includes('VUE3-1.1.1'), true)
+  assert.ok(result.warnings.some((warning) => warning.includes('改名')))
+})
+
+test('锚点卡片编号与清单不一致时直接报错', async () => {
+  const manifest = makeManifest()
+  const zx = makeZx()
+  const original = zx.getCard
+  zx.getCard = async (rid) => {
+    if (rid === anchor.rid) return { ...anchor, name: 'VUE3-9.9.9 setup 是什么' }
+    return original(rid)
+  }
   await assert.rejects(
     () =>
       askCoach({
         manifest,
         entry: manifest.exercises[0],
         question: 'setup 是什么？',
-        zx: makeZx(),
+        zx,
         callModel: async () => ({ role: 'assistant', content: 'x' }),
       }),
-    /线上卡片身份与练习清单不一致/,
+    /线上卡片编号与练习清单不一致/,
   )
 })
 
@@ -490,4 +513,123 @@ test('sources 标记回答中实际引用的卡片', async () => {
       [prereq.rid, false],
     ],
   )
+})
+
+test('流式回答会推送阶段状态、增量并重置工具轮次内容', async () => {
+  const manifest = makeManifest()
+  const events = []
+  const model = makeModel(({ calls, options }) => {
+    if (calls.length === 1) {
+      options.onDelta?.('先看看候选卡')
+      return {
+        role: 'assistant',
+        content: '先看看候选卡',
+        tool_calls: [
+          {
+            id: 't1',
+            type: 'function',
+            function: {
+              name: 'search_cards',
+              arguments: JSON.stringify({ query: 'ref' }),
+            },
+          },
+        ],
+      }
+    }
+    options.onDelta?.('【知识点还原】')
+    options.onDelta?.('setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1')
+    return {
+      role: 'assistant',
+      content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+    }
+  })
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+    onEvent: (event) => events.push(event),
+  })
+  assert.ok(events.some((event) => event.type === 'status' && event.text.includes('锚点知识卡')))
+  assert.ok(events.some((event) => event.type === 'delta' && event.text.includes('先看看候选卡')))
+  assert.ok(events.some((event) => event.type === 'reset'))
+  const deltas = events
+    .filter((event) => event.type === 'delta')
+    .map((event) => event.text)
+    .join('')
+  assert.match(deltas, /setup 是入口/)
+  assert.equal(result.answer.includes('VUE3-1.1.1'), true)
+})
+
+test('取消信号会中止讲解并返回 499', async () => {
+  const manifest = makeManifest()
+  const controller = new AbortController()
+  controller.abort()
+  await assert.rejects(
+    () =>
+      askCoach({
+        manifest,
+        entry: manifest.exercises[0],
+        question: 'setup 是什么？',
+        signal: controller.signal,
+        zx: makeZx(),
+        callModel: async () => ({ role: 'assistant', content: 'x' }),
+      }),
+    (error) => error.status === 499,
+  )
+})
+
+test('上下文窗口会按 token 预算裁剪锚点卡并标注节选', async () => {
+  const manifest = makeManifest()
+  const longContent = '中文说明'.repeat(3000)
+  const zx = makeZx()
+  const original = zx.getCard
+  zx.getCard = async (rid) =>
+    rid === anchor.rid ? { ...anchor, content: longContent } : original(rid)
+  const model = makeModel(() => ({
+    role: 'assistant',
+    content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+  }))
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx,
+    callModel: model,
+    contextWindow: 12000,
+    maxOutputTokens: 2000,
+  })
+  const prompt = model.calls[0].messages[1].content
+  assert.match(prompt, /已截断/)
+  assert.equal(prompt.includes(longContent), false)
+  assert.ok(result.warnings.some((warning) => warning.includes('锚点知识卡较长')))
+  assert.equal(result.sources.find((source) => source.rid === anchor.rid).truncated, true)
+})
+
+test('语义自检返回问题时给出警告', async () => {
+  const manifest = makeManifest()
+  const model = makeModel(({ calls }) => {
+    if (calls.length === 1) {
+      return {
+        role: 'assistant',
+        content: '【知识点还原】setup 是入口（VUE3-1.1.1）。\n来源：VUE3-1.1.1',
+      }
+    }
+    return {
+      role: 'assistant',
+      content: JSON.stringify({ unsupported: ['把 setup 说成生命周期钩子'] }),
+    }
+  })
+  const result = await askCoach({
+    manifest,
+    entry: manifest.exercises[0],
+    question: 'setup 是什么？',
+    zx: makeZx(),
+    callModel: model,
+    verifyGrounding: true,
+  })
+  assert.equal(model.calls.length, 2)
+  assert.ok(result.warnings.some((warning) => warning.includes('语义自检提示')))
+  assert.match(result.warnings.join(''), /生命周期钩子/)
 })

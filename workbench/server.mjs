@@ -16,6 +16,7 @@ const workbenchDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(workbenchDir, '..')
 const manifestPath = path.join(repoRoot, 'manifest', 'exercises.json')
 const uiDir = path.join(workbenchDir, 'dist')
+const coachZxCache = new Map()
 
 const TRACKS = [
   { id: 'vue3-nav', title: 'Vue 3 导航卡' },
@@ -444,6 +445,66 @@ function originAllowed(req) {
   }
 }
 
+async function prepareCoachAsk(body, signal) {
+  const manifest = await readManifest()
+  const entry = findExercise(manifest, body.track || '', body.slug || '')
+  const config = await loadCoachConfig()
+  const status = coachStatus(config)
+  if (!status.ready) {
+    throw new HttpError(
+      503,
+      `讲解功能尚未配置：缺少 ${status.missing.join('、')}。请在 ${status.configPath} 中配置 model 与 zx，或设置对应环境变量（见 workbench/README.md）。`,
+    )
+  }
+  const question = typeof body.question === 'string' ? body.question.trim() : ''
+  if (!question) throw new HttpError(400, '问题不能为空')
+  const clientLogs = Array.isArray(body.consoleLogs)
+    ? body.consoleLogs.slice(-40).map((log) => ({
+        level: String(log?.level || 'log').slice(0, 20),
+        text: String(log?.text ?? '').slice(0, 2000),
+      }))
+    : []
+  const bundle = await readExerciseBundle(entry)
+  const requestedFile = normalizeRel(body.activeFile)
+  const activeFile = bundle.files.some((file) => file.path === requestedFile)
+    ? requestedFile
+    : pickDefaultFile(bundle.files)
+  const history = Array.isArray(body.history)
+    ? body.history
+        .slice(-COACH_LIMITS.maxHistoryMessages)
+        .map((item) => ({
+          role: item?.role === 'assistant' ? 'assistant' : 'user',
+          content: typeof item?.content === 'string' ? item.content.slice(0, COACH_LIMITS.historyChars) : '',
+        }))
+        .filter((item) => item.content.trim() !== '')
+    : []
+  const state = await getState()
+  const key = `${entry.track}/${entry.slug}`
+  const progress = state.progress[key] || 'todo'
+  const flowStep = state.flows[key]?.step || 'read'
+  const serverLogs =
+    preview && preview.track === entry.track && preview.slug === entry.slug ? preview.logs || '' : ''
+  return {
+    manifest,
+    entry,
+    docs: bundle.docs,
+    files: bundle.files,
+    activeFile,
+    clientLogs,
+    serverLogs,
+    progress,
+    flowStep,
+    question,
+    history,
+    signal,
+    contextWindow: config.model.contextWindow,
+    maxOutputTokens: config.model.maxTokens,
+    verifyGrounding: config.model.groundingCheck !== false,
+    zx: createZxClient(config.zx, { signal, cache: coachZxCache }),
+    callModel: createModelClient(config.model),
+  }
+}
+
 async function handleApi(req, res, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD' && !originAllowed(req)) {
     throw new HttpError(403, '拒绝跨站请求')
@@ -517,64 +578,51 @@ async function handleApi(req, res, url) {
     return
   }
 
-  if (req.method === 'POST' && url.pathname === '/api/coach/ask') {
+  if (
+    req.method === 'POST' &&
+    (url.pathname === '/api/coach/ask' || url.pathname === '/api/coach/ask/stream')
+  ) {
     const body = await readJsonBody(req)
-    const manifest = await readManifest()
-    const entry = findExercise(manifest, body.track || '', body.slug || '')
-    const config = await loadCoachConfig()
-    const status = coachStatus(config)
-    if (!status.ready) {
-      throw new HttpError(
-        503,
-        `讲解功能尚未配置：缺少 ${status.missing.join('、')}。请在 ${status.configPath} 中配置 model 与 zx，或设置对应环境变量（见 workbench/README.md）。`,
-      )
+    const stream = url.pathname === '/api/coach/ask/stream'
+    const abort = stream ? new AbortController() : null
+    const signal = abort?.signal
+    const prepared = await prepareCoachAsk(body, signal)
+    if (!stream) {
+      sendJson(res, 200, await askCoach(prepared))
+      return
     }
-    const question = typeof body.question === 'string' ? body.question.trim() : ''
-    if (!question) throw new HttpError(400, '问题不能为空')
-    const clientLogs = Array.isArray(body.consoleLogs)
-      ? body.consoleLogs.slice(-40).map((log) => ({
-          level: String(log?.level || 'log').slice(0, 20),
-          text: String(log?.text ?? '').slice(0, 2000),
-        }))
-      : []
-    const bundle = await readExerciseBundle(entry)
-    const requestedFile = normalizeRel(body.activeFile)
-    const activeFile = bundle.files.some((file) => file.path === requestedFile)
-      ? requestedFile
-      : pickDefaultFile(bundle.files)
-    const history = Array.isArray(body.history)
-      ? body.history
-          .slice(-COACH_LIMITS.maxHistoryMessages)
-          .map((item) => ({
-            role: item?.role === 'assistant' ? 'assistant' : 'user',
-            content: typeof item?.content === 'string' ? item.content.slice(0, COACH_LIMITS.historyChars) : '',
-          }))
-          .filter((item) => item.content.trim() !== '')
-      : []
-    const state = await getState()
-    const key = `${entry.track}/${entry.slug}`
-    const progress = state.progress[key] || 'todo'
-    const flowStep = state.flows[key]?.step || 'read'
-    const serverLogs =
-      preview && preview.track === entry.track && preview.slug === entry.slug ? preview.logs || '' : ''
-    const zx = createZxClient(config.zx)
-    const callModel = createModelClient(config.model)
-    const result = await askCoach({
-      manifest,
-      entry,
-      docs: bundle.docs,
-      files: bundle.files,
-      activeFile,
-      clientLogs,
-      serverLogs,
-      progress,
-      flowStep,
-      question,
-      history,
-      zx,
-      callModel,
+
+    res.writeHead(200, {
+      'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Accel-Buffering': 'no',
     })
-    sendJson(res, 200, result)
+    res.flushHeaders?.()
+    const send = (event) => {
+      if (res.writableEnded || res.destroyed) return
+      try {
+        res.write(`${JSON.stringify(event)}\n`)
+      } catch {
+        abort.abort()
+      }
+    }
+    const onClose = () => {
+      if (!res.writableEnded) abort.abort()
+    }
+    req.on('aborted', onClose)
+    res.on('close', onClose)
+    try {
+      const result = await askCoach({ ...prepared, onEvent: send, signal })
+      send({ type: 'result', result })
+    } catch (error) {
+      if (!abort.signal.aborted) {
+        send({ type: 'error', error: error?.message || '讲解失败' })
+      }
+    } finally {
+      req.off('aborted', onClose)
+      res.off('close', onClose)
+      if (!res.writableEnded && !res.destroyed) res.end()
+    }
     return
   }
 

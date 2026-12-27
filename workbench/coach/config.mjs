@@ -88,7 +88,9 @@ export async function loadCoachConfig(env = process.env) {
       8192,
     contextWindow:
       positiveNumber(env.WORKBENCH_LLM_CONTEXT_WINDOW) ??
-      positiveNumber(fileModel.contextWindow),
+      positiveNumber(fileModel.contextWindow) ??
+      64000,
+    groundingCheck: fileModel.groundingCheck !== false,
     retry,
   }
   const zx = {

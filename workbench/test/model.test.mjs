@@ -183,3 +183,97 @@ test('输出上限默认设置并按上下文窗口收缩，finish_reason 回传
   assert.ok(cap >= 1024 && cap < 4096)
   assert.equal(message.finishReason, 'stop')
 })
+
+test('流式响应累积内容、工具调用分片和 finish_reason', async () => {
+  const encoder = new TextEncoder()
+  const payload = [
+    JSON.stringify({
+      choices: [
+        {
+          delta: {
+            tool_calls: [
+              {
+                index: 0,
+                id: 'call_1',
+                type: 'function',
+                function: { name: 'search_cards', arguments: '{"que' },
+              },
+            ],
+          },
+        },
+      ],
+    }),
+    JSON.stringify({
+      choices: [
+        {
+          delta: {
+            content: '先查卡',
+            tool_calls: [{ index: 0, function: { arguments: 'ry":"ref"}' } }],
+          },
+        },
+      ],
+    }),
+    JSON.stringify({ choices: [{ delta: {}, finish_reason: 'tool_calls' }] }),
+  ]
+    .map((line) => `data: ${line}\n\n`)
+    .join('') + 'data: [DONE]\n\n'
+  const requests = []
+  const fetchImpl = async (url, init) => {
+    requests.push({ url, init })
+    const encoded = encoder.encode(payload)
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(encoded.slice(0, 37))
+        controller.enqueue(encoded.slice(37))
+        controller.close()
+      },
+    })
+    return new Response(stream, {
+      status: 200,
+      headers: { 'content-type': 'text/event-stream' },
+    })
+  }
+  const callModel = createModelClient(
+    { baseUrl: 'https://api.deepseek.com', apiKey: 'k', model: 'm' },
+    { fetchImpl },
+  )
+  const deltas = []
+  const message = await callModel([{ role: 'user', content: 'hi' }], [], {
+    onDelta: (text) => deltas.push(text),
+  })
+  assert.equal(JSON.parse(requests[0].init.body).stream, true)
+  assert.deepEqual(deltas, ['先查卡'])
+  assert.equal(message.content, '先查卡')
+  assert.equal(message.finishReason, 'tool_calls')
+  assert.equal(message.tool_calls.length, 1)
+  assert.equal(message.tool_calls[0].function.name, 'search_cards')
+  assert.equal(message.tool_calls[0].function.arguments, '{"query":"ref"}')
+})
+
+test('取消信号会让模型请求快速以 499 结束', async () => {
+  let fetchStarted
+  const started = new Promise((resolve) => {
+    fetchStarted = resolve
+  })
+  const fetchImpl = async (_url, init) => {
+    fetchStarted()
+    return await new Promise((_resolve, reject) => {
+      init.signal.addEventListener(
+        'abort',
+        () => reject(new DOMException('Aborted', 'AbortError')),
+        { once: true },
+      )
+    })
+  }
+  const callModel = createModelClient(
+    { baseUrl: 'https://api.deepseek.com', apiKey: 'k', model: 'm' },
+    { fetchImpl },
+  )
+  const controller = new AbortController()
+  const pending = callModel([{ role: 'user', content: 'hi' }], [], {
+    signal: controller.signal,
+  })
+  await started
+  controller.abort()
+  await assert.rejects(() => pending, (error) => error.status === 499)
+})

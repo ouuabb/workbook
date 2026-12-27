@@ -1,6 +1,13 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { renderAnswer } from '../markdown.js'
+import { readNdjson } from '../coach-stream.js'
+import {
+  buildRequestHistory,
+  historyStorageKey,
+  loadCoachHistory,
+  saveCoachHistory,
+} from '../coach-history.js'
 
 const props = defineProps({
   exercise: { type: Object, required: true },
@@ -26,11 +33,15 @@ const messages = ref([])
 const question = ref('')
 const asking = ref(false)
 const askError = ref('')
+const liveText = ref('')
+const liveStatus = ref('')
 const statusInfo = ref(null)
 const statusError = ref('')
 const listEl = ref(null)
 const inputEl = ref(null)
 let messageId = 0
+let storageKey = ''
+let askController = null
 
 const ready = computed(() => Boolean(statusInfo.value?.ready))
 const errorLogs = computed(() =>
@@ -41,6 +52,14 @@ const quickQuestions = computed(() => {
   if (errorLogs.value.length > 0) list.push('这个报错什么意思？')
   return list
 })
+
+function getStorage() {
+  try {
+    return window.localStorage
+  } catch {
+    return null
+  }
+}
 
 function scrollBottom() {
   nextTick(() => {
@@ -65,15 +84,10 @@ async function submit() {
   if (!text || asking.value || !ready.value) return
   asking.value = true
   askError.value = ''
-  const history = messages.value
-    .filter(
-      (message) =>
-        (message.role === 'user' || message.role === 'assistant') &&
-        String(message.text || '').trim(),
-    )
-    .slice(-6)
-    .map((message) => ({ role: message.role, content: message.text }))
+  const history = buildRequestHistory(messages.value)
   const userMessage = { id: ++messageId, role: 'user', text }
+  const controller = new AbortController()
+  askController = controller
   try {
     const saved = await props.ensureSaved?.()
     if (saved === false) {
@@ -81,10 +95,13 @@ async function submit() {
     }
     messages.value.push(userMessage)
     question.value = ''
+    liveText.value = ''
+    liveStatus.value = '正在准备…'
     scrollBottom()
-    const response = await fetch('/api/coach/ask', {
+    const response = await fetch('/api/coach/ask/stream', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
       body: JSON.stringify({
         track: props.exercise.track,
         slug: props.exercise.slug,
@@ -97,8 +114,22 @@ async function submit() {
         })),
       }),
     })
-    const data = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(data.error || '讲解失败')
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}))
+      throw new Error(data.error || '讲解失败')
+    }
+    const data = await readNdjson(response, (event) => {
+      if (event.type === 'status') {
+        liveStatus.value = String(event.text || '')
+        scrollBottom()
+      } else if (event.type === 'delta') {
+        liveText.value += String(event.text || '')
+        scrollBottom()
+      } else if (event.type === 'reset') {
+        liveText.value = ''
+        scrollBottom()
+      }
+    })
     messages.value.push({
       id: ++messageId,
       role: 'assistant',
@@ -106,16 +137,35 @@ async function submit() {
       sources: Array.isArray(data.sources) ? data.sources : [],
       warnings: Array.isArray(data.warnings) ? data.warnings : [],
     })
+    scrollBottom()
   } catch (error) {
     const index = messages.value.findIndex((message) => message.id === userMessage.id)
     if (index >= 0) messages.value.splice(index, 1)
     if (!question.value.trim()) question.value = text
-    askError.value = error.message || '讲解失败'
+    askError.value =
+      error?.name === 'AbortError' || controller.signal.aborted
+        ? '已停止本次提问'
+        : error.message || '讲解失败'
   } finally {
+    if (askController === controller) askController = null
     asking.value = false
+    liveText.value = ''
+    liveStatus.value = ''
     scrollBottom()
     inputEl.value?.focus()
   }
+}
+
+function stopAsk() {
+  askController?.abort()
+}
+
+function clearHistory() {
+  if (asking.value) return
+  messages.value = []
+  messageId = 0
+  askError.value = ''
+  saveCoachHistory(getStorage(), storageKey, [])
 }
 
 function quickAsk(text) {
@@ -123,7 +173,29 @@ function quickAsk(text) {
   submit()
 }
 
-onMounted(loadStatus)
+onMounted(() => {
+  storageKey = historyStorageKey(props.exercise)
+  const saved = loadCoachHistory(getStorage(), storageKey)
+  messages.value = saved
+  messageId = saved.reduce(
+    (max, message) => Math.max(max, Number.isInteger(message.id) ? message.id : 0),
+    0,
+  )
+  loadStatus()
+})
+
+watch(
+  messages,
+  (value) => {
+    if (!storageKey) return
+    saveCoachHistory(getStorage(), storageKey, value)
+  },
+  { deep: true },
+)
+
+onBeforeUnmount(() => {
+  askController?.abort()
+})
 </script>
 
 <template>
@@ -139,6 +211,15 @@ onMounted(loadStatus)
           class="coach-badge warn"
         >未配置</span>
         <span v-else-if="statusInfo?.ready" class="coach-badge">已就绪</span>
+        <button
+          v-if="messages.length"
+          type="button"
+          class="coach-refresh"
+          :disabled="asking"
+          @click="clearHistory"
+        >
+          清空
+        </button>
         <button
           type="button"
           class="coach-refresh"
@@ -208,12 +289,16 @@ onMounted(loadStatus)
             rel="noopener noreferrer"
             :title="source.name"
           >
-            {{ source.cardNumber || source.name }}{{ source.role === 'anchor' ? '（本题）' : '' }}
+            {{ source.cardNumber || source.name }}{{ source.role === 'anchor' ? '（本题）' : '' }}{{ source.truncated ? '（节选）' : '' }}
           </a>
         </div>
       </article>
 
-      <div v-if="asking" class="coach-asking">讲解正在查卡和思考…</div>
+      <article v-if="asking" class="coach-msg assistant streaming">
+        <div class="coach-msg-role">讲解</div>
+        <div v-if="liveStatus" class="coach-asking">{{ liveStatus }}</div>
+        <div v-if="liveText" class="coach-msg-text markdown" v-html="renderAnswer(liveText)"></div>
+      </article>
     </div>
 
     <p v-if="askError" class="coach-error">{{ askError }}</p>
@@ -228,6 +313,14 @@ onMounted(loadStatus)
         :disabled="!ready || asking"
         @keydown.enter.exact.prevent="submit"
       ></textarea>
+      <button
+        v-if="asking"
+        type="button"
+        class="btn"
+        @click="stopAsk"
+      >
+        停止
+      </button>
       <button
         type="submit"
         class="btn primary"
